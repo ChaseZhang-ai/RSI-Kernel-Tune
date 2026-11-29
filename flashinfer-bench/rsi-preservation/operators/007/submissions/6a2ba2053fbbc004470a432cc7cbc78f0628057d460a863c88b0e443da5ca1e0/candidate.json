@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "6a2ba2053fbbc004470a432cc7cbc78f0628057d460a863c88b0e443da5ca1e0",
+  "rsi_commit": "decc56285e3a9c28be51ab1c7e72af49f28feca6",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261128-011636-fcb4",
+  "decision_id": "D0.5",
+  "change": "With the milestone file absent, added a single-launch FP16 Triton GEMM with FP32 accumulation for contiguous, aligned inputs with 17–32 rows, targeting the M=32 runtime error in B200 submission 107418 (SOL 0.410859, 42/43 timed) and the M=24 error in 107753, using 16×64 output tiles, K=128, four warps, and three stages",
+  "ready_at": "2026-11-28T01:32:12.239742+00:00"
+}

@@ -1,0 +1,27 @@
+{
+  "id": 107612,
+  "kernel_id": 223,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 29,
+  "expected": 30,
+  "verified_sol": null,
+  "reported_sol": 0.934669,
+  "failed_workloads": [
+    {
+      "uuid": "80999dca-1e0e-419d-bc3e-57f1ad13515a",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    }
+  ],
+  "workload_status_counts": {
+    "RUNTIME_ERROR": 1,
+    "None": 29
+  },
+  "worker": 14,
+  "sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2",
+  "checked_at": "2026-11-27T21:23:38.142614+00:00",
+  "details_checked": true
+}

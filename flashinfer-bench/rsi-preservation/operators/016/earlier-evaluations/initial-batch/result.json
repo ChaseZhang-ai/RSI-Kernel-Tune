@@ -1,0 +1,15 @@
+{
+  "id": 106245,
+  "kernel_id": 225,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 14,
+  "expected": 15,
+  "verified_sol": null,
+  "slot": 10,
+  "worker": 16,
+  "sha256": "09f4ce9659ad79abb8e80fb7e6272f0ddaf5233460906e894970374396ecfc14",
+  "checked_at": "2026-11-26T22:43:23.642505+00:00"
+}

@@ -1,0 +1,108 @@
+{
+  "operator": 10,
+  "official_b200_kernel_id": 219,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107431,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "919797ec1a212c144432b331c6b303513809093d"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 3,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.2+D0.3, [CLOSES: M0-gate]): same tree 44ff943103, reading of iter 1 \u2014 no separate gate turn or eval",
+      "source_sha256": "5e8f961d3239ff5a40eb914be3de471dc7db5f37ab4272419bc96fef0ef3eb19",
+      "prepared_at": "2026-11-27T18:23:39.781179+00:00",
+      "official_submission": 107437,
+      "official_score": 0.363493
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Added an explicit TMEM epilogue register layout, a shape-keyed launch table and a device-clamped persistent grid, then verified that all 10 specializations compiled within B200 resource limits with Triton 3.6.0 and that all 43 official workloads plus the representative strided case completed synchronized GB300 smoke la",
+      "source_sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b",
+      "prepared_at": "2026-11-27T18:17:45.712446+00:00",
+      "official_submission": 107431,
+      "official_score": 0.396165
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "0f624d7a19873ed1f791b7841dfcaa1bf304af240ca51b31418342bc4f01624c",
+      "prepared_at": "2026-11-27T06:47:09.198284+00:00",
+      "official_submission": 106704,
+      "official_score": null
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107437,
+      "status": "COMPLETED",
+      "timed": 39,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.363493,
+      "failed_workloads": [
+        {
+          "uuid": "39b0275d-3832-4e0c-857e-23f93b4a49cd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f0d7afa3-602d-4b39-bf81-6b269da7da1f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "245cb53f-3029-4153-bcdd-a01789ff8142",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cd17170b-a377-49cc-a779-3728c0287a1c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "5e8f961d3239ff5a40eb914be3de471dc7db5f37ab4272419bc96fef0ef3eb19"
+    },
+    {
+      "id": 107431,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.396165,
+      "failed_workloads": [
+        {
+          "uuid": "33a78bbf-0071-43b4-874b-60aee52b5f08",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b"
+    },
+    {
+      "id": 106704,
+      "status": "FAILED",
+      "timed": 0,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "0f624d7a19873ed1f791b7841dfcaa1bf304af240ca51b31418342bc4f01624c"
+    },
+    {
+      "id": 106234,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "db4f7ec81aa274a8599c401635d2904b09e744dfcaa7719df6e84ff9f9e66206"
+    }
+  ]
+}

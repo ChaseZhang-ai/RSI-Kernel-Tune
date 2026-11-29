@@ -1,0 +1,60 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/018/459481408e4afd215780a76d776d44a6a04a7f9f015ae65908175026dff5ea13/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 3:12:): this check is about the target, not about the call the harness will make",
+      "line": 28
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 14:17:): this check is about the target, not about the call the harness will make",
+      "line": 53
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 3:11:): this check is about the target, not about the call the harness will make",
+      "line": 105
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 6:12:): this check is about the target, not about the call the harness will make",
+      "line": 122
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [
+    {
+      "rule": "sfu-bound",
+      "severity": "info",
+      "line": 44,
+      "snippet": "weights = tl.exp2(score - tl.where(begin < end, peak, 0.0))",
+      "detail": "6 exp/ex2 site(s): SFU-bound, optimistic on the development GPU"
+    }
+  ],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

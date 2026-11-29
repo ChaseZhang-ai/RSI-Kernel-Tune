@@ -1,0 +1,86 @@
+{
+  "operator": 19,
+  "official_b200_kernel_id": 228,
+  "public_b200_leader": 0.998735,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 106592,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "fedda3d0fd4d5e86383a12770eb96baccdebff57"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 3,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M0-gate",
+      "change": "The 64\u00d764 long-prefill tile with a transposed FP32 value accumulator passed the B300 launch smoke test at all 38 workload shapes, and numerical correctness and official B200 SOL remain pending.",
+      "source_sha256": "6bc5e0946eaff017cc0dc6854e3f8932110cc5c5edbfbb88a198bae7a9f6cb61",
+      "prepared_at": "2026-11-27T18:20:10.902801+00:00",
+      "official_submission": 107436,
+      "official_score": 0.868409
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107436,
+      "status": "COMPLETED",
+      "timed": 34,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.868409,
+      "failed_workloads": [
+        {
+          "uuid": "55b51e96-eecc-4dc9-814a-0f1301b2951e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cb60b649-f5da-49a7-b21e-0b9022bf9ff1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "4eeb9b51-ce9b-40a3-9f8f-2604fed79629",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9722a8a5-542e-4b96-b962-7ae93eb259ac",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "6bc5e0946eaff017cc0dc6854e3f8932110cc5c5edbfbb88a198bae7a9f6cb61"
+    },
+    {
+      "id": 106603,
+      "status": "COMPLETED",
+      "timed": 36,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.886778,
+      "failed_workloads": [],
+      "source_sha256": "16ba8ca30f4cd86a41027fc1c92a452cba9de0c805bc64730681fa6515f3e1c7"
+    },
+    {
+      "id": 106592,
+      "status": "COMPLETED",
+      "timed": 36,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.891403,
+      "failed_workloads": [],
+      "source_sha256": "16ba8ca30f4cd86a41027fc1c92a452cba9de0c805bc64730681fa6515f3e1c7"
+    },
+    {
+      "id": 106246,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c64fc642f781aee4d09b888fa5163536cc996f69b28b3cdb725ee07575a95a0c"
+    }
+  ]
+}

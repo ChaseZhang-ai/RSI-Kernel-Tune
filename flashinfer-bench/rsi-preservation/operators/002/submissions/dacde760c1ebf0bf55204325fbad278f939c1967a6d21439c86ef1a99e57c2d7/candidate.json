@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "dacde760c1ebf0bf55204325fbad278f939c1967a6d21439c86ef1a99e57c2d7",
+  "rsi_commit": "11bbb0d58fefb03fdf4a53c78dc7940577a8888f",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261127-190409-7d76",
+  "decision_id": "D0.1",
+  "change": "Delivered the smoke-tested Triton seed with single-launch FP32 RMS reduction, disjoint BF16 output slices, inclusive batch cutoffs at 16 and 170, and a stride-aware fallback, with synchronized B300 launches for all 14 workloads and five B200 cross-builds using at most 80 registers per thread and 1,056 bytes of shared m",
+  "ready_at": "2026-11-27T21:35:56.233513+00:00"
+}

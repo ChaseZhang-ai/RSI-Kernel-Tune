@@ -1,0 +1,425 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:52.597923+00:00",
+  "operator": 14,
+  "kernel_id": 223,
+  "standalone": {
+    "id": 106248,
+    "kernel_id": 223,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": false,
+    "is_disqualified": false,
+    "timed": 27,
+    "expected": 30,
+    "verified_sol": null,
+    "slot": 10,
+    "worker": 14,
+    "sha256": "c5784c0db482f4cfa5e4c13ec370e317d2a411fd31b4ddf38975f8a0f656b1e1",
+    "checked_at": "2026-11-26T22:46:25.519487+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 0.995919,
+    "submission_id": 104794
+  },
+  "collection_child": {
+    "id": 106083,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.907173,
+    "latency_ms": 0.012929
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "3a29c257-7066-4c2b-8e28-cd64847b75d2",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 178,
+        "num_kv_indices": 2,
+        "num_pages": 61699
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "d20a2178-f600-4fb9-b80a-e6bf39e383d4",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 1200,
+        "num_kv_indices": 3,
+        "num_pages": 444449
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "c3c5535c-1829-4618-b629-129c0190dfc4",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "num_kv_indices": 33,
+        "num_pages": 50
+      },
+      "latency_ms": 0.005279,
+      "baseline_latency_ms": 0.164896,
+      "sol_score": 0.969037,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "1abc203c-7d5e-478a-a015-6e5377e18b5d",
+      "workload_axes": {
+        "len_indptr": 29,
+        "total_q": 12383,
+        "num_kv_indices": 1,
+        "num_pages": 85
+      },
+      "latency_ms": 0.019568,
+      "baseline_latency_ms": 0.183055,
+      "sol_score": 0.903447,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4a63c199-0da1-4aa9-90da-29afe5236575",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 16,
+        "num_kv_indices": 2,
+        "num_pages": 86
+      },
+      "latency_ms": 0.003952,
+      "baseline_latency_ms": 0.175599,
+      "sol_score": 0.978017,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "1a329d9f-a242-46c6-a732-3efc8ba57a98",
+      "workload_axes": {
+        "len_indptr": 4,
+        "total_q": 80,
+        "num_kv_indices": 4,
+        "num_pages": 15898
+      },
+      "latency_ms": 0.004512,
+      "baseline_latency_ms": 0.293855,
+      "sol_score": 0.984902,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d14e12cc-4fd1-43d2-a156-4e784c4f252d",
+      "workload_axes": {
+        "len_indptr": 29,
+        "total_q": 15783,
+        "num_kv_indices": 25,
+        "num_pages": 62875
+      },
+      "latency_ms": 0.0248,
+      "baseline_latency_ms": 1.750166,
+      "sol_score": 0.986145,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "51ca77ed-225f-457f-a012-7dfc39521801",
+      "workload_axes": {
+        "len_indptr": 36,
+        "total_q": 9145,
+        "num_kv_indices": 39,
+        "num_pages": 114143
+      },
+      "latency_ms": 0.016783,
+      "baseline_latency_ms": 2.729167,
+      "sol_score": 0.993959,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "1ef0bf57-9b31-4f13-a5bf-6826d2a9875b",
+      "workload_axes": {
+        "len_indptr": 64,
+        "total_q": 13108,
+        "num_kv_indices": 94,
+        "num_pages": 139067
+      },
+      "latency_ms": 0.022224,
+      "baseline_latency_ms": 4.943411,
+      "sol_score": 0.995597,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b06ee63a-595d-4ad7-8d09-bda34d991e4d",
+      "workload_axes": {
+        "len_indptr": 64,
+        "total_q": 8342,
+        "num_kv_indices": 88,
+        "num_pages": 181724
+      },
+      "latency_ms": 0.0172,
+      "baseline_latency_ms": 5.078515,
+      "sol_score": 0.996686,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4d500d6c-01ee-472f-9321-afd766b99aff",
+      "workload_axes": {
+        "len_indptr": 43,
+        "total_q": 15910,
+        "num_kv_indices": 55,
+        "num_pages": 224323
+      },
+      "latency_ms": 0.025247,
+      "baseline_latency_ms": 3.338268,
+      "sol_score": 0.992598,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3e553162-e3e4-446c-b72d-546bbf07c495",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 16384,
+        "num_kv_indices": 2,
+        "num_pages": 27915
+      },
+      "latency_ms": 0.023744,
+      "baseline_latency_ms": 0.318927,
+      "sol_score": 0.93141,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9fb16120-0ab1-4769-95c9-1961e27b546a",
+      "workload_axes": {
+        "len_indptr": 19,
+        "total_q": 7938,
+        "num_kv_indices": 16403,
+        "num_pages": 291614
+      },
+      "latency_ms": 1.967617,
+      "baseline_latency_ms": 4.128041,
+      "sol_score": 0.730376,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "587455ef-3a57-4186-8d3e-56cabb0448c0",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 42,
+        "num_kv_indices": 2,
+        "num_pages": 15898
+      },
+      "latency_ms": 0.004032,
+      "baseline_latency_ms": 0.174399,
+      "sol_score": 0.977433,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7ad6b5df-ff0e-43ba-97f1-de4b7cfbc39f",
+      "workload_axes": {
+        "len_indptr": 52,
+        "total_q": 16189,
+        "num_kv_indices": 57,
+        "num_pages": 274149
+      },
+      "latency_ms": 0.025712,
+      "baseline_latency_ms": 3.229102,
+      "sol_score": 0.992152,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6b4dfe0b-ae32-4744-b5ec-7ff957514f4e",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 398,
+        "num_kv_indices": 2,
+        "num_pages": 16732
+      },
+      "latency_ms": 0.004272,
+      "baseline_latency_ms": 0.174511,
+      "sol_score": 0.976166,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a56d392f-5368-45ba-b75b-7fcd2f773a01",
+      "workload_axes": {
+        "len_indptr": 3,
+        "total_q": 14,
+        "num_kv_indices": 2,
+        "num_pages": 184865
+      },
+      "latency_ms": 0.004688,
+      "baseline_latency_ms": 0.177407,
+      "sol_score": 0.974281,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b46462b9-d296-4bd3-8419-e808367b9b8b",
+      "workload_axes": {
+        "len_indptr": 23,
+        "total_q": 5404,
+        "num_kv_indices": 28,
+        "num_pages": 224501
+      },
+      "latency_ms": 0.012448,
+      "baseline_latency_ms": 1.716391,
+      "sol_score": 0.992881,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a31a212f-5e08-4961-879d-781f5886cf06",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 2,
+        "num_kv_indices": 2,
+        "num_pages": 15615
+      },
+      "latency_ms": 0.004096,
+      "baseline_latency_ms": 0.171791,
+      "sol_score": 0.976739,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "fc3347c5-f953-42b2-8344-6ebdf893bbea",
+      "workload_axes": {
+        "len_indptr": 62,
+        "total_q": 9823,
+        "num_kv_indices": 133,
+        "num_pages": 403995
+      },
+      "latency_ms": 0.019808,
+      "baseline_latency_ms": 5.178803,
+      "sol_score": 0.996262,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "fb9db942-bcd0-471c-b3e9-3a1acbe3a460",
+      "workload_axes": {
+        "len_indptr": 5,
+        "total_q": 126,
+        "num_kv_indices": 11,
+        "num_pages": 138584
+      },
+      "latency_ms": 0.005504,
+      "baseline_latency_ms": 0.497213,
+      "sol_score": 0.989107,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "c7c8c831-d4a0-4ba8-9eca-ab09401b2b8c",
+      "workload_axes": {
+        "len_indptr": 27,
+        "total_q": 4061,
+        "num_kv_indices": 47,
+        "num_pages": 401913
+      },
+      "latency_ms": 0.01024,
+      "baseline_latency_ms": 2.705904,
+      "sol_score": 0.996283,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "16749393-9756-423f-9d89-887e101e00d4",
+      "workload_axes": {
+        "len_indptr": 64,
+        "total_q": 9277,
+        "num_kv_indices": 117,
+        "num_pages": 514213
+      },
+      "latency_ms": 0.018752,
+      "baseline_latency_ms": 4.693542,
+      "sol_score": 0.996084,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "80999dca-1e0e-419d-bc3e-57f1ad13515a",
+      "workload_axes": {
+        "len_indptr": 9,
+        "total_q": 10143,
+        "num_kv_indices": 37,
+        "num_pages": 553157
+      },
+      "latency_ms": 0.017984,
+      "baseline_latency_ms": 0.987786,
+      "sol_score": 0.982365,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6febcf2f-ced2-4f73-b780-18a83c327879",
+      "workload_axes": {
+        "len_indptr": 28,
+        "total_q": 15344,
+        "num_kv_indices": 48,
+        "num_pages": 556622
+      },
+      "latency_ms": 0.024512,
+      "baseline_latency_ms": 2.417619,
+      "sol_score": 0.990082,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "e501e5e4-23a6-4ae5-9247-c64a8a2d2c77",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 1210,
+        "num_kv_indices": 1,
+        "num_pages": 176707
+      },
+      "latency_ms": 0.004992,
+      "baseline_latency_ms": 0.151359,
+      "sol_score": 0.968207,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "bed4a0f9-ec81-4832-847e-ce8c1ceabad6",
+      "workload_axes": {
+        "len_indptr": 64,
+        "total_q": 14263,
+        "num_kv_indices": 142,
+        "num_pages": 626709
+      },
+      "latency_ms": 0.024288,
+      "baseline_latency_ms": 5.880223,
+      "sol_score": 0.995968,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "985a96b5-eb06-459d-9fa0-ad50f526f22a",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 5,
+        "num_kv_indices": 1,
+        "num_pages": 683
+      },
+      "latency_ms": 0.003712,
+      "baseline_latency_ms": 0.146846,
+      "sol_score": 0.975361,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "dab96e4a-822f-4bef-ba6d-63960a436693",
+      "workload_axes": {
+        "len_indptr": 63,
+        "total_q": 11763,
+        "num_kv_indices": 148,
+        "num_pages": 612942
+      },
+      "latency_ms": 0.0216,
+      "baseline_latency_ms": 5.75675,
+      "sol_score": 0.996352,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "c17245d9-5c02-4425-b7d1-134bf2d4a958",
+      "workload_axes": {
+        "len_indptr": 2,
+        "total_q": 13,
+        "num_kv_indices": 2,
+        "num_pages": 62875
+      },
+      "latency_ms": 0.004048,
+      "baseline_latency_ms": 0.174047,
+      "sol_score": 0.977297,
+      "outcome": "timed"
+    }
+  ]
+}

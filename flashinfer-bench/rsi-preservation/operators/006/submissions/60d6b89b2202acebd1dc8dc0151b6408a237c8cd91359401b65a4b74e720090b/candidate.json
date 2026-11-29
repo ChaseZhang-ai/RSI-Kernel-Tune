@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "60d6b89b2202acebd1dc8dc0151b6408a237c8cd91359401b65a4b74e720090b",
+  "rsi_commit": "0afc7f0f16eddb6f3fc916bf8583fcb106c3b449",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261127-183700-172e",
+  "decision_id": "D0.1",
+  "change": "Dispatch one CTA per grouped 128×256 output tile for GEMMs with M > 1024 and use one FP32 accumulator slot per CTA, reducing TMEM allocation from 512 to 256 columns.",
+  "ready_at": "2026-11-27T19:13:35.223979+00:00"
+}

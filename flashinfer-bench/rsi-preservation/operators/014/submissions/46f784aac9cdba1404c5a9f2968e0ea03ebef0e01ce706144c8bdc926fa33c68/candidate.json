@@ -1,0 +1,10 @@
+{
+  "worker": 14,
+  "kernel_id": 223,
+  "sha256": "46f784aac9cdba1404c5a9f2968e0ea03ebef0e01ce706144c8bdc926fa33c68",
+  "rsi_commit": "9ee58723af530967925948b4c4686281b4241c34",
+  "run": "/home/dc/RSI/14/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-014_261128-010420-9bf3",
+  "decision_id": "B200-sparse-grouped-fp32",
+  "change": "Added single-launch FP32 sparse attention with eight heads per CTA, four-key tiles, four warps, and one stage for query-heavy batches, targeting runtime errors on `80999dca-1e0e-419d-bc3e-57f1ad13515a` in B200 submissions 107612 and 107774 and `b46462b9-d296-4bd3-8419-e808367b9b8b` in submission 107774.",
+  "ready_at": "2026-11-28T02:01:41.776609+00:00"
+}

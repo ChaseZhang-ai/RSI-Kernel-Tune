@@ -1,0 +1,465 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:52.355592+00:00",
+  "operator": 11,
+  "kernel_id": 220,
+  "standalone": {
+    "id": 106236,
+    "kernel_id": 220,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": false,
+    "is_disqualified": false,
+    "timed": 42,
+    "expected": 43,
+    "verified_sol": null,
+    "slot": 4,
+    "worker": 11,
+    "sha256": "3c9a596e72e9efeb7c7d85a08ea4698385fd9f10a3e951443b476ad759865b6b",
+    "checked_at": "2026-11-26T22:43:23.401156+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 1.0,
+    "submission_id": 104656
+  },
+  "collection_child": {
+    "id": 106080,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.421362,
+    "latency_ms": 0.081949
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "7133808e-23cc-44e1-8ee8-77a53d28829e",
+      "workload_axes": {
+        "M": 56
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "181e4a1e-6dec-4bca-8a21-703c35d0762a",
+      "workload_axes": {
+        "M": 256
+      },
+      "latency_ms": 0.083708,
+      "baseline_latency_ms": 0.068496,
+      "sol_score": 0.410519,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4723ac5c-205a-454d-9318-2ea368b0a57d",
+      "workload_axes": {
+        "M": 248
+      },
+      "latency_ms": 0.083808,
+      "baseline_latency_ms": 0.067793,
+      "sol_score": 0.40667,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "014b776b-dc2b-4468-b5ae-aa0d7d1491aa",
+      "workload_axes": {
+        "M": 240
+      },
+      "latency_ms": 0.083552,
+      "baseline_latency_ms": 0.067648,
+      "sol_score": 0.407103,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "e9dbb6fb-dcd7-4c59-a138-19f8acab3497",
+      "workload_axes": {
+        "M": 232
+      },
+      "latency_ms": 0.083644,
+      "baseline_latency_ms": 0.072545,
+      "sol_score": 0.43874,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b246cb12-d35d-44c4-b52b-57cc08b837d8",
+      "workload_axes": {
+        "M": 224
+      },
+      "latency_ms": 0.083471,
+      "baseline_latency_ms": 0.071952,
+      "sol_score": 0.436022,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3cb71ee9-6d8b-4870-bfb3-5ac6ed8e94f8",
+      "workload_axes": {
+        "M": 216
+      },
+      "latency_ms": 0.082795,
+      "baseline_latency_ms": 0.065824,
+      "sol_score": 0.398279,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9565455d-3c4f-4cb0-ada2-7b08fcd4fb6f",
+      "workload_axes": {
+        "M": 208
+      },
+      "latency_ms": 0.083081,
+      "baseline_latency_ms": 0.066032,
+      "sol_score": 0.398416,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "641e402f-322a-4b01-bac9-af4d4865de6a",
+      "workload_axes": {
+        "M": 200
+      },
+      "latency_ms": 0.083431,
+      "baseline_latency_ms": 0.06416,
+      "sol_score": 0.383335,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "fa47c843-0516-4bd4-88fc-362c4ce5f1d1",
+      "workload_axes": {
+        "M": 192
+      },
+      "latency_ms": 0.083093,
+      "baseline_latency_ms": 0.064159,
+      "sol_score": 0.384906,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3df3dc7e-f4e9-474c-9192-7b18755fc3b0",
+      "workload_axes": {
+        "M": 184
+      },
+      "latency_ms": 0.08255,
+      "baseline_latency_ms": 0.063904,
+      "sol_score": 0.385821,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "2f234a95-9ef4-4d59-a4ba-753a719da828",
+      "workload_axes": {
+        "M": 176
+      },
+      "latency_ms": 0.082363,
+      "baseline_latency_ms": 0.062961,
+      "sol_score": 0.379525,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d28934a3-5ae0-4359-a8af-aa78f6825bd4",
+      "workload_axes": {
+        "M": 168
+      },
+      "latency_ms": 0.082496,
+      "baseline_latency_ms": 0.062832,
+      "sol_score": 0.378212,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "afc3f412-1263-4231-a128-3db3cc459631",
+      "workload_axes": {
+        "M": 160
+      },
+      "latency_ms": 0.082934,
+      "baseline_latency_ms": 0.062607,
+      "sol_score": 0.374744,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "498af316-9b62-4b8d-8870-d3e831d8bc35",
+      "workload_axes": {
+        "M": 152
+      },
+      "latency_ms": 0.082272,
+      "baseline_latency_ms": 0.062304,
+      "sol_score": 0.375474,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "08a36139-09d0-4091-ad63-e3d74002fa46",
+      "workload_axes": {
+        "M": 144
+      },
+      "latency_ms": 0.082411,
+      "baseline_latency_ms": 0.058496,
+      "sol_score": 0.344115,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "cc57db8a-c093-4d47-aac6-79d1f06d74a2",
+      "workload_axes": {
+        "M": 136
+      },
+      "latency_ms": 0.08213,
+      "baseline_latency_ms": 0.056048,
+      "sol_score": 0.323713,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ac3459e6-fc10-4842-9957-a2885ba92ddd",
+      "workload_axes": {
+        "M": 128
+      },
+      "latency_ms": 0.056162,
+      "baseline_latency_ms": 0.061344,
+      "sol_score": 0.548424,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a55ceb91-1f69-4502-9fd1-3b92038931d8",
+      "workload_axes": {
+        "M": 120
+      },
+      "latency_ms": 0.056069,
+      "baseline_latency_ms": 0.06112,
+      "sol_score": 0.547304,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "89b6dc1d-d97e-4c9d-80fc-abad9894f173",
+      "workload_axes": {
+        "M": 112
+      },
+      "latency_ms": 0.056164,
+      "baseline_latency_ms": 0.061088,
+      "sol_score": 0.546055,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "293bf53a-b0e0-4767-8d3f-222bcc4c44a7",
+      "workload_axes": {
+        "M": 104
+      },
+      "latency_ms": 0.056,
+      "baseline_latency_ms": 0.061008,
+      "sol_score": 0.546889,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "008975ac-5de6-49ad-b8d7-27b23050319f",
+      "workload_axes": {
+        "M": 96
+      },
+      "latency_ms": 0.056113,
+      "baseline_latency_ms": 0.061168,
+      "sol_score": 0.547084,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7c60474c-51bc-4c8e-9a79-6477f4136609",
+      "workload_axes": {
+        "M": 88
+      },
+      "latency_ms": 0.056064,
+      "baseline_latency_ms": 0.06096,
+      "sol_score": 0.545651,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "41ef6224-1145-4c56-8e47-ac9b27d6d528",
+      "workload_axes": {
+        "M": 80
+      },
+      "latency_ms": 0.055968,
+      "baseline_latency_ms": 0.053856,
+      "sol_score": 0.477356,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "1342dfbf-6c83-478b-b221-fc6432fec7a3",
+      "workload_axes": {
+        "M": 72
+      },
+      "latency_ms": 0.055733,
+      "baseline_latency_ms": 0.053792,
+      "sol_score": 0.479055,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "995bbfe6-34a2-423d-8539-daa8bfa84483",
+      "workload_axes": {
+        "M": 64
+      },
+      "latency_ms": 0.071658,
+      "baseline_latency_ms": 0.053632,
+      "sol_score": 0.355308,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "aff180b9-9ebd-453a-b56a-d3ec1fd28e3b",
+      "workload_axes": {
+        "M": 48
+      },
+      "latency_ms": 0.071266,
+      "baseline_latency_ms": 0.053312,
+      "sol_score": 0.354689,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a2d7f478-41fb-4bf9-9066-baa5d7059d51",
+      "workload_axes": {
+        "M": 40
+      },
+      "latency_ms": 0.070865,
+      "baseline_latency_ms": 0.053136,
+      "sol_score": 0.355626,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "14748fea-144e-4a8d-ab41-c9a43c970e3a",
+      "workload_axes": {
+        "M": 32
+      },
+      "latency_ms": 0.06496,
+      "baseline_latency_ms": 0.052832,
+      "sol_score": 0.390138,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "63685675-d12d-48c3-b9cb-3f9267730506",
+      "workload_axes": {
+        "M": 24
+      },
+      "latency_ms": 0.064895,
+      "baseline_latency_ms": 0.052224,
+      "sol_score": 0.384218,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "787cce2f-8971-4c13-94a7-860e15cc5f3a",
+      "workload_axes": {
+        "M": 16
+      },
+      "latency_ms": 0.059168,
+      "baseline_latency_ms": 0.051952,
+      "sol_score": 0.425944,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "8e4f12e6-e907-4e38-8da2-c0ec3d79a163",
+      "workload_axes": {
+        "M": 8
+      },
+      "latency_ms": 0.059365,
+      "baseline_latency_ms": 0.059505,
+      "sol_score": 0.501231,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "57cfab24-885a-474c-a1c8-25db5c9c482d",
+      "workload_axes": {
+        "M": 4
+      },
+      "latency_ms": 0.059245,
+      "baseline_latency_ms": 0.059072,
+      "sol_score": 0.498454,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "bd3fe06b-2d0d-418b-9f5b-6bc0f6663295",
+      "workload_axes": {
+        "M": 2
+      },
+      "latency_ms": 0.059424,
+      "baseline_latency_ms": 0.058992,
+      "sol_score": 0.496176,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "de80b1bd-7720-48ef-af97-c8e22a667ed3",
+      "workload_axes": {
+        "M": 1
+      },
+      "latency_ms": 0.051056,
+      "baseline_latency_ms": 0.058832,
+      "sol_score": 0.5812,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ab620041-cf92-429e-978b-52f236566a91",
+      "workload_axes": {
+        "M": 7
+      },
+      "latency_ms": 0.059126,
+      "baseline_latency_ms": 0.059488,
+      "sol_score": 0.503213,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "2bf902f9-da1a-44de-b0e2-7941bef4b717",
+      "workload_axes": {
+        "M": 35
+      },
+      "latency_ms": 0.070719,
+      "baseline_latency_ms": 0.053009,
+      "sol_score": 0.35514,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d7d2b46a-3430-472e-87bd-c5da54f4a024",
+      "workload_axes": {
+        "M": 972
+      },
+      "latency_ms": 0.194047,
+      "baseline_latency_ms": 0.166225,
+      "sol_score": 0.37056,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4c7c227f-3c0f-44eb-8e62-6f0fd507f276",
+      "workload_axes": {
+        "M": 70
+      },
+      "latency_ms": 0.055695,
+      "baseline_latency_ms": 0.055616,
+      "sol_score": 0.499179,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "161e08d9-8ec9-4559-beed-a7713cb1a92f",
+      "workload_axes": {
+        "M": 2053
+      },
+      "latency_ms": 0.35643,
+      "baseline_latency_ms": 0.316897,
+      "sol_score": 0.358939,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "32cd2698-78a7-4446-9691-2b3e42fc68b7",
+      "workload_axes": {
+        "M": 8192
+      },
+      "latency_ms": 1.286964,
+      "baseline_latency_ms": 1.165825,
+      "sol_score": 0.314993,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "05c12114-0686-4973-a9f3-cb03db06d110",
+      "workload_axes": {
+        "M": 2379
+      },
+      "latency_ms": 0.39906,
+      "baseline_latency_ms": 0.396241,
+      "sol_score": 0.492059,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "cb7a5636-4658-4a52-b8ac-fd0c7213381b",
+      "workload_axes": {
+        "M": 15
+      },
+      "latency_ms": 0.05972,
+      "baseline_latency_ms": 0.051664,
+      "sol_score": 0.418099,
+      "outcome": "timed"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "e778c7fefc1eb65a87931a209101049f164b26d6c0272e870d29eefe591fb2b0",
+  "rsi_commit": "716b90e93d9da5865e3d9debe62ba3e61405b577",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-230822-0da1",
+  "decision_id": "D0.5",
+  "change": "With the milestone absent, added a four-way split-K path for M=129–256 when the seed grid falls below the runtime SM budget, using two operand stages and a 1,024-element FP32 merge tile, and verified dispatch and B200 and GB300 compilation for all 43 workloads, with GPU correctness and official scoring pending.",
+  "ready_at": "2026-11-27T23:18:13.455563+00:00"
+}

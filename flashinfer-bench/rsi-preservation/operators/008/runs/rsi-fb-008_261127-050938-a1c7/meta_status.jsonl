@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Publish a validated initial `milestone.md` with a first executable M0 decision, its prerequisites, and a smoke and mechanism-verification checklist for the M0 gate before relaunching the student.", "milestone_before": ""}

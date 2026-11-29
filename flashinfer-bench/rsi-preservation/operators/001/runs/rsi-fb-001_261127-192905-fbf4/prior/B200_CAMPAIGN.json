@@ -1,0 +1,123 @@
+{
+  "operator": 1,
+  "official_b200_kernel_id": 210,
+  "public_b200_leader": 0.721444,
+  "campaign_best_b200_sol": 0.615563,
+  "seed_submission_id": 106232,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "df30174a65d6a92e87654f2364cbf3288af00219"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "600db31a2b8261d32e4fe05f44efc039d6acecab2a7857cc97a528dff6d408bd",
+      "rsi_commit": "1fbd9b9fac42f5dfdc2bdda9f456f5a71c9c43c5",
+      "decision_id": "D1.1",
+      "change": "Increased batch-1 replication from 8 to 32 CTAs, each reducing the full row and writing a disjoint 64-column slice, with offline B200 and B300 builds confirming 26 registers per thread, 32 bytes of dynamic shared memory per CTA, and zero spill instructions.",
+      "submission_id": 107478,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T19:21:34.030300+00:00"
+    }
+  ],
+  "generation": 5,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D1.1",
+      "change": "Increased batch-1 replication from 8 to 32 CTAs, each reducing the full row and writing a disjoint 64-column slice, with offline B200 and B300 builds confirming 26 registers per thread, 32 bytes of dynamic shared memory per CTA, and zero spill instructions.",
+      "source_sha256": "600db31a2b8261d32e4fe05f44efc039d6acecab2a7857cc97a528dff6d408bd",
+      "prepared_at": "2026-11-27T19:21:34.030300+00:00",
+      "official_submission": 107478,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the CUDA launch path with single-launch Triton RMSNorm using FP32 reductions, shape-keyed CTA replication capped by the target SM count for small batches, and two-row tiles with masked tails for large batches.",
+      "source_sha256": "d5c8c4fbd6d902e35674c418773e37668d0ba71ab6e85134069b619e7a4a8abf",
+      "prepared_at": "2026-11-27T18:42:47.278629+00:00",
+      "official_submission": 107456,
+      "official_score": 0.474375
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "abe8d4c55f0a7594e95ab8761f4cfccbc2e72c25f1a2bcd9f1e2f52ca32e77f7",
+      "prepared_at": "2026-11-27T06:09:11.687986+00:00",
+      "official_submission": 106670,
+      "official_score": 0.456552
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107456,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.474375,
+      "failed_workloads": [
+        {
+          "uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "d5c8c4fbd6d902e35674c418773e37668d0ba71ab6e85134069b619e7a4a8abf"
+    },
+    {
+      "id": 106670,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.456552,
+      "failed_workloads": [
+        {
+          "uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "abe8d4c55f0a7594e95ab8761f4cfccbc2e72c25f1a2bcd9f1e2f52ca32e77f7"
+    },
+    {
+      "id": 106232,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 7,
+      "full_sol": 0.615563,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "e8cdfd8fd54725feb46ea6ad91cf93308ad89851a3657ba5dd1fee3ca252e44d"
+    },
+    {
+      "id": 106097,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    },
+    {
+      "id": 105954,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    },
+    {
+      "id": 105846,
+      "status": "COMPLETED",
+      "timed": 2,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    }
+  ]
+}

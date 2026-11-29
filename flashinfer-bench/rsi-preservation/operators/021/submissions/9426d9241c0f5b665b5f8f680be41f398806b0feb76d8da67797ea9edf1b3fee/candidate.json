@@ -1,0 +1,10 @@
+{
+  "worker": 21,
+  "kernel_id": 230,
+  "sha256": "9426d9241c0f5b665b5f8f680be41f398806b0feb76d8da67797ea9edf1b3fee",
+  "rsi_commit": "35d50610a7f83c499495e004818514fee84fa712",
+  "run": "/home/dc/RSI/21/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-021_261128-002444-abf2",
+  "decision_id": "D1.1",
+  "change": "Changed RMSNorm dispatch for batches of 513–4,096 rows from eight to four rows per CTA with four warps and one stage, doubling the `wl6` grid from 316 to 632 CTAs after B200 submission 107784 reported `RUNTIME_ERROR` for that workload (0.584153 SOL, 13/14 timed), with both tile variants cross-compiled for B200 and sync",
+  "ready_at": "2026-11-28T01:51:22.439032+00:00"
+}

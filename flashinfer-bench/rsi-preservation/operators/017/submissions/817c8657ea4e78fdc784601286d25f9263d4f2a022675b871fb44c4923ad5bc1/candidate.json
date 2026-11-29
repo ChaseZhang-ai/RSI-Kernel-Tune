@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "817c8657ea4e78fdc784601286d25f9263d4f2a022675b871fb44c4923ad5bc1",
+  "rsi_commit": "4bc70b3251930ea5d09ee77589639fef63062d6f",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-204509-3d45",
+  "decision_id": "D0.1",
+  "change": "Split the one-token value copy and FP32 LSE reduction into separate CTA groups within one Triton launch using a `(32, 2)` grid, one warp, and one stage.",
+  "ready_at": "2026-11-27T21:10:17.991788+00:00"
+}

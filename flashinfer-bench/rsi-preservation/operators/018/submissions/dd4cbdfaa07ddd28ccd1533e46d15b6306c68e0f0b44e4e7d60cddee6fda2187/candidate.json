@@ -1,0 +1,10 @@
+{
+  "worker": 18,
+  "kernel_id": 227,
+  "sha256": "dd4cbdfaa07ddd28ccd1533e46d15b6306c68e0f0b44e4e7d60cddee6fda2187",
+  "rsi_commit": "0c3f36da2313f3753d0bf3fd3515a811e925e8a6",
+  "run": "/home/dc/RSI/18/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-018_261127-053600-a8af",
+  "decision_id": "D0.2",
+  "change": "The direct tiled route now selects a 32-page tile and four warps from a batch-keyed table for the B200-cross-compiled specialization whose wl1 launch smoke confirmed one CTA, BF16 shared-memory weight exchange, 56,576 bytes of dynamic shared memory, and zero spills.",
+  "ready_at": "2026-11-27T18:17:46.962249+00:00"
+}

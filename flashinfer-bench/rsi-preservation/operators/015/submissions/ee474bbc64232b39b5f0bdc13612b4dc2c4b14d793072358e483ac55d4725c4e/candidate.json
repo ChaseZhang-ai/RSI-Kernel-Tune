@@ -1,0 +1,10 @@
+{
+  "worker": 15,
+  "kernel_id": 224,
+  "sha256": "ee474bbc64232b39b5f0bdc13612b4dc2c4b14d793072358e483ac55d4725c4e",
+  "rsi_commit": "c14f85901682ba88feff10296c2604912ca181d4",
+  "run": "/home/dc/RSI/15/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-015_261128-044338-3f86",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, added single-launch attention for single-request inputs with one or two queries and 5–64 KV pages, using BF16 MMA logits and FP32 value reduction in 32-channel tiles for workload `25f2945c-c282-47a9-ac12-bbc702a218f4`, which returned `RUNTIME_ERROR` in B200 submission 106734 (SOL 0.955312, 37",
+  "ready_at": "2026-11-28T04:53:52.788639+00:00"
+}

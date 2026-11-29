@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "deec4968f387aa337de0c85a27073673a68c574bff10ed3950ffd0e49db32a9f",
+  "rsi_commit": "9358a4402b6ad11026cca94fa34e09a0f4731736",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261127-163052-be7f",
+  "decision_id": "D1.1",
+  "change": "Applied an alignment-aware, three-level FP32 reduction tree to the eight packed square contributions per lane in the eight-warp RMSNorm regimes, cutting the offline B200 pre-shuffle add depth from seven to three with zero spills across all 40 tested specializations and reducing the residency bound from eight to six CTA",
+  "ready_at": "2026-11-27T18:19:40.906659+00:00"
+}

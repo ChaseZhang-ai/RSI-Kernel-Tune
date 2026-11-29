@@ -1,0 +1,10 @@
+{
+  "worker": 5,
+  "kernel_id": 214,
+  "sha256": "c6b02b836ba8f4051067d7237974bb26a4e460e2bad8f93a1cb8839bc205990e",
+  "rsi_commit": "af55074926c23fb0fa267a6490563ece1e16032b",
+  "run": "/home/dc/RSI/5/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-005_261127-180257-2567",
+  "decision_id": "D0.1",
+  "change": "Delivered the smoke-certified dispatch from seed submission 106581, capped persistent TMA workers by the queried SM count and a positive FK_TARGET_SMS override, and exposed native compilation for the SM100 build check.",
+  "ready_at": "2026-11-27T18:31:04.718124+00:00"
+}

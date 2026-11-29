@@ -1,0 +1,10 @@
+{
+  "worker": 3,
+  "kernel_id": 212,
+  "sha256": "b596c69c56a72871894382baa95f4a1a8babd387f72cd6a97467c2f443976a8f",
+  "rsi_commit": "e2d1f776f33aaf95267b7d536a2d755a6184338a",
+  "run": "/home/dc/RSI/3/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-003_261128-012432-c6a2",
+  "decision_id": "D0.1",
+  "change": "Switched the aligned four-stripe dispatch to one attribute-free `cuLaunchKernel` launch with grid `(batch, 4, 1)`, 448 threads per CTA, and zero dynamic shared memory, following paired GB300 smoke passes at batches 32 and 18, the shapes with runtime errors in official B200 #107665 (0.508026 SOL) and #106685 (0.549072 S",
+  "ready_at": "2026-11-28T01:53:12.889088+00:00"
+}

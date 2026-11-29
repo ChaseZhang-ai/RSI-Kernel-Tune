@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "ea03f77feedac481c06d2acaf9cf97cef5ed2f9b03c57e582d33bba6b1d3bbe1",
+  "rsi_commit": "2428f8fa00146e626cc39813fc5f4d979c941285",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-231312-8651",
+  "decision_id": "D0.1",
+  "change": "Used the campaign’s D0.1 because the milestone was absent, replacing the CUDA path with single-launch Triton using SM-capped warp-local slicing, four-row streaming without CTA barriers, and stride-aware routes tested for the batch-79 and batch-64 workloads that failed in B200 submissions 107456 and 107502, with all sev",
+  "ready_at": "2026-11-27T23:22:55.128865+00:00"
+}

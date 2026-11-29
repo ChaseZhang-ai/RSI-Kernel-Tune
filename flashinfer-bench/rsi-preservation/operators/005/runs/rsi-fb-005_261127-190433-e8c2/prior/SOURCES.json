@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "path": "submission.py",
+      "kind": "file",
+      "origin": "/home/dc/RSI/.fleet/optimization/005/submission.py",
+      "license": "unknown",
+      "role": "init-kernel",
+      "files": [
+        {
+          "path": "submission.py",
+          "sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+          "bytes": 18953
+        }
+      ]
+    },
+    {
+      "path": "baseline-b200.json",
+      "kind": "file",
+      "origin": "/home/dc/RSI/.fleet/optimization/005/baseline-b200.json",
+      "license": "unknown",
+      "role": null,
+      "files": [
+        {
+          "path": "baseline-b200.json",
+          "sha256": "7094a6c3aeee5a3c6669e3267ba98c6b079f3beb5a8fbe94e8e3de056f8b4062",
+          "bytes": 9405
+        }
+      ]
+    }
+  ]
+}

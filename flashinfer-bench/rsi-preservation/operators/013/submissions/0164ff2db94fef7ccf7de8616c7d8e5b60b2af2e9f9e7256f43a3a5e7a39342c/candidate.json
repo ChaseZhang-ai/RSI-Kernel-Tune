@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "0164ff2db94fef7ccf7de8616c7d8e5b60b2af2e9f9e7256f43a3a5e7a39342c",
+  "rsi_commit": "9f0eeecaae9220daca2b7252803094156d6627f6",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261127-220658-98df",
+  "decision_id": "D0.3",
+  "change": "Use compile-time bounds for single-tile grouped and packed decode, removing both runtime loops in B200 target compilation and matching the seed exactly in CPU interpretation of the four reported workloads, with official B200 runtime coverage pending.",
+  "ready_at": "2026-11-27T22:46:32.907871+00:00"
+}

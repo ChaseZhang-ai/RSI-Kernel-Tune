@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Add the missing M0 entry decision that states the starter’s shape-dependent row ownership and defines a first gate for full-group correctness and an observable launch-footprint check.", "milestone_before": ""}

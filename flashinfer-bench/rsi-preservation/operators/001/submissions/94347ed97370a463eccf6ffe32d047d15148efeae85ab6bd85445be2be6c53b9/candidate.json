@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "94347ed97370a463eccf6ffe32d047d15148efeae85ab6bd85445be2be6c53b9",
+  "rsi_commit": "ea28b8dfec9565cafad50bd085ff6e8725a7e171",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-222933-bd87",
+  "decision_id": "M0-gate",
+  "change": "The gate snapshot includes the alignment-independent strided fallback in kernel.py, passed the GB300 smoke with 18 launches across nine cases and zero spills, and cross-compiled every route for B200 with 16–32 bytes of shared memory per CTA.",
+  "ready_at": "2026-11-27T23:08:34.635162+00:00"
+}

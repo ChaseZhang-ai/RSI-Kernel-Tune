@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "7513e8bf7b8ec5d5e42bd9da5c1214b60faac1523297a96ac6d8710d9cfa0e07",
+  "rsi_commit": "ca456042d068a3451146a9501a3215cdfdd0e98a",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261128-003937-9a64",
+  "decision_id": "D0.2",
+  "change": "Implemented grouped FP32 accumulation for sliced rows and a row-local warp exchange with one CTA barrier for both dense paths, with seven zero-spill B200 cross-builds using at most 62 registers per thread and 32 bytes of shared memory per CTA, pending full-kernel replay of the wl5 runtime error from submission 107806 a",
+  "ready_at": "2026-11-28T01:55:18.983638+00:00"
+}

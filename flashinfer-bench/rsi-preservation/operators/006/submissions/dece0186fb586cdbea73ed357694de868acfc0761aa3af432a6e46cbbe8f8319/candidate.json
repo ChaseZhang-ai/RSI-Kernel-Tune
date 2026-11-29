@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "dece0186fb586cdbea73ed357694de868acfc0761aa3af432a6e46cbbe8f8319",
+  "rsi_commit": "88d5b3fcc5f59035b1c17e635466390cdc46ea8a",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261127-205610-d9bf",
+  "decision_id": "D1.1",
+  "change": "Reduced the per-tile GEMM input ring from five stages to four, lowering compiled dynamic shared memory from 172,156 to 139,356 bytes on B200 and B300 with 64 TMEM columns and zero local memory, and passed the wl14 wraparound smoke on GB300, with full-card correctness and official B200 timing pending.",
+  "ready_at": "2026-11-27T22:17:33.169541+00:00"
+}

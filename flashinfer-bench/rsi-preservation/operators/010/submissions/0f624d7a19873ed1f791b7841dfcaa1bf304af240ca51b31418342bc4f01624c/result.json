@@ -1,0 +1,18 @@
+{
+  "id": 106704,
+  "kernel_id": 219,
+  "status": "FAILED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 0,
+  "expected": 43,
+  "verified_sol": null,
+  "reported_sol": null,
+  "failed_workloads": [],
+  "workload_status_counts": {},
+  "worker": 10,
+  "sha256": "0f624d7a19873ed1f791b7841dfcaa1bf304af240ca51b31418342bc4f01624c",
+  "checked_at": "2026-11-27T16:30:40.005625+00:00",
+  "details_checked": true
+}

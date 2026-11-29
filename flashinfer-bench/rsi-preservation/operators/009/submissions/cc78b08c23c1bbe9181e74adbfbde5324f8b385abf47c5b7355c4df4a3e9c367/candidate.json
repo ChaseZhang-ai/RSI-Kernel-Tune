@@ -1,0 +1,10 @@
+{
+  "worker": 9,
+  "kernel_id": 218,
+  "sha256": "cc78b08c23c1bbe9181e74adbfbde5324f8b385abf47c5b7355c4df4a3e9c367",
+  "rsi_commit": "4bfd6cf6aabf7b72a883cb83ffc4fb40e70852d8",
+  "run": "/home/dc/RSI/9/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-009_261127-181539-a2ed",
+  "decision_id": "D0.1",
+  "change": "Replaced descriptor-based GEMM for 9–192 rows with a single-launch pointer GEMM using FP32 accumulation, 128-wide K tiles, four warps, and three or four pipeline stages, and capped the persistent grid with `FK_TARGET_SMS`.",
+  "ready_at": "2026-11-27T18:42:13.693531+00:00"
+}

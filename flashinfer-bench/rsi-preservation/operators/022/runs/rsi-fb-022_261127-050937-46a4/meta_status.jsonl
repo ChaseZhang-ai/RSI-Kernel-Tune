@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Supply the initial milestone with an explicit first M0 decision, its prerequisites, and a smoke and mechanism-verification checklist grounded in available evidence.", "milestone_before": ""}

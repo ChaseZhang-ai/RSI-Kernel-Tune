@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "5c7ddcc59fc834b10ace649806e91719cce0f528087d2f03ed6eef91f5c23746",
+  "rsi_commit": "aab513b21867a745d7ccf45c3b3646c87ffb6419",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261127-214916-e5bb",
+  "decision_id": "D0.1",
+  "change": "Added M=8192 to the existing row-masked Triton GEMM dispatch, using a 32×64×64 tile, four warps, three stages, and a 256×96 grid.",
+  "ready_at": "2026-11-27T23:45:44.173357+00:00"
+}

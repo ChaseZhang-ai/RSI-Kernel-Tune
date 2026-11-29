@@ -1,0 +1,10 @@
+{
+  "worker": 15,
+  "kernel_id": 224,
+  "sha256": "2acfb55eb296b443418a5ed522756fdfcf33faab406a511d10006dce1c2f0215",
+  "rsi_commit": "8e71e99482f986caf4c614c774380ae7b707c4ac",
+  "run": "/home/dc/RSI/15/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-015_261127-232022-f36d",
+  "decision_id": "D0.1",
+  "change": "Added a single-launch Triton path for one-request, one-query inputs with 5–64 KV indices, using two query heads per CTA and FP32 online softmax over tiles of up to 32 pages, with CPU interpreter validation for the 34-page workload `25f2945c-c282-47a9-ac12-bbc702a218f4` that returned `RUNTIME_ERROR` in B200 submission 1",
+  "ready_at": "2026-11-27T23:52:36.185597+00:00"
+}

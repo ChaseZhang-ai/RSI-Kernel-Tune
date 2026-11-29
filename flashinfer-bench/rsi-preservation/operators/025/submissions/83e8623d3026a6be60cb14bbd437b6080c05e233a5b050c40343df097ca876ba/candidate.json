@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "83e8623d3026a6be60cb14bbd437b6080c05e233a5b050c40343df097ca876ba",
+  "rsi_commit": "984f0b9c77b09f94ae349bbd957b6b02a3e0e88a",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261128-005939-dd04",
+  "decision_id": "D0.1",
+  "change": "Added stride, 16-byte alignment, and width-divisibility checks to SM-capped partition dispatch with a whole-row fallback, and verified spill-free B200 cross-compilation for all 14 workload dispatches, including the four-warp whole-row path for workload cfddc087-69e0-4acb-a945-8cc6dff8afcf, which returned RUNTIME_ERROR ",
+  "ready_at": "2026-11-28T02:21:15.571502+00:00"
+}

@@ -1,0 +1,34 @@
+{
+  "operator": 20,
+  "official_b200_kernel_id": 229,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": 0.932883,
+  "seed_submission_id": 106686,
+  "previous_rsi_round": {
+    "stop": "meta_budget",
+    "export": "exported",
+    "rsi_commit": "2c99bf51852ade6713b3940a8245895ff48f997d"
+  },
+  "previous_official_b200_evaluations": [
+    {
+      "id": 106686,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 19,
+      "full_sol": 0.932883,
+      "reported_sol": 0.932883,
+      "failed_workloads": [],
+      "source_sha256": "74989d7b871da2f56140eefa81153d42f9c1f3ee01f9316dfca995ebcc244231"
+    },
+    {
+      "id": 106250,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 19,
+      "full_sol": 0.932109,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "24a41b3ec2bfb6eed374419d6ccf08724e71ccf6c59d4cf600a29d7ca7edfea3"
+    }
+  ]
+}

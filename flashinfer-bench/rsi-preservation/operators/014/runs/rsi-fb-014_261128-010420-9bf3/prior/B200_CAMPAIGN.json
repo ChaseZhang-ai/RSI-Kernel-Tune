@@ -1,0 +1,182 @@
+{
+  "operator": 14,
+  "official_b200_kernel_id": 223,
+  "public_b200_leader": 0.995919,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107612,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "f4c8a2d11842a2619f1b95afadc4bf2c7eadcaf8"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 6,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 3 (D1.1, [CLOSES: M1-gate]): same tree f4c8a2d118, reading of iter 3 \u2014 no separate gate turn or eval",
+      "source_sha256": "a8223a6902ca7abf3de47506b00a9f75a6898744828700afd6c3141d1a8b25ad",
+      "prepared_at": "2026-11-28T00:26:33.317994+00:00",
+      "official_submission": 107774,
+      "official_score": 0.901493
+    },
+    {
+      "decision_id": "B200-sparse-fp32-head",
+      "change": "Added a single-launch FP32 attention path for multi-request batches with 1\u201364 KV indices and at least max(512, 32 \u00d7 KV indices) query rows, using one CTA per visible query head, 16-key tiles, four warps, one stage, and eight-row zero-fill tiles.",
+      "source_sha256": "3f0753018b285fcf5d80274b8c7124fee993598323e3a1bfa5f5e617bda7e7fb",
+      "prepared_at": "2026-11-27T23:25:42.615858+00:00",
+      "official_submission": 107732,
+      "official_score": 0.834866
+    },
+    {
+      "decision_id": "B200-dense-direct-gather",
+      "change": "Fused indexed KV loads and dense causal attention into one Triton launch with 128\u00d764 tiles, four warps, and one stage, removing the packing workspace and TMA descriptors.",
+      "source_sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2",
+      "prepared_at": "2026-11-27T21:10:40.444323+00:00",
+      "official_submission": 107612,
+      "official_score": 0.934669
+    },
+    {
+      "decision_id": "B200-coverage",
+      "change": "Added a single-launch Triton path for single-request inputs with one to three KV pages, using FP32 causal attention for visible rows and vectorized stores for empty rows.",
+      "source_sha256": "0e9b3d9d9980c624c1389cc67ed2d2cd21074222ee1d640e5d59649c5dcc1bf1",
+      "prepared_at": "2026-11-27T19:14:43.999328+00:00",
+      "official_submission": 107473,
+      "official_score": 0.87344
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "263b4a28b49702413a187431bd70e37024ab8632dedefa0be9c1fa7909cb803d",
+      "prepared_at": "2026-11-27T17:55:37.306669+00:00",
+      "official_submission": 107399,
+      "official_score": 0.917072
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107774,
+      "status": "COMPLETED",
+      "timed": 28,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": 0.901493,
+      "failed_workloads": [
+        {
+          "uuid": "b46462b9-d296-4bd3-8419-e808367b9b8b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "80999dca-1e0e-419d-bc3e-57f1ad13515a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a8223a6902ca7abf3de47506b00a9f75a6898744828700afd6c3141d1a8b25ad"
+    },
+    {
+      "id": 107732,
+      "status": "COMPLETED",
+      "timed": 26,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": 0.834866,
+      "failed_workloads": [
+        {
+          "uuid": "51ca77ed-225f-457f-a012-7dfc39521801",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "587455ef-3a57-4186-8d3e-56cabb0448c0",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "fb9db942-bcd0-471c-b3e9-3a1acbe3a460",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "985a96b5-eb06-459d-9fa0-ad50f526f22a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "3f0753018b285fcf5d80274b8c7124fee993598323e3a1bfa5f5e617bda7e7fb"
+    },
+    {
+      "id": 107612,
+      "status": "COMPLETED",
+      "timed": 29,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": 0.934669,
+      "failed_workloads": [
+        {
+          "uuid": "80999dca-1e0e-419d-bc3e-57f1ad13515a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2"
+    },
+    {
+      "id": 107473,
+      "status": "COMPLETED",
+      "timed": 27,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": 0.87344,
+      "failed_workloads": [
+        {
+          "uuid": "fb9db942-bcd0-471c-b3e9-3a1acbe3a460",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "80999dca-1e0e-419d-bc3e-57f1ad13515a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "c17245d9-5c02-4425-b7d1-134bf2d4a958",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "0e9b3d9d9980c624c1389cc67ed2d2cd21074222ee1d640e5d59649c5dcc1bf1"
+    },
+    {
+      "id": 107399,
+      "status": "COMPLETED",
+      "timed": 28,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": 0.917072,
+      "failed_workloads": [
+        {
+          "uuid": "3e553162-e3e4-446c-b72d-546bbf07c495",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9fb16120-0ab1-4769-95c9-1961e27b546a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "263b4a28b49702413a187431bd70e37024ab8632dedefa0be9c1fa7909cb803d"
+    },
+    {
+      "id": 106248,
+      "status": "COMPLETED",
+      "timed": 27,
+      "expected": 30,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c5784c0db482f4cfa5e4c13ec370e317d2a411fd31b4ddf38975f8a0f656b1e1"
+    }
+  ]
+}

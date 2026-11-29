@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Supply the initial milestone with an eligible first M0 decision, its construction prerequisites, and a gate whose mechanism checks are tied to observable evidence.", "milestone_before": ""}

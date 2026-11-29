@@ -1,0 +1,70 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/023/aa8af5da133cf2e2a788929449d9aa2914dbe9d07a92c3d4ea6bcbf1cc51d3d7/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 5:10:): this check is about the target, not about the call the harness will make",
+      "line": 23
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 6:8:): this check is about the target, not about the call the harness will make",
+      "line": 34
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (RuntimeError: PassManager::run failed): this check is about the target, not about the call the harness will make",
+      "line": 53
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (RuntimeError: PassManager::run failed): this check is about the target, not about the call the harness will make",
+      "line": 81
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 9:17:): this check is about the target, not about the call the harness will make",
+      "line": 138
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 2:4:): this check is about the target, not about the call the harness will make",
+      "line": 173
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 2:4:): this check is about the target, not about the call the harness will make",
+      "line": 178
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

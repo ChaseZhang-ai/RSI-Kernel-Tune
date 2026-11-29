@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "da22630156ba20892e03e695989563b14031c67522653620997a09b5012d7959",
+  "rsi_commit": "6eedc04a29d3848e0dc6cc6d6657736b73f3feeb",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261128-004504-5b8d",
+  "decision_id": "D0.1",
+  "change": "Routed contiguous, 16-byte-aligned GEMMs with M > 1024 and a partial 128-row tile through a descriptor-free 32×64×64 Triton GEMM with FP16 inputs, FP32 accumulation, four warps, and three stages to address the wl26 runtime error in B200 submission 106684 (0.4687 SOL, 28/29 timed), with B200 compilation using 25,600 byt",
+  "ready_at": "2026-11-28T01:13:51.863010+00:00"
+}

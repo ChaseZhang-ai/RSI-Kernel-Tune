@@ -1,0 +1,33 @@
+#!/usr/bin/env bash
+set -euo pipefail
+umask 077
+rsi="$HOME/RSI/.fleet/rsi"
+worker=$1
+gpu=$2
+work="$rsi/logs/$worker"
+mkdir -p "$work"
+frame="$rsi/framework"
+if [[ -s "$work/instance" ]]; then frame=$(cat "$work/instance"); fi
+cd "$frame"
+base=/tmp/flashinfer-011-work/venv/bin
+export PATH="$base:$HOME/.local/bin:/usr/local/cuda-13.1/bin:$PATH"
+export PYTHONPATH="$PWD/src"
+export FK_DELIVERY=local FK_GPU="$gpu"
+export FK_TARGET_SMS=148 RSI_B200_MEMORY_CAP_BYTES=180000000000
+export FK_JOB_LOCK_CMD="$rsi/bin/gpu-entry-lock $gpu --"
+export LB_NVIDIA_SMI="$rsi/bin/nvidia-smi-job" LB_INSTALL_CUPTI=0
+export TRITON_PTXAS_PATH=/usr/local/cuda-13.1/bin/ptxas
+export GIT_AUTHOR_NAME='RSI Fleet' GIT_COMMITTER_NAME='RSI Fleet'
+export GIT_AUTHOR_EMAIL='rsi-fleet@users.noreply.github.com' GIT_COMMITTER_EMAIL='rsi-fleet@users.noreply.github.com'
+unset SOL_EXECBENCH_TOKEN
+if [[ ! -s "$work/run-dir" ]]; then
+  "$base/python" -m rsi_kernel_tune new "tasks/rsi-fb-$worker" >"$work/new.log" 2>&1
+  d=$(sed -n 's/.*run directory \([^:]*\): .*/\1/p' "$work/new.log" | tail -1)
+  [[ -d "$d" ]] || { cat "$work/new.log"; exit 2; }
+  realpath "$d" >"$work/run-dir"
+fi
+date -u +%FT%TZ >"$work/started"
+code=0
+"$base/python" -m rsi_kernel_tune run "$(cat "$work/run-dir")" >>"$work/run.log" 2>&1 || code=$?
+printf '%s\n' "$code" >"$work/exit"
+exit "$code"

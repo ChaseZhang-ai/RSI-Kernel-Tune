@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "d6336e412af374b2b1eb371622673f3f852432bfae92ffd05677d828b8cb79bc",
+  "rsi_commit": "e28d0326a344aff8a901f999d0f23d46df966d06",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261127-163052-eda5",
+  "decision_id": "D0.2",
+  "change": "Implemented the aligned FP32 warp-partial fold with one CTA barrier and 32 or 16 bytes of shared scratch, and used separate row addressing and power-of-two RMS scaling to meet the streaming register caps, with zero spills across all five variants in both B200 and B300 cross-builds.",
+  "ready_at": "2026-11-27T18:57:51.642892+00:00"
+}

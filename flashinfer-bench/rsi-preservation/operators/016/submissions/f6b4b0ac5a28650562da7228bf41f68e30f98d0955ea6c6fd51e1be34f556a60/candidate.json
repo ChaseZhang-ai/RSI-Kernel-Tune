@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "f6b4b0ac5a28650562da7228bf41f68e30f98d0955ea6c6fd51e1be34f556a60",
+  "rsi_commit": "0748180b0cccf87af63a10f4ba63a3e8ec05c79b",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261127-224141-1ae7",
+  "decision_id": "D0.1",
+  "change": "Specialize tiny causal attention for rows with one visible key, using one warp and one pipeline stage for the six-token workload that returned RUNTIME_ERROR in B200 submission 107416 at 0.857106 SOL, with the contiguous specialization compiling for B200 at 60 registers per thread and zero shared or tensor memory.",
+  "ready_at": "2026-11-27T23:19:49.244086+00:00"
+}

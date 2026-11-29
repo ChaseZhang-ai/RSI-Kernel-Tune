@@ -1,0 +1,10 @@
+{
+  "worker": 9,
+  "kernel_id": 218,
+  "sha256": "42d0afccf4a3ccc487377f5ecd6461549b2ba827125b59c86acd2cc3760f5b82",
+  "rsi_commit": "8825812555776803f687a3966ecec1c810294262",
+  "run": "/home/dc/RSI/9/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-009_261128-015651-c7af",
+  "decision_id": "D0.1",
+  "change": "Routed aligned FP16 GEMMs with 33–64 rows, including the 63-row wl10 runtime failure from B200 submission 107791, through a masked pointer kernel with 64×32×64 tiles, four warps, three stages, and FP32 accumulation, and capped persistent grids with `FK_TARGET_SMS`.",
+  "ready_at": "2026-11-28T02:19:50.312242+00:00"
+}

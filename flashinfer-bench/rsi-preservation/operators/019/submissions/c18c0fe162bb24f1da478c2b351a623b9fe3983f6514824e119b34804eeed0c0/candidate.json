@@ -1,0 +1,10 @@
+{
+  "worker": 19,
+  "kernel_id": 228,
+  "sha256": "c18c0fe162bb24f1da478c2b351a623b9fe3983f6514824e119b34804eeed0c0",
+  "rsi_commit": "667560c4ce311035b8c4fe424d5be36fc0546b83",
+  "run": "/home/dc/RSI/19/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-019_261127-191510-0b74",
+  "decision_id": "D0.1",
+  "change": "Implemented shape-keyed direct, tiled, and split-KV dispatch with runtime partition sizing and a feature-major FP32 accumulator for the 64×64 tile in commit `7ae9147`, with 26 SM100 specializations cross-compiled across all 38 workload shapes and GPU launch validation pending.",
+  "ready_at": "2026-11-27T20:19:44.844426+00:00"
+}

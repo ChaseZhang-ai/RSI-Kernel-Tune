@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "85f8e503f5d2ad74cc2e7b72c06210aa0898fd020d1889f0842d491dc44a430e",
+  "rsi_commit": "d42959d85bef8c07fb5092ba1c837bea4ce0d209",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-180257-3f65",
+  "decision_id": "D0.2",
+  "change": "Added persistent warp-specialized TMA GEMM with FP32 tensor-memory accumulation, direct FP16 stores for full-K owners, and padded FP32 split-K planes with same-stream finalization, using shape-specific launch settings and the runtime SM cap.",
+  "ready_at": "2026-11-27T19:10:18.322232+00:00"
+}

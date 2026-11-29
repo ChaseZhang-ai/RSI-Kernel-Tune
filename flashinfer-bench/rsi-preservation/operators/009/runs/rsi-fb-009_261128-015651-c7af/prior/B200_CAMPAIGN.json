@@ -1,0 +1,260 @@
+{
+  "operator": 9,
+  "official_b200_kernel_id": 218,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": 0.395232,
+  "seed_submission_id": 106595,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "4e3b541289d3081fb81a1a0574494da03425c63d"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 7,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "Reduced the raster row tile from 128 to 32 for inputs with 65\u201396 rows, including wl12 reported as a runtime error by B200 submission 106738, and capped persistent grids with `FK_TARGET_SMS` after local replays synchronized for 107417 wl9 and 107614 wl6 and wl13, with all 25 candidate workloads covered by offline compil",
+      "source_sha256": "902d4962b9aa758b93494e3637106b048c2c516c01f4ef63cb060776289b00ec",
+      "prepared_at": "2026-11-28T00:48:53.695574+00:00",
+      "official_submission": 107791,
+      "official_score": 0.387096
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Delivered the GPU-probed dispatch in kernel.py with layout, alignment, toolchain and launch-resource checks, a stride-aware FP32 pointer fallback and an FK_TARGET_SMS grid cap, with synchronized launches at all 25 card shapes including the shapes that failed official B200 submissions 107614 (wl6 and wl13) and 107417 (w",
+      "source_sha256": "4378a1000501eda1c1a8a21974268bf5c81d2c09173cfbb78f1ec206f4c528b5",
+      "prepared_at": "2026-11-27T23:29:52.070334+00:00",
+      "official_submission": 107737,
+      "official_score": 0.317597
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Routed aligned M=32 through one FP32-accumulating Triton pointer GEMM with a 32\u00d732\u00d764 tile, four warps and two stages, and capped persistent grids with `FK_TARGET_SMS`; source SHA-256 `170a65f1f596a815b008fe4f3ef46fe2c9fa3424918cafb19c878e3087ddeb9d` cross-compiled for B200 with zero spills and 8,192 shared bytes at M=",
+      "source_sha256": "170a65f1f596a815b008fe4f3ef46fe2c9fa3424918cafb19c878e3087ddeb9d",
+      "prepared_at": "2026-11-27T21:12:42.148592+00:00",
+      "official_submission": 107614,
+      "official_score": 0.350891
+    },
+    {
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 2 (D1.1, [CLOSES: M1-gate]): same tree 76a3a77fea, reading of iter 2 \u2014 no separate gate turn or eval",
+      "source_sha256": "737c2d3e2ecac35f4bd85fb23a08e12c981857c3ef46f664532bbe03b33057aa",
+      "prepared_at": "2026-11-27T19:32:26.775016+00:00",
+      "official_submission": 107494,
+      "official_score": 0.353094
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced descriptor-based GEMM for 9\u2013192 rows with a single-launch pointer GEMM using FP32 accumulation, 128-wide K tiles, four warps, and three or four pipeline stages, and capped the persistent grid with `FK_TARGET_SMS`.",
+      "source_sha256": "cc78b08c23c1bbe9181e74adbfbde5324f8b385abf47c5b7355c4df4a3e9c367",
+      "prepared_at": "2026-11-27T18:42:13.693531+00:00",
+      "official_submission": 107455,
+      "official_score": 0.364442
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "ec3b9268e2affbdd9b09eb7d937ba636e2ed7a2af15849d2d1218c5af426b964",
+      "prepared_at": "2026-11-27T18:12:08.121678+00:00",
+      "official_submission": 107417,
+      "official_score": 0.382119
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "8610a96a2bc3349f998e4035e819eb9c4ab2cc0131d5749da87539c4c46295a4",
+      "prepared_at": "2026-11-27T07:18:53.208454+00:00",
+      "official_submission": 106738,
+      "official_score": 0.31248
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107791,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.387096,
+      "failed_workloads": [
+        {
+          "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "902d4962b9aa758b93494e3637106b048c2c516c01f4ef63cb060776289b00ec"
+    },
+    {
+      "id": 107737,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.317597,
+      "failed_workloads": [
+        {
+          "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "4378a1000501eda1c1a8a21974268bf5c81d2c09173cfbb78f1ec206f4c528b5"
+    },
+    {
+      "id": 107614,
+      "status": "COMPLETED",
+      "timed": 23,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.350891,
+      "failed_workloads": [
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "170a65f1f596a815b008fe4f3ef46fe2c9fa3424918cafb19c878e3087ddeb9d"
+    },
+    {
+      "id": 107494,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.353094,
+      "failed_workloads": [
+        {
+          "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "737c2d3e2ecac35f4bd85fb23a08e12c981857c3ef46f664532bbe03b33057aa"
+    },
+    {
+      "id": 107455,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.364442,
+      "failed_workloads": [
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "cc78b08c23c1bbe9181e74adbfbde5324f8b385abf47c5b7355c4df4a3e9c367"
+    },
+    {
+      "id": 107417,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.382119,
+      "failed_workloads": [
+        {
+          "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "ec3b9268e2affbdd9b09eb7d937ba636e2ed7a2af15849d2d1218c5af426b964"
+    },
+    {
+      "id": 106738,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.31248,
+      "failed_workloads": [
+        {
+          "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "8610a96a2bc3349f998e4035e819eb9c4ab2cc0131d5749da87539c4c46295a4"
+    },
+    {
+      "id": 106595,
+      "status": "COMPLETED",
+      "timed": 25,
+      "expected": 25,
+      "full_sol": 0.395232,
+      "reported_sol": 0.395232,
+      "failed_workloads": [],
+      "source_sha256": "5114cf13bae2cb134b23b96ad7f9c86b54c218033fedf608f41d3917a71ebdbe"
+    },
+    {
+      "id": 106584,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.382206,
+      "failed_workloads": [],
+      "source_sha256": "5114cf13bae2cb134b23b96ad7f9c86b54c218033fedf608f41d3917a71ebdbe"
+    },
+    {
+      "id": 106253,
+      "status": "COMPLETED",
+      "timed": 25,
+      "expected": 25,
+      "full_sol": 0.375971,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "124ae55fb8697dcfb2c167e33300ba54f02d2dde5f982308f8f253613652759d"
+    }
+  ]
+}

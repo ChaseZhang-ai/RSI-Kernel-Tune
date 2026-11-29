@@ -1,0 +1,10 @@
+{
+  "worker": 22,
+  "kernel_id": 231,
+  "sha256": "a7637cf51e331bf4dd8c80bdfb9e43cca56519a363bc343ce14a195178a6d666",
+  "rsi_commit": "1b1284d9b7f984f3dc6da1029ca37f2bcfddd67a",
+  "run": "/home/dc/RSI/22/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-022_261127-180257-70bd",
+  "decision_id": "D1.2",
+  "change": "Paired bulk rows four apart to reuse each lane’s FP32 weight fragment across two rows, reducing B200 cross-compiled register use from 58–59 to 56 per thread with zero shared memory, zero spills, and two native weight loads per warp.",
+  "ready_at": "2026-11-27T21:16:04.523316+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 14,
+  "kernel_id": 223,
+  "sha256": "e00062cde20e7d6120b41ffacdf36d8d4a3bf46031185a4a375c1efd577d385d",
+  "rsi_commit": "438ec50f676dc7b39398e75671928cf77db4f396",
+  "run": "/home/dc/RSI/14/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-014_261128-044451-47bd",
+  "decision_id": "B200-request-owned-zero-tiles",
+  "change": "With the milestone file absent, used the campaign’s coverage priority to replace per-row sparse zero-fill lookups with four- or eight-row request-owned tiles and 128-bit stores, targeting submission 107612’s runtime error on `80999dca-1e0e-419d-bc3e-57f1ad13515a`, with B200 compilation verified across all 30 workloads ",
+  "ready_at": "2026-11-28T04:59:53.304018+00:00"
+}

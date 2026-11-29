@@ -1,0 +1,10 @@
+{
+  "worker": 11,
+  "kernel_id": 220,
+  "sha256": "8d23eb4135418ec99c86fd3c5f31546651530c0a1e643c48fac1fac0ec3b9ebf",
+  "rsi_commit": "3be4aeff6a12140a71ba4efb358c618db63484cc",
+  "run": "/home/dc/RSI/11/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-011_261127-163052-82d2",
+  "decision_id": "M0-gate",
+  "change": "Submitted the smoke-certified `kernel.py` (SHA-256 `8d23eb4135418ec99c86fd3c5f31546651530c0a1e643c48fac1fac0ec3b9ebf`) for the standalone M0 gate after all four launch paths compiled and synchronized across all 43 card workloads (`PROBE PASS max_diff=n/a`).",
+  "ready_at": "2026-11-27T18:17:45.758943+00:00"
+}

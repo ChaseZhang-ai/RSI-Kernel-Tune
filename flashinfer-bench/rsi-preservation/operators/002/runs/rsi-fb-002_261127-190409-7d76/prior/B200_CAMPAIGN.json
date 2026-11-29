@@ -1,0 +1,116 @@
+{
+  "operator": 2,
+  "official_b200_kernel_id": 211,
+  "public_b200_leader": 0.975342,
+  "campaign_best_b200_sol": 0.840895,
+  "seed_submission_id": 106240,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "e28d0326a344aff8a901f999d0f23d46df966d06"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "d6336e412af374b2b1eb371622673f3f852432bfae92ffd05677d828b8cb79bc",
+      "rsi_commit": "e28d0326a344aff8a901f999d0f23d46df966d06",
+      "decision_id": "D0.2",
+      "change": "Implemented the aligned FP32 warp-partial fold with one CTA barrier and 32 or 16 bytes of shared scratch, and used separate row addressing and power-of-two RMS scaling to meet the streaming register caps, with zero spills across all five variants in both B200 and B300 cross-builds.",
+      "submission_id": 107464,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T18:57:51.642892+00:00"
+    }
+  ],
+  "generation": 3,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.2",
+      "change": "Implemented the aligned FP32 warp-partial fold with one CTA barrier and 32 or 16 bytes of shared scratch, and used separate row addressing and power-of-two RMS scaling to meet the streaming register caps, with zero spills across all five variants in both B200 and B300 cross-builds.",
+      "source_sha256": "d6336e412af374b2b1eb371622673f3f852432bfae92ffd05677d828b8cb79bc",
+      "prepared_at": "2026-11-27T18:57:51.642892+00:00",
+      "official_submission": 107464,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Fused the full-row FP32 RMS reduction and BF16 output store into one Triton launch, with four CTAs per aligned row through batch 16, two through batch 170, and one for larger batches or the stride-aware path.",
+      "source_sha256": "fcdf11a8db7c2d50c42f4d82cf74a0748ef862e331a6bb6b1c52f186f5b87c4c",
+      "prepared_at": "2026-11-27T18:17:47.071130+00:00",
+      "official_submission": 107423,
+      "official_score": 0.798396
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Reimplemented the seed\u2019s single-launch dispatch in Triton and verified all 14 B300 smoke launches, including 64 CTAs of 256 threads at the inclusive batch-16 cutoff, plus B200 cross-compilation for all launch variants.",
+      "source_sha256": "190fbaa4b53eccf264cae336fccf58a4dbd878c97032837bebff5fbcc3808d82",
+      "prepared_at": "2026-11-27T18:17:45.609261+00:00",
+      "official_submission": 107425,
+      "official_score": 0.687983
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "eedd61222291022765d7726142b00562feae5a5ed31976a1cb10ea7304489db5",
+      "prepared_at": "2026-11-27T06:31:40.812149+00:00",
+      "official_submission": 106688,
+      "official_score": 0.733327
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107425,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.687983,
+      "failed_workloads": [
+        {
+          "uuid": "17defc5f-6708-4dbe-b03b-03cf314e8705",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5cdec50e-3da2-423e-a519-d7e781f6247e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "190fbaa4b53eccf264cae336fccf58a4dbd878c97032837bebff5fbcc3808d82"
+    },
+    {
+      "id": 107423,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.798396,
+      "reported_sol": 0.798396,
+      "failed_workloads": [],
+      "source_sha256": "fcdf11a8db7c2d50c42f4d82cf74a0748ef862e331a6bb6b1c52f186f5b87c4c"
+    },
+    {
+      "id": 106688,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.733327,
+      "failed_workloads": [
+        {
+          "uuid": "4eb3e01a-c4e4-4e93-8f4a-010308488552",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "eedd61222291022765d7726142b00562feae5a5ed31976a1cb10ea7304489db5"
+    },
+    {
+      "id": 106240,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.840895,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837"
+    }
+  ]
+}

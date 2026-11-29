@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+set -euo pipefail
+gpu=$1
+shift
+[[ "$gpu" =~ ^[0-3]$ && "$1" == -- ]]
+shift
+exec 9>"/tmp/flashinfer-bench-gpu${gpu}.lock"
+flock -w 1800 9
+until [[ -z $(/usr/bin/nvidia-smi -i "$gpu" --query-compute-apps=pid --format=csv,noheader) ]]; do
+  sleep 3
+done
+uuid=$(/usr/bin/nvidia-smi -i "$gpu" --query-gpu=uuid --format=csv,noheader)
+export CUDA_VISIBLE_DEVICES="$uuid"
+export FK_TARGET_SMS=148 RSI_B200_MEMORY_CAP_BYTES=180000000000 RSI_B300_SMOKE_TIMING=1
+exec "$@"

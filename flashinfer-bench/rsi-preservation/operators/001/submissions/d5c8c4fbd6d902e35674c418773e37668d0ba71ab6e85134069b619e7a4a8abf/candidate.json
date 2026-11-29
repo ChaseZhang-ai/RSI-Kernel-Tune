@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "d5c8c4fbd6d902e35674c418773e37668d0ba71ab6e85134069b619e7a4a8abf",
+  "rsi_commit": "df30174a65d6a92e87654f2364cbf3288af00219",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-181733-a0d3",
+  "decision_id": "D0.1",
+  "change": "Replaced the CUDA launch path with single-launch Triton RMSNorm using FP32 reductions, shape-keyed CTA replication capped by the target SM count for small batches, and two-row tiles with masked tails for large batches.",
+  "ready_at": "2026-11-27T18:42:47.278629+00:00"
+}

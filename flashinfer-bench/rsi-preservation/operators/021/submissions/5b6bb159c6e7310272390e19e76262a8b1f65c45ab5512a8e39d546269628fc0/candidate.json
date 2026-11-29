@@ -1,0 +1,10 @@
+{
+  "worker": 21,
+  "kernel_id": 230,
+  "sha256": "5b6bb159c6e7310272390e19e76262a8b1f65c45ab5512a8e39d546269628fc0",
+  "rsi_commit": "8d71d8c357e2c796b3a7dd5d903d9b3c152e2148",
+  "run": "/home/dc/RSI/21/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-021_261127-230429-a4f2",
+  "decision_id": "M1-gate",
+  "change": "M1-gate closed by the driver on the delivery of iter 2 (D1.1, [CLOSES: M1-gate]): same tree 8d71d8c357, reading of iter 2 — no separate gate turn or eval",
+  "ready_at": "2026-11-27T23:38:55.696672+00:00"
+}

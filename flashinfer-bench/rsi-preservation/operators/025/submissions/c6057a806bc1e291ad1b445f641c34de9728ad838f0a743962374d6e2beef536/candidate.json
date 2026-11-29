@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "c6057a806bc1e291ad1b445f641c34de9728ad838f0a743962374d6e2beef536",
+  "rsi_commit": "a2435d776e8d3601e567c83258f426db693deff8",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261127-231945-1937",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, replaced B200 seed 106242 (0.715703 SOL) with FP32 Triton RMSNorm using SM-capped, single-warp output partitions for small batches and eight-warp row pairs that share weight loads for large batches, verified by spill-free offline B200 and B300 compilation and CPU-interpreter passes on all 14 ",
+  "ready_at": "2026-11-28T00:18:34.896676+00:00"
+}

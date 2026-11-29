@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "1356b1cc65bdcece82b7393dd6e02bf62b97dd1b8f67972dc0d9e40ddc978b37",
+  "rsi_commit": "b77976f17fa6e1ac000899a5d448e080abce1425",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-221815-3785",
+  "decision_id": "D0.1",
+  "change": "Packed two query heads per CTA in the one-token path, sharing K/V loads and computing separate FP32 LSE reductions across 16 CTAs with one warp and one stage each.",
+  "ready_at": "2026-11-27T23:07:31.857608+00:00"
+}

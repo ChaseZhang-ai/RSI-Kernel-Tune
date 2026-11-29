@@ -1,0 +1,64 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/010/5c7ddcc59fc834b10ace649806e91719cce0f528087d2f03ed6eef91f5c23746/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_read_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 43
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_multiply_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 64
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_write_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 93
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_matmul could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 127
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 4:8:): this check is about the target, not about the call the harness will make",
+      "line": 173
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 10:13:): this check is about the target, not about the call the harness will make",
+      "line": 182
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

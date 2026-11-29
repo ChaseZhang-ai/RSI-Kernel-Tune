@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1", "M0-gate"], "patch_direction": "Supply the initial milestone with an explicit M0 entry decision and a smoke prerequisite followed by a correctness and mechanism gate using verification available to this run.", "milestone_before": ""}

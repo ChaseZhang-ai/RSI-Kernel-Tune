@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "77e77605be35e5a4c8153972a58fa125000d0a0a4015ea1ce0257ee4aa33185d",
+  "rsi_commit": "62eb882aadc0bb9f28b7f0536fcd3f9aee3eae70",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261128-003159-8b09",
+  "decision_id": "D0.1",
+  "change": "With the milestone file absent, used B200 submission 107430 (0.625525 SOL, 24 of 25 timed) to port GEMV and split-K GEMM to Triton, restrict persistent TMA to full tiles, and process the tail of failing workload `63929760-1e74-4c64-8016-4d8e1223f97a` with masked 32-row tiles (10 configurations cross-compiled for B200 a",
+  "ready_at": "2026-11-28T00:53:04.175758+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "2a1f357656ea40087625c120b4fa54fda06d8df7b7b810659d47f8729fc0803b",
+  "rsi_commit": "bb451e8b413a34bb5b082128b663d192a973d48f",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261127-204845-d8d2",
+  "decision_id": "D0.1",
+  "change": "Group two query heads per CTA in the tiny Triton attention path so they share masked K and V loads, using two warps and one pipeline stage for padded key tiles of 2, 4, or 8.",
+  "ready_at": "2026-11-27T21:23:49.376381+00:00"
+}

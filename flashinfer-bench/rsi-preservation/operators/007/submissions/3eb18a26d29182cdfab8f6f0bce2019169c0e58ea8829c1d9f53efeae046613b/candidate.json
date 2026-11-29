@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "3eb18a26d29182cdfab8f6f0bce2019169c0e58ea8829c1d9f53efeae046613b",
+  "rsi_commit": "7b801f93d94c781fa292e986a78f135041877266",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261127-200816-9f7f",
+  "decision_id": "D0.1",
+  "change": "Extended the existing nonpersistent Triton GEMM to 17–32 rows using 32×16 output tiles and four FP32 K partials per CTA, with four warps and three stages; full-shape interpreter checks passed at M=24 and M=32, and the B200 build used 96 KiB of shared memory and 80 registers per thread with GPU evaluation pending.",
+  "ready_at": "2026-11-27T21:09:03.791755+00:00"
+}

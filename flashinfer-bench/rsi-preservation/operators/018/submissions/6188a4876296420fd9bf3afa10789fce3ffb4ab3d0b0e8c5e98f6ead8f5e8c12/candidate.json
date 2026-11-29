@@ -1,0 +1,10 @@
+{
+  "worker": 18,
+  "kernel_id": 227,
+  "sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+  "rsi_commit": "fe626b87a98dad30ce32389d04ac7ae159d1d2ea",
+  "run": "/home/dc/RSI/18/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-018_261127-205015-6a5a",
+  "decision_id": "D0.1",
+  "change": "Batch-one split-KV decode now uses one 32-page tile per CTA through 1,024 pages and a single-pass FP32 merge for up to 64 splits across 64 output columns per CTA, with spill-free B200 and B300 compilation verified and GPU correctness and performance pending.",
+  "ready_at": "2026-11-27T21:15:03.934983+00:00"
+}

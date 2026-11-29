@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "c1f9c140cd99a5706a7d683641e5897c7b920963686abea2382a6443e6cc3cbb",
+  "rsi_commit": "1fc9030b576c2da227397f87ad4fc78fdd2525fa",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261128-000555-6c18",
+  "decision_id": "D0.4",
+  "change": "Use one pipeline stage for 256-token packed chunks and load V after computing the softmax weights, eliminating asynchronous copies in the B200 build for wl33 and wl39, which reported runtime errors in submission 107707.",
+  "ready_at": "2026-11-28T00:30:01.412118+00:00"
+}

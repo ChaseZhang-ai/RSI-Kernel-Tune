@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.2", "§2", "M0-gate", "M1", "Worked Example"], "patch_direction": "Establish the missing current-run D0.1 topology contract from workload-matched launch and SASS measurements before admitting M1.", "milestone_before": ""}

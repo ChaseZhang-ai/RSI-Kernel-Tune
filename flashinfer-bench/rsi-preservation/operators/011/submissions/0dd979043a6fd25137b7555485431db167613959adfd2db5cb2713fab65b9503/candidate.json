@@ -1,0 +1,10 @@
+{
+  "worker": 11,
+  "kernel_id": 220,
+  "sha256": "0dd979043a6fd25137b7555485431db167613959adfd2db5cb2713fab65b9503",
+  "rsi_commit": "1f13f3521c38c8feb0e00615ffa978540dddfae1",
+  "run": "/home/dc/RSI/11/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-011_261128-011118-6621",
+  "decision_id": "D0.7",
+  "change": "Extended the FP16 TMA GEMM on full-coverage B200 seed 107615 (SOL 0.405368) to nine workloads with 64 < M ≤ 128, using 224 CTAs, 128×128×64 tiles, four warps, three stages, and FP32 accumulation, with B200 compile-only verification of 98,352 shared-memory bytes, 128 TMEM columns, and at most 142 registers per thread, p",
+  "ready_at": "2026-11-28T01:28:39.341284+00:00"
+}

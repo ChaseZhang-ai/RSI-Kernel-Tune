@@ -1,0 +1,445 @@
+{
+  "checked_at": "2026-11-27T23:01:33.455331+00:00",
+  "collection_submission_id": 107101,
+  "operators": [
+    {
+      "id": 107102,
+      "kernel_id": 210,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": true,
+      "is_disqualified": false,
+      "timed": 7,
+      "expected": 7,
+      "verified_sol": 0.601085,
+      "reported_sol": 0.601085,
+      "workload_statuses": {
+        "None": 7
+      },
+      "worker": 1
+    },
+    {
+      "id": 107103,
+      "kernel_id": 211,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 12,
+      "expected": 14,
+      "verified_sol": null,
+      "reported_sol": 0.708156,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 2,
+        "None": 12
+      },
+      "worker": 2
+    },
+    {
+      "id": 107104,
+      "kernel_id": 212,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 7,
+      "expected": 8,
+      "verified_sol": null,
+      "reported_sol": 0.611269,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 1,
+        "None": 7
+      },
+      "worker": 3
+    },
+    {
+      "id": 107105,
+      "kernel_id": 213,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 22,
+      "expected": 25,
+      "verified_sol": null,
+      "reported_sol": 0.567452,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 3,
+        "None": 22
+      },
+      "worker": 4
+    },
+    {
+      "id": 107106,
+      "kernel_id": 214,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 14,
+      "expected": 17,
+      "verified_sol": null,
+      "reported_sol": 0.539701,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 3,
+        "None": 14
+      },
+      "worker": 5
+    },
+    {
+      "id": 107107,
+      "kernel_id": 215,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 26,
+      "expected": 29,
+      "verified_sol": null,
+      "reported_sol": 0.448399,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 3,
+        "None": 26
+      },
+      "worker": 6
+    },
+    {
+      "id": 107108,
+      "kernel_id": 216,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 36,
+      "expected": 43,
+      "verified_sol": null,
+      "reported_sol": 0.356449,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 7,
+        "None": 36
+      },
+      "worker": 7
+    },
+    {
+      "id": 107109,
+      "kernel_id": 217,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 40,
+      "expected": 43,
+      "verified_sol": null,
+      "reported_sol": 0.413466,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 3,
+        "None": 40
+      },
+      "worker": 8
+    },
+    {
+      "id": 107110,
+      "kernel_id": 218,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 23,
+      "expected": 25,
+      "verified_sol": null,
+      "reported_sol": 0.36461,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 2,
+        "None": 23
+      },
+      "worker": 9
+    },
+    {
+      "id": 107111,
+      "kernel_id": 219,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 39,
+      "expected": 43,
+      "verified_sol": null,
+      "reported_sol": 0.364744,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 4,
+        "None": 39
+      },
+      "worker": 10
+    },
+    {
+      "id": 107112,
+      "kernel_id": 220,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 39,
+      "expected": 43,
+      "verified_sol": null,
+      "reported_sol": 0.37757,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 4,
+        "None": 39
+      },
+      "worker": 11
+    },
+    {
+      "id": 107113,
+      "kernel_id": 221,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 41,
+      "expected": 48,
+      "verified_sol": null,
+      "reported_sol": 0.766124,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 7,
+        "None": 41
+      },
+      "worker": 12
+    },
+    {
+      "id": 107114,
+      "kernel_id": 222,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 39,
+      "expected": 48,
+      "verified_sol": null,
+      "reported_sol": 0.722205,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 9,
+        "None": 39
+      },
+      "worker": 13
+    },
+    {
+      "id": 107115,
+      "kernel_id": 223,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 26,
+      "expected": 30,
+      "verified_sol": null,
+      "reported_sol": 0.841223,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 4,
+        "None": 26
+      },
+      "worker": 14
+    },
+    {
+      "id": 107116,
+      "kernel_id": 224,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 33,
+      "expected": 38,
+      "verified_sol": null,
+      "reported_sol": 0.852076,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 5,
+        "None": 33
+      },
+      "worker": 15
+    },
+    {
+      "id": 107117,
+      "kernel_id": 225,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 14,
+      "expected": 15,
+      "verified_sol": null,
+      "reported_sol": 0.856962,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 1,
+        "None": 14
+      },
+      "worker": 16
+    },
+    {
+      "id": 107118,
+      "kernel_id": 226,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 15,
+      "expected": 21,
+      "verified_sol": null,
+      "reported_sol": 0.651344,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 6,
+        "None": 15
+      },
+      "worker": 17
+    },
+    {
+      "id": 107119,
+      "kernel_id": 227,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 45,
+      "expected": 47,
+      "verified_sol": null,
+      "reported_sol": 0.901255,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 2,
+        "None": 45
+      },
+      "worker": 18
+    },
+    {
+      "id": 107120,
+      "kernel_id": 228,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 35,
+      "expected": 38,
+      "verified_sol": null,
+      "reported_sol": 0.86666,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 3,
+        "None": 35
+      },
+      "worker": 19
+    },
+    {
+      "id": 107121,
+      "kernel_id": 229,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": true,
+      "is_disqualified": false,
+      "timed": 19,
+      "expected": 19,
+      "verified_sol": 0.93223,
+      "reported_sol": 0.93223,
+      "workload_statuses": {
+        "None": 19
+      },
+      "worker": 20
+    },
+    {
+      "id": 107122,
+      "kernel_id": 230,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 13,
+      "expected": 14,
+      "verified_sol": null,
+      "reported_sol": 0.59782,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 1,
+        "None": 13
+      },
+      "worker": 21
+    },
+    {
+      "id": 107123,
+      "kernel_id": 231,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": true,
+      "is_disqualified": false,
+      "timed": 8,
+      "expected": 8,
+      "verified_sol": 0.672505,
+      "reported_sol": 0.672505,
+      "workload_statuses": {
+        "None": 8
+      },
+      "worker": 22
+    },
+    {
+      "id": 107124,
+      "kernel_id": 232,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 6,
+      "expected": 8,
+      "verified_sol": null,
+      "reported_sol": 0.623532,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 2,
+        "None": 6
+      },
+      "worker": 23
+    },
+    {
+      "id": 107125,
+      "kernel_id": 233,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 6,
+      "expected": 7,
+      "verified_sol": null,
+      "reported_sol": 0.565103,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 1,
+        "None": 6
+      },
+      "worker": 24
+    },
+    {
+      "id": 107126,
+      "kernel_id": 234,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 10,
+      "expected": 14,
+      "verified_sol": null,
+      "reported_sol": 0.518,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 4,
+        "None": 10
+      },
+      "worker": 25
+    },
+    {
+      "id": 107127,
+      "kernel_id": 235,
+      "status": "COMPLETED",
+      "result_available_at": null,
+      "is_correct": false,
+      "is_disqualified": false,
+      "timed": 7,
+      "expected": 8,
+      "verified_sol": null,
+      "reported_sol": 0.696356,
+      "workload_statuses": {
+        "RUNTIME_ERROR": 1,
+        "None": 7
+      },
+      "worker": 26
+    }
+  ]
+}

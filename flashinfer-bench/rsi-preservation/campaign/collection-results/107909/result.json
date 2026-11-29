@@ -1,0 +1,13 @@
+{
+  "id": 107909,
+  "status": "COMPLETED",
+  "is_correct": false,
+  "is_disqualified": false,
+  "gpu_type": "B200",
+  "evaluation_stack_version": "v1.1",
+  "submission_mode": "private",
+  "reported_sol": 0.141023,
+  "verified_sol": null,
+  "collection": 4,
+  "checked_at": "2026-11-28T10:49:53.249726+00:00"
+}

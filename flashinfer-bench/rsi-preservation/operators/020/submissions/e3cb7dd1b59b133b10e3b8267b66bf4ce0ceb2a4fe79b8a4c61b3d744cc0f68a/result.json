@@ -1,0 +1,20 @@
+{
+  "id": 107613,
+  "kernel_id": 229,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": true,
+  "is_disqualified": false,
+  "timed": 19,
+  "expected": 19,
+  "verified_sol": 0.931619,
+  "reported_sol": 0.931619,
+  "failed_workloads": [],
+  "workload_status_counts": {
+    "None": 19
+  },
+  "worker": 20,
+  "sha256": "e3cb7dd1b59b133b10e3b8267b66bf4ce0ceb2a4fe79b8a4c61b3d744cc0f68a",
+  "checked_at": "2026-11-27T21:43:03.352221+00:00",
+  "details_checked": true
+}

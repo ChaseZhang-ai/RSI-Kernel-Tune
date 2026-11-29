@@ -1,0 +1,11 @@
+{
+ "stop": "budget",
+ "meta_steps": 2,
+ "confirm": {
+  "median_ms": 0.0556,
+  "n": 3,
+  "sha": "9d051b073f"
+ },
+ "correctness_monitor": "ok",
+ "unharvested": []
+}

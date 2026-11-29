@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "8d2a2a90cb62254975f2b1bb23b14106e8bff7474cdf0efac344a09839507792",
+  "rsi_commit": "02c8007e68c6a55907cb707705b16fefab94a0d5",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-222933-bd87",
+  "decision_id": "D0.1",
+  "change": "Used the campaign’s D0.1 decision because the milestone file was absent, porting fused add and RMSNorm to a single Triton launch with 32-byte vector accesses, packed FP32 arithmetic, SM-capped row replication, and paired-row weight reuse, with B200 and GB300 cross-compilation and CPU emulation checks for all seven shap",
+  "ready_at": "2026-11-27T22:47:37.670947+00:00"
+}

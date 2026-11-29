@@ -1,0 +1,94 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/009/42d0afccf4a3ccc487377f5ecd6461549b2ba827125b59c86acd2cc3760f5b82/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 4:8:): this check is about the target, not about the call the harness will make",
+      "line": 29
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 14:13:): this check is about the target, not about the call the harness will make",
+      "line": 40
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (RuntimeError: PassManager::run failed): this check is about the target, not about the call the harness will make",
+      "line": 65
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 8:12:): this check is about the target, not about the call the harness will make",
+      "line": 76
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 3:13:): this check is about the target, not about the call the harness will make",
+      "line": 95
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_persistent_coords could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 138
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_load_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 146
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_accumulate_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 168
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_store_tiles could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 193
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_init_barriers could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 219
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_persistent_tcgen could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 227
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

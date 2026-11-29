@@ -1,0 +1,10 @@
+{
+  "worker": 14,
+  "kernel_id": 223,
+  "sha256": "0e9b3d9d9980c624c1389cc67ed2d2cd21074222ee1d640e5d59649c5dcc1bf1",
+  "rsi_commit": "fe807f414ea4e3214444706fba2c73cbde1a6e76",
+  "run": "/home/dc/RSI/14/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-014_261127-181539-5df6",
+  "decision_id": "B200-coverage",
+  "change": "Added a single-launch Triton path for single-request inputs with one to three KV pages, using FP32 causal attention for visible rows and vectorized stores for empty rows.",
+  "ready_at": "2026-11-27T19:14:43.999328+00:00"
+}

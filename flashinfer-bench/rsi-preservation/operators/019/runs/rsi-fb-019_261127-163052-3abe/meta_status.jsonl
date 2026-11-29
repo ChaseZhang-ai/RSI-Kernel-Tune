@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Establish D0.1 as the active M0 topology contract using a matched architecture profile, since this run has no milestone and the board baseline supplies timing alone.", "milestone_before": ""}

@@ -1,0 +1,90 @@
+{
+  "operator": 4,
+  "official_b200_kernel_id": 213,
+  "public_b200_leader": 0.894803,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 106580,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "export": "exported",
+    "rsi_commit": "ac1a4f9af23c95f4cf5b636b6414301788f92794"
+  },
+  "previous_official_b200_evaluations": [
+    {
+      "id": 106740,
+      "status": "COMPLETED",
+      "timed": 18,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.473777,
+      "failed_workloads": [
+        {
+          "uuid": "c49c96bd-bee4-479b-8000-3e6bf297aef1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "2d8af22f-d4c7-4613-8baa-7eaeb4c9bacb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b241cadb-ab4d-4113-8579-4eae2ba74a37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "63929760-1e74-4c64-8016-4d8e1223f97a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5893ab1a-2e62-4157-b845-ee089f9fb9f4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f359b25e-6be6-4bb5-b688-52c5294da1e6",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e3fced00-f851-471a-b2a3-d3b1fb632c5b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9b44418375386818fb2500e7d777aecc43b4fc95988882d7d06068708fa74aa5"
+    },
+    {
+      "id": 106599,
+      "status": "COMPLETED",
+      "timed": 21,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.573375,
+      "failed_workloads": [],
+      "source_sha256": "6e48da7cde42d44e01ad71c6d3ec82075a64f42bdbdfed7f6b08ab5f65ad62d1"
+    },
+    {
+      "id": 106580,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.617295,
+      "failed_workloads": [],
+      "source_sha256": "6e48da7cde42d44e01ad71c6d3ec82075a64f42bdbdfed7f6b08ab5f65ad62d1"
+    },
+    {
+      "id": 106254,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c520e227ac7516c2d637834a7c0ad0284dadbd35e1b3bc524dbeb25637a4c59a"
+    }
+  ]
+}

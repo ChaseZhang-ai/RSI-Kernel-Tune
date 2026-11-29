@@ -1,0 +1,10 @@
+{
+  "worker": 11,
+  "kernel_id": 220,
+  "sha256": "545d1794319c23635206200ff6c756805f9e54934a1fa2a77a0f066a9a4bd9f1",
+  "rsi_commit": "1257918b88360c24da5ca56a99ca4067a540f32c",
+  "run": "/home/dc/RSI/11/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-011_261127-053600-5bb4",
+  "decision_id": "D0.1+D0.2+D0.3+D0.4",
+  "change": "Re-delivered the smoke-tested kernel.py with destination-passing FP16 write-out from a single FP32 reduction owner per tile, fixed row-count dispatch for GEMV and both direct MMA paths, and a persistent TMA operand ring with two TMEM accumulator slots and a sliced drain, using the milestone’s tile, warp, and staging bu",
+  "ready_at": "2026-11-27T18:17:47.712839+00:00"
+}

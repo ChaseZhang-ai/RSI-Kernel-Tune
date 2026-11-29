@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "88212de0372f1b106d49e44f97d9d94cbccd45bcff09089e15c2d013c536b7ef",
+  "rsi_commit": "ba6e97527535e4da8f8fa38931cd198d77c8a3fa",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261128-044204-b7ac",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, shifted partial 128-row TMA input tiles to end at M and used masked 128-bit stores for their owned rows in the same launch, targeting the wl26 runtime error in B200 submission 106684 (0.4687 SOL, 28/29 workloads timed), with B200 and B300 cross-compilation confirming 206,948 bytes of dynamic ",
+  "ready_at": "2026-11-28T05:10:24.337301+00:00"
+}

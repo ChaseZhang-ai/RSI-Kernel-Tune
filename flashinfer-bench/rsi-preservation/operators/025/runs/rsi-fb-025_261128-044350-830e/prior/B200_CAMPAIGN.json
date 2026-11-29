@@ -1,0 +1,265 @@
+{
+  "operator": 25,
+  "official_b200_kernel_id": 234,
+  "public_b200_leader": 0.90406,
+  "campaign_best_b200_sol": 0.720692,
+  "seed_submission_id": 107711,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 49,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "Added stride, 16-byte alignment, and width-divisibility checks to SM-capped partition dispatch with a whole-row fallback, and verified spill-free B200 cross-compilation for all 14 workload dispatches, including the four-warp whole-row path for workload cfddc087-69e0-4acb-a945-8cc6dff8afcf, which returned RUNTIME_ERROR ",
+      "source_sha256": "83e8623d3026a6be60cb14bbd437b6080c05e233a5b050c40343df097ca876ba",
+      "prepared_at": "2026-11-28T02:21:15.571502+00:00",
+      "official_submission": 107859,
+      "official_score": 0.678736
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone absent, updated B200 seed 107711 (0.720692 SOL) after trial 107795 (0.693335 SOL) to use SM-capped four- and eight-warp RMSNorm CTAs with unmasked output slices for batches up to 64, routing the 11,832-row workload that failed in 107765 through the seed\u2019s whole-row path, with all 14 workloads passing",
+      "source_sha256": "1b6693bfaff9c5fcd86de725799d823c232981bc26304e1a6174b9808fd8cb65",
+      "prepared_at": "2026-11-28T01:07:22.912342+00:00",
+      "official_submission": 107805,
+      "official_score": 0.576333
+    },
+    {
+      "decision_id": "M0-gate",
+      "change": "Submit the fused FP32 RMSNorm with SM-capped output partitions, whole-row CTAs, and weight-sharing row pairs with a stride-aware fallback, backed by GB300 smoke job 1795825914 covering one launch on each of the 14 card shapes, ownership job 1795826406 reporting max_diff=0.0, and B200 cross-compilation showing zero spil",
+      "source_sha256": "faae114df88fff0b04f5a16c787142fed76927e4324b84f375587225f87d2436",
+      "prepared_at": "2026-11-28T00:54:00.623850+00:00",
+      "official_submission": 107795,
+      "official_score": 0.693335
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone absent, replaced B200 seed 106242 (0.715703 SOL) with FP32 Triton RMSNorm using SM-capped, single-warp output partitions for small batches and eight-warp row pairs that share weight loads for large batches, verified by spill-free offline B200 and B300 compilation and CPU-interpreter passes on all 14 ",
+      "source_sha256": "c6057a806bc1e291ad1b445f641c34de9728ad838f0a743962374d6e2beef536",
+      "prepared_at": "2026-11-28T00:18:34.896676+00:00",
+      "official_submission": 107765,
+      "official_score": 0.6472
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone file absent, replaced the mixed CUDA/Triton RMSNorm with one stride-aware FP32 Triton kernel using 16 warps and SM-capped output partitioning for small batches and four warps for streaming batches, verified by spill-free B200 and B300 cross-compilation and CPU interpreter checks on all 14 workload sh",
+      "source_sha256": "c9ae1e82560b1ab0aca422b418a66731bc2fc22a2f6786105fe5ee9d732a39fd",
+      "prepared_at": "2026-11-27T22:49:41.025281+00:00",
+      "official_submission": 107711,
+      "official_score": 0.720692
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone absent, ported the official seed\u2019s RMSNorm to Triton with FP32 accumulation, eight CTAs for a single row, eight warps per CTA for small batches, and four warps per CTA for streaming batches, verified by spill-free compilation for B200 and B300 and CPU interpretation of the 11,832-row workload.",
+      "source_sha256": "f92fc7888602e2d1bf2f060c13a09fd76b4322c428d15daa54bc195ed7acc007",
+      "prepared_at": "2026-11-27T20:58:01.979616+00:00",
+      "official_submission": 107600,
+      "official_score": 0.616239
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Applied an alignment-aware, three-level FP32 reduction tree to the eight packed square contributions per lane in the eight-warp RMSNorm regimes, cutting the offline B200 pre-shuffle add depth from seven to three with zero spills across all 40 tested specializations and reducing the residency bound from eight to six CTA",
+      "source_sha256": "deec4968f387aa337de0c85a27073673a68c574bff10ed3950ffd0e49db32a9f",
+      "prepared_at": "2026-11-27T18:19:40.906659+00:00",
+      "official_submission": 107435,
+      "official_score": 0.638105
+    },
+    {
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.1, [CLOSES: M0-gate]): same tree 5d08f8a56e, reading of iter 0 \u2014 no separate gate turn or eval",
+      "source_sha256": "f2fa482d4d7d37d05f1982ae2b6d41d7162725f0b95cc2004e1419b7500862b3",
+      "prepared_at": "2026-11-27T18:17:46.088000+00:00",
+      "official_submission": 107426,
+      "official_score": 0.698452
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "34716bbbcd95b94e439ec2840e5608cf81ff794c5387464eaa561aa692707626",
+      "prepared_at": "2026-11-27T06:15:46.222749+00:00",
+      "official_submission": 106673,
+      "official_score": 0.640813
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107859,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.678736,
+      "failed_workloads": [
+        {
+          "uuid": "9d403d2b-7859-4dab-aaf4-12e53c555001",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "83e8623d3026a6be60cb14bbd437b6080c05e233a5b050c40343df097ca876ba"
+    },
+    {
+      "id": 107805,
+      "status": "COMPLETED",
+      "timed": 11,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.576333,
+      "failed_workloads": [
+        {
+          "uuid": "f7c3b329-5d22-491c-9635-5b5906f0f4b1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cfddc087-69e0-4acb-a945-8cc6dff8afcf",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d1337dc1-e869-4174-9dcc-0f68950d3fef",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "1b6693bfaff9c5fcd86de725799d823c232981bc26304e1a6174b9808fd8cb65"
+    },
+    {
+      "id": 107795,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.693335,
+      "reported_sol": 0.693335,
+      "failed_workloads": [],
+      "source_sha256": "faae114df88fff0b04f5a16c787142fed76927e4324b84f375587225f87d2436"
+    },
+    {
+      "id": 107765,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.6472,
+      "failed_workloads": [
+        {
+          "uuid": "cfddc087-69e0-4acb-a945-8cc6dff8afcf",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "c6057a806bc1e291ad1b445f641c34de9728ad838f0a743962374d6e2beef536"
+    },
+    {
+      "id": 107711,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.720692,
+      "reported_sol": 0.720692,
+      "failed_workloads": [],
+      "source_sha256": "c9ae1e82560b1ab0aca422b418a66731bc2fc22a2f6786105fe5ee9d732a39fd"
+    },
+    {
+      "id": 107600,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.616239,
+      "failed_workloads": [
+        {
+          "uuid": "33bf737d-3b37-4e38-be80-ea39b4b46ae6",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d1337dc1-e869-4174-9dcc-0f68950d3fef",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "f92fc7888602e2d1bf2f060c13a09fd76b4322c428d15daa54bc195ed7acc007"
+    },
+    {
+      "id": 107435,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.638105,
+      "failed_workloads": [
+        {
+          "uuid": "cfddc087-69e0-4acb-a945-8cc6dff8afcf",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "deec4968f387aa337de0c85a27073673a68c574bff10ed3950ffd0e49db32a9f"
+    },
+    {
+      "id": 107426,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.698452,
+      "reported_sol": 0.698452,
+      "failed_workloads": [],
+      "source_sha256": "f2fa482d4d7d37d05f1982ae2b6d41d7162725f0b95cc2004e1419b7500862b3"
+    },
+    {
+      "id": 106673,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.640813,
+      "failed_workloads": [
+        {
+          "uuid": "a497c980-9e07-44cc-80c6-fc647ab29e84",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d1337dc1-e869-4174-9dcc-0f68950d3fef",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "34716bbbcd95b94e439ec2840e5608cf81ff794c5387464eaa561aa692707626"
+    },
+    {
+      "id": 106597,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.651692,
+      "failed_workloads": [],
+      "source_sha256": "c45c57f6c95110a27682af23920e69d94ec86c71a517af08fe461cb8a181ef85"
+    },
+    {
+      "id": 106582,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 14,
+      "full_sol": null,
+      "reported_sol": 0.698587,
+      "failed_workloads": [],
+      "source_sha256": "c45c57f6c95110a27682af23920e69d94ec86c71a517af08fe461cb8a181ef85"
+    },
+    {
+      "id": 106242,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 14,
+      "full_sol": 0.715703,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "2686d9d2a4cf13114fd6f47d63c36952398dbeed2ecde12d55e12f742fdfbd00"
+    }
+  ]
+}

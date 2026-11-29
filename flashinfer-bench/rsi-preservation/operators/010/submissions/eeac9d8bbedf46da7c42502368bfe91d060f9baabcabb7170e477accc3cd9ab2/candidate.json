@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "eeac9d8bbedf46da7c42502368bfe91d060f9baabcabb7170e477accc3cd9ab2",
+  "rsi_commit": "1657ae8f180ac5568dd411ba198d6c1bf3f9b2ef",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261127-203908-8e25",
+  "decision_id": "D0.1",
+  "change": "Routed the descriptor-eligible M=8192 workload through the existing stride-aware Triton GEMM with a 32×64×64 tile, four warps, three stages, and a 256×96 grid.",
+  "ready_at": "2026-11-27T21:01:46.483829+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 26,
+  "kernel_id": 235,
+  "sha256": "cf0ca014588b6887706ed2ae32481700cc5936d74bc6e3d432a738635cf2fcad",
+  "rsi_commit": "9769c8deb71226c22e98efa523903014c7cbe708",
+  "run": "/home/dc/RSI/26/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-026_261127-233618-23d5",
+  "decision_id": "D0.1",
+  "change": "Preserved the seven-row path from B200 submission 106239 (0.778375 SOL, 8/8 workloads) after submission 107657 failed on that workload and replaced the large-batch segmented loop with an eight-warp FP32 whole-row reduction using 128-bit L2-cached loads, streaming stores, and shape-keyed launch settings.",
+  "ready_at": "2026-11-27T23:57:22.718006+00:00"
+}

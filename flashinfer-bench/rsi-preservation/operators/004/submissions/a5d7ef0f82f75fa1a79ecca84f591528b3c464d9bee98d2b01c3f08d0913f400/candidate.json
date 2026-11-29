@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "a5d7ef0f82f75fa1a79ecca84f591528b3c464d9bee98d2b01c3f08d0913f400",
+  "rsi_commit": "dbdd908fbfe494f42c0336cedb1b63621cc42d1c",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261127-181921-3111",
+  "decision_id": "D1.1",
+  "change": "Raised `num_stages` from 3 to 4 for both sustained GEMM presets, increasing the compiled B200 operand refill lead from two tiles to three on source SHA-256 `a5d7ef0f82f75fa1a79ecca84f591528b3c464d9bee98d2b01c3f08d0913f400`.",
+  "ready_at": "2026-11-27T19:30:06.646213+00:00"
+}

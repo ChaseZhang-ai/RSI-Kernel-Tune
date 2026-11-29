@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+  "rsi_commit": "9b329ca46270b455c43b80f8a4c44a33a8406b1e",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-204509-3d45",
+  "decision_id": "D1.2",
+  "change": "Restricted FP32 max, exp2, and sum to the eight live rows in the 32- and 64-key short tiles, then zero-padded the BF16 weights to 16 rows for the value MMA.",
+  "ready_at": "2026-11-27T22:10:29.842756+00:00"
+}

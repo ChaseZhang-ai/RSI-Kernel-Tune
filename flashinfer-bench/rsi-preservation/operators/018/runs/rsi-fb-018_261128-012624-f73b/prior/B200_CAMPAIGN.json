@@ -1,0 +1,160 @@
+{
+  "operator": 18,
+  "official_b200_kernel_id": 227,
+  "public_b200_leader": 0.994987,
+  "campaign_best_b200_sol": 0.942347,
+  "seed_submission_id": 107617,
+  "previous_rsi_round": {
+    "stop": "meta_budget",
+    "rsi_commit": "b58b1dd86028a7580055cbe215a1aa9d35fe39ac"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 6,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 3 (D1.1, [CLOSES: M1-gate]): same tree 1043c216db, reading of iter 3 \u2014 no separate gate turn or eval",
+      "source_sha256": "0a5e9786630d9bf39936fa58a404a778f4f38c0485caf63dc7d6e523f9a018bd",
+      "prepared_at": "2026-11-28T01:18:52.743866+00:00",
+      "official_submission": 107813,
+      "official_score": 0.921197
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Batch-one split-KV decode now uses one 32-page tile per CTA through 1,024 pages and a single-pass FP32 merge for up to 64 splits across 64 output columns per CTA, with spill-free B200 and B300 compilation verified and GPU correctness and performance pending.",
+      "source_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+      "prepared_at": "2026-11-27T21:15:03.934983+00:00",
+      "official_submission": 107617,
+      "official_score": 0.942347
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Widened the four-warp direct all-head KV tile from 32 to 64 indices for wl1, reducing the single CTA from four KV rounds to two, with 94,720 bytes of shared memory per CTA and register spills reported by the B200 compiler.",
+      "source_sha256": "4fe0851ddc328cbee5eeef964c8ab1fb69782c2233cb24727fdc2a2f0a0a6e5b",
+      "prepared_at": "2026-11-27T20:13:54.037736+00:00",
+      "official_submission": 107550,
+      "official_score": 0.940219
+    },
+    {
+      "decision_id": "D0.2",
+      "change": "The direct tiled route now selects a 32-page tile and four warps from a batch-keyed table for the B200-cross-compiled specialization whose wl1 launch smoke confirmed one CTA, BF16 shared-memory weight exchange, 56,576 bytes of dynamic shared memory, and zero spills.",
+      "source_sha256": "dd4cbdfaa07ddd28ccd1533e46d15b6306c68e0f0b44e4e7d60cddee6fda2187",
+      "prepared_at": "2026-11-27T18:17:46.962249+00:00",
+      "official_submission": 107429,
+      "official_score": 0.921771
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "459481408e4afd215780a76d776d44a6a04a7f9f015ae65908175026dff5ea13",
+      "prepared_at": "2026-11-27T18:15:56.460904+00:00",
+      "official_submission": 107421,
+      "official_score": 0.861773
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107813,
+      "status": "COMPLETED",
+      "timed": 46,
+      "expected": 47,
+      "full_sol": null,
+      "reported_sol": 0.921197,
+      "failed_workloads": [
+        {
+          "uuid": "1c3743b9-d48e-453a-a023-9b52b1b73989",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "0a5e9786630d9bf39936fa58a404a778f4f38c0485caf63dc7d6e523f9a018bd"
+    },
+    {
+      "id": 107617,
+      "status": "COMPLETED",
+      "timed": 47,
+      "expected": 47,
+      "full_sol": 0.942347,
+      "reported_sol": 0.942347,
+      "failed_workloads": [],
+      "source_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12"
+    },
+    {
+      "id": 107550,
+      "status": "COMPLETED",
+      "timed": 47,
+      "expected": 47,
+      "full_sol": 0.940219,
+      "reported_sol": 0.940219,
+      "failed_workloads": [],
+      "source_sha256": "4fe0851ddc328cbee5eeef964c8ab1fb69782c2233cb24727fdc2a2f0a0a6e5b"
+    },
+    {
+      "id": 107429,
+      "status": "COMPLETED",
+      "timed": 46,
+      "expected": 47,
+      "full_sol": null,
+      "reported_sol": 0.921771,
+      "failed_workloads": [
+        {
+          "uuid": "f4367b30-b3e2-4e11-8554-e10602245b1d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "dd4cbdfaa07ddd28ccd1533e46d15b6306c68e0f0b44e4e7d60cddee6fda2187"
+    },
+    {
+      "id": 107421,
+      "status": "COMPLETED",
+      "timed": 43,
+      "expected": 47,
+      "full_sol": null,
+      "reported_sol": 0.861773,
+      "failed_workloads": [
+        {
+          "uuid": "89070a1d-4d70-4122-8955-03cae1300f24",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5bfb8416-4862-448a-a52c-c684372f03d2",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "c4e14a53-dad1-404e-ae4f-bbe3355d8504",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "fd4b2558-ee4f-4d9e-ab3f-7a8333db6340",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "459481408e4afd215780a76d776d44a6a04a7f9f015ae65908175026dff5ea13"
+    },
+    {
+      "id": 106586,
+      "status": "COMPLETED",
+      "timed": 47,
+      "expected": 47,
+      "full_sol": 0.941304,
+      "reported_sol": 0.941304,
+      "failed_workloads": [],
+      "source_sha256": "d6f5e6bf1b317fce4c1d7a9c3b33a83b3511a0e1ce1e9d374f154974fa16e264"
+    },
+    {
+      "id": 106238,
+      "status": "COMPLETED",
+      "timed": 1,
+      "expected": 47,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "6f737fd76f1dc0bde6fdd8d59a1f62123b320dbfbed144bafea5b66537f928a4"
+    }
+  ]
+}

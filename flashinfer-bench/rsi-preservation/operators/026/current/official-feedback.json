@@ -1,0 +1,87 @@
+{
+  "operator": 26,
+  "public_b200_leader": 0.960891,
+  "best_full_b200_sol": 0.788612,
+  "hardware_policy": {
+    "local_test_device": "GB300/B300, compute capability 10.3",
+    "optimization_target": "Official NVIDIA B200 SOL-ExecBench v1.1, compute capability 10.0",
+    "normalized_b200_ceiling": 1.0,
+    "capacity_example": {
+      "b200": 1.0,
+      "b300": 1.5,
+      "allowed_in_b200_model": 1.0
+    },
+    "normalized_rule": "For each operation and data type, model at most the smaller of the verified local capacity and the B200 capacity. Use B200 resources to choose kernel configurations.",
+    "local_measurement": "Local correctness, compatibility, and profiling only. Throughput projections are hardware budgets. They cannot predict official SOL or globally throttle the B300 hardware.",
+    "four_bit_paths": "Identify whether the kernel uses INT4 integer instructions, packed INT4 storage, or NVFP4 floating point. Verify its exact SM100 path. NVIDIA's 1.5x Blackwell Ultra example is for FP4 inference, and supplies no general INT4 multiplier.",
+    "sources": [
+      "https://developer.nvidia.com/blog/nvidia-blackwell-ultra-for-the-era-of-ai-reasoning/",
+      "https://docs.nvidia.com/cuda/blackwell-tuning-guide/",
+      "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html"
+    ],
+    "collection_coverage": "Collection 107101 counted each operator with incomplete workload coverage as zero toward the collection score. Fix the failing workload patterns and prioritize verified full operator passes for the collection.",
+    "decision_evidence_requirement": "At the start of each RSI teacher or student turn, read the most recent official B200 result and the highest scoring incomplete trial for this operator. In the existing milestone or decision summary, name the official submission ID, score or workload failure, and the concrete change or test it motivates. If all workloads passed, use the measured B200 gap to the best result or public leader to prioritize the next variant. If the latest result is pending, use the latest completed official B200 trial and keep reasoning and implementing independently."
+  },
+  "pending_or_in_flight_trials": [],
+  "best_incomplete_official_trial": {
+    "id": 107657,
+    "status": "COMPLETED",
+    "sol_score": 0.685127,
+    "timed": 7,
+    "expected": 8,
+    "failed_workloads": [
+      {
+        "uuid": "98773f58-2d55-497d-a79d-df0bca20e369",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "recent_official_b200_results": [
+    {
+      "id": 107810,
+      "status": "COMPLETED",
+      "sol_score": 0.756158,
+      "timed": 8,
+      "expected": 8,
+      "failed_workloads": []
+    },
+    {
+      "id": 107754,
+      "status": "COMPLETED",
+      "sol_score": 0.755797,
+      "timed": 8,
+      "expected": 8,
+      "failed_workloads": []
+    },
+    {
+      "id": 107657,
+      "status": "COMPLETED",
+      "sol_score": 0.685127,
+      "timed": 7,
+      "expected": 8,
+      "failed_workloads": [
+        {
+          "uuid": "98773f58-2d55-497d-a79d-df0bca20e369",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107570,
+      "status": "COMPLETED",
+      "sol_score": 0.578771,
+      "timed": 6,
+      "expected": 8,
+      "failed_workloads": [
+        {
+          "uuid": "f1133b8c-5ab3-4cf5-b753-84a32d9e3661",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "00b8ce81-3357-41ea-b7ec-731439bc51ad",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    }
+  ]
+}

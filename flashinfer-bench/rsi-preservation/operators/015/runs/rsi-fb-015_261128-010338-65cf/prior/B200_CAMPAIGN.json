@@ -1,0 +1,221 @@
+{
+  "operator": 15,
+  "official_b200_kernel_id": 224,
+  "public_b200_leader": 0.996676,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 106734,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "8e71e99482f986caf4c614c774380ae7b707c4ac"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 6,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "Added a single-launch Triton path for one-request, one-query inputs with 5\u201364 KV indices, using two query heads per CTA and FP32 online softmax over tiles of up to 32 pages, with CPU interpreter validation for the 34-page workload `25f2945c-c282-47a9-ac12-bbc702a218f4` that returned `RUNTIME_ERROR` in B200 submission 1",
+      "source_sha256": "2acfb55eb296b443418a5ed522756fdfcf33faab406a511d10006dce1c2f0215",
+      "prepared_at": "2026-11-27T23:52:36.185597+00:00",
+      "official_submission": 107750,
+      "official_score": 0.824712
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the tensor-descriptor zero-fill branch with masked vector stores for all empty-prefix tiles in both the fused and split-KV kernels.",
+      "source_sha256": "5925f4899aebc7eeb0bec00d69ed12e8068895c85d7f74f5704121ec5f575c85",
+      "prepared_at": "2026-11-27T22:29:14.499717+00:00",
+      "official_submission": 107671,
+      "official_score": 0.92861
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Added a single-launch FP32 Triton attention path for one-query, one-request inputs with 5\u201364 KV page indices, using one four-warp block per query head.",
+      "source_sha256": "5fa30b61b5727ae2d54ddd1afb45918d8dd316932e98dac540b5f43694a55f91",
+      "prepared_at": "2026-11-27T19:33:32.793290+00:00",
+      "official_submission": 107497,
+      "official_score": 0.902415
+    },
+    {
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.1, [CLOSES: M0-gate]): same tree 1fe0204d98, reading of iter 1 \u2014 no separate gate turn or eval",
+      "source_sha256": "2639ddee95fcde5964a0890c2a63cad2bd2834d94245da1b1cd416fa5812fc66",
+      "prepared_at": "2026-11-27T18:17:46.775252+00:00",
+      "official_submission": 107433,
+      "official_score": 0.928467
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "fdaaa8587ddc59695a426aad0065438f430dace16ed6e43945706ca219477aed",
+      "prepared_at": "2026-11-27T18:01:20.620835+00:00",
+      "official_submission": 107410,
+      "official_score": 0.928881
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "de8dde4acf322a94165b4528f6ee68c64782eaa6fbc59e96cfc46b05c3bb79d3",
+      "prepared_at": "2026-11-27T07:14:19.579966+00:00",
+      "official_submission": 106734,
+      "official_score": 0.955312
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107750,
+      "status": "COMPLETED",
+      "timed": 32,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.824712,
+      "failed_workloads": [
+        {
+          "uuid": "fc772d69-9b89-4dd5-b125-76b9cc673c85",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b0d4771c-864f-476f-ab8d-c106277f90de",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "76331469-20ab-4e88-ad6a-6f165466df16",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "a48b24b5-9ff9-4ea6-ace7-8c7b6338d760",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "0f85513f-44b9-4f97-b8be-bef27590486c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "81086b48-423a-4502-bd5d-070bef37404e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "2acfb55eb296b443418a5ed522756fdfcf33faab406a511d10006dce1c2f0215"
+    },
+    {
+      "id": 107671,
+      "status": "COMPLETED",
+      "timed": 36,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.92861,
+      "failed_workloads": [
+        {
+          "uuid": "cb90a0b7-c882-4866-bb26-844316d0c27f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "69d78884-3306-4c00-8cfb-24607b27b1c5",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "5925f4899aebc7eeb0bec00d69ed12e8068895c85d7f74f5704121ec5f575c85"
+    },
+    {
+      "id": 107497,
+      "status": "COMPLETED",
+      "timed": 35,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.902415,
+      "failed_workloads": [
+        {
+          "uuid": "cb90a0b7-c882-4866-bb26-844316d0c27f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "daf49d35-eb25-4b37-a8ac-bedd9c074854",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d1b0b14d-c6fb-4397-9dbb-71aa7a9a62c5",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "5fa30b61b5727ae2d54ddd1afb45918d8dd316932e98dac540b5f43694a55f91"
+    },
+    {
+      "id": 107433,
+      "status": "COMPLETED",
+      "timed": 36,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.928467,
+      "failed_workloads": [
+        {
+          "uuid": "cb90a0b7-c882-4866-bb26-844316d0c27f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e24ab7f4-cee5-41a6-a346-0d3cf8389de1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "2639ddee95fcde5964a0890c2a63cad2bd2834d94245da1b1cd416fa5812fc66"
+    },
+    {
+      "id": 107410,
+      "status": "COMPLETED",
+      "timed": 36,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.928881,
+      "failed_workloads": [
+        {
+          "uuid": "91315148-d7f5-4dbe-a538-b532985608b7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b8731259-b011-471f-8514-dbde915491a7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "fdaaa8587ddc59695a426aad0065438f430dace16ed6e43945706ca219477aed"
+    },
+    {
+      "id": 106734,
+      "status": "COMPLETED",
+      "timed": 37,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": 0.955312,
+      "failed_workloads": [
+        {
+          "uuid": "25f2945c-c282-47a9-ac12-bbc702a218f4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "de8dde4acf322a94165b4528f6ee68c64782eaa6fbc59e96cfc46b05c3bb79d3"
+    },
+    {
+      "id": 106247,
+      "status": "COMPLETED",
+      "timed": 33,
+      "expected": 38,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "a0add67d61e67c3d1b69dcd541d3d1db5a367e37586bd707f15c9b26dccf3d6b"
+    }
+  ]
+}

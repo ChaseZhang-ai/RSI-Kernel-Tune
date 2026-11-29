@@ -1,0 +1,113 @@
+{
+  "operator": 22,
+  "official_b200_kernel_id": 231,
+  "public_b200_leader": 0.818143,
+  "campaign_best_b200_sol": 0.495198,
+  "seed_submission_id": 106855,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "7d6767909d90383f32c4d584026e7dc59b51fbb3"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 5,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D1.2",
+      "change": "Paired bulk rows four apart to reuse each lane\u2019s FP32 weight fragment across two rows, reducing B200 cross-compiled register use from 58\u201359 to 56 per thread with zero shared memory, zero spills, and two native weight loads per warp.",
+      "source_sha256": "a7637cf51e331bf4dd8c80bdfb9e43cca56519a363bc343ce14a195178a6d666",
+      "prepared_at": "2026-11-27T21:16:04.523316+00:00",
+      "official_submission": 107618,
+      "official_score": 0.421557
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Set batches of 1\u201364 rows to one warp per row CTA with the existing grid and FP32 reduction, with zero collective scratch and zero spills in the paired GB300 probe and successful B200 cross-compilation.",
+      "source_sha256": "b9923c129da69da50c11f82e6518919276c078162a5f9bde6ca1ccfe685692b3",
+      "prepared_at": "2026-11-27T19:23:39.437410+00:00",
+      "official_submission": 107480,
+      "official_score": 0.419804
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "8433d9cfa9a887aaa0b5afee2946a2a06e0bd042f3e1cfad763942c529c5ac61",
+      "prepared_at": "2026-11-27T07:57:24.831083+00:00",
+      "official_submission": 106855,
+      "official_score": 0.495198
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107618,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.421557,
+      "failed_workloads": [
+        {
+          "uuid": "4b5050f5-d6ab-4b20-bb9c-409c073f4d37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a7637cf51e331bf4dd8c80bdfb9e43cca56519a363bc343ce14a195178a6d666"
+    },
+    {
+      "id": 107480,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.419804,
+      "failed_workloads": [
+        {
+          "uuid": "0315f2ba-9254-4de4-854e-7aafe6460edc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "b9923c129da69da50c11f82e6518919276c078162a5f9bde6ca1ccfe685692b3"
+    },
+    {
+      "id": 106855,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.495198,
+      "reported_sol": 0.495198,
+      "failed_workloads": [],
+      "source_sha256": "8433d9cfa9a887aaa0b5afee2946a2a06e0bd042f3e1cfad763942c529c5ac61"
+    },
+    {
+      "id": 106596,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.510111,
+      "failed_workloads": [],
+      "source_sha256": "42cf95e21eedaf29141412ba6caf7a7e98d02559da6feb8de7d12576e54baea8"
+    },
+    {
+      "id": 106579,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.508319,
+      "failed_workloads": [],
+      "source_sha256": "42cf95e21eedaf29141412ba6caf7a7e98d02559da6feb8de7d12576e54baea8"
+    },
+    {
+      "id": 106231,
+      "status": "COMPLETED",
+      "timed": 3,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "44e86693583ca1a0d2852277fe262ae5fbff8fd905157d608851a4a8d47fdb27"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 21,
+  "kernel_id": 230,
+  "sha256": "b13fb3ee2e8e2462e2402f2b355541024aadf7ea60b9d5691ebb52e9de6c38a0",
+  "rsi_commit": "7fc70077448f98a712500342d70c57afaa881f43",
+  "run": "/home/dc/RSI/21/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-021_261128-015447-9111",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, implemented single-pass BF16 RMSNorm in standard Triton with grouped FP32 reductions and weight loads in the activation layout, cross-compiled all 14 workload paths for B200 and B300, and verified the batches flagged by B200 submissions 107837 (24 and 256 rows) and 107784 (2,528 rows) in the ",
+  "ready_at": "2026-11-28T02:33:45.823999+00:00"
+}

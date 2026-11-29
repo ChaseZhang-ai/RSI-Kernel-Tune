@@ -1,0 +1,371 @@
+{
+  "operator": 17,
+  "official_b200_kernel_id": 226,
+  "public_b200_leader": 0.95986,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107655,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 51,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "Changed the 64-key single-request path to process four query tokens per tile across two 64-channel value panels with one LSE writer, two warps, and one stage, targeting workload `bad384fa-037d-474f-9a09-0e9f1bb8f43e`, which reported `RUNTIME_ERROR` in B200 submission 107655 (0.852834 SOL, 20/21 timed), with B200 cross-",
+      "source_sha256": "9f3b7c742cbf1d0486cebebaac42684f053eb33be70ee3edaba20dccfb1eb5d6",
+      "prepared_at": "2026-11-28T01:13:49.690571+00:00",
+      "official_submission": 107808,
+      "official_score": 0.770464
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "The fixed 32-key single-request route used by `wl10` (`ef683298-131d-4c81-9d1d-4db82b7f7896`, `RUNTIME_ERROR` in B200 submission 107720, 0.803489 SOL with 19/21 timed) and `wl11` now reduces the full 16\u00d732 FP32 score tile, gives padding rows zero weight, and retains the BF16 value MMA and launch geometry, with B200 com",
+      "source_sha256": "c249083d25a146f32b744eec3edda7b65f5be13b007e1da5e4372dc3b2d384e7",
+      "prepared_at": "2026-11-28T00:42:27.119582+00:00",
+      "official_submission": 107787,
+      "official_score": 0.808608
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "For the 33\u201364-key single-sequence cohort, including workload `bad384fa-037d-474f-9a09-0e9f1bb8f43e` that reported `RUNTIME_ERROR` in B200 submission 107655 (0.852834 SOL, 20/21 timed), selected 16-, 32-, or 64-key MMA tiles by causal window and used direct FP32 softmax reductions, with B200 compilation verified and off",
+      "source_sha256": "22d1fb2433bf4d8ed78d77fb4e94ddd9fc0c435e89abfa5e8f4c3fbe7c6734a8",
+      "prepared_at": "2026-11-27T23:42:35.594266+00:00",
+      "official_submission": 107743,
+      "official_score": 0.72037
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Packed two query heads per CTA in the one-token path, sharing K/V loads and computing separate FP32 LSE reductions across 16 CTAs with one warp and one stage each.",
+      "source_sha256": "1356b1cc65bdcece82b7393dd6e02bf62b97dd1b8f67972dc0d9e40ddc978b37",
+      "prepared_at": "2026-11-27T23:07:31.857608+00:00",
+      "official_submission": 107720,
+      "official_score": 0.803489
+    },
+    {
+      "decision_id": "D1.2",
+      "change": "Restricted FP32 max, exp2, and sum to the eight live rows in the 32- and 64-key short tiles, then zero-padded the BF16 weights to 16 rows for the value MMA.",
+      "source_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+      "prepared_at": "2026-11-27T22:10:29.842756+00:00",
+      "official_submission": 107655,
+      "official_score": 0.852834
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Split the one-token value copy and FP32 LSE reduction into separate CTA groups within one Triton launch using a `(32, 2)` grid, one warp, and one stage.",
+      "source_sha256": "817c8657ea4e78fdc784601286d25f9263d4f2a022675b871fb44c4923ad5bc1",
+      "prepared_at": "2026-11-27T21:10:17.991788+00:00",
+      "official_submission": 107611,
+      "official_score": 0.723872
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Routed the single-sequence cohort with seven query tokens and seven KV tokens through the existing `_short` tensor path using grid `(2, 8)`, two warps, and one stage.",
+      "source_sha256": "22853639c1bb2f8a925b57be7469d3a70c94e40d62565dd8ea46ea938d17567d",
+      "prepared_at": "2026-11-27T20:24:40.955572+00:00",
+      "official_submission": 107567,
+      "official_score": 0.810522
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Reused one guarded FP32 `rcp.approx.f32` per output row across the 32- and 64-key short tensor tiles, preserving the original denominator for LSE and reducing the compiled B200 reciprocal sites from two to one on wl9 and wl10.",
+      "source_sha256": "9cf694d052b31bfbbf9e7834641f4273d2cdde669c605ac6ab31874925522995",
+      "prepared_at": "2026-11-27T19:06:46.898842+00:00",
+      "official_submission": 107469,
+      "official_score": 0.850447
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Packed two query tokens per CTA for single-sequence 32- and 64-key tiles, bounded K/V loads by each tile\u2019s causal limit, and switched long ragged attention to single-stage 128-key prefix and 64-key diagonal tiles.",
+      "source_sha256": "f506ce07dc50d4914e58412fa28964bba844af4d8419aae5b7f3cf712d20b1eb",
+      "prepared_at": "2026-11-27T18:29:04.554348+00:00",
+      "official_submission": 107442,
+      "official_score": 0.848663
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "22182aacd7fa91406c91f1d8cdf7570bd75ecee3d70ea45f050a9f5394444de4",
+      "prepared_at": "2026-11-27T17:27:31.835559+00:00",
+      "official_submission": 107163,
+      "official_score": 0.776527
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "7e5f27234566c8e98e878622fdb4a7b868e79b6198ebd02395364b88f282cefb",
+      "prepared_at": "2026-11-27T07:02:21.370980+00:00",
+      "official_submission": 106719,
+      "official_score": 0.735489
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107808,
+      "status": "COMPLETED",
+      "timed": 18,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.770464,
+      "failed_workloads": [
+        {
+          "uuid": "b8f94163-51d0-4a6f-8af1-6721221cfd67",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "dc8c1d18-3976-48c0-bdf1-f9bcb999cdd4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9f3b7c742cbf1d0486cebebaac42684f053eb33be70ee3edaba20dccfb1eb5d6"
+    },
+    {
+      "id": 107787,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.808608,
+      "failed_workloads": [
+        {
+          "uuid": "6f3e1bfe-2209-4921-9be4-beed5c9744cb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "568a6016-6234-4700-ae5e-061593e16640",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "c249083d25a146f32b744eec3edda7b65f5be13b007e1da5e4372dc3b2d384e7"
+    },
+    {
+      "id": 107743,
+      "status": "COMPLETED",
+      "timed": 17,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.72037,
+      "failed_workloads": [
+        {
+          "uuid": "f7a038e9-6c18-4fd6-9b79-e349a4c79bd8",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "fab48473-c925-43b8-90b8-3110ede3e6a7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "bdc49f9e-f294-40c8-925e-a3b3ac6fc335",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "22d1fb2433bf4d8ed78d77fb4e94ddd9fc0c435e89abfa5e8f4c3fbe7c6734a8"
+    },
+    {
+      "id": 107720,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.803489,
+      "failed_workloads": [
+        {
+          "uuid": "2068cdff-fad7-43d3-b018-490349ad9776",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "1356b1cc65bdcece82b7393dd6e02bf62b97dd1b8f67972dc0d9e40ddc978b37"
+    },
+    {
+      "id": 107655,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.852834,
+      "failed_workloads": [
+        {
+          "uuid": "bad384fa-037d-474f-9a09-0e9f1bb8f43e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d"
+    },
+    {
+      "id": 107611,
+      "status": "COMPLETED",
+      "timed": 17,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.723872,
+      "failed_workloads": [
+        {
+          "uuid": "f4c23a33-b16b-4ee8-bb86-440562adf047",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "3a919718-bdfb-4030-8771-7e2cca27ada7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "da9042ea-dc64-44aa-ba6d-1a90b834f6d8",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "817c8657ea4e78fdc784601286d25f9263d4f2a022675b871fb44c4923ad5bc1"
+    },
+    {
+      "id": 107567,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.810522,
+      "failed_workloads": [
+        {
+          "uuid": "f7a038e9-6c18-4fd6-9b79-e349a4c79bd8",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "6f3e1bfe-2209-4921-9be4-beed5c9744cb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "22853639c1bb2f8a925b57be7469d3a70c94e40d62565dd8ea46ea938d17567d"
+    },
+    {
+      "id": 107469,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.850447,
+      "failed_workloads": [
+        {
+          "uuid": "f4c23a33-b16b-4ee8-bb86-440562adf047",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9cf694d052b31bfbbf9e7834641f4273d2cdde669c605ac6ab31874925522995"
+    },
+    {
+      "id": 107442,
+      "status": "COMPLETED",
+      "timed": 20,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.848663,
+      "failed_workloads": [
+        {
+          "uuid": "fab48473-c925-43b8-90b8-3110ede3e6a7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "f506ce07dc50d4914e58412fa28964bba844af4d8419aae5b7f3cf712d20b1eb"
+    },
+    {
+      "id": 107163,
+      "status": "COMPLETED",
+      "timed": 18,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.776527,
+      "failed_workloads": [
+        {
+          "uuid": "daa2d149-ff35-4038-8195-eb293f8566cd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "22182aacd7fa91406c91f1d8cdf7570bd75ecee3d70ea45f050a9f5394444de4"
+    },
+    {
+      "id": 106719,
+      "status": "COMPLETED",
+      "timed": 17,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.735489,
+      "failed_workloads": [
+        {
+          "uuid": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "3a919718-bdfb-4030-8771-7e2cca27ada7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "7e5f27234566c8e98e878622fdb4a7b868e79b6198ebd02395364b88f282cefb"
+    },
+    {
+      "id": 106251,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "fdf77e9f9f4fab41aa9c353872758af9b991de421029057cb5fef68f4c9ddbd2"
+    }
+  ]
+}

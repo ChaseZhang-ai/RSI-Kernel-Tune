@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "1385895a6f21a460c162f84a424a5dfc263111fc44239df9d9576ea9974f013b",
+  "rsi_commit": "7b4f3e17ed91be3f9e2358183629fa7348ee401b",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261127-204845-d8d2",
+  "decision_id": "D0.2",
+  "change": "Carry a scalar causal bound for 128-key descriptor tiles and form per-row bounds only at the masked boundary, reducing GB300 local load and store sectors on wl4 and wl5, with all 17 exercised launch configurations compiling for B200 and both wide-route barrier readings exceeding the M0 gate limits.",
+  "ready_at": "2026-11-27T22:35:34.810241+00:00"
+}

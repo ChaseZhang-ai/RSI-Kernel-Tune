@@ -1,0 +1,10 @@
+{
+  "worker": 5,
+  "kernel_id": 214,
+  "sha256": "855a6c9f6dfd91feed99a654ba7e7982d492ba23732e7d13305c72d5abdad0b2",
+  "rsi_commit": "3c1a65f10bbc3bcccea4b48ca203c2f7c3467013",
+  "run": "/home/dc/RSI/5/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-005_261128-044246-ae0a",
+  "decision_id": "D0.1",
+  "change": "Routed aligned inputs with 33–63 rows through the existing single-CTA masked Triton GEMM, including the M=55 workload that returned `RUNTIME_ERROR` in B200 submission 107831 (0.630355 SOL, 16/17 timed), and applied `FK_TARGET_SMS` to persistent grids (all 17 host dispatch checks and B200 cross-compilation passed, with ",
+  "ready_at": "2026-11-28T04:57:35.969127+00:00"
+}

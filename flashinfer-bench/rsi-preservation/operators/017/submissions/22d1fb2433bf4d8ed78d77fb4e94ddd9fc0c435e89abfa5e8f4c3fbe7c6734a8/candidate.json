@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "22d1fb2433bf4d8ed78d77fb4e94ddd9fc0c435e89abfa5e8f4c3fbe7c6734a8",
+  "rsi_commit": "3968d4597e9de28fcccebb4414d5019f5bf8393a",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-233411-9ec5",
+  "decision_id": "D0.1",
+  "change": "For the 33–64-key single-sequence cohort, including workload `bad384fa-037d-474f-9a09-0e9f1bb8f43e` that reported `RUNTIME_ERROR` in B200 submission 107655 (0.852834 SOL, 20/21 timed), selected 16-, 32-, or 64-key MMA tiles by causal window and used direct FP32 softmax reductions, with B200 compilation verified and off",
+  "ready_at": "2026-11-27T23:42:35.594266+00:00"
+}

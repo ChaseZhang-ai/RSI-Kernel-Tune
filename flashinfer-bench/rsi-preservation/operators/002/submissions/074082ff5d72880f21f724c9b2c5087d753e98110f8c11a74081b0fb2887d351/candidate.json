@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "074082ff5d72880f21f724c9b2c5087d753e98110f8c11a74081b0fb2887d351",
+  "rsi_commit": "db8530b44ded52985f90d501f433489f77a35594",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261128-003937-9a64",
+  "decision_id": "D0.1",
+  "change": "Delivered the replayed single-launch Triton FP32 RMS dispatch with eight output slices per row for wl0, two rows per CTA for wl5, and a stride-aware BF16 fallback, with synchronized GB300 smoke across all 14 workload shapes and both fallback layouts and seven B200 cross-builds using at most 60 registers per thread and ",
+  "ready_at": "2026-11-28T01:10:53.708645+00:00"
+}

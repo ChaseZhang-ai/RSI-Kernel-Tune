@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "c9ae1e82560b1ab0aca422b418a66731bc2fc22a2f6786105fe5ee9d732a39fd",
+  "rsi_commit": "9f29a57cabb5353778870a6b7077bf72e38b4ebe",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261127-222607-5cc1",
+  "decision_id": "D0.1",
+  "change": "With the milestone file absent, replaced the mixed CUDA/Triton RMSNorm with one stride-aware FP32 Triton kernel using 16 warps and SM-capped output partitioning for small batches and four warps for streaming batches, verified by spill-free B200 and B300 cross-compilation and CPU interpreter checks on all 14 workload sh",
+  "ready_at": "2026-11-27T22:49:41.025281+00:00"
+}

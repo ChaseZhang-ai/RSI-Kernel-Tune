@@ -1,0 +1,8 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "6b32405e47cbe6ec73f7832773dc28b7ebd39ac7c4de4a236e1b87b3de7b6243",
+  "rsi_commit": "e06baa7b4588f6a617d12daeebe12a9304cb0df4",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-163052-f748",
+  "ready_at": "2026-11-27T17:24:28.932565+00:00"
+}

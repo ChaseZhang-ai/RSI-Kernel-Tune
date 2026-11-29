@@ -1,0 +1,129 @@
+{
+  "operator": 17,
+  "public_b200_leader": 0.963183,
+  "best_full_b200_sol": null,
+  "hardware_policy": {
+    "local_test_device": "GB300/B300, compute capability 10.3",
+    "optimization_target": "Official NVIDIA B200 SOL-ExecBench v1.1, compute capability 10.0",
+    "normalized_b200_ceiling": 1.0,
+    "capacity_example": {
+      "b200": 1.0,
+      "b300": 1.5,
+      "allowed_in_b200_model": 1.0
+    },
+    "normalized_rule": "For each operation and data type, model at most the smaller of the verified local capacity and the B200 capacity. Use B200 resources to choose kernel configurations.",
+    "local_measurement": "Local correctness, compatibility, and profiling only. Throughput projections are hardware budgets. They cannot predict official SOL or globally throttle the B300 hardware.",
+    "four_bit_paths": "Identify whether the kernel uses INT4 integer instructions, packed INT4 storage, or NVFP4 floating point. Verify its exact SM100 path. NVIDIA's 1.5x Blackwell Ultra example is for FP4 inference, and supplies no general INT4 multiplier.",
+    "sources": [
+      "https://developer.nvidia.com/blog/nvidia-blackwell-ultra-for-the-era-of-ai-reasoning/",
+      "https://docs.nvidia.com/cuda/blackwell-tuning-guide/",
+      "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html"
+    ],
+    "collection_coverage": "Collection 107101 counted each operator with incomplete workload coverage as zero toward the collection score. Fix the failing workload patterns and prioritize verified full operator passes for the collection.",
+    "decision_evidence_requirement": "At the start of each RSI teacher or student turn, read the most recent official B200 result and the highest scoring incomplete trial for this operator. In the existing milestone or decision summary, name the official submission ID, score or workload failure, and the concrete change or test it motivates. If all workloads passed, use the measured B200 gap to the best result or public leader to prioritize the next variant. If the latest result is pending, use the latest completed official B200 trial and keep reasoning and implementing independently."
+  },
+  "pending_or_in_flight_trials": [],
+  "best_incomplete_official_trial": {
+    "id": 107655,
+    "status": "COMPLETED",
+    "sol_score": 0.852834,
+    "timed": 20,
+    "expected": 21,
+    "failed_workloads": [
+      {
+        "uuid": "bad384fa-037d-474f-9a09-0e9f1bb8f43e",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "recent_official_b200_results": [
+    {
+      "id": 107940,
+      "status": "COMPLETED",
+      "sol_score": 0.728499,
+      "timed": 17,
+      "expected": 21,
+      "failed_workloads": [
+        {
+          "uuid": "2068cdff-fad7-43d3-b018-490349ad9776",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "32f5e961-dd46-4ac3-bb3d-bbc2e30053db",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "da9042ea-dc64-44aa-ba6d-1a90b834f6d8",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107808,
+      "status": "COMPLETED",
+      "sol_score": 0.770464,
+      "timed": 18,
+      "expected": 21,
+      "failed_workloads": [
+        {
+          "uuid": "b8f94163-51d0-4a6f-8af1-6721221cfd67",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "dc8c1d18-3976-48c0-bdf1-f9bcb999cdd4",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107787,
+      "status": "COMPLETED",
+      "sol_score": 0.808608,
+      "timed": 19,
+      "expected": 21,
+      "failed_workloads": [
+        {
+          "uuid": "6f3e1bfe-2209-4921-9be4-beed5c9744cb",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "568a6016-6234-4700-ae5e-061593e16640",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107743,
+      "status": "COMPLETED",
+      "sol_score": 0.72037,
+      "timed": 17,
+      "expected": 21,
+      "failed_workloads": [
+        {
+          "uuid": "f7a038e9-6c18-4fd6-9b79-e349a4c79bd8",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "fab48473-c925-43b8-90b8-3110ede3e6a7",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "bdc49f9e-f294-40c8-925e-a3b3ac6fc335",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    }
+  ]
+}

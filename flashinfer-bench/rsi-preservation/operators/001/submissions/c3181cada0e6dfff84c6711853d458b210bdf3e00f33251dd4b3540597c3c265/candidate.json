@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "c3181cada0e6dfff84c6711853d458b210bdf3e00f33251dd4b3540597c3c265",
+  "rsi_commit": "4b29dd683832837769abb4db87a72363d650d9a4",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261128-014349-c171",
+  "decision_id": "D0.1",
+  "change": "Used the campaign’s D0.1 convention because the milestone was absent and replaced the CUDA launch path with single-launch Triton FP32 fused add and RMSNorm, using SM-capped stripes for batches 1 and 6, which failed in B200 submissions 107709 and 107781, and packed two-row streaming with a masked tail for batch 12,383, ",
+  "ready_at": "2026-11-28T01:58:02.893460+00:00"
+}

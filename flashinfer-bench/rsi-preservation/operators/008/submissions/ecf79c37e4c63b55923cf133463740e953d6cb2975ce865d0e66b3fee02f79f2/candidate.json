@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "ecf79c37e4c63b55923cf133463740e953d6cb2975ce865d0e66b3fee02f79f2",
+  "rsi_commit": "481a2eae64cb5ba48e789c86a9ca35e335fb6028",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-210211-eb2c",
+  "decision_id": "D0.4",
+  "change": "With the milestone absent, extended the confirmed seed to eight K splits for M=2–32 and four for M=33–64, capped extra splits using the runtime SM budget, and added an unrolled FP32 merge, with dispatch verified for all 43 workloads, B200 and B300 cross-compilation complete, and GPU validation pending.",
+  "ready_at": "2026-11-27T21:16:46.220332+00:00"
+}

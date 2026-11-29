@@ -1,0 +1,10 @@
+{
+  "worker": 26,
+  "kernel_id": 235,
+  "sha256": "3c33821df175db22d003cf1b363f19b66bdfe9784c3c1c2c14fa2ce59ace244d",
+  "rsi_commit": "27dbfd5bcfcf413dd24c8caeed550185c0ce1f9b",
+  "run": "/home/dc/RSI/26/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-026_261127-182947-7098",
+  "decision_id": "D0.1",
+  "change": "Paired two large-batch rows per CTA using eight warps and 2048-column segments, reusing weight loads and FP32 reduction barriers across both rows and masking the odd-row tail.",
+  "ready_at": "2026-11-27T19:05:08.870328+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 26,
+  "kernel_id": 235,
+  "sha256": "d74e7b81492a82a5da571c01e8d6bba5ea273b987e056b5a4eb3eef5b9a48352",
+  "rsi_commit": "91c13791feac9cd0e2cee020628b069552b93a3a",
+  "run": "/home/dc/RSI/26/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-026_261127-210129-9e7a",
+  "decision_id": "D0.2",
+  "change": "Replaced small-batch circular indexing with XOR-permuted column tiles, masked partial output tiles, and moved launch settings into a shape-keyed table.",
+  "ready_at": "2026-11-27T22:10:55.516644+00:00"
+}

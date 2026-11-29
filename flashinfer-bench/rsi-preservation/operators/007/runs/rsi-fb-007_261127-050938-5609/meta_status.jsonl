@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Supply the missing milestone with an actionable first M0 decision for the supplied starter and a smoke-backed gate that verifies correctness and the architecture contract.", "milestone_before": ""}

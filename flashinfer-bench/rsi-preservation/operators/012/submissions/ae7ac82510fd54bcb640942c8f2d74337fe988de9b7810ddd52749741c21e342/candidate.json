@@ -1,0 +1,10 @@
+{
+  "worker": 12,
+  "kernel_id": 221,
+  "sha256": "ae7ac82510fd54bcb640942c8f2d74337fe988de9b7810ddd52749741c21e342",
+  "rsi_commit": "484959cbd0ee631b34ed8cb5e95b1b9838592c55",
+  "run": "/home/dc/RSI/12/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-012_261128-000226-cc4e",
+  "decision_id": "D0.5",
+  "change": "Single-row decode for 65–128 tokens now uses four 32-token BF16 MMA tiles and an FP32 merge in one four-warp CTA per KV head and value half, covering wl10 and wl13 that returned RUNTIME_ERROR in B200 submission 106717 (0.841698 SOL), with B200 cross-compilation reporting 123 registers per thread, 32 KiB of dynamic shar",
+  "ready_at": "2026-11-28T00:25:54.364745+00:00"
+}

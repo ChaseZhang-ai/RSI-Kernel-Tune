@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "6531930482d53c70352de29327599d5e449f624e25e4768e46d1f2ccfeea7a4c",
+  "rsi_commit": "47c5fb04d2428027de08162a58708eb87767a779",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261127-201623-bfdb",
+  "decision_id": "D0.1+D0.2",
+  "change": "Make the FP32 split and packed scratch layouts explicit for the same-stream merge handoff and select launch settings from shape-keyed constants, preserving the seed’s scratch byte counts, grids, tile sizes, split counts, warp counts, and stages.",
+  "ready_at": "2026-11-27T20:57:45.743788+00:00"
+}

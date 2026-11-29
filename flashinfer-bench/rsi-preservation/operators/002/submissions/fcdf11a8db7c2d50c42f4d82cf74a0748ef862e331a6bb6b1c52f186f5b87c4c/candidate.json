@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "fcdf11a8db7c2d50c42f4d82cf74a0748ef862e331a6bb6b1c52f186f5b87c4c",
+  "rsi_commit": "2d7ad7f56fc9ae4f6b3628f9c6667b6d3464925c",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261127-053600-fe3c",
+  "decision_id": "D0.1",
+  "change": "Fused the full-row FP32 RMS reduction and BF16 output store into one Triton launch, with four CTAs per aligned row through batch 16, two through batch 170, and one for larger batches or the stride-aware path.",
+  "ready_at": "2026-11-27T18:17:47.071130+00:00"
+}

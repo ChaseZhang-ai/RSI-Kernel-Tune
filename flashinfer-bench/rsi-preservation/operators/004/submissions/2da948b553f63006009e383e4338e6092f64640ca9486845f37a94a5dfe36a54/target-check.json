@@ -1,0 +1,65 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/004/2da948b553f63006009e383e4338e6092f64640ca9486845f37a94a5dfe36a54/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "cuda-inline",
+      "status": "ok",
+      "detail": "compiled for sm_100a (-gencode=arch=compute_100a,code=sm_100a, -O3, --use_fast_math)",
+      "line": 26
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_load could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 307
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_multiply could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 328
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_store could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 352
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_barriers could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 371
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "_staged could not be loaded on its own (NameError: name 'gluon' is not defined): it depends on module-level names, so it is checked by the card's own compile instead",
+      "line": 379
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cuda-inline",
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

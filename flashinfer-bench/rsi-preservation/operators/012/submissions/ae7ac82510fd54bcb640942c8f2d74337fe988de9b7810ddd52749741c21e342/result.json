@@ -1,0 +1,62 @@
+{
+  "id": 107771,
+  "kernel_id": 221,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 40,
+  "expected": 48,
+  "verified_sol": null,
+  "reported_sol": 0.74719,
+  "failed_workloads": [
+    {
+      "uuid": "bc5abb2d-95bc-4f3f-94bb-41ff53aecd5d",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "06b8480d-04de-46d7-a2cc-a74af941675b",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "976ad3c3-9a44-4f30-91b9-2a7652bcf000",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "314855fd-ecaa-4022-bb02-0a441aaa6a7d",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "5975bd50-c06b-44fe-85a0-de0aa5de227d",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "334513ed-8eb6-4a94-bfa9-71293cec8228",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "7c888a78-1515-4418-bc81-49b593947860",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "85c1e8ef-e10a-4522-b3b8-0e1f2c77df39",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    }
+  ],
+  "workload_status_counts": {
+    "RUNTIME_ERROR": 8,
+    "None": 40
+  },
+  "worker": 12,
+  "sha256": "ae7ac82510fd54bcb640942c8f2d74337fe988de9b7810ddd52749741c21e342",
+  "checked_at": "2026-11-28T00:27:41.291853+00:00",
+  "details_checked": true
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 12,
+  "kernel_id": 221,
+  "sha256": "4b62cc4ac31be715983a3de1ceb54c2246e58dd8cfcbfcd1c24706abc42617e1",
+  "rsi_commit": "ed115f9fb609ca24fb187c76254e5f1b031fdd37",
+  "run": "/home/dc/RSI/12/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-012_261127-181539-5f7c",
+  "decision_id": "D0.2",
+  "change": "Large-batch decode halves the split tile from 128 to 64 tokens at four warps and one stage, uses the shared tile for slot ownership and scratch sizing, and applies the device-clamped split cap to merge record counts and terminal continuation, with spill-free B200 compilation and zero error in the GB300 terminal-tail pr",
+  "ready_at": "2026-11-27T20:00:51.735074+00:00"
+}

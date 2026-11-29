@@ -1,0 +1,175 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:52.066495+00:00",
+  "operator": 2,
+  "kernel_id": 211,
+  "standalone": {
+    "id": 106240,
+    "kernel_id": 211,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": true,
+    "is_disqualified": false,
+    "timed": 14,
+    "expected": 14,
+    "verified_sol": 0.840895,
+    "slot": 7,
+    "worker": 2,
+    "sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837",
+    "checked_at": "2026-11-26T22:43:23.339773+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 0.975342,
+    "submission_id": 104625
+  },
+  "collection_child": {
+    "id": 106071,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.779127,
+    "latency_ms": 0.008503
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "7f65318b-59ac-478e-84ed-d19052b65a7e",
+      "workload_axes": {
+        "batch_size": 79
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "9f5150a0-744c-4699-a970-f15b0ea14a38",
+      "workload_axes": {
+        "batch_size": 7
+      },
+      "latency_ms": 0.002832,
+      "baseline_latency_ms": 0.02056,
+      "sol_score": 0.892351,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "146cc899-3cd6-4713-a85f-0cca97509a48",
+      "workload_axes": {
+        "batch_size": 1
+      },
+      "latency_ms": 0.002688,
+      "baseline_latency_ms": 0.01808,
+      "sol_score": 0.885417,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "04e1c8da-5407-4d96-876c-a27259fe7ecf",
+      "workload_axes": {
+        "batch_size": 34
+      },
+      "latency_ms": 0.003008,
+      "baseline_latency_ms": 0.022176,
+      "sol_score": 0.896297,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "788c4d95-4e75-49c4-bf79-a00594161842",
+      "workload_axes": {
+        "batch_size": 170
+      },
+      "latency_ms": 0.003776,
+      "baseline_latency_ms": 0.02288,
+      "sol_score": 0.884294,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9595903c-68c2-4bd2-bdbf-0bc1c6dcb8af",
+      "workload_axes": {
+        "batch_size": 14418
+      },
+      "latency_ms": 0.052783,
+      "baseline_latency_ms": 0.065473,
+      "sol_score": 0.753213,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "06936f65-e175-42d8-a90d-8b59e38a346d",
+      "workload_axes": {
+        "batch_size": 11832
+      },
+      "latency_ms": 0.043805,
+      "baseline_latency_ms": 0.055521,
+      "sol_score": 0.757761,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "17defc5f-6708-4dbe-b03b-03cf314e8705",
+      "workload_axes": {
+        "batch_size": 64
+      },
+      "latency_ms": 0.003296,
+      "baseline_latency_ms": 0.022304,
+      "sol_score": 0.889506,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4eb3e01a-c4e4-4e93-8f4a-010308488552",
+      "workload_axes": {
+        "batch_size": 16
+      },
+      "latency_ms": 0.002816,
+      "baseline_latency_ms": 0.022096,
+      "sol_score": 0.903147,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "5cdec50e-3da2-423e-a519-d7e781f6247e",
+      "workload_axes": {
+        "batch_size": 10827
+      },
+      "latency_ms": 0.040384,
+      "baseline_latency_ms": 0.05152,
+      "sol_score": 0.756543,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b190423e-dac4-4725-a76b-420145b8d68d",
+      "workload_axes": {
+        "batch_size": 8804
+      },
+      "latency_ms": 0.033472,
+      "baseline_latency_ms": 0.042896,
+      "sol_score": 0.745826,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "96c11c60-e281-4c6c-91e7-547a65a6bbca",
+      "workload_axes": {
+        "batch_size": 63
+      },
+      "latency_ms": 0.003168,
+      "baseline_latency_ms": 0.022433,
+      "sol_score": 0.894756,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3e460c8c-7cad-4071-959f-e689ca024206",
+      "workload_axes": {
+        "batch_size": 14509
+      },
+      "latency_ms": 0.053096,
+      "baseline_latency_ms": 0.065664,
+      "sol_score": 0.751763,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "8edfb911-8a77-4c5e-9a09-817626ced351",
+      "workload_axes": {
+        "batch_size": 15
+      },
+      "latency_ms": 0.002881,
+      "baseline_latency_ms": 0.021985,
+      "sol_score": 0.896906,
+      "outcome": "timed"
+    }
+  ]
+}

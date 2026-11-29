@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "1b6693bfaff9c5fcd86de725799d823c232981bc26304e1a6174b9808fd8cb65",
+  "rsi_commit": "147028e5139218fec53794683af17f98f96f40ac",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261128-005939-dd04",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, updated B200 seed 107711 (0.720692 SOL) after trial 107795 (0.693335 SOL) to use SM-capped four- and eight-warp RMSNorm CTAs with unmasked output slices for batches up to 64, routing the 11,832-row workload that failed in 107765 through the seed’s whole-row path, with all 14 workloads passing",
+  "ready_at": "2026-11-28T01:07:22.912342+00:00"
+}

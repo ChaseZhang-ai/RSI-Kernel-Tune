@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "fe49f4842de15e8bd1c2741ea928a7caca7750fcdb4ae3add9c40f7f46714519",
+  "rsi_commit": "7660ce36851f25b8c3c4ea1bc93e4aa702cf378f",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-192411-d884",
+  "decision_id": "D0.3",
+  "change": "With the milestone file absent, replaced split-K for M=2–256 with narrow, full-K CTA tiles that accumulate in FP32 and write FP16 directly, eliminating the workspace and reduction launch, and verified tile coverage for all 43 workloads and cross-compilation for B200 and B300, with GPU validation pending.",
+  "ready_at": "2026-11-27T19:52:32.181487+00:00"
+}

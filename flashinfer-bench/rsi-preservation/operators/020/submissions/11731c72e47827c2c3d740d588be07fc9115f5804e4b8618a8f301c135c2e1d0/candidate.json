@@ -1,0 +1,10 @@
+{
+  "worker": 20,
+  "kernel_id": 229,
+  "sha256": "11731c72e47827c2c3d740d588be07fc9115f5804e4b8618a8f301c135c2e1d0",
+  "rsi_commit": "b32e7b7ea248377fd5eca39d6c5f5700d4bdd971",
+  "run": "/home/dc/RSI/20/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-020_261128-004452-fa28",
+  "decision_id": "D1.1",
+  "change": "Reduced the down-projection loop from three to two stages for T ≥ 2048 on the direct grid for comparison with official B200 control 106686 (0.932883 SOL, 19/19 workloads) after persistent-grid trial 107613 scored 0.931619 (19/19), with the compile probe confirming dynamic shared memory fell from 57,608 to 28,804 bytes ",
+  "ready_at": "2026-11-28T01:53:48.181462+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "cb6fe209b34a77709babec84da3687e2875d02e7c93a62701987938f00f657b3",
+  "rsi_commit": "03a1c8e18471e0fe76d8f80351c84ee360564151",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261127-181539-b381",
+  "decision_id": "D1.1",
+  "change": "Enable L1 caching with `.ca` for both grouped single-tile direct K/V loads, with offline B200 and B300 compilation confirming 128-bit vector loads and identical resource usage at tile sizes 16, 64, and 128.",
+  "ready_at": "2026-11-27T19:43:50.817757+00:00"
+}

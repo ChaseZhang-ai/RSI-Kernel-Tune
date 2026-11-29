@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "fb7bd25a11ac97c6a2476c967ce445d53a9933cae2cd5ce2002efb47f8f7a382",
+  "rsi_commit": "607a37252031f2d44614d301242dc8912291608a",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261127-181539-e04b",
+  "decision_id": "D0.1+D0.2+D0.3",
+  "change": "Added the `FK_TARGET_SMS` cap to the shared persistent worker grid, bounded by the queried SM count, and closed both repair triggers after `notes/seed_replay.py` passed all 43 workloads on GB300 with the 148-worker cap and `max_diff=0.125`, including complete writes on both swapped-store cases and the segmented tail ca",
+  "ready_at": "2026-11-27T19:28:36.811890+00:00"
+}

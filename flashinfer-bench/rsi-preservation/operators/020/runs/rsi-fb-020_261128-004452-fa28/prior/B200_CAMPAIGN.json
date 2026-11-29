@@ -1,0 +1,63 @@
+{
+  "operator": 20,
+  "official_b200_kernel_id": 229,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": 0.932883,
+  "seed_submission_id": 106686,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "4f3a86ec4c2efb3b001bf036cfa063549e49d571"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 7,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D1.1",
+      "change": "Both long-sequence projections now launch four persistent CTAs per effective SM and stride over live route-plan tile-column pairs, with host dispatch checks covering all 19 workloads and B200 cross-compilation showing zero stack bytes and register-limited residency bounds of three up-projection CTAs and two down-projec",
+      "source_sha256": "e3cb7dd1b59b133b10e3b8267b66bf4ce0ceb2a4fe79b8a4c61b3d744cc0f68a",
+      "prepared_at": "2026-11-27T21:12:05.719572+00:00",
+      "official_submission": 107613,
+      "official_score": 0.931619
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "74989d7b871da2f56140eefa81153d42f9c1f3ee01f9316dfca995ebcc244231",
+      "prepared_at": "2026-11-27T06:29:05.068256+00:00",
+      "official_submission": 106686,
+      "official_score": 0.932883
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107613,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 19,
+      "full_sol": 0.931619,
+      "reported_sol": 0.931619,
+      "failed_workloads": [],
+      "source_sha256": "e3cb7dd1b59b133b10e3b8267b66bf4ce0ceb2a4fe79b8a4c61b3d744cc0f68a"
+    },
+    {
+      "id": 106686,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 19,
+      "full_sol": 0.932883,
+      "reported_sol": 0.932883,
+      "failed_workloads": [],
+      "source_sha256": "74989d7b871da2f56140eefa81153d42f9c1f3ee01f9316dfca995ebcc244231"
+    },
+    {
+      "id": 106250,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 19,
+      "full_sol": 0.932109,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "24a41b3ec2bfb6eed374419d6ccf08724e71ccf6c59d4cf600a29d7ca7edfea3"
+    }
+  ]
+}

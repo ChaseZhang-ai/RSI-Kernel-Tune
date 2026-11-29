@@ -1,0 +1,293 @@
+{
+  "operator": 16,
+  "official_b200_kernel_id": 225,
+  "public_b200_leader": 0.972792,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107416,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 678,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.2",
+      "change": "Narrowed the scalar dispatch in the hash-verified 107416 seed (0.857106 SOL, 14/15 timed, wl0 RUNTIME_ERROR) so single requests with 1\u201364 queries and 2\u20138 KV tokens use the existing 16\u00d716 BF16 route with four warps and one stage, which compiled for B200 with 43 registers per thread, 9 KiB shared memory per CTA, and zero",
+      "source_sha256": "390cabcb4209bcc39bf1928e08590a0195aaeac2b7c4a4e753e4fb4a2b05a2bd",
+      "prepared_at": "2026-11-28T01:50:17.516156+00:00",
+      "official_submission": 107836,
+      "official_score": 0.849695
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Share masked K/V loads across two adjacent query rows per head in the tiny Triton route, targeting the six-token RUNTIME_ERROR in B200 submission 107416 (0.857106 SOL), with one warp, one pipeline stage, and 72 registers per thread in the contiguous B200 build.",
+      "source_sha256": "e1e54cac36b855487558fb80ae556407f29247015a8ac2daa4be2517d7fdd23b",
+      "prepared_at": "2026-11-28T01:01:38.046221+00:00",
+      "official_submission": 107798,
+      "official_score": 0.788136
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Specialize tiny causal attention for rows with one visible key, using one warp and one pipeline stage for the six-token workload that returned RUNTIME_ERROR in B200 submission 107416 at 0.857106 SOL, with the contiguous specialization compiling for B200 at 60 registers per thread and zero shared or tensor memory.",
+      "source_sha256": "f6b4b0ac5a28650562da7228bf41f68e30f98d0955ea6c6fd51e1be34f556a60",
+      "prepared_at": "2026-11-27T23:19:49.244086+00:00",
+      "official_submission": 107727,
+      "official_score": 0.853691
+    },
+    {
+      "decision_id": "D0.2",
+      "change": "Carry a scalar causal bound for 128-key descriptor tiles and form per-row bounds only at the masked boundary, reducing GB300 local load and store sectors on wl4 and wl5, with all 17 exercised launch configurations compiling for B200 and both wide-route barrier readings exceeding the M0 gate limits.",
+      "source_sha256": "1385895a6f21a460c162f84a424a5dfc263111fc44239df9d9576ea9974f013b",
+      "prepared_at": "2026-11-27T22:35:34.810241+00:00",
+      "official_submission": 107675,
+      "official_score": 0.726489
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Restore the tiny attention route with two query heads per CTA, shared masked K/V loads, two warps, and one pipeline stage, loading V after score normalization.",
+      "source_sha256": "176196791ce80fb75cf17e901f3ded420bfdd08aad5db9545d8838a5a893441b",
+      "prepared_at": "2026-11-27T21:52:39.255749+00:00",
+      "official_submission": 107645,
+      "official_score": 0.72277
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Group two query heads per CTA in the tiny Triton attention path so they share masked K and V loads, using two warps and one pipeline stage for padded key tiles of 2, 4, or 8.",
+      "source_sha256": "2a1f357656ea40087625c120b4fa54fda06d8df7b7b810659d47f8729fc0803b",
+      "prepared_at": "2026-11-27T21:23:49.376381+00:00",
+      "official_submission": 107625,
+      "official_score": 0.670567
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Route long ragged batches with warp-sized offset scans through the packed Triton kernel using eight query tokens, 64 keys, four warps, and two pipeline stages per tile.",
+      "source_sha256": "a9312d9b44b5c326e080f82e391a064cdb47e425ab01e11bc3a948e6b1e6fefe",
+      "prepared_at": "2026-11-27T18:58:25.248547+00:00",
+      "official_submission": 107465,
+      "official_score": 0.794619
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "f44f2ccd344665c47a7f03dd98a2189deef6350610bc79a1f8709d9c32c667d4",
+      "prepared_at": "2026-11-27T18:08:07.109427+00:00",
+      "official_submission": 107416,
+      "official_score": 0.857106
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "1ad695edfe2a545d9612f876cf40e2256b044b12ac423c6afaae22d8ea3431a8",
+      "prepared_at": "2026-11-27T07:34:40.335961+00:00",
+      "official_submission": 106746,
+      "official_score": 0.795596
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107836,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.849695,
+      "failed_workloads": [
+        {
+          "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "390cabcb4209bcc39bf1928e08590a0195aaeac2b7c4a4e753e4fb4a2b05a2bd"
+    },
+    {
+      "id": 107798,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.788136,
+      "failed_workloads": [
+        {
+          "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "e1e54cac36b855487558fb80ae556407f29247015a8ac2daa4be2517d7fdd23b"
+    },
+    {
+      "id": 107727,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.853691,
+      "failed_workloads": [
+        {
+          "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "f6b4b0ac5a28650562da7228bf41f68e30f98d0955ea6c6fd51e1be34f556a60"
+    },
+    {
+      "id": 107675,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.726489,
+      "failed_workloads": [
+        {
+          "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "1385895a6f21a460c162f84a424a5dfc263111fc44239df9d9576ea9974f013b"
+    },
+    {
+      "id": 107645,
+      "status": "COMPLETED",
+      "timed": 12,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.72277,
+      "failed_workloads": [
+        {
+          "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "176196791ce80fb75cf17e901f3ded420bfdd08aad5db9545d8838a5a893441b"
+    },
+    {
+      "id": 107625,
+      "status": "COMPLETED",
+      "timed": 11,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.670567,
+      "failed_workloads": [
+        {
+          "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "007ddabb-3c8c-48a1-a693-c0618d32243c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "3f33d63c-822e-410e-802e-615126af8cf5",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "2a1f357656ea40087625c120b4fa54fda06d8df7b7b810659d47f8729fc0803b"
+    },
+    {
+      "id": 107465,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.794619,
+      "failed_workloads": [
+        {
+          "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "1cf13773-8521-47d9-a8e6-5652c5b77d47",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a9312d9b44b5c326e080f82e391a064cdb47e425ab01e11bc3a948e6b1e6fefe"
+    },
+    {
+      "id": 107416,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.857106,
+      "failed_workloads": [
+        {
+          "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "f44f2ccd344665c47a7f03dd98a2189deef6350610bc79a1f8709d9c32c667d4"
+    },
+    {
+      "id": 106746,
+      "status": "COMPLETED",
+      "timed": 13,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": 0.795596,
+      "failed_workloads": [
+        {
+          "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "3860876f-aa97-4b4c-8016-592689ef76ef",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "1ad695edfe2a545d9612f876cf40e2256b044b12ac423c6afaae22d8ea3431a8"
+    },
+    {
+      "id": 106245,
+      "status": "COMPLETED",
+      "timed": 14,
+      "expected": 15,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "09f4ce9659ad79abb8e80fb7e6272f0ddaf5233460906e894970374396ecfc14"
+    }
+  ]
+}

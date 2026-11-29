@@ -1,0 +1,12 @@
+{"event": "policy", "gate_window": "device", "hours": 1.0, "max_teacher_turns_per_phase": 12, "min_student_iters": 5, "target_ms": 0.0020090193, "teacher_share": 0.5, "ts": 3791266.494}
+{"brakes": [], "elapsed_s": 265.288, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 0, "ts": 3791552.906, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 64.422, "error": "", "escape": false, "event": "turn", "phase": "m0_audit", "role": "teacher", "student_iters": 1, "ts": 3792307.716, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 181.081, "error": "", "escape": false, "event": "turn", "phase": "patch", "role": "teacher", "student_iters": 1, "ts": 3792488.799, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 214.22, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 1, "ts": 3792703.036, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 43.84, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 1, "ts": 3793599.261, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 18.36, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 3, "ts": 3793617.638, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 182.675, "error": "", "escape": false, "event": "turn", "phase": "diagnose", "role": "teacher", "student_iters": 3, "ts": 3793800.322, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 114.935, "error": "", "escape": false, "event": "turn", "phase": "patch", "role": "teacher", "student_iters": 3, "ts": 3793915.258, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 362.151, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 3, "ts": 3794277.425, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 343.876, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 3, "ts": 3794837.455, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 60.804, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 3, "ts": 3797244.839, "turns_in_phase": 0}

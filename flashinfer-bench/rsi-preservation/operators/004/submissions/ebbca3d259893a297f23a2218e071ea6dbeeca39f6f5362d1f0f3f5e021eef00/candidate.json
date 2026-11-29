@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "ebbca3d259893a297f23a2218e071ea6dbeeca39f6f5362d1f0f3f5e021eef00",
+  "rsi_commit": "805f7b1b91e6a5a1bc37ba871707253f7249cf1d",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261127-225021-0e6c",
+  "decision_id": "D0.1",
+  "change": "Implemented unmasked stores for full TMA GEMM tiles and in-bounds shifted loads with masked stores for partial tiles, targeting the 67-row tail at M=14915 that returned RUNTIME_ERROR in official B200 submission 107430.",
+  "ready_at": "2026-11-27T23:22:43.246241+00:00"
+}

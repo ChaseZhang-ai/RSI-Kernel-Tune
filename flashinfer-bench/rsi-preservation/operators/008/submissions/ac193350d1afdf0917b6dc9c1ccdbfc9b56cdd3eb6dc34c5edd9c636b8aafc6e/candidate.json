@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "ac193350d1afdf0917b6dc9c1ccdbfc9b56cdd3eb6dc34c5edd9c636b8aafc6e",
+  "rsi_commit": "52681384d1f04751ec136a7e837be0b2b8c769c7",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-210211-eb2c",
+  "decision_id": "D1.2",
+  "change": "Increased the M=129–256 split-K GEMM from three to five operand stages relative to M0 and cross-compiled all 43 workloads for B200 and GB300, verifying five operand slots, retirement before reuse, and 204,816 B of dynamic shared memory permitting one CTA per B200 SM, with GPU correctness and official scoring pending fo",
+  "ready_at": "2026-11-27T22:29:03.565282+00:00"
+}

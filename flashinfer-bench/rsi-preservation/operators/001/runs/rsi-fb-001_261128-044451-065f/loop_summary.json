@@ -1,0 +1,11 @@
+{
+ "stop": "agent_failed",
+ "meta_steps": 1,
+ "confirm": {
+  "median_ms": 0.0055,
+  "n": 1,
+  "sha": "548788c896"
+ },
+ "correctness_monitor": "ok",
+ "unharvested": []
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "f92fc7888602e2d1bf2f060c13a09fd76b4322c428d15daa54bc195ed7acc007",
+  "rsi_commit": "1f78519b34e77793bf00913191e8d185f81f6dcf",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261127-203349-1834",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, ported the official seed’s RMSNorm to Triton with FP32 accumulation, eight CTAs for a single row, eight warps per CTA for small batches, and four warps per CTA for streaming batches, verified by spill-free compilation for B200 and B300 and CPU interpretation of the 11,832-row workload.",
+  "ready_at": "2026-11-27T20:58:01.979616+00:00"
+}

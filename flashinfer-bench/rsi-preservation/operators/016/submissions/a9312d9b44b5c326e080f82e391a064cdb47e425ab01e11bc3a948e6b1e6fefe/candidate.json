@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "a9312d9b44b5c326e080f82e391a064cdb47e425ab01e11bc3a948e6b1e6fefe",
+  "rsi_commit": "8b2f4f91e8fe7938186761a7e5fc0e722565918e",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261127-181539-c764",
+  "decision_id": "D0.1",
+  "change": "Route long ragged batches with warp-sized offset scans through the packed Triton kernel using eight query tokens, 64 keys, four warps, and two pipeline stages per tile.",
+  "ready_at": "2026-11-27T18:58:25.248547+00:00"
+}

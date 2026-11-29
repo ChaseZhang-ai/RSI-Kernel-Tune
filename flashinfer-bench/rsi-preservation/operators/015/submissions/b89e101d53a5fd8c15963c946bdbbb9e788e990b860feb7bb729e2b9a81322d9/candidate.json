@@ -1,0 +1,10 @@
+{
+  "worker": 15,
+  "kernel_id": 224,
+  "sha256": "b89e101d53a5fd8c15963c946bdbbb9e788e990b860feb7bb729e2b9a81322d9",
+  "rsi_commit": "cfeb695842ad6d8a1376e435c522dc7a68551f00",
+  "run": "/home/dc/RSI/15/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-015_261128-010338-65cf",
+  "decision_id": "D0.1",
+  "change": "With the milestone file absent, added single-launch direct-row attention with grouped short-page reductions and a one-pass BF16 MMA tile for the 34-page runtime failure in B200 submission 106734 and five short-page failures in 107750, cross-compiled for B200 at up to 72 registers per thread and 18 KiB shared memory per",
+  "ready_at": "2026-11-28T01:21:09.742229+00:00"
+}

@@ -1,0 +1,11 @@
+{
+  "task": "rsi-fb-022",
+  "id": "261127-053600-d146",
+  "created": "2026-11-27T05:36:00+0000",
+  "updated": "2026-11-27T07:59:17+0000",
+  "snapshot_sha256": "2a66804d3b8cdfc196e56b434df549efbef63558a70880fa3c5c528df102f67a",
+  "rsi_kernel_tune_commit": "45734a93ea2c7bc7895b24d22279fced210abbed",
+  "status": "stopped",
+  "stop": "meta_budget",
+  "target_met": false
+}

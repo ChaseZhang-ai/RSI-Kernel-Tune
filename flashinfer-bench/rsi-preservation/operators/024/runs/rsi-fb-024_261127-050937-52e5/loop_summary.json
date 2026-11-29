@@ -1,0 +1,11 @@
+{
+ "stop": "target",
+ "meta_steps": 0,
+ "confirm": {
+  "median_ms": 0.0052,
+  "n": 3,
+  "sha": "7f39e52fa1"
+ },
+ "correctness_monitor": "ok",
+ "unharvested": []
+}

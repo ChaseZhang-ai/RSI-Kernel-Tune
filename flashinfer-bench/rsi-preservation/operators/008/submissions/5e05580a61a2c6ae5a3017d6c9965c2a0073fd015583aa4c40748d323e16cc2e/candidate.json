@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "5e05580a61a2c6ae5a3017d6c9965c2a0073fd015583aa4c40748d323e16cc2e",
+  "rsi_commit": "f979ea67b1865c9abea7f6d6438b3a749fd1232a",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261128-013136-d9c3",
+  "decision_id": "D0.7",
+  "change": "With the milestone absent, extended the B200 107453 seed (0.30316 SOL, 43/43) with a balanced three-way K split, two operand stages, and an FP32 merge for M=129–256 when the seed grid undersubscribes the runtime SM budget, targeting the M=144 and 208 runtime errors in 106689 and the M=232 runtime error in 107783, with ",
+  "ready_at": "2026-11-28T01:51:34.235272+00:00"
+}

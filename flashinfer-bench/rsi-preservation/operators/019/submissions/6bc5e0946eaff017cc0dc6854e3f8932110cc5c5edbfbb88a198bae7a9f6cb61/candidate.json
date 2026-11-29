@@ -1,0 +1,10 @@
+{
+  "worker": 19,
+  "kernel_id": 228,
+  "sha256": "6bc5e0946eaff017cc0dc6854e3f8932110cc5c5edbfbb88a198bae7a9f6cb61",
+  "rsi_commit": "fedda3d0fd4d5e86383a12770eb96baccdebff57",
+  "run": "/home/dc/RSI/19/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-019_261127-163052-3abe",
+  "decision_id": "M0-gate",
+  "change": "The 64×64 long-prefill tile with a transposed FP32 value accumulator passed the B300 launch smoke test at all 38 workload shapes, and numerical correctness and official B200 SOL remain pending.",
+  "ready_at": "2026-11-27T18:20:10.902801+00:00"
+}

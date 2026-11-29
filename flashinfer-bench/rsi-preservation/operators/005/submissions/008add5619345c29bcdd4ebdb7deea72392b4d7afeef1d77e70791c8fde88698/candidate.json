@@ -1,0 +1,10 @@
+{
+  "worker": 5,
+  "kernel_id": 214,
+  "sha256": "008add5619345c29bcdd4ebdb7deea72392b4d7afeef1d77e70791c8fde88698",
+  "rsi_commit": "8b9f4e6b3f2aec1762ba7f5f991d0e1ba9e778b4",
+  "run": "/home/dc/RSI/5/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-005_261128-004123-3e73",
+  "decision_id": "D0.1",
+  "change": "Centralized the Triton launch settings by shape and applied the positive `FK_TARGET_SMS` cap to persistent TMA, with host checks matching the smoke-tested seed’s launch arguments for all 17 workloads, including the M=14 case that reported `RUNTIME_ERROR` in official B200 submission 107674 (0.629660 SOL, 16/17 timed).",
+  "ready_at": "2026-11-28T01:41:04.798121+00:00"
+}

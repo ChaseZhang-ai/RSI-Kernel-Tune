@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1", "D0.2"], "patch_direction": "Supply the initial M0 decision graph with an explicit first action and a smoke checkpoint followed by a full-group correctness and mechanism gate.", "milestone_before": ""}

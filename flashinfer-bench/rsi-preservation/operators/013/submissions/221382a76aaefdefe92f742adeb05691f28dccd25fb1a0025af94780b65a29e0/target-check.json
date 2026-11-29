@@ -1,0 +1,66 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/013/221382a76aaefdefe92f742adeb05691f28dccd25fb1a0025af94780b65a29e0/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 6:12:): this check is about the target, not about the call the harness will make",
+      "line": 34
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 16:12:): this check is about the target, not about the call the harness will make",
+      "line": 60
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 6:13:): this check is about the target, not about the call the harness will make",
+      "line": 123
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 11:14:): this check is about the target, not about the call the harness will make",
+      "line": 175
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 7:12:): this check is about the target, not about the call the harness will make",
+      "line": 224
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [
+    {
+      "rule": "sfu-bound",
+      "severity": "info",
+      "line": 51,
+      "snippet": "weights = tl.exp2(score - tl.where(length > 0, max_score, 0.0))",
+      "detail": "8 exp/ex2 site(s): SFU-bound, optimistic on the development GPU"
+    }
+  ],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

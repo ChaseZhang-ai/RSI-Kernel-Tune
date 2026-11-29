@@ -1,0 +1,238 @@
+#loc = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":6:0)
+#loc32 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":287:0)
+#loc34 = loc(unknown)
+#loc37 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":262:0)
+#loc41 = loc("hidden_states"(#loc))
+#loc42 = loc("weight"(#loc))
+#loc43 = loc("output"(#loc))
+#loc71 = loc("input"(#loc32))
+#loc72 = loc("a"(#loc37))
+#loc73 = loc("b"(#loc37))
+"builtin.module"() ({
+  "tt.func"() <{function_type = (i32, i32, i32) -> (), sym_name = "_packed_rmsnorm", sym_visibility = "public"}> ({
+  ^bb0(%hidden_states: i32 loc("hidden_states"(#loc)), %weight: i32 loc("weight"(#loc)), %output: i32 loc("output"(#loc))):
+    %row = "tt.get_program_id"() <{axis = 0 : i32}> : () -> i32 loc(#loc44)
+    %index = "tt.make_range"() <{end = 64 : i32, start = 0 : i32}> : () -> tensor<64xi32> loc(#loc45)
+    %origin = "tt.get_program_id"() <{axis = 1 : i32}> : () -> i32 loc(#loc46)
+    %origin_0 = "arith.constant"() <{value = 1 : i32}> : () -> i32 loc(#loc47)
+    %origin_1 = "arith.constant"() <{value = 1 : i32}> : () -> i32 loc(#loc47)
+    %origin_2 = "arith.extsi"(%origin) : (i32) -> i64 loc(#loc47)
+    %origin_3 = "arith.extsi"(%origin_1) : (i32) -> i64 loc(#loc47)
+    %origin_4 = "arith.muli"(%origin_2, %origin_3) <{overflowFlags = #arith.overflow<none>}> : (i64, i64) -> i64 loc(#loc47)
+    %origin_5 = "arith.constant"() <{value = 2147483647 : i64}> : () -> i64 loc(#loc47)
+    %origin_6 = "arith.constant"() <{value = -2147483648 : i64}> : () -> i64 loc(#loc47)
+    %origin_7 = "arith.cmpi"(%origin_4, %origin_5) <{predicate = 3 : i64}> : (i64, i64) -> i1 loc(#loc47)
+    %origin_8 = "arith.cmpi"(%origin_4, %origin_6) <{predicate = 5 : i64}> : (i64, i64) -> i1 loc(#loc47)
+    %origin_9 = "arith.andi"(%origin_7, %origin_8) : (i1, i1) -> i1 loc(#loc47)
+    %origin_10 = "arith.muli"(%origin, %origin_1) <{overflowFlags = #arith.overflow<none>}> : (i32, i32) -> i32 loc(#loc47)
+    %column = "tt.splat"(%origin_10) : (i32) -> tensor<64xi32> loc(#loc48)
+    %column_11 = "arith.extsi"(%index) : (tensor<64xi32>) -> tensor<64xi64> loc(#loc48)
+    %column_12 = "arith.extsi"(%column) : (tensor<64xi32>) -> tensor<64xi64> loc(#loc48)
+    %column_13 = "arith.addi"(%column_11, %column_12) <{overflowFlags = #arith.overflow<none>}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi64> loc(#loc48)
+    %column_14 = "arith.constant"() <{value = 2147483647 : i64}> : () -> i64 loc(#loc48)
+    %column_15 = "arith.constant"() <{value = -2147483648 : i64}> : () -> i64 loc(#loc48)
+    %column_16 = "arith.constant"() <{value = dense<2147483647> : tensor<64xi64>}> : () -> tensor<64xi64> loc(#loc48)
+    %column_17 = "arith.cmpi"(%column_13, %column_16) <{predicate = 3 : i64}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi1> loc(#loc48)
+    %column_18 = "arith.constant"() <{value = dense<-2147483648> : tensor<64xi64>}> : () -> tensor<64xi64> loc(#loc48)
+    %column_19 = "arith.cmpi"(%column_13, %column_18) <{predicate = 5 : i64}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi1> loc(#loc48)
+    %column_20 = "arith.andi"(%column_17, %column_19) : (tensor<64xi1>, tensor<64xi1>) -> tensor<64xi1> loc(#loc48)
+    %column_21 = "arith.addi"(%index, %column) <{overflowFlags = #arith.overflow<none>}> : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi32> loc(#loc48)
+    %column_22 = "arith.constant"() <{value = 64 : i32}> : () -> i32 loc(#loc49)
+    %column_23 = "arith.constant"() <{value = 64 : i32}> : () -> i32 loc(#loc49)
+    %column_24 = "arith.constant"() <{value = dense<64> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc49)
+    %column_25 = "arith.remsi"(%column_21, %column_24) {tt.contiguity = dense<1> : tensor<1xi32>} : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi32> loc(#loc49)
+    %offset = "arith.constant"() <{value = 64 : i32}> : () -> i32 loc(#loc50)
+    %offset_26 = "arith.constant"() <{value = 64 : i32}> : () -> i32 loc(#loc50)
+    %offset_27 = "arith.extsi"(%row) : (i32) -> i64 loc(#loc50)
+    %offset_28 = "arith.extsi"(%offset_26) : (i32) -> i64 loc(#loc50)
+    %offset_29 = "arith.muli"(%offset_27, %offset_28) <{overflowFlags = #arith.overflow<none>}> : (i64, i64) -> i64 loc(#loc50)
+    %offset_30 = "arith.constant"() <{value = 2147483647 : i64}> : () -> i64 loc(#loc50)
+    %offset_31 = "arith.constant"() <{value = -2147483648 : i64}> : () -> i64 loc(#loc50)
+    %offset_32 = "arith.cmpi"(%offset_29, %offset_30) <{predicate = 3 : i64}> : (i64, i64) -> i1 loc(#loc50)
+    %offset_33 = "arith.cmpi"(%offset_29, %offset_31) <{predicate = 5 : i64}> : (i64, i64) -> i1 loc(#loc50)
+    %offset_34 = "arith.andi"(%offset_32, %offset_33) : (i1, i1) -> i1 loc(#loc50)
+    %offset_35 = "arith.muli"(%row, %offset_26) <{overflowFlags = #arith.overflow<none>}> : (i32, i32) -> i32 loc(#loc50)
+    %offset_36 = "tt.splat"(%offset_35) : (i32) -> tensor<64xi32> loc(#loc51)
+    %offset_37 = "arith.extsi"(%offset_36) : (tensor<64xi32>) -> tensor<64xi64> loc(#loc51)
+    %offset_38 = "arith.extsi"(%column_25) : (tensor<64xi32>) -> tensor<64xi64> loc(#loc51)
+    %offset_39 = "arith.addi"(%offset_37, %offset_38) <{overflowFlags = #arith.overflow<none>}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi64> loc(#loc51)
+    %offset_40 = "arith.constant"() <{value = 2147483647 : i64}> : () -> i64 loc(#loc51)
+    %offset_41 = "arith.constant"() <{value = -2147483648 : i64}> : () -> i64 loc(#loc51)
+    %offset_42 = "arith.constant"() <{value = dense<2147483647> : tensor<64xi64>}> : () -> tensor<64xi64> loc(#loc51)
+    %offset_43 = "arith.cmpi"(%offset_39, %offset_42) <{predicate = 3 : i64}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi1> loc(#loc51)
+    %offset_44 = "arith.constant"() <{value = dense<-2147483648> : tensor<64xi64>}> : () -> tensor<64xi64> loc(#loc51)
+    %offset_45 = "arith.cmpi"(%offset_39, %offset_44) <{predicate = 5 : i64}> : (tensor<64xi64>, tensor<64xi64>) -> tensor<64xi1> loc(#loc51)
+    %offset_46 = "arith.andi"(%offset_43, %offset_45) : (tensor<64xi1>, tensor<64xi1>) -> tensor<64xi1> loc(#loc51)
+    %offset_47 = "arith.addi"(%offset_36, %column_25) <{overflowFlags = #arith.overflow<none>}> : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi32> loc(#loc51)
+    %x_ptr = "tt.int_to_ptr"(%hidden_states) : (i32) -> !tt.ptr<i32> loc(#loc52)
+    %w_ptr = "tt.int_to_ptr"(%weight) : (i32) -> !tt.ptr<i32> loc(#loc53)
+    %y_ptr = "tt.int_to_ptr"(%output) : (i32) -> !tt.ptr<i32> loc(#loc54)
+    %packed_x = "tt.splat"(%x_ptr) : (!tt.ptr<i32>) -> tensor<64x!tt.ptr<i32>> loc(#loc55)
+    %packed_x_48 = "tt.addptr"(%packed_x, %offset_47) : (tensor<64x!tt.ptr<i32>>, tensor<64xi32>) -> tensor<64x!tt.ptr<i32>> loc(#loc55)
+    %packed_x_49 = "tt.load"(%packed_x_48) <{boundaryCheck = array<i32>, cache = 3 : i32, evict = 1 : i32, isVolatile = false, operandSegmentSizes = array<i32: 1, 0, 0>}> : (tensor<64x!tt.ptr<i32>>) -> tensor<64xi32> loc(#loc56)
+    %packed_w = "tt.splat"(%w_ptr) : (!tt.ptr<i32>) -> tensor<64x!tt.ptr<i32>> loc(#loc57)
+    %packed_w_50 = "tt.addptr"(%packed_w, %column_25) : (tensor<64x!tt.ptr<i32>>, tensor<64xi32>) -> tensor<64x!tt.ptr<i32>> loc(#loc57)
+    %packed_w_51 = "arith.constant"() <{value = 1 : i32}> : () -> i32 loc(#loc58)
+    %packed_w_52 = "arith.constant"() <{value = dense<1> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc58)
+    %packed_w_53 = "arith.cmpi"(%index, %packed_w_52) <{predicate = 2 : i64}> : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi1> loc(#loc58)
+    %packed_w_54 = "arith.constant"() <{value = 0 : i32}> : () -> i32 loc(#loc59)
+    %packed_w_55 = "arith.constant"() <{value = dense<0> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc59)
+    %packed_w_56 = "arith.bitcast"(%packed_w_55) : (tensor<64xi32>) -> tensor<64xi32> loc(#loc59)
+    %packed_w_57 = "tt.load"(%packed_w_50, %packed_w_53, %packed_w_56) <{boundaryCheck = array<i32>, cache = 1 : i32, evict = 3 : i32, isVolatile = false, operandSegmentSizes = array<i32: 1, 1, 1>}> : (tensor<64x!tt.ptr<i32>>, tensor<64xi1>, tensor<64xi32>) -> tensor<64xi32> loc(#loc59)
+    %x_low = "arith.constant"() <{value = 16 : i32}> : () -> i32 loc(#loc60)
+    %x_low_58 = "arith.constant"() <{value = 16 : i32}> : () -> i32 loc(#loc60)
+    %x_low_59 = "arith.constant"() <{value = dense<16> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc60)
+    %x_low_60 = "arith.shli"(%packed_x_49, %x_low_59) <{overflowFlags = #arith.overflow<none>}> : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi32> loc(#loc60)
+    %x_low_61 = "tt.bitcast"(%x_low_60) : (tensor<64xi32>) -> tensor<64xf32> loc(#loc61)
+    %x_high = "arith.constant"() <{value = -65536 : i32}> : () -> i32 loc(#loc62)
+    %x_high_62 = "arith.constant"() <{value = -65536 : i32}> : () -> i32 loc(#loc62)
+    %x_high_63 = "arith.constant"() <{value = dense<-65536> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc62)
+    %x_high_64 = "arith.andi"(%packed_x_49, %x_high_63) : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi32> loc(#loc62)
+    %x_high_65 = "tt.bitcast"(%x_high_64) : (tensor<64xi32>) -> tensor<64xf32> loc(#loc63)
+    %pair_square = "arith.mulf"(%x_low_61, %x_low_61) <{fastmath = #arith.fastmath<none>}> : (tensor<64xf32>, tensor<64xf32>) -> tensor<64xf32> loc(#loc64)
+    %pair_square_66 = "math.fma"(%x_high_65, %x_high_65, %pair_square) <{fastmath = #arith.fastmath<none>}> : (tensor<64xf32>, tensor<64xf32>, tensor<64xf32>) -> tensor<64xf32> loc(#loc65)
+    %sum_square = "tt.call"(%pair_square_66) <{callee = @"triton.language.standard.sum__fp32S64S__(1,)cconstexpr_0__(2,)cconstexpr_False__(3,)cNone"}> : (tensor<64xf32>) -> f32 loc(#loc66)
+    %inv_rms = "arith.constant"() <{value = 7.812500e-03 : f32}> : () -> f32 loc(#loc67)
+    %inv_rms_67 = "arith.constant"() <{value = 7.812500e-03 : f32}> : () -> f32 loc(#loc67)
+    %inv_rms_68 = "arith.mulf"(%sum_square, %inv_rms_67) <{fastmath = #arith.fastmath<none>}> : (f32, f32) -> f32 loc(#loc67)
+    %inv_rms_69 = "arith.constant"() <{value = 9.99999974E-6 : f32}> : () -> f32 loc(#loc68)
+    %inv_rms_70 = "arith.constant"() <{value = 9.99999974E-6 : f32}> : () -> f32 loc(#loc68)
+    %inv_rms_71 = "arith.addf"(%inv_rms_68, %inv_rms_70) <{fastmath = #arith.fastmath<none>}> : (f32, f32) -> f32 loc(#loc68)
+    %inv_rms_72 = "math.rsqrt"(%inv_rms_71) <{fastmath = #arith.fastmath<none>}> : (f32) -> f32 loc(#loc69)
+    %packed_y = "tt.splat"(%inv_rms_72) : (f32) -> tensor<64xf32> loc(#loc70)
+    %packed_y_73 = "tt.splat"(%inv_rms_72) : (f32) -> tensor<64xf32> loc(#loc70)
+    %packed_y_74 = "tt.elementwise_inline_asm"(%x_low_61, %x_high_65, %packed_w_57, %packed_y_73) <{asm_string = "\0A        {\0A            .reg .b32 wlo, whi;\0A            .reg .b64 x, w, inv, y;\0A            .reg .f32 ylo, yhi;\0A            shl.b32 wlo, $3, 16;\0A            and.b32 whi, $3, 0xffff0000;\0A            mov.b64 x, {$1, $2};\0A            mov.b64 w, {wlo, whi};\0A            mov.b64 inv, {$4, $4};\0A            mul.rn.f32x2 y, x, inv;\0A            mul.rn.f32x2 y, y, w;\0A            mov.b64 {ylo, yhi}, y;\0A            cvt.rn.bf16x2.f32 $0, yhi, ylo;\0A        }\0A        ", constraints = "=r,f,f,r,f", packed_element = 1 : i32, pure = true}> : (tensor<64xf32>, tensor<64xf32>, tensor<64xi32>, tensor<64xf32>) -> tensor<64xi32> loc(#loc70)
+    %5 = "tt.splat"(%y_ptr) : (!tt.ptr<i32>) -> tensor<64x!tt.ptr<i32>> loc(#loc28)
+    %6 = "tt.addptr"(%5, %offset_47) : (tensor<64x!tt.ptr<i32>>, tensor<64xi32>) -> tensor<64x!tt.ptr<i32>> loc(#loc28)
+    %7 = "arith.constant"() <{value = 1 : i32}> : () -> i32 loc(#loc29)
+    %8 = "arith.constant"() <{value = dense<1> : tensor<64xi32>}> : () -> tensor<64xi32> loc(#loc29)
+    %9 = "arith.cmpi"(%index, %8) <{predicate = 2 : i64}> : (tensor<64xi32>, tensor<64xi32>) -> tensor<64xi1> loc(#loc29)
+    "tt.store"(%6, %packed_y_74, %9) <{boundaryCheck = array<i32>, cache = 5 : i32, evict = 1 : i32}> : (tensor<64x!tt.ptr<i32>>, tensor<64xi32>, tensor<64xi1>) -> () loc(#loc30)
+    "tt.return"() : () -> () loc(#loc31)
+  }) {noinline = false} : () -> () loc(#loc)
+  "tt.func"() <{function_type = (tensor<64xf32>) -> f32, sym_name = "triton.language.standard.sum__fp32S64S__(1,)cconstexpr_0__(2,)cconstexpr_False__(3,)cNone", sym_visibility = "private"}> ({
+  ^bb0(%input: tensor<64xf32> loc("input"(#loc32))):
+    %2 = "tt.reduce"(%input) <{axis = 0 : i32}> ({
+    ^bb0(%arg3: f32 loc(unknown), %arg4: f32 loc(unknown)):
+      %4 = "tt.call"(%arg3, %arg4) <{callee = @triton.language.standard._sum_combine__fp32_fp32__}> : (f32, f32) -> f32 loc(#loc33)
+      "tt.reduce.return"(%4) : (f32) -> () loc(#loc33)
+    }) : (tensor<64xf32>) -> f32 loc(#loc33)
+    "tt.return"(%2) : (f32) -> () loc(#loc35)
+  ^bb1:  // no predecessors
+    %3 = "ub.poison"() <{value = #ub.poison}> : () -> f32 loc(#loc36)
+    "tt.return"(%3) : (f32) -> () loc(#loc36)
+  }) {noinline = false} : () -> () loc(#loc32)
+  "tt.func"() <{function_type = (f32, f32) -> f32, sym_name = "triton.language.standard._sum_combine__fp32_fp32__", sym_visibility = "private"}> ({
+  ^bb0(%a: f32 loc("a"(#loc37)), %b: f32 loc("b"(#loc37))):
+    %0 = "arith.addf"(%a, %b) <{fastmath = #arith.fastmath<none>}> : (f32, f32) -> f32 loc(#loc38)
+    "tt.return"(%0) : (f32) -> () loc(#loc39)
+  ^bb1:  // no predecessors
+    %1 = "ub.poison"() <{value = #ub.poison}> : () -> f32 loc(#loc40)
+    "tt.return"(%1) : (f32) -> () loc(#loc40)
+  }) {noinline = false} : () -> () loc(#loc37)
+}) : () -> () loc(#loc)
+#loc1 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":14:24)
+#loc2 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":15:25)
+#loc3 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":20:31)
+#loc4 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":20:36)
+#loc5 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":21:44)
+#loc6 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":21:54)
+#loc7 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":25:19)
+#loc8 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":25:27)
+#loc9 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":26:29)
+#loc10 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":27:22)
+#loc11 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":28:22)
+#loc12 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":30:35)
+#loc13 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":30:27)
+#loc14 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":33:31)
+#loc15 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":33:47)
+#loc16 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":33:39)
+#loc17 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":37:25)
+#loc18 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":37:32)
+#loc19 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":38:25)
+#loc20 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":38:40)
+#loc21 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":39:49)
+#loc22 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":39:41)
+#loc23 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":40:24)
+#loc24 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":41:37)
+#loc25 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":41:52)
+#loc26 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":41:23)
+#loc27 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":65:8)
+#loc28 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":68:25)
+#loc29 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":68:51)
+#loc30 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":68:43)
+#loc31 = loc("/tmp/fk_cc_kxt3log3/_kernel__packed_rmsnorm.py":67:4)
+#loc33 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":293:36)
+#loc35 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":293:11)
+#loc36 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":293:4)
+#loc38 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":263:15)
+#loc39 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":263:11)
+#loc40 = loc("/mnt/shared/home/dc/.venvs/kimi-vllm-py312/lib/python3.12/site-packages/triton/language/standard.py":263:4)
+#loc44 = loc("row"(#loc1))
+#loc45 = loc("index"(#loc2))
+#loc46 = loc("origin"(#loc3))
+#loc47 = loc("origin"(#loc4))
+#loc48 = loc("column"(#loc5))
+#loc49 = loc("column"(#loc6))
+#loc50 = loc("offset"(#loc7))
+#loc51 = loc("offset"(#loc8))
+#loc52 = loc("x_ptr"(#loc9))
+#loc53 = loc("w_ptr"(#loc10))
+#loc54 = loc("y_ptr"(#loc11))
+#loc55 = loc("packed_x"(#loc12))
+#loc56 = loc("packed_x"(#loc13))
+#loc57 = loc("packed_w"(#loc14))
+#loc58 = loc("packed_w"(#loc15))
+#loc59 = loc("packed_w"(#loc16))
+#loc60 = loc("x_low"(#loc17))
+#loc61 = loc("x_low"(#loc18))
+#loc62 = loc("x_high"(#loc19))
+#loc63 = loc("x_high"(#loc20))
+#loc64 = loc("pair_square"(#loc21))
+#loc65 = loc("pair_square"(#loc22))
+#loc66 = loc("sum_square"(#loc23))
+#loc67 = loc("inv_rms"(#loc24))
+#loc68 = loc("inv_rms"(#loc25))
+#loc69 = loc("inv_rms"(#loc26))
+#loc70 = loc("packed_y"(#loc27))
+
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/025/f2fa482d4d7d37d05f1982ae2b6d41d7162725f0b95cc2004e1419b7500862b3/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (RuntimeError: error encountered during parsing): this check is about the target, not about the call the harness will make",
+      "line": 23
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 14:13:): this check is about the target, not about the call the harness will make",
+      "line": 91
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

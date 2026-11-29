@@ -1,0 +1,10 @@
+{
+  "worker": 15,
+  "kernel_id": 224,
+  "sha256": "5fa30b61b5727ae2d54ddd1afb45918d8dd316932e98dac540b5f43694a55f91",
+  "rsi_commit": "e63aab13ef9bac1f27f4a0eb67fe9b3f159b9fb3",
+  "run": "/home/dc/RSI/15/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-015_261127-181539-0caf",
+  "decision_id": "D0.1",
+  "change": "Added a single-launch FP32 Triton attention path for one-query, one-request inputs with 5–64 KV page indices, using one four-warp block per query head.",
+  "ready_at": "2026-11-27T19:33:32.793290+00:00"
+}

@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1", "D0.2", "D0.3", "M0-gate"], "patch_direction": "Author the initial M0 decision DAG with an executable first decision, its build check, and a closing gate tied to observable evidence.", "milestone_before": ""}

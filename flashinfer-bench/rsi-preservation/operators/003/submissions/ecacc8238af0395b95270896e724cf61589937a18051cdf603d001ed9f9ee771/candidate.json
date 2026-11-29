@@ -1,0 +1,10 @@
+{
+  "worker": 3,
+  "kernel_id": 212,
+  "sha256": "ecacc8238af0395b95270896e724cf61589937a18051cdf603d001ed9f9ee771",
+  "rsi_commit": "18d22ccf45bb471638945cd0b43177dc829cde6d",
+  "run": "/home/dc/RSI/3/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-003_261127-215246-f699",
+  "decision_id": "D0.1",
+  "change": "Replaced the aligned striped kernels’ FP32 fold with one predicated shared load per participating lane and four half-warp shuffle steps, with the paired B200-target compile confirming one CTA barrier, 56 bytes of static scratch, zero spills, and a reduction from 46 to 40 registers per thread.",
+  "ready_at": "2026-11-27T22:24:29.771231+00:00"
+}

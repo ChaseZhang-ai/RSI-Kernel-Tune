@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "f506ce07dc50d4914e58412fa28964bba844af4d8419aae5b7f3cf712d20b1eb",
+  "rsi_commit": "76616af17c09b2d1912d3d21ab8e23e39cc98a41",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-180257-3aa2",
+  "decision_id": "D0.1",
+  "change": "Packed two query tokens per CTA for single-sequence 32- and 64-key tiles, bounded K/V loads by each tile’s causal limit, and switched long ragged attention to single-stage 128-key prefix and 64-key diagonal tiles.",
+  "ready_at": "2026-11-27T18:29:04.554348+00:00"
+}

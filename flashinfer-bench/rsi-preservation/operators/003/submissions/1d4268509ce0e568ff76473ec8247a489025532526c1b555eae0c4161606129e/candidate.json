@@ -1,0 +1,10 @@
+{
+  "worker": 3,
+  "kernel_id": 212,
+  "sha256": "1d4268509ce0e568ff76473ec8247a489025532526c1b555eae0c4161606129e",
+  "rsi_commit": "03a11deea8eb9296a831241341f14f8f1e5f2627",
+  "run": "/home/dc/RSI/3/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-003_261127-194155-19f1",
+  "decision_id": "D1.2",
+  "change": "Set `tl.load(cache_modifier=\".ca\")` for hidden-state and residual reads at batch 539, with compile-only `PROBE PASS max_diff=n/a` on SM100 and SM103 confirming the cache-policy change, matching 128-bit input and weight access widths, 54 registers per thread, 32 bytes of shared scratch, zero spills, and the same four-CT",
+  "ready_at": "2026-11-27T21:48:19.827903+00:00"
+}

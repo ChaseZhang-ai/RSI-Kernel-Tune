@@ -1,0 +1,37 @@
+{
+  "id": 107675,
+  "kernel_id": 225,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 12,
+  "expected": 15,
+  "verified_sol": null,
+  "reported_sol": 0.726489,
+  "failed_workloads": [
+    {
+      "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    }
+  ],
+  "workload_status_counts": {
+    "RUNTIME_ERROR": 3,
+    "None": 12
+  },
+  "worker": 16,
+  "sha256": "1385895a6f21a460c162f84a424a5dfc263111fc44239df9d9576ea9974f013b",
+  "checked_at": "2026-11-27T23:16:27.977131+00:00",
+  "details_checked": true
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "a9cf0850c34fad82c4c7e31bee670305f993b85c54bbb09f277f588e2bfcacff",
+  "rsi_commit": "f4dd2b3f0dbed6d60a84b97b1d4337197ee8527f",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-192905-fbf4",
+  "decision_id": "D0.1",
+  "change": "Replaced the CUDA launch path with single-launch Triton FP32 fused add and RMSNorm using SM-capped output slicing, whole-row CTAs, and masked four-row streaming with weight reuse, with one CTA-local reduction buffer and two barriers per route verified in offline B200 and GB300 builds.",
+  "ready_at": "2026-11-27T20:36:29.530801+00:00"
+}

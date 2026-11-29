@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "e0548402e09bf1a8e8cee4940a0c4db86239ce6962918adb061583e495803312",
+  "rsi_commit": "49c6f1cb7573d6b08380833f7f45e55f480d37bc",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261127-220728-a83e",
+  "decision_id": "D0.1",
+  "change": "Routed the 32-row FP16 workload through a direct Triton GEMM with 32×16 output tiles, a K tile of 128, four warps, three stages, and full-K FP32 accumulation per CTA, verified by CPU interpreter checks and a B200 cross-compile reporting 24 KiB of dynamic shared memory, 40 registers per thread, and zero tensor memory fo",
+  "ready_at": "2026-11-27T22:55:00.216319+00:00"
+}

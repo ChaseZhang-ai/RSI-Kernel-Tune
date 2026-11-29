@@ -1,0 +1,397 @@
+{
+  "operator": 4,
+  "official_b200_kernel_id": 213,
+  "public_b200_leader": 0.894803,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107430,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 38,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone absent, implemented Triton GEMV, intra-CTA split-K, and single-launch streamed FP16 GEMM with FP32 accumulation and masked tails, targeting the M=14,915 workload `63929760-1e74-4c64-8016-4d8e1223f97a` that reported runtime errors in B200 submissions 107430 and 107794 (four presets cross-compiled for ",
+      "source_sha256": "d7b12e0901456e57ddeb0418264c2120777fe4e19b7d0a6175bd0ce5f8e03632",
+      "prepared_at": "2026-11-28T01:47:18.280781+00:00",
+      "official_submission": 107834,
+      "official_score": 0.403319
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone file absent, used B200 submission 107430 (0.625525 SOL, 24 of 25 timed) to port GEMV and split-K GEMM to Triton, restrict persistent TMA to full tiles, and process the tail of failing workload `63929760-1e74-4c64-8016-4d8e1223f97a` with masked 32-row tiles (10 configurations cross-compiled for B200 a",
+      "source_sha256": "77e77605be35e5a4c8153972a58fa125000d0a0a4015ea1ce0257ee4aa33185d",
+      "prepared_at": "2026-11-28T00:53:04.175758+00:00",
+      "official_submission": 107794,
+      "official_score": 0.301044
+    },
+    {
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 2 (D1.1, [CLOSES: M1-gate]): same tree ccbd67b846, reading of iter 2 \u2014 no separate gate turn or eval",
+      "source_sha256": "b601ce1ec683a60f3a45e12918942cc0840fe9cc866f90d45db49483a5380f61",
+      "prepared_at": "2026-11-28T00:26:22.567314+00:00",
+      "official_submission": 107773,
+      "official_score": 0.37785
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Implemented unmasked stores for full TMA GEMM tiles and in-bounds shifted loads with masked stores for partial tiles, targeting the 67-row tail at M=14915 that returned RUNTIME_ERROR in official B200 submission 107430.",
+      "source_sha256": "ebbca3d259893a297f23a2218e071ea6dbeeca39f6f5362d1f0f3f5e021eef00",
+      "prepared_at": "2026-11-27T23:22:43.246241+00:00",
+      "official_submission": 107728,
+      "official_score": 0.502883
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Specialized short-route GEMV to omit row predicates on full tiles and mask both the input load and destination store in the final partial tile using the compile-time row remainder.",
+      "source_sha256": "560d6362f0ca41fea95ecc3814bee5cce311ae003c8bf9e4cdde9c16fd90bb7e",
+      "prepared_at": "2026-11-27T22:42:33.504937+00:00",
+      "official_submission": 107704,
+      "official_score": 0.489956
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Used the campaign brief in the absence of a milestone to implement FP32-accumulating Triton GEMV, intra-CTA split-K GEMM, and three-stage TMA GEMM with zero-filled input tails and masked output stores, with all eight configurations cross-compiled for B200 and all 25 workload shapes passing exact-output checks in the CP",
+      "source_sha256": "3b0d08496668a0595dde98a156535a5f3698010105d0e766d834bba65f5eded7",
+      "prepared_at": "2026-11-27T21:04:28.512258+00:00",
+      "official_submission": 107605,
+      "official_score": 0.463734
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Raised `num_stages` from 3 to 4 for both sustained GEMM presets, increasing the compiled B200 operand refill lead from two tiles to three on source SHA-256 `a5d7ef0f82f75fa1a79ecca84f591528b3c464d9bee98d2b01c3f08d0913f400`.",
+      "source_sha256": "a5d7ef0f82f75fa1a79ecca84f591528b3c464d9bee98d2b01c3f08d0913f400",
+      "prepared_at": "2026-11-27T19:30:06.646213+00:00",
+      "official_submission": 107489,
+      "official_score": 0.462413
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "With the milestone file absent, used the campaign brief to replace native CUDA and persistent Gluon staging with Triton GEMV, intra-CTA split-K GEMM, and nonpersistent tiled GEMM using FP32 accumulation.",
+      "source_sha256": "670cfc765d77d2d909edd92f19bfebf55b4f457c0033e42297538ee2da73464f",
+      "prepared_at": "2026-11-27T18:43:25.549038+00:00",
+      "official_submission": 107457,
+      "official_score": 0.41735
+    },
+    {
+      "decision_id": "D0.2",
+      "change": "Bounded the staged GEMM grid by the tile count and the device\u2019s queried SM count capped by `FK_TARGET_SMS`, with all seven priority workloads passing active-stream synchronization and the card judge on B300 and both staged presets passing B200 compile-only resource checks.",
+      "source_sha256": "2da948b553f63006009e383e4338e6092f64640ca9486845f37a94a5dfe36a54",
+      "prepared_at": "2026-11-27T18:17:48.982257+00:00",
+      "official_submission": 107430,
+      "official_score": 0.625525
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "9b44418375386818fb2500e7d777aecc43b4fc95988882d7d06068708fa74aa5",
+      "prepared_at": "2026-11-27T07:21:09.015915+00:00",
+      "official_submission": 106740,
+      "official_score": 0.473777
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107834,
+      "status": "COMPLETED",
+      "timed": 23,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.403319,
+      "failed_workloads": [
+        {
+          "uuid": "6ba7c7de-dc5a-48d2-8ada-1382feb5ceac",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9c00593a-4795-4e11-880b-b382efd55be9",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "d7b12e0901456e57ddeb0418264c2120777fe4e19b7d0a6175bd0ce5f8e03632"
+    },
+    {
+      "id": 107794,
+      "status": "COMPLETED",
+      "timed": 15,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.301044,
+      "failed_workloads": [
+        {
+          "uuid": "4954f02d-95ab-4f09-87a3-f62da27aac7f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "c49c96bd-bee4-479b-8000-3e6bf297aef1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "2d8af22f-d4c7-4613-8baa-7eaeb4c9bacb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9c00593a-4795-4e11-880b-b382efd55be9",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "89454d43-ccd5-435c-bf98-45314c686239",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f7e7b669-f209-414e-8d09-bcecae61dc5e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "63929760-1e74-4c64-8016-4d8e1223f97a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5893ab1a-2e62-4157-b845-ee089f9fb9f4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f359b25e-6be6-4bb5-b688-52c5294da1e6",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e3fced00-f851-471a-b2a3-d3b1fb632c5b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "77e77605be35e5a4c8153972a58fa125000d0a0a4015ea1ce0257ee4aa33185d"
+    },
+    {
+      "id": 107773,
+      "status": "COMPLETED",
+      "timed": 21,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.37785,
+      "failed_workloads": [
+        {
+          "uuid": "91e43228-c0a7-457e-9424-1d3461621362",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "4954f02d-95ab-4f09-87a3-f62da27aac7f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "a32cca89-8f03-45b7-8764-c1aaceb8322e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "63929760-1e74-4c64-8016-4d8e1223f97a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "b601ce1ec683a60f3a45e12918942cc0840fe9cc866f90d45db49483a5380f61"
+    },
+    {
+      "id": 107728,
+      "status": "COMPLETED",
+      "timed": 23,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.502883,
+      "failed_workloads": [
+        {
+          "uuid": "6458ded0-a0d3-4382-abcd-f2815b852ae9",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b241cadb-ab4d-4113-8579-4eae2ba74a37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "ebbca3d259893a297f23a2218e071ea6dbeeca39f6f5362d1f0f3f5e021eef00"
+    },
+    {
+      "id": 107704,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.489956,
+      "failed_workloads": [
+        {
+          "uuid": "4fa7da89-3488-4343-a154-591cbbf584eb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "560d6362f0ca41fea95ecc3814bee5cce311ae003c8bf9e4cdde9c16fd90bb7e"
+    },
+    {
+      "id": 107605,
+      "status": "COMPLETED",
+      "timed": 22,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.463734,
+      "failed_workloads": [
+        {
+          "uuid": "4fa7da89-3488-4343-a154-591cbbf584eb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "65301657-76be-4c6c-ba44-e740c186bc37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b241cadb-ab4d-4113-8579-4eae2ba74a37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "3b0d08496668a0595dde98a156535a5f3698010105d0e766d834bba65f5eded7"
+    },
+    {
+      "id": 107489,
+      "status": "COMPLETED",
+      "timed": 23,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.462413,
+      "failed_workloads": [
+        {
+          "uuid": "95871c0a-ddfe-4bed-a5ab-43b8b9e5fe49",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5893ab1a-2e62-4157-b845-ee089f9fb9f4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a5d7ef0f82f75fa1a79ecca84f591528b3c464d9bee98d2b01c3f08d0913f400"
+    },
+    {
+      "id": 107457,
+      "status": "COMPLETED",
+      "timed": 23,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.41735,
+      "failed_workloads": [
+        {
+          "uuid": "91e43228-c0a7-457e-9424-1d3461621362",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "89454d43-ccd5-435c-bf98-45314c686239",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "670cfc765d77d2d909edd92f19bfebf55b4f457c0033e42297538ee2da73464f"
+    },
+    {
+      "id": 107430,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.625525,
+      "failed_workloads": [
+        {
+          "uuid": "63929760-1e74-4c64-8016-4d8e1223f97a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "2da948b553f63006009e383e4338e6092f64640ca9486845f37a94a5dfe36a54"
+    },
+    {
+      "id": 106740,
+      "status": "COMPLETED",
+      "timed": 18,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.473777,
+      "failed_workloads": [
+        {
+          "uuid": "c49c96bd-bee4-479b-8000-3e6bf297aef1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "2d8af22f-d4c7-4613-8baa-7eaeb4c9bacb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b241cadb-ab4d-4113-8579-4eae2ba74a37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "63929760-1e74-4c64-8016-4d8e1223f97a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5893ab1a-2e62-4157-b845-ee089f9fb9f4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f359b25e-6be6-4bb5-b688-52c5294da1e6",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e3fced00-f851-471a-b2a3-d3b1fb632c5b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9b44418375386818fb2500e7d777aecc43b4fc95988882d7d06068708fa74aa5"
+    },
+    {
+      "id": 106599,
+      "status": "COMPLETED",
+      "timed": 21,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.573375,
+      "failed_workloads": [],
+      "source_sha256": "6e48da7cde42d44e01ad71c6d3ec82075a64f42bdbdfed7f6b08ab5f65ad62d1"
+    },
+    {
+      "id": 106580,
+      "status": "COMPLETED",
+      "timed": 24,
+      "expected": 25,
+      "full_sol": null,
+      "reported_sol": 0.617295,
+      "failed_workloads": [],
+      "source_sha256": "6e48da7cde42d44e01ad71c6d3ec82075a64f42bdbdfed7f6b08ab5f65ad62d1"
+    }
+  ]
+}

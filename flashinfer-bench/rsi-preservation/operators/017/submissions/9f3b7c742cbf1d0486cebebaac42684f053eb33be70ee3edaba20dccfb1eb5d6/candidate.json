@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "9f3b7c742cbf1d0486cebebaac42684f053eb33be70ee3edaba20dccfb1eb5d6",
+  "rsi_commit": "eb6916cee822f96c1c6c5e78cb01141225af82b7",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261128-004631-f86d",
+  "decision_id": "D0.1",
+  "change": "Changed the 64-key single-request path to process four query tokens per tile across two 64-channel value panels with one LSE writer, two warps, and one stage, targeting workload `bad384fa-037d-474f-9a09-0e9f1bb8f43e`, which reported `RUNTIME_ERROR` in B200 submission 107655 (0.852834 SOL, 20/21 timed), with B200 cross-",
+  "ready_at": "2026-11-28T01:13:49.690571+00:00"
+}

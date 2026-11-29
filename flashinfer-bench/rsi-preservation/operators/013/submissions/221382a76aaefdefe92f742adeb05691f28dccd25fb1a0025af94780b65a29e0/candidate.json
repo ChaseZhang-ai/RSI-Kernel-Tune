@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "221382a76aaefdefe92f742adeb05691f28dccd25fb1a0025af94780b65a29e0",
+  "rsi_commit": "7cb3df85bda549a4e76a350bc33bf4332db927c6",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261127-181539-b381",
+  "decision_id": "D0.1",
+  "change": "Replace programmatic dependent launch with standard CUDA stream ordering for the packed decode and merge kernels.",
+  "ready_at": "2026-11-27T18:41:39.790973+00:00"
+}

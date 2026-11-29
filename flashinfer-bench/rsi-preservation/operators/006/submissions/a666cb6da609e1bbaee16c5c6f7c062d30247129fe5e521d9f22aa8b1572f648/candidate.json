@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "a666cb6da609e1bbaee16c5c6f7c062d30247129fe5e521d9f22aa8b1572f648",
+  "rsi_commit": "ec97ebfd70aa751dd428d0fe4ccaa7e8a5e0f86d",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261127-222631-fea9",
+  "decision_id": "D0.1",
+  "change": "For M > 1024, restricted TMA loads and stores to complete 128-row tiles and routed remaining rows through a masked 32×64 FP16 GEMM with FP32 accumulation, verified all 12 launch specializations compile for B200 and B300, and checked one 64-column tile of the wl26 tail in the CPU interpreter, with full GPU correctness a",
+  "ready_at": "2026-11-27T23:16:34.292207+00:00"
+}

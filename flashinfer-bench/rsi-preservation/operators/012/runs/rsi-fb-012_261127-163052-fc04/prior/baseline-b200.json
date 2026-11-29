@@ -1,0 +1,669 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:52.688747+00:00",
+  "operator": 12,
+  "kernel_id": 221,
+  "standalone": {
+    "id": 106233,
+    "kernel_id": 221,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": false,
+    "is_disqualified": false,
+    "timed": 37,
+    "expected": 48,
+    "verified_sol": null,
+    "slot": 2,
+    "worker": 12,
+    "sha256": "b293696f31b3959a16556349f9b51a1e653877a4c526c15ab9bba7bfad0cf70e",
+    "checked_at": "2026-11-26T22:44:54.528912+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 0.992633,
+    "submission_id": 104689
+  },
+  "collection_child": {
+    "id": 106081,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.649837,
+    "latency_ms": 0.020063
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "0c2489b2-f878-428b-b1bd-d0c6d4c39338",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 8,
+        "len_indptr": 2,
+        "num_kv_indices": 7
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "262cf846-f7d5-42f5-9df0-b6ca9f2586b4",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 10,
+        "len_indptr": 2,
+        "num_kv_indices": 9
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "7cb65c27-cfad-4876-b8f1-e9dee701e2f5",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 12,
+        "len_indptr": 2,
+        "num_kv_indices": 11
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "ed598540-88a0-4012-a7f7-420fa29d92d1",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 15,
+        "len_indptr": 2,
+        "num_kv_indices": 14
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "7c1cf18e-6941-4bc2-8c37-e10140e1e64b",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 81,
+        "len_indptr": 2,
+        "num_kv_indices": 64
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "0bc37876-1ce8-4ffb-bbe3-355246307e21",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 9347,
+        "len_indptr": 2,
+        "num_kv_indices": 102
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "092f2c35-bc7c-4500-8d8b-bbab6db5faa4",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 9317,
+        "len_indptr": 2,
+        "num_kv_indices": 72
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "e94de3c9-c79c-4c43-8c4c-109a734e40ec",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 57,
+        "len_indptr": 2,
+        "num_kv_indices": 40
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "48d4f85b-e451-4956-9db5-28192ebc23fa",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 67,
+        "len_indptr": 2,
+        "num_kv_indices": 50
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "cd278c2b-6d8f-4d0b-8be4-fdd9f6616a64",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 9332,
+        "len_indptr": 2,
+        "num_kv_indices": 87
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 19:9:\n    MM: gl.constexpr = NVMMADistributedLayout(version=[2, 0], warps_per_cta=[NW, 1], instr_shape=[16, 8])\n    A: gl.constexpr = DotOperandLayout(0, MM, 2)\n    BB: gl.constexpr = DotOperandLayout(1, MM, 2)\n    h = gl.arange(0, 8, layout=gl.constexpr(SliceLayout(1, GL)))\n    d = gl.arange(0, 128, layout=gl.constexpr(SliceLayout(0, GL)))\n    dv = dv_part * D + gl.arange(0, D, layout=gl.constexpr(SliceLayout(0, GL)))\n    token = gl.arange(0, N, layout=gl.c"
+    },
+    {
+      "workload_uuid": "f869d3f8-fce6-4717-bcb9-9e83ebf2f609",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 41887,
+        "len_indptr": 65,
+        "num_kv_indices": 41871
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "ce99a671-2fda-419d-90eb-a84d50aa2909",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 57183,
+        "len_indptr": 65,
+        "num_kv_indices": 57167
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "6f4398d0-723c-4d7e-8de3-96cf64f6ab4d",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 3246,
+        "len_indptr": 17,
+        "num_kv_indices": 3196
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "85c1e8ef-e10a-4522-b3b8-0e1f2c77df39",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 32348,
+        "len_indptr": 17,
+        "num_kv_indices": 23079
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "27ef153a-4d10-402a-998b-1922904e94b2",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 412,
+        "len_indptr": 2,
+        "num_kv_indices": 362
+      },
+      "latency_ms": 0.007983,
+      "baseline_latency_ms": 0.09616,
+      "sol_score": 0.924146,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4b9dd400-879c-4797-9187-3cd546d6dd1b",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 191,
+        "len_indptr": 2,
+        "num_kv_indices": 141
+      },
+      "latency_ms": 0.006656,
+      "baseline_latency_ms": 0.093793,
+      "sol_score": 0.934081,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "23e02562-75ca-474a-a527-078df0c18fab",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 486,
+        "len_indptr": 2,
+        "num_kv_indices": 436
+      },
+      "latency_ms": 0.008128,
+      "baseline_latency_ms": 0.096448,
+      "sol_score": 0.923237,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "bc5abb2d-95bc-4f3f-94bb-41ff53aecd5d",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 17,
+        "len_indptr": 2,
+        "num_kv_indices": 2
+      },
+      "latency_ms": 0.0032,
+      "baseline_latency_ms": 0.086592,
+      "sol_score": 0.964395,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "19ae8812-a673-45c1-97c1-8c51b3b50d37",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 302,
+        "len_indptr": 2,
+        "num_kv_indices": 252
+      },
+      "latency_ms": 0.006784,
+      "baseline_latency_ms": 0.09384,
+      "sol_score": 0.933179,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9c21179a-39f5-4d85-b71b-095b450be3ef",
+      "workload_axes": {
+        "batch_size": 1,
+        "num_pages": 596,
+        "len_indptr": 2,
+        "num_kv_indices": 546
+      },
+      "latency_ms": 0.009184,
+      "baseline_latency_ms": 0.096625,
+      "sol_score": 0.914361,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "06b8480d-04de-46d7-a2cc-a74af941675b",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 28831,
+        "len_indptr": 65,
+        "num_kv_indices": 28815
+      },
+      "latency_ms": 0.036,
+      "baseline_latency_ms": 0.254112,
+      "sol_score": 0.897372,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "976ad3c3-9a44-4f30-91b9-2a7652bcf000",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 31007,
+        "len_indptr": 65,
+        "num_kv_indices": 30991
+      },
+      "latency_ms": 0.037311,
+      "baseline_latency_ms": 0.259649,
+      "sol_score": 0.896848,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "75643386-e1af-43d9-82bf-badbf5a9b877",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 33183,
+        "len_indptr": 65,
+        "num_kv_indices": 33167
+      },
+      "latency_ms": 0.037859,
+      "baseline_latency_ms": 0.262865,
+      "sol_score": 0.897916,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "eaae4f8a-f881-4562-9f3b-07c4535ac6b1",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 35359,
+        "len_indptr": 65,
+        "num_kv_indices": 35343
+      },
+      "latency_ms": 0.038656,
+      "baseline_latency_ms": 0.269024,
+      "sol_score": 0.899218,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "2c578c41-ea03-4622-b8be-ebff894ee10c",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 37535,
+        "len_indptr": 65,
+        "num_kv_indices": 37519
+      },
+      "latency_ms": 0.039423,
+      "baseline_latency_ms": 0.273057,
+      "sol_score": 0.899837,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a4d20523-5592-4f22-a121-46bbe21cf476",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 39711,
+        "len_indptr": 65,
+        "num_kv_indices": 39695
+      },
+      "latency_ms": 0.039935,
+      "baseline_latency_ms": 0.276624,
+      "sol_score": 0.90106,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ff4b5e69-c49b-4954-948f-2e27ccad4c33",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 44063,
+        "len_indptr": 65,
+        "num_kv_indices": 44047
+      },
+      "latency_ms": 0.041968,
+      "baseline_latency_ms": 0.289457,
+      "sol_score": 0.902265,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "f46ddc2e-1676-4619-bba9-b59cf1e784dc",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 46303,
+        "len_indptr": 65,
+        "num_kv_indices": 46287
+      },
+      "latency_ms": 0.043039,
+      "baseline_latency_ms": 0.298609,
+      "sol_score": 0.903559,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "abc78dda-7d8b-4a4a-a939-845b54ffd7af",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 48479,
+        "len_indptr": 65,
+        "num_kv_indices": 48463
+      },
+      "latency_ms": 0.043904,
+      "baseline_latency_ms": 0.301729,
+      "sol_score": 0.903522,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "31ddf43a-da73-43c4-bfa0-8c44970b0e53",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 50655,
+        "len_indptr": 65,
+        "num_kv_indices": 50639
+      },
+      "latency_ms": 0.044527,
+      "baseline_latency_ms": 0.308896,
+      "sol_score": 0.905354,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "eb38f7ba-74d2-4233-92ea-d86bc961b4c7",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 52831,
+        "len_indptr": 65,
+        "num_kv_indices": 52815
+      },
+      "latency_ms": 0.045221,
+      "baseline_latency_ms": 0.313952,
+      "sol_score": 0.906327,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d3c2bf15-9685-4915-a0d8-f642d338627f",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 55007,
+        "len_indptr": 65,
+        "num_kv_indices": 54991
+      },
+      "latency_ms": 0.045644,
+      "baseline_latency_ms": 0.314912,
+      "sol_score": 0.906869,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "314855fd-ecaa-4022-bb02-0a441aaa6a7d",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 59359,
+        "len_indptr": 65,
+        "num_kv_indices": 59343
+      },
+      "latency_ms": 0.047439,
+      "baseline_latency_ms": 0.324321,
+      "sol_score": 0.907438,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7a7fc288-c6af-40ce-8b64-7a18408d3d25",
+      "workload_axes": {
+        "batch_size": 64,
+        "num_pages": 61535,
+        "len_indptr": 65,
+        "num_kv_indices": 61519
+      },
+      "latency_ms": 0.049839,
+      "baseline_latency_ms": 0.330496,
+      "sol_score": 0.904176,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ec96bc77-3fba-4ebe-9895-e4d9cba52c9c",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 1070,
+        "len_indptr": 17,
+        "num_kv_indices": 1020
+      },
+      "latency_ms": 0.009104,
+      "baseline_latency_ms": 0.160528,
+      "sol_score": 0.947955,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "5975bd50-c06b-44fe-85a0-de0aa5de227d",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 24732,
+        "len_indptr": 17,
+        "num_kv_indices": 15463
+      },
+      "latency_ms": 0.018847,
+      "baseline_latency_ms": 0.163744,
+      "sol_score": 0.915749,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a70943e0-fb12-4a4b-961e-2686963b6dfe",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 2158,
+        "len_indptr": 17,
+        "num_kv_indices": 2108
+      },
+      "latency_ms": 0.010336,
+      "baseline_latency_ms": 0.157471,
+      "sol_score": 0.94155,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d0698b8f-a20f-4902-8bab-3a59cf746154",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 25820,
+        "len_indptr": 17,
+        "num_kv_indices": 16551
+      },
+      "latency_ms": 0.01928,
+      "baseline_latency_ms": 0.16576,
+      "sol_score": 0.915831,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "97bb5edc-a413-4012-a007-7fe7dcfb2e6b",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 26908,
+        "len_indptr": 17,
+        "num_kv_indices": 17639
+      },
+      "latency_ms": 0.019548,
+      "baseline_latency_ms": 0.165744,
+      "sol_score": 0.915802,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "334513ed-8eb6-4a94-bfa9-71293cec8228",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 4334,
+        "len_indptr": 17,
+        "num_kv_indices": 4284
+      },
+      "latency_ms": 0.011952,
+      "baseline_latency_ms": 0.160432,
+      "sol_score": 0.936638,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "706341db-6ec9-456e-8c83-0a7d6dc15114",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 27996,
+        "len_indptr": 17,
+        "num_kv_indices": 18727
+      },
+      "latency_ms": 0.019952,
+      "baseline_latency_ms": 0.1668,
+      "sol_score": 0.915579,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "4b38a419-13ee-4a19-b89c-85e7677bc913",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 5422,
+        "len_indptr": 17,
+        "num_kv_indices": 5372
+      },
+      "latency_ms": 0.012416,
+      "baseline_latency_ms": 0.159536,
+      "sol_score": 0.935232,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "24e86029-a42d-4454-8e86-c61c1e7a42bf",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 29084,
+        "len_indptr": 17,
+        "num_kv_indices": 19815
+      },
+      "latency_ms": 0.020568,
+      "baseline_latency_ms": 0.1668,
+      "sol_score": 0.913751,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7c888a78-1515-4418-bc81-49b593947860",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 6510,
+        "len_indptr": 17,
+        "num_kv_indices": 6460
+      },
+      "latency_ms": 0.012776,
+      "baseline_latency_ms": 0.159776,
+      "sol_score": 0.934826,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "95699535-627c-46da-be4e-46690d2b0bae",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 30172,
+        "len_indptr": 17,
+        "num_kv_indices": 20903
+      },
+      "latency_ms": 0.020964,
+      "baseline_latency_ms": 0.167553,
+      "sol_score": 0.913433,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "02957770-272a-498c-9fe9-93a8c1d0ce72",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 7598,
+        "len_indptr": 17,
+        "num_kv_indices": 7548
+      },
+      "latency_ms": 0.012959,
+      "baseline_latency_ms": 0.158881,
+      "sol_score": 0.934968,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7b7fd47c-f5c0-4231-b96a-ddd3679b097c",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 31260,
+        "len_indptr": 17,
+        "num_kv_indices": 21991
+      },
+      "latency_ms": 0.021743,
+      "baseline_latency_ms": 0.17064,
+      "sol_score": 0.912303,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "84405835-1008-48e2-9a3f-78863964b81e",
+      "workload_axes": {
+        "batch_size": 16,
+        "num_pages": 8686,
+        "len_indptr": 17,
+        "num_kv_indices": 8636
+      },
+      "latency_ms": 0.013562,
+      "baseline_latency_ms": 0.159536,
+      "sol_score": 0.933374,
+      "outcome": "timed"
+    }
+  ]
+}

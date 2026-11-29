@@ -1,0 +1,81 @@
+{
+  "operator": 17,
+  "official_b200_kernel_id": 226,
+  "public_b200_leader": 0.95986,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107163,
+  "previous_rsi_round": {
+    "stop": "meta_budget",
+    "export": "exported",
+    "rsi_commit": "d5d79857af3e99eb5a3733dfbbcf87f91c33221b"
+  },
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107163,
+      "status": "COMPLETED",
+      "timed": 18,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.776527,
+      "failed_workloads": [
+        {
+          "uuid": "daa2d149-ff35-4038-8195-eb293f8566cd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "22182aacd7fa91406c91f1d8cdf7570bd75ecee3d70ea45f050a9f5394444de4"
+    },
+    {
+      "id": 106719,
+      "status": "COMPLETED",
+      "timed": 17,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": 0.735489,
+      "failed_workloads": [
+        {
+          "uuid": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "3a919718-bdfb-4030-8771-7e2cca27ada7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "7e5f27234566c8e98e878622fdb4a7b868e79b6198ebd02395364b88f282cefb"
+    },
+    {
+      "id": 106251,
+      "status": "COMPLETED",
+      "timed": 19,
+      "expected": 21,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "fdf77e9f9f4fab41aa9c353872758af9b991de421029057cb5fef68f4c9ddbd2"
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "operator": 6,
+  "official_b200_kernel_id": 215,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 106684,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "d5a049292d64c98df6975918ff96603316a9a79e"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "3087c0601cd4657cdaf629a18ef865a3c0c5d5d491d02829009584451f48f758",
+      "rsi_commit": "12741084884f75b681883fede004d85865ae6cde",
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.2, [CLOSES: M0-gate]): same tree 1274108488, reading of iter 0 \u2014 no separate gate turn or eval",
+      "submission_id": 107432,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T18:17:45.790917+00:00"
+    }
+  ],
+  "generation": 3,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.2, [CLOSES: M0-gate]): same tree 1274108488, reading of iter 0 \u2014 no separate gate turn or eval",
+      "source_sha256": "3087c0601cd4657cdaf629a18ef865a3c0c5d5d491d02829009584451f48f758",
+      "prepared_at": "2026-11-27T18:17:45.790917+00:00",
+      "official_submission": 107432,
+      "official_score": null
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "60b974dd83cc15e8944ab4bedbf6f54d8c88d05e729bd1b21d4d292a23d4e25d",
+      "prepared_at": "2026-11-27T06:27:25.117518+00:00",
+      "official_submission": 106684,
+      "official_score": 0.4687
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 106684,
+      "status": "COMPLETED",
+      "timed": 28,
+      "expected": 29,
+      "full_sol": null,
+      "reported_sol": 0.4687,
+      "failed_workloads": [
+        {
+          "uuid": "5ead6f71a44e46e2968fe3da8124b6af",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "60b974dd83cc15e8944ab4bedbf6f54d8c88d05e729bd1b21d4d292a23d4e25d"
+    },
+    {
+      "id": 106606,
+      "status": "COMPLETED",
+      "timed": 27,
+      "expected": 29,
+      "full_sol": null,
+      "reported_sol": 0.439157,
+      "failed_workloads": [],
+      "source_sha256": "e03e6c0803fc672e813d93dd41dee040994b343e32bd974239c4bf5841a83b02"
+    },
+    {
+      "id": 106591,
+      "status": "COMPLETED",
+      "timed": 27,
+      "expected": 29,
+      "full_sol": null,
+      "reported_sol": 0.441884,
+      "failed_workloads": [],
+      "source_sha256": "e03e6c0803fc672e813d93dd41dee040994b343e32bd974239c4bf5841a83b02"
+    },
+    {
+      "id": 106252,
+      "status": "COMPLETED",
+      "timed": 26,
+      "expected": 29,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "fa2b28aa4d048843606b1928ea511006a7e4bc471e88a9e47e81d12544bf5602"
+    }
+  ]
+}

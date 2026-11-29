@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Add and inject the initial milestone with an actionable M0 foundation decision and a verifiable closing gate so the student can reach its first correctness and timing evaluation.", "milestone_before": ""}

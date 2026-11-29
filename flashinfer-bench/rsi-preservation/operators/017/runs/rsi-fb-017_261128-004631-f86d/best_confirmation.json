@@ -1,0 +1,241 @@
+{
+ "sha": "eb6916cee822f96c1c6c5e78cb01141225af82b7",
+ "window": "device",
+ "requested": 1,
+ "jobs": [
+  {
+   "job": "1795830514",
+   "ms": 0.0093,
+   "ref_ms": null,
+   "ratio": null,
+   "node": "local",
+   "workloads": [
+    {
+     "name": "wl0",
+     "device_median_ms": 0.0031,
+     "bwd_median_ms": 0.0245
+    },
+    {
+     "name": "wl1",
+     "device_median_ms": 0.0027,
+     "bwd_median_ms": 0.0212
+    },
+    {
+     "name": "wl2",
+     "device_median_ms": 0.0044,
+     "bwd_median_ms": 0.0287
+    },
+    {
+     "name": "wl3",
+     "device_median_ms": 0.0069,
+     "bwd_median_ms": 0.0292
+    },
+    {
+     "name": "wl4",
+     "device_median_ms": 0.6817,
+     "bwd_median_ms": 0.7006
+    },
+    {
+     "name": "wl5",
+     "device_median_ms": 0.6688,
+     "bwd_median_ms": 0.6858
+    },
+    {
+     "name": "wl6",
+     "device_median_ms": 0.0031,
+     "bwd_median_ms": 0.0239
+    },
+    {
+     "name": "wl7",
+     "device_median_ms": 0.0028,
+     "bwd_median_ms": 0.0216
+    },
+    {
+     "name": "wl8",
+     "device_median_ms": 0.0045,
+     "bwd_median_ms": 0.0291
+    },
+    {
+     "name": "wl9",
+     "device_median_ms": 0.0045,
+     "bwd_median_ms": 0.0295
+    },
+    {
+     "name": "wl10",
+     "device_median_ms": 0.0044,
+     "bwd_median_ms": 0.0286
+    },
+    {
+     "name": "wl11",
+     "device_median_ms": 0.0041,
+     "bwd_median_ms": 0.027
+    },
+    {
+     "name": "wl12",
+     "device_median_ms": 0.0032,
+     "bwd_median_ms": 0.0238
+    },
+    {
+     "name": "wl13",
+     "device_median_ms": 0.0027,
+     "bwd_median_ms": 0.0217
+    },
+    {
+     "name": "wl14",
+     "device_median_ms": 0.0045,
+     "bwd_median_ms": 0.0291
+    },
+    {
+     "name": "wl15",
+     "device_median_ms": 0.0046,
+     "bwd_median_ms": 0.0289
+    },
+    {
+     "name": "wl16",
+     "device_median_ms": 0.0276,
+     "bwd_median_ms": 0.0451
+    },
+    {
+     "name": "wl17",
+     "device_median_ms": 0.005,
+     "bwd_median_ms": 0.0293
+    },
+    {
+     "name": "wl18",
+     "device_median_ms": 0.0052,
+     "bwd_median_ms": 0.0295
+    },
+    {
+     "name": "wl19",
+     "device_median_ms": 0.6562,
+     "bwd_median_ms": 0.6742
+    },
+    {
+     "name": "wl20",
+     "device_median_ms": 0.0069,
+     "bwd_median_ms": 0.0286
+    }
+   ]
+  }
+ ],
+ "median_ms": 0.0093,
+ "keep_ms": 0.0093,
+ "node_band_pct": 15.0,
+ "keep_disputed": false,
+ "nodes": [
+  "local"
+ ],
+ "workloads": [
+  {
+   "name": "wl0",
+   "n": 1,
+   "device_median_ms": 0.0031
+  },
+  {
+   "name": "wl1",
+   "n": 1,
+   "device_median_ms": 0.0027
+  },
+  {
+   "name": "wl2",
+   "n": 1,
+   "device_median_ms": 0.0044
+  },
+  {
+   "name": "wl3",
+   "n": 1,
+   "device_median_ms": 0.0069
+  },
+  {
+   "name": "wl4",
+   "n": 1,
+   "device_median_ms": 0.6817
+  },
+  {
+   "name": "wl5",
+   "n": 1,
+   "device_median_ms": 0.6688
+  },
+  {
+   "name": "wl6",
+   "n": 1,
+   "device_median_ms": 0.0031
+  },
+  {
+   "name": "wl7",
+   "n": 1,
+   "device_median_ms": 0.0028
+  },
+  {
+   "name": "wl8",
+   "n": 1,
+   "device_median_ms": 0.0045
+  },
+  {
+   "name": "wl9",
+   "n": 1,
+   "device_median_ms": 0.0045
+  },
+  {
+   "name": "wl10",
+   "n": 1,
+   "device_median_ms": 0.0044
+  },
+  {
+   "name": "wl11",
+   "n": 1,
+   "device_median_ms": 0.0041
+  },
+  {
+   "name": "wl12",
+   "n": 1,
+   "device_median_ms": 0.0032
+  },
+  {
+   "name": "wl13",
+   "n": 1,
+   "device_median_ms": 0.0027
+  },
+  {
+   "name": "wl14",
+   "n": 1,
+   "device_median_ms": 0.0045
+  },
+  {
+   "name": "wl15",
+   "n": 1,
+   "device_median_ms": 0.0046
+  },
+  {
+   "name": "wl16",
+   "n": 1,
+   "device_median_ms": 0.0276
+  },
+  {
+   "name": "wl17",
+   "n": 1,
+   "device_median_ms": 0.005
+  },
+  {
+   "name": "wl18",
+   "n": 1,
+   "device_median_ms": 0.0052
+  },
+  {
+   "name": "wl19",
+   "n": 1,
+   "device_median_ms": 0.6562
+  },
+  {
+   "name": "wl20",
+   "n": 1,
+   "device_median_ms": 0.0069
+  }
+ ],
+ "correctness_monitor": {
+  "status": "ok",
+  "sha": "eb6916cee822f96c1c6c5e78cb01141225af82b7",
+  "job": "1795831847",
+  "alarms": []
+ }
+}

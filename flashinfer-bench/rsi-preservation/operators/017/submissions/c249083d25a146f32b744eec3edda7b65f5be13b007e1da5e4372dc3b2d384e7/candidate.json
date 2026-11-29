@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "c249083d25a146f32b744eec3edda7b65f5be13b007e1da5e4372dc3b2d384e7",
+  "rsi_commit": "c71dd3a419305d7acb48e8123bf3b35c8ea16ef8",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-233411-9ec5",
+  "decision_id": "D1.1",
+  "change": "The fixed 32-key single-request route used by `wl10` (`ef683298-131d-4c81-9d1d-4db82b7f7896`, `RUNTIME_ERROR` in B200 submission 107720, 0.803489 SOL with 19/21 timed) and `wl11` now reduces the full 16×32 FP32 score tile, gives padding rows zero weight, and retains the BF16 value MMA and launch geometry, with B200 com",
+  "ready_at": "2026-11-28T00:42:27.119582+00:00"
+}

@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "M0", "patch_class": "additive", "changed_entries": ["D0.1", "D0.2", "D0.3"], "patch_direction": "Supply the student-visible milestone with an initial M0 decision DAG and a gate that specifies smoke, correctness, and observable mechanism checks, alongside the reference-anchored device-time target.", "milestone_before": ""}

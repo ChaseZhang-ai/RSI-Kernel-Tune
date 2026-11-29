@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "969a6f838090319a68d2b6bfe58e8e87a46f99bff224624ef199974d42734761",
+  "rsi_commit": "03c3bdcad88feca271172f2c143500f35995e8e1",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261128-044243-7d57",
+  "decision_id": "D0.6",
+  "change": "With the milestone file absent, replaced the persistent GEMM for M=17–128 with a single-launch, weight-first Triton FP16 GEMM with FP32 accumulation, targeting the M=32 runtime error in B200 submission 107418 and the M=112 error in 107826, with both tile configurations cross-compiled for B200 and exact CPU interpreter ",
+  "ready_at": "2026-11-28T04:57:20.302993+00:00"
+}

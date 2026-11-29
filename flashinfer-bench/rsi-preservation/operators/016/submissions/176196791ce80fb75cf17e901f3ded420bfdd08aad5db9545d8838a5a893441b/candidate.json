@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "176196791ce80fb75cf17e901f3ded420bfdd08aad5db9545d8838a5a893441b",
+  "rsi_commit": "0be4499ddd5dcfa1c9041b5675b9891100f55779",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261127-204845-d8d2",
+  "decision_id": "D0.1",
+  "change": "Restore the tiny attention route with two query heads per CTA, shared masked K/V loads, two warps, and one pipeline stage, loading V after score normalization.",
+  "ready_at": "2026-11-27T21:52:39.255749+00:00"
+}

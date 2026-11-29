@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b",
+  "rsi_commit": "919797ec1a212c144432b331c6b303513809093d",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261127-163052-f521",
+  "decision_id": "D0.1",
+  "change": "Added an explicit TMEM epilogue register layout, a shape-keyed launch table and a device-clamped persistent grid, then verified that all 10 specializations compiled within B200 resource limits with Triton 3.6.0 and that all 43 official workloads plus the representative strided case completed synchronized GB300 smoke la",
+  "ready_at": "2026-11-27T18:17:45.712446+00:00"
+}

@@ -1,0 +1,19 @@
+{
+  "id": 106591,
+  "kernel_id": 215,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 27,
+  "expected": 29,
+  "verified_sol": null,
+  "reported_sol": 0.441884,
+  "outcomes": {
+    "timing activity missing": 2,
+    "timed": 27
+  },
+  "worker": 6,
+  "sha256": "e03e6c0803fc672e813d93dd41dee040994b343e32bd974239c4bf5841a83b02",
+  "checked_at": "2026-11-27T04:35:22.387167+00:00"
+}

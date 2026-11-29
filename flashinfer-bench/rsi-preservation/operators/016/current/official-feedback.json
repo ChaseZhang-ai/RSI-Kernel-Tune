@@ -1,0 +1,105 @@
+{
+  "operator": 16,
+  "public_b200_leader": 0.972792,
+  "best_full_b200_sol": null,
+  "hardware_policy": {
+    "local_test_device": "GB300/B300, compute capability 10.3",
+    "optimization_target": "Official NVIDIA B200 SOL-ExecBench v1.1, compute capability 10.0",
+    "normalized_b200_ceiling": 1.0,
+    "capacity_example": {
+      "b200": 1.0,
+      "b300": 1.5,
+      "allowed_in_b200_model": 1.0
+    },
+    "normalized_rule": "For each operation and data type, model at most the smaller of the verified local capacity and the B200 capacity. Use B200 resources to choose kernel configurations.",
+    "local_measurement": "Local correctness, compatibility, and profiling only. Throughput projections are hardware budgets. They cannot predict official SOL or globally throttle the B300 hardware.",
+    "four_bit_paths": "Identify whether the kernel uses INT4 integer instructions, packed INT4 storage, or NVFP4 floating point. Verify its exact SM100 path. NVIDIA's 1.5x Blackwell Ultra example is for FP4 inference, and supplies no general INT4 multiplier.",
+    "sources": [
+      "https://developer.nvidia.com/blog/nvidia-blackwell-ultra-for-the-era-of-ai-reasoning/",
+      "https://docs.nvidia.com/cuda/blackwell-tuning-guide/",
+      "https://docs.nvidia.com/cuda/parallel-thread-execution/index.html"
+    ],
+    "collection_coverage": "Collection 107101 counted each operator with incomplete workload coverage as zero toward the collection score. Fix the failing workload patterns and prioritize verified full operator passes for the collection.",
+    "decision_evidence_requirement": "At the start of each RSI teacher or student turn, read the most recent official B200 result and the highest scoring incomplete trial for this operator. In the existing milestone or decision summary, name the official submission ID, score or workload failure, and the concrete change or test it motivates. If all workloads passed, use the measured B200 gap to the best result or public leader to prioritize the next variant. If the latest result is pending, use the latest completed official B200 trial and keep reasoning and implementing independently."
+  },
+  "pending_or_in_flight_trials": [],
+  "best_incomplete_official_trial": {
+    "id": 107416,
+    "status": "COMPLETED",
+    "sol_score": 0.857106,
+    "timed": 14,
+    "expected": 15,
+    "failed_workloads": [
+      {
+        "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "recent_official_b200_results": [
+    {
+      "id": 107836,
+      "status": "COMPLETED",
+      "sol_score": 0.849695,
+      "timed": 14,
+      "expected": 15,
+      "failed_workloads": [
+        {
+          "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107798,
+      "status": "COMPLETED",
+      "sol_score": 0.788136,
+      "timed": 13,
+      "expected": 15,
+      "failed_workloads": [
+        {
+          "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107727,
+      "status": "COMPLETED",
+      "sol_score": 0.853691,
+      "timed": 14,
+      "expected": 15,
+      "failed_workloads": [
+        {
+          "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107675,
+      "status": "COMPLETED",
+      "sol_score": 0.726489,
+      "timed": 12,
+      "expected": 15,
+      "failed_workloads": [
+        {
+          "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    }
+  ]
+}

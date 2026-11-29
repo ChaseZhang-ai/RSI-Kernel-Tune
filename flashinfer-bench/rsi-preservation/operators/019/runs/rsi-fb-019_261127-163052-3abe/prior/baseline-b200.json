@@ -1,0 +1,1044 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:52.886969+00:00",
+  "operator": 19,
+  "kernel_id": 228,
+  "standalone": {
+    "id": 106246,
+    "kernel_id": 228,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": false,
+    "is_disqualified": false,
+    "timed": 20,
+    "expected": 38,
+    "verified_sol": null,
+    "slot": 8,
+    "worker": 19,
+    "sha256": "c64fc642f781aee4d09b888fa5163536cc996f69b28b3cdb725ee07575a95a0c",
+    "checked_at": "2026-11-26T22:44:54.878740+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 0.998735,
+    "submission_id": 104795
+  },
+  "collection_child": {
+    "id": 106088,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.522196,
+    "latency_ms": 0.026408
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "bda0e743-f862-4800-95e4-a7c5717c8e7e",
+      "workload_axes": {
+        "total_q": 376,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 381
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "7e602557-ff89-41a1-8650-6c3e48fdf52a",
+      "workload_axes": {
+        "total_q": 287,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 288
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "77737de2-b4e3-4f75-a275-2addbc9e175d",
+      "workload_axes": {
+        "total_q": 1187,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 1205
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "74202b1d-e57c-424d-93ea-396a614e7864",
+      "workload_axes": {
+        "total_q": 8987,
+        "num_pages": 989669,
+        "len_indptr": 57,
+        "num_kv_indices": 14390
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "bb28f188-53a9-45d4-89f3-b6bfe4b5fdb8",
+      "workload_axes": {
+        "total_q": 1028,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 1038
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "733a7bbe-55fc-4834-82db-f428949e8ab2",
+      "workload_axes": {
+        "total_q": 3024,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 3029
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "892d1b8f-f6fe-40ad-aa3f-b6d391753bd3",
+      "workload_axes": {
+        "total_q": 1954,
+        "num_pages": 989669,
+        "len_indptr": 29,
+        "num_kv_indices": 2044
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "4eeb9b51-ce9b-40a3-9f8f-2604fed79629",
+      "workload_axes": {
+        "total_q": 199,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 203
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "77573fb4-557b-430d-979f-5579a0349825",
+      "workload_axes": {
+        "total_q": 473,
+        "num_pages": 989669,
+        "len_indptr": 6,
+        "num_kv_indices": 491
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "053a88a3-d024-4fbe-bc46-3f49d141de9f",
+      "workload_axes": {
+        "total_q": 6053,
+        "num_pages": 989669,
+        "len_indptr": 12,
+        "num_kv_indices": 6091
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "a06f2653-81ce-449f-91dd-e5ae53a16b92",
+      "workload_axes": {
+        "total_q": 16384,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 16387
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "22689bbd-cd9e-4251-a90e-a2d367ddb7d8",
+      "workload_axes": {
+        "total_q": 805,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 814
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "805238ee-8470-4f4e-aa41-7c15f785173f",
+      "workload_axes": {
+        "total_q": 3842,
+        "num_pages": 989669,
+        "len_indptr": 21,
+        "num_kv_indices": 3916
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "fe63f292-d826-4950-8785-0a516707527f",
+      "workload_axes": {
+        "total_q": 15883,
+        "num_pages": 989669,
+        "len_indptr": 19,
+        "num_kv_indices": 15937
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "54187805-1b18-4d39-83ca-46332f85da9e",
+      "workload_axes": {
+        "total_q": 15092,
+        "num_pages": 989669,
+        "len_indptr": 27,
+        "num_kv_indices": 15187
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "f96b666d-373d-40ee-ad8d-0c3b74374558",
+      "workload_axes": {
+        "total_q": 138,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 151
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "0e70750d-4274-4a1f-a626-0c981044138d",
+      "workload_axes": {
+        "total_q": 10870,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 10875
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 49:12:\n            mbarrier.init(bar.index(0), count=1)\n            mbarrier.init(bar.index(1), count=1)\n            score = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            rope = allocate_tensor_memory(gl.float32, [64, BN], TensorMemoryLayout([64, BN], 1))\n            o0 = allocate_tensor_memory(gl.float32, [64, 256], TensorMemoryLayout([64, 256], 1))\n            o1 = allocate_tensor_memory(gl.float32, [64, 256], Te"
+    },
+    {
+      "workload_uuid": "55b51e96-eecc-4dc9-814a-0f1301b2951e",
+      "workload_axes": {
+        "total_q": 33,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.013888,
+      "baseline_latency_ms": 0.469152,
+      "sol_score": 0.971552,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d30e4c23-bb35-4f61-adb9-2163db9f5ea7",
+      "workload_axes": {
+        "total_q": 1,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.014819,
+      "baseline_latency_ms": 0.433729,
+      "sol_score": 0.966982,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7572654f-7994-431a-bed1-65d7ec507b10",
+      "workload_axes": {
+        "total_q": 17,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 19
+      },
+      "latency_ms": 0.008336,
+      "baseline_latency_ms": 0.474961,
+      "sol_score": 0.982912,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "473e30ea-b329-4ef7-9961-7de140fd35da",
+      "workload_axes": {
+        "total_q": 52,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 67
+      },
+      "latency_ms": 0.17396,
+      "baseline_latency_ms": 1.801075,
+      "sol_score": 0.912023,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "5ca61491-4ac7-426f-af85-cf592620a435",
+      "workload_axes": {
+        "total_q": 5,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 7
+      },
+      "latency_ms": 0.006816,
+      "baseline_latency_ms": 0.457665,
+      "sol_score": 0.985375,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b270fd9c-8520-4bf1-87b7-f0bd87326ab6",
+      "workload_axes": {
+        "total_q": 10,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 12
+      },
+      "latency_ms": 0.012224,
+      "baseline_latency_ms": 0.45672,
+      "sol_score": 0.974029,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3bdcf0e1-3855-44b4-9ef2-db4422074531",
+      "workload_axes": {
+        "total_q": 3,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 5
+      },
+      "latency_ms": 0.006656,
+      "baseline_latency_ms": 0.456257,
+      "sol_score": 0.985652,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6c8fe593-d2b1-4abe-89e3-51bb93638186",
+      "workload_axes": {
+        "total_q": 13,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 14
+      },
+      "latency_ms": 0.012384,
+      "baseline_latency_ms": 0.462849,
+      "sol_score": 0.974063,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "98814691-2060-4bbe-8158-7bdd6868e7d0",
+      "workload_axes": {
+        "total_q": 26,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 32
+      },
+      "latency_ms": 0.008656,
+      "baseline_latency_ms": 0.905057,
+      "sol_score": 0.990659,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6e3567c4-94d7-462d-b0af-b083ff8a9def",
+      "workload_axes": {
+        "total_q": 29,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.013888,
+      "baseline_latency_ms": 0.465537,
+      "sol_score": 0.971301,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a455e8fb-76b9-49ee-8bfb-4ac63bcd571c",
+      "workload_axes": {
+        "total_q": 2,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 53
+      },
+      "latency_ms": 0.014448,
+      "baseline_latency_ms": 0.843217,
+      "sol_score": 0.983173,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ed999c80-d4d1-4952-b063-cd39dfbf5612",
+      "workload_axes": {
+        "total_q": 22,
+        "num_pages": 989669,
+        "len_indptr": 23,
+        "num_kv_indices": 17759
+      },
+      "latency_ms": 0.055232,
+      "baseline_latency_ms": 9.461726,
+      "sol_score": 0.994484,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "cb60b649-f5da-49a7-b21e-0b9022bf9ff1",
+      "workload_axes": {
+        "total_q": 15,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 18
+      },
+      "latency_ms": 0.008272,
+      "baseline_latency_ms": 0.465712,
+      "sol_score": 0.982692,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "e6f75600-c981-4c46-9e7d-d82b41cff36c",
+      "workload_axes": {
+        "total_q": 69,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 90
+      },
+      "latency_ms": 0.174958,
+      "baseline_latency_ms": 1.357842,
+      "sol_score": 0.886022,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9722a8a5-542e-4b96-b962-7ae93eb259ac",
+      "workload_axes": {
+        "total_q": 96,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 98
+      },
+      "latency_ms": 0.189087,
+      "baseline_latency_ms": 0.462929,
+      "sol_score": 0.710288,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a8cff3c6-0976-4dbb-833f-481091dc6a39",
+      "workload_axes": {
+        "total_q": 43,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 46
+      },
+      "latency_ms": 0.014848,
+      "baseline_latency_ms": 0.462161,
+      "sol_score": 0.969271,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "71df32c9-6f0f-4499-8599-c632f94ca83e",
+      "workload_axes": {
+        "total_q": 6,
+        "num_pages": 989669,
+        "len_indptr": 7,
+        "num_kv_indices": 109
+      },
+      "latency_ms": 0.17104,
+      "baseline_latency_ms": 2.498391,
+      "sol_score": 0.935941,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a6fbb45c-905c-48b3-a74b-cc18bd963220",
+      "workload_axes": {
+        "total_q": 58,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 60
+      },
+      "latency_ms": 0.01616,
+      "baseline_latency_ms": 0.462657,
+      "sol_score": 0.966782,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d44f32e1-f92e-4f37-ae26-29d71b0b105a",
+      "workload_axes": {
+        "total_q": 123,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 185
+      },
+      "latency_ms": 0.209553,
+      "baseline_latency_ms": 0.91757,
+      "sol_score": 0.814409,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9265de63-6831-406b-b449-8bee4be7f372",
+      "workload_axes": {
+        "total_q": 4,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 121
+      },
+      "latency_ms": 0.177696,
+      "baseline_latency_ms": 1.67818,
+      "sol_score": 0.904268,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d88c9577-ac5d-414c-9d57-d91cc14b7eed",
+      "workload_axes": {
+        "total_q": 8,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 12
+      },
+      "latency_ms": 0.008736,
+      "baseline_latency_ms": 0.462753,
+      "sol_score": 0.981549,
+      "outcome": "timed"
+    }
+  ],
+  "standalone_workloads": [
+    {
+      "workload_uuid": "bda0e743-f862-4800-95e4-a7c5717c8e7e",
+      "workload_axes": {
+        "total_q": 376,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 381
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "7e602557-ff89-41a1-8650-6c3e48fdf52a",
+      "workload_axes": {
+        "total_q": 287,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 288
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "77737de2-b4e3-4f75-a275-2addbc9e175d",
+      "workload_axes": {
+        "total_q": 1187,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 1205
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "74202b1d-e57c-424d-93ea-396a614e7864",
+      "workload_axes": {
+        "total_q": 8987,
+        "num_pages": 989669,
+        "len_indptr": 57,
+        "num_kv_indices": 14390
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "bb28f188-53a9-45d4-89f3-b6bfe4b5fdb8",
+      "workload_axes": {
+        "total_q": 1028,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 1038
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "733a7bbe-55fc-4834-82db-f428949e8ab2",
+      "workload_axes": {
+        "total_q": 3024,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 3029
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "892d1b8f-f6fe-40ad-aa3f-b6d391753bd3",
+      "workload_axes": {
+        "total_q": 1954,
+        "num_pages": 989669,
+        "len_indptr": 29,
+        "num_kv_indices": 2044
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "4eeb9b51-ce9b-40a3-9f8f-2604fed79629",
+      "workload_axes": {
+        "total_q": 199,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 203
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "77573fb4-557b-430d-979f-5579a0349825",
+      "workload_axes": {
+        "total_q": 473,
+        "num_pages": 989669,
+        "len_indptr": 6,
+        "num_kv_indices": 491
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "053a88a3-d024-4fbe-bc46-3f49d141de9f",
+      "workload_axes": {
+        "total_q": 6053,
+        "num_pages": 989669,
+        "len_indptr": 12,
+        "num_kv_indices": 6091
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "a06f2653-81ce-449f-91dd-e5ae53a16b92",
+      "workload_axes": {
+        "total_q": 16384,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 16387
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "a8cff3c6-0976-4dbb-833f-481091dc6a39",
+      "workload_axes": {
+        "total_q": 43,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 46
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "timing activity missing"
+    },
+    {
+      "workload_uuid": "22689bbd-cd9e-4251-a90e-a2d367ddb7d8",
+      "workload_axes": {
+        "total_q": 805,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 814
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "805238ee-8470-4f4e-aa41-7c15f785173f",
+      "workload_axes": {
+        "total_q": 3842,
+        "num_pages": 989669,
+        "len_indptr": 21,
+        "num_kv_indices": 3916
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "fe63f292-d826-4950-8785-0a516707527f",
+      "workload_axes": {
+        "total_q": 15883,
+        "num_pages": 989669,
+        "len_indptr": 19,
+        "num_kv_indices": 15937
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "54187805-1b18-4d39-83ca-46332f85da9e",
+      "workload_axes": {
+        "total_q": 15092,
+        "num_pages": 989669,
+        "len_indptr": 27,
+        "num_kv_indices": 15187
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "f96b666d-373d-40ee-ad8d-0c3b74374558",
+      "workload_axes": {
+        "total_q": 138,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 151
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "0e70750d-4274-4a1f-a626-0c981044138d",
+      "workload_axes": {
+        "total_q": 10870,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 10875
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "55b51e96-eecc-4dc9-814a-0f1301b2951e",
+      "workload_axes": {
+        "total_q": 33,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.014336,
+      "baseline_latency_ms": 0.469152,
+      "sol_score": 0.970651,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d30e4c23-bb35-4f61-adb9-2163db9f5ea7",
+      "workload_axes": {
+        "total_q": 1,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.014592,
+      "baseline_latency_ms": 0.433729,
+      "sol_score": 0.967473,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "7572654f-7994-431a-bed1-65d7ec507b10",
+      "workload_axes": {
+        "total_q": 17,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 19
+      },
+      "latency_ms": 0.008502,
+      "baseline_latency_ms": 0.474961,
+      "sol_score": 0.982574,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "473e30ea-b329-4ef7-9961-7de140fd35da",
+      "workload_axes": {
+        "total_q": 52,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 67
+      },
+      "latency_ms": 0.176239,
+      "baseline_latency_ms": 1.801075,
+      "sol_score": 0.910972,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "5ca61491-4ac7-426f-af85-cf592620a435",
+      "workload_axes": {
+        "total_q": 5,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 7
+      },
+      "latency_ms": 0.006944,
+      "baseline_latency_ms": 0.457665,
+      "sol_score": 0.985104,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "b270fd9c-8520-4bf1-87b7-f0bd87326ab6",
+      "workload_axes": {
+        "total_q": 10,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 12
+      },
+      "latency_ms": 0.012479,
+      "baseline_latency_ms": 0.45672,
+      "sol_score": 0.973499,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "3bdcf0e1-3855-44b4-9ef2-db4422074531",
+      "workload_axes": {
+        "total_q": 3,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 5
+      },
+      "latency_ms": 0.006816,
+      "baseline_latency_ms": 0.456257,
+      "sol_score": 0.985311,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6c8fe593-d2b1-4abe-89e3-51bb93638186",
+      "workload_axes": {
+        "total_q": 13,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 14
+      },
+      "latency_ms": 0.012544,
+      "baseline_latency_ms": 0.462849,
+      "sol_score": 0.973735,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "98814691-2060-4bbe-8158-7bdd6868e7d0",
+      "workload_axes": {
+        "total_q": 26,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 32
+      },
+      "latency_ms": 0.008576,
+      "baseline_latency_ms": 0.905057,
+      "sol_score": 0.990746,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6e3567c4-94d7-462d-b0af-b083ff8a9def",
+      "workload_axes": {
+        "total_q": 29,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 34
+      },
+      "latency_ms": 0.014337,
+      "baseline_latency_ms": 0.465537,
+      "sol_score": 0.970392,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a455e8fb-76b9-49ee-8bfb-4ac63bcd571c",
+      "workload_axes": {
+        "total_q": 2,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 53
+      },
+      "latency_ms": 0.014449,
+      "baseline_latency_ms": 0.843217,
+      "sol_score": 0.983172,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "ed999c80-d4d1-4952-b063-cd39dfbf5612",
+      "workload_axes": {
+        "total_q": 22,
+        "num_pages": 989669,
+        "len_indptr": 23,
+        "num_kv_indices": 17759
+      },
+      "latency_ms": 0.056592,
+      "baseline_latency_ms": 9.461726,
+      "sol_score": 0.994342,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "cb60b649-f5da-49a7-b21e-0b9022bf9ff1",
+      "workload_axes": {
+        "total_q": 15,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 18
+      },
+      "latency_ms": 0.008608,
+      "baseline_latency_ms": 0.465712,
+      "sol_score": 0.981996,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "e6f75600-c981-4c46-9e7d-d82b41cff36c",
+      "workload_axes": {
+        "total_q": 69,
+        "num_pages": 989669,
+        "len_indptr": 4,
+        "num_kv_indices": 90
+      },
+      "latency_ms": 0.177887,
+      "baseline_latency_ms": 1.357842,
+      "sol_score": 0.884332,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9722a8a5-542e-4b96-b962-7ae93eb259ac",
+      "workload_axes": {
+        "total_q": 96,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 98
+      },
+      "latency_ms": 0.189998,
+      "baseline_latency_ms": 0.462929,
+      "sol_score": 0.709295,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "71df32c9-6f0f-4499-8599-c632f94ca83e",
+      "workload_axes": {
+        "total_q": 6,
+        "num_pages": 989669,
+        "len_indptr": 7,
+        "num_kv_indices": 109
+      },
+      "latency_ms": 0.181487,
+      "baseline_latency_ms": 2.498391,
+      "sol_score": 0.932292,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "a6fbb45c-905c-48b3-a74b-cc18bd963220",
+      "workload_axes": {
+        "total_q": 58,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 60
+      },
+      "latency_ms": 0.016176,
+      "baseline_latency_ms": 0.462657,
+      "sol_score": 0.966751,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d44f32e1-f92e-4f37-ae26-29d71b0b105a",
+      "workload_axes": {
+        "total_q": 123,
+        "num_pages": 989669,
+        "len_indptr": 3,
+        "num_kv_indices": 185
+      },
+      "latency_ms": 0.206831,
+      "baseline_latency_ms": 0.91757,
+      "sol_score": 0.816383,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "9265de63-6831-406b-b449-8bee4be7f372",
+      "workload_axes": {
+        "total_q": 4,
+        "num_pages": 989669,
+        "len_indptr": 5,
+        "num_kv_indices": 121
+      },
+      "latency_ms": 0.177152,
+      "baseline_latency_ms": 1.67818,
+      "sol_score": 0.904533,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "d88c9577-ac5d-414c-9d57-d91cc14b7eed",
+      "workload_axes": {
+        "total_q": 8,
+        "num_pages": 989669,
+        "len_indptr": 2,
+        "num_kv_indices": 12
+      },
+      "latency_ms": 0.008926,
+      "baseline_latency_ms": 0.462753,
+      "sol_score": 0.981154,
+      "outcome": "timed"
+    }
+  ],
+  "standalone_latency_ms": 0.027588,
+  "standalone_reported_sol": 0.49644
+}

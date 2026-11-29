@@ -1,0 +1,70 @@
+{
+  "operator": 24,
+  "official_b200_kernel_id": 233,
+  "public_b200_leader": 0.815575,
+  "campaign_best_b200_sol": 0.677491,
+  "seed_submission_id": 106629,
+  "previous_rsi_round": {
+    "stop": "meta_budget",
+    "export": "exported",
+    "rsi_commit": "10450a4c86ed000c7ba53f19b904c9d85adc30c3"
+  },
+  "previous_official_b200_evaluations": [
+    {
+      "id": 106672,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.574485,
+      "failed_workloads": [
+        {
+          "uuid": "b8b3dda7-8959-4a11-bd6a-59863bc6fffc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "e929de324e43a1f83deaf5e01ad6e85f78294ca98b46f85678daad9325f114c2"
+    },
+    {
+      "id": 106629,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 7,
+      "full_sol": 0.677491,
+      "reported_sol": 0.677491,
+      "failed_workloads": [],
+      "source_sha256": "f21be2479b207d02f46262624afc51df8db7e4398949a189fb655c0ca0b31b53"
+    },
+    {
+      "id": 106598,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.608457,
+      "failed_workloads": [],
+      "source_sha256": "e8fd74560e21c931cbfc507825229f503c2b537fbbe8af372a602b777cd5eea1"
+    },
+    {
+      "id": 106585,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.605252,
+      "failed_workloads": [],
+      "source_sha256": "e8fd74560e21c931cbfc507825229f503c2b537fbbe8af372a602b777cd5eea1"
+    },
+    {
+      "id": 106229,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "ec39fe4165098aa669551b1f1231a05b1a82aed4d877c24ed0346dc0ffbf9d8f"
+    }
+  ]
+}

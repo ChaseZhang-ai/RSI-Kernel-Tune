@@ -1,0 +1,57 @@
+{
+  "id": 106695,
+  "kernel_id": 222,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": false,
+  "is_disqualified": false,
+  "timed": 41,
+  "expected": 48,
+  "verified_sol": null,
+  "reported_sol": 0.755977,
+  "failed_workloads": [
+    {
+      "uuid": "39ca5ed6-85af-4435-a3aa-05933a316ac1",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "8a1fd5df-d694-4390-83c4-3a6ff4725432",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "434980b4-9192-405d-a280-371854923614",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "f248b828-81ae-47f7-bd2e-0ea51ec2e316",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "9608dc13-942a-41bb-9533-af6577a757fe",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "12b921da-3478-4b47-8c38-0c252d5bfbbd",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    },
+    {
+      "uuid": "817a4061-fb48-41ff-8bf2-aed83ac93bf1",
+      "status": "RUNTIME_ERROR",
+      "detail": ""
+    }
+  ],
+  "workload_status_counts": {
+    "RUNTIME_ERROR": 7,
+    "None": 41
+  },
+  "worker": 13,
+  "sha256": "467e071d1fe11cf2d332e6a98cc1f62210d2509b379565bd20d5edee2a88f03a",
+  "checked_at": "2026-11-27T16:30:40.395124+00:00",
+  "details_checked": true
+}

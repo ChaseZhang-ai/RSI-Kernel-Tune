@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "971c4228c624b7247adda20c8ed4b9f8491c10da2ab04e2e034d189b223af89d",
+  "rsi_commit": "ddfb95669d7ceff76e1808e62571964037cf0629",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261128-013831-b892",
+  "decision_id": "D0.1",
+  "change": "With no milestone file present, replaced the manually synchronized GEMM for M > 32 with compiler-pipelined FP16 Triton tiles, FP32 accumulation, and row-masked loads and stores to address the wl26 runtime error in B200 submission 106684 (0.4687 SOL, 28/29 timed) and the wl26 and wl6 errors in submission 107809 (0.38959",
+  "ready_at": "2026-11-28T02:01:25.159729+00:00"
+}

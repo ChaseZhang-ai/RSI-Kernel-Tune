@@ -1,0 +1,10 @@
+{
+  "worker": 9,
+  "kernel_id": 218,
+  "sha256": "170a65f1f596a815b008fe4f3ef46fe2c9fa3424918cafb19c878e3087ddeb9d",
+  "rsi_commit": "cbd072d92c34f904741587da075b9b8c08e5a10e",
+  "run": "/home/dc/RSI/9/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-009_261127-202206-6c3f",
+  "decision_id": "D0.1",
+  "change": "Routed aligned M=32 through one FP32-accumulating Triton pointer GEMM with a 32×32×64 tile, four warps and two stages, and capped persistent grids with `FK_TARGET_SMS`; source SHA-256 `170a65f1f596a815b008fe4f3ef46fe2c9fa3424918cafb19c878e3087ddeb9d` cross-compiled for B200 with zero spills and 8,192 shared bytes at M=",
+  "ready_at": "2026-11-27T21:12:42.148592+00:00"
+}

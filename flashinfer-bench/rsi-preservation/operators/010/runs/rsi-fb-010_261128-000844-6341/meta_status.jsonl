@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Restore the seed-based M0 graph and make D0.1 diagnose the exact 107431 `M=8192` launch under SM100 constraints, with full-workload smoke and correctness checks for each isolated repair.", "milestone_before": ""}

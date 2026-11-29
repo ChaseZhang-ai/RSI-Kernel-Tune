@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "96412834bb16d151cd5bba2e04e7722d8e23fc89bbcb74d06c9343f762e8755e",
+  "rsi_commit": "656bcb19db954fdd680e70f4ccd90277ecad6880",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261127-214916-e5bb",
+  "decision_id": "D0.1",
+  "change": "Routed descriptor-eligible M=112, 120, and 248 through the existing row-masked Triton GEMM with a 32×64×64 tile, four warps, and three stages, preserving the wide persistent route at M=8192.",
+  "ready_at": "2026-11-27T22:17:08.179956+00:00"
+}

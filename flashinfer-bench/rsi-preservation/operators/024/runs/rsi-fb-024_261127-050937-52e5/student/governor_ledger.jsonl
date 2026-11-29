@@ -1,0 +1,2 @@
+{"event": "policy", "gate_window": "device", "hours": 1.0, "max_teacher_turns_per_phase": 12, "min_student_iters": 5, "target_ms": 0.007641889893552011, "teacher_share": 0.5, "ts": 3750181.567}
+{"brakes": [], "elapsed_s": 283.001, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 0, "ts": 3750485.675, "turns_in_phase": 0}

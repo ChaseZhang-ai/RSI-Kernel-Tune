@@ -1,0 +1,69 @@
+{
+  "operator": 26,
+  "official_b200_kernel_id": 235,
+  "public_b200_leader": 0.937995,
+  "campaign_best_b200_sol": 0.788612,
+  "seed_submission_id": 106239,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "80f2e45186c1434eda2b401598cb34752fb670fe"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "99a9f121c06a252450873b2c2af011e082a4e28c5652333415db3c0329cf39c9",
+      "rsi_commit": "80f2e45186c1434eda2b401598cb34752fb670fe",
+      "decision_id": "D1.1",
+      "change": "Split the replicated RMSNorm square accumulation into two independent lane-local FP32 partials, then merged them before the existing warp and CTA reduction.",
+      "submission_id": 107570,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T20:26:59.332598+00:00"
+    }
+  ],
+  "generation": 4,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D1.1",
+      "change": "Split the replicated RMSNorm square accumulation into two independent lane-local FP32 partials, then merged them before the existing warp and CTA reduction.",
+      "source_sha256": "99a9f121c06a252450873b2c2af011e082a4e28c5652333415db3c0329cf39c9",
+      "prepared_at": "2026-11-27T20:26:59.332598+00:00",
+      "official_submission": 107570,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Paired two large-batch rows per CTA using eight warps and 2048-column segments, reusing weight loads and FP32 reduction barriers across both rows and masking the odd-row tail.",
+      "source_sha256": "3c33821df175db22d003cf1b363f19b66bdfe9784c3c1c2c14fa2ce59ace244d",
+      "prepared_at": "2026-11-27T19:05:08.870328+00:00",
+      "official_submission": 107468,
+      "official_score": 0.676004
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107468,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.676004,
+      "failed_workloads": [
+        {
+          "uuid": "f1133b8c-5ab3-4cf5-b753-84a32d9e3661",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "3c33821df175db22d003cf1b363f19b66bdfe9784c3c1c2c14fa2ce59ace244d"
+    },
+    {
+      "id": 106239,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.778375,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "af64ac654c0a531ce5c063159c40061e61f335edfdc5e6747c17f648bd21b27d"
+    }
+  ]
+}

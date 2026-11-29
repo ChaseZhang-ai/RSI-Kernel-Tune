@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "3b0d08496668a0595dde98a156535a5f3698010105d0e766d834bba65f5eded7",
+  "rsi_commit": "50af8d7babf7e64b421103ab40896219221c865f",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261127-194007-8eaa",
+  "decision_id": "D0.1",
+  "change": "Used the campaign brief in the absence of a milestone to implement FP32-accumulating Triton GEMV, intra-CTA split-K GEMM, and three-stage TMA GEMM with zero-filled input tails and masked output stores, with all eight configurations cross-compiled for B200 and all 25 workload shapes passing exact-output checks in the CP",
+  "ready_at": "2026-11-27T21:04:28.512258+00:00"
+}

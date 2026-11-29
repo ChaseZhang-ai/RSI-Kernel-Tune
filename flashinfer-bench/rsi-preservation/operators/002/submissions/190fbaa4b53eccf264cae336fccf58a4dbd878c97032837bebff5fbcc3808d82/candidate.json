@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "190fbaa4b53eccf264cae336fccf58a4dbd878c97032837bebff5fbcc3808d82",
+  "rsi_commit": "5fd305891b9d92a6feea8514b9a45361833c9331",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261127-163052-eda5",
+  "decision_id": "D0.1",
+  "change": "Reimplemented the seed’s single-launch dispatch in Triton and verified all 14 B300 smoke launches, including 64 CTAs of 256 threads at the inclusive batch-16 cutoff, plus B200 cross-compilation for all launch variants.",
+  "ready_at": "2026-11-27T18:17:45.609261+00:00"
+}

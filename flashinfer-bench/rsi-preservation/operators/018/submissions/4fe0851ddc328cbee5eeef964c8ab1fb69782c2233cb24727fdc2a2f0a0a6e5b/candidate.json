@@ -1,0 +1,10 @@
+{
+  "worker": 18,
+  "kernel_id": 227,
+  "sha256": "4fe0851ddc328cbee5eeef964c8ab1fb69782c2233cb24727fdc2a2f0a0a6e5b",
+  "rsi_commit": "7cc2cf03d06122d9625e04cda979656e996dca70",
+  "run": "/home/dc/RSI/18/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-018_261127-181557-9724",
+  "decision_id": "D1.1",
+  "change": "Widened the four-warp direct all-head KV tile from 32 to 64 indices for wl1, reducing the single CTA from four KV rounds to two, with 94,720 bytes of shared memory per CTA and register spills reported by the B200 compiler.",
+  "ready_at": "2026-11-27T20:13:54.037736+00:00"
+}

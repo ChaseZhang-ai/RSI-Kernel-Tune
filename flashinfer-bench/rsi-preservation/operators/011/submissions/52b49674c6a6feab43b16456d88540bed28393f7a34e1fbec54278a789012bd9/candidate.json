@@ -1,0 +1,10 @@
+{
+  "worker": 11,
+  "kernel_id": 220,
+  "sha256": "52b49674c6a6feab43b16456d88540bed28393f7a34e1fbec54278a789012bd9",
+  "rsi_commit": "95aaba4b1cac710aef66f2ba72dc31be1ee095a2",
+  "run": "/home/dc/RSI/11/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-011_261127-222147-7e6b",
+  "decision_id": "D1.1",
+  "change": "Reduced the persistent paired TMA operand ring from six stages to four for wl0–wl15 (`128 < M <= 256`) on B200 seed 107615 (SOL 0.405368, 43/43 workloads), with zero probe error at M=136 and M=256, verified ready/free handoffs, and a B200 compile footprint of 149,760 rounded shared-memory bytes per CTA and 256 TMEM col",
+  "ready_at": "2026-11-27T23:40:48.849873+00:00"
+}

@@ -1,0 +1,204 @@
+{
+  "timestamp_utc": "2026-11-27T04:17:53.116990+00:00",
+  "operator": 22,
+  "kernel_id": 231,
+  "standalone": {
+    "id": 106231,
+    "kernel_id": 231,
+    "status": "COMPLETED",
+    "result_available_at": null,
+    "is_correct": false,
+    "is_disqualified": false,
+    "timed": 3,
+    "expected": 8,
+    "verified_sol": null,
+    "slot": 4,
+    "worker": 22,
+    "sha256": "44e86693583ca1a0d2852277fe262ae5fbff8fd905157d608851a4a8d47fdb27",
+    "checked_at": "2026-11-26T22:43:22.880306+00:00"
+  },
+  "public_leader": {
+    "username": "June",
+    "sol_score": 0.818143,
+    "submission_id": 104772
+  },
+  "collection_child": {
+    "id": 106091,
+    "status": "COMPLETED",
+    "is_correct": false,
+    "is_disqualified": false,
+    "sol_score": 0.282306,
+    "latency_ms": 0.005565
+  },
+  "collection_workloads": [
+    {
+      "workload_uuid": "e0fe7cd7-226c-45dd-af09-45463cc10d39",
+      "workload_axes": {
+        "batch_size": 7
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 10:30:\ndef _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,\n             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):\n    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])\n    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))\n    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))\n    offsets = rows[:, None] * 512 + cols[None,"
+    },
+    {
+      "workload_uuid": "69d9dba5-9d8f-4f6f-901f-43b5ae58b151",
+      "workload_axes": {
+        "batch_size": 1
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 10:30:\ndef _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,\n             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):\n    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])\n    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))\n    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))\n    offsets = rows[:, None] * 512 + cols[None,"
+    },
+    {
+      "workload_uuid": "0315f2ba-9254-4de4-854e-7aafe6460edc",
+      "workload_axes": {
+        "batch_size": 32
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 10:30:\ndef _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,\n             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):\n    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])\n    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))\n    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))\n    offsets = rows[:, None] * 512 + cols[None,"
+    },
+    {
+      "workload_uuid": "4b5050f5-d6ab-4b20-bb9c-409c073f4d37",
+      "workload_axes": {
+        "batch_size": 18
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 10:30:\ndef _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,\n             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):\n    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])\n    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))\n    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))\n    offsets = rows[:, None] * 512 + cols[None,"
+    },
+    {
+      "workload_uuid": "eee1d057-c1a3-42c1-bb57-71223bc091ee",
+      "workload_axes": {
+        "batch_size": 64
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR",
+      "error_detail": "User function failed for seed 200: at 10:30:\ndef _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,\n             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):\n    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])\n    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))\n    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))\n    offsets = rows[:, None] * 512 + cols[None,"
+    },
+    {
+      "workload_uuid": "625f29dc-a8de-48ba-afdb-96727b2a7feb",
+      "workload_axes": {
+        "batch_size": 539
+      },
+      "latency_ms": 0.003104,
+      "baseline_latency_ms": 0.00392,
+      "sol_score": 0.567729,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "0581e118-09fa-4f5f-9910-d1b4a7573353",
+      "workload_axes": {
+        "batch_size": 14521
+      },
+      "latency_ms": 0.007904,
+      "baseline_latency_ms": 0.025248,
+      "sol_score": 0.85321,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6a4a7810-cc7b-4641-9152-91112a15e489",
+      "workload_axes": {
+        "batch_size": 11949
+      },
+      "latency_ms": 0.007024,
+      "baseline_latency_ms": 0.021248,
+      "sol_score": 0.837509,
+      "outcome": "timed"
+    }
+  ],
+  "standalone_workloads": [
+    {
+      "workload_uuid": "e0fe7cd7-226c-45dd-af09-45463cc10d39",
+      "workload_axes": {
+        "batch_size": 7
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "69d9dba5-9d8f-4f6f-901f-43b5ae58b151",
+      "workload_axes": {
+        "batch_size": 1
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "0315f2ba-9254-4de4-854e-7aafe6460edc",
+      "workload_axes": {
+        "batch_size": 32
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "4b5050f5-d6ab-4b20-bb9c-409c073f4d37",
+      "workload_axes": {
+        "batch_size": 18
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "eee1d057-c1a3-42c1-bb57-71223bc091ee",
+      "workload_axes": {
+        "batch_size": 64
+      },
+      "latency_ms": null,
+      "baseline_latency_ms": null,
+      "sol_score": 0.0,
+      "outcome": "RUNTIME_ERROR"
+    },
+    {
+      "workload_uuid": "625f29dc-a8de-48ba-afdb-96727b2a7feb",
+      "workload_axes": {
+        "batch_size": 539
+      },
+      "latency_ms": 0.003151,
+      "baseline_latency_ms": 0.00392,
+      "sol_score": 0.563334,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "0581e118-09fa-4f5f-9910-d1b4a7573353",
+      "workload_axes": {
+        "batch_size": 14521
+      },
+      "latency_ms": 0.007799,
+      "baseline_latency_ms": 0.025248,
+      "sol_score": 0.856874,
+      "outcome": "timed"
+    },
+    {
+      "workload_uuid": "6a4a7810-cc7b-4641-9152-91112a15e489",
+      "workload_axes": {
+        "batch_size": 11949
+      },
+      "latency_ms": 0.007072,
+      "baseline_latency_ms": 0.021248,
+      "sol_score": 0.835606,
+      "outcome": "timed"
+    }
+  ],
+  "standalone_latency_ms": 0.005581,
+  "standalone_reported_sol": 0.281977
+}

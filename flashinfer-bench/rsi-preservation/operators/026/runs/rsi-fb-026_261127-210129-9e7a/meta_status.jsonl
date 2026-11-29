@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.2", "patch_class": "additive", "changed_entries": ["D0.2"], "patch_direction": "Author the missing D0.2 M0 topology contract in milestone.md using a named structural reference with workload-matched measurements before certifying M0.", "milestone_before": ""}

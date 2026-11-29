@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "b569edf3cfe3fd772e26df47673c3a35409d46270eca684d90f90b874dc7eea3",
+  "rsi_commit": "548788c8968a024f98ace70cab461ea6bf9d5615",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261128-044451-065f",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, used the campaign’s D0.1 convention to replace the CUDA path with single-launch Triton using paired FP32 reduction, SM-capped stripe prefetch for small batches including batch 1 from B200 submission 107709’s runtime failure, single-row streaming, and a stride-aware fallback, with all seven sh",
+  "ready_at": "2026-11-28T04:54:10.977467+00:00"
+}

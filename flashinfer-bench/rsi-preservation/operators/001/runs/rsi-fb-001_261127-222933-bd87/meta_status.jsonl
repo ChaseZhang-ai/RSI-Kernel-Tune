@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.1", "M0-gate"], "patch_direction": "Author the missing D0.1 M0 topology contract and its acceptance predicates, grounding them in measured evidence and marking the B200 reference’s launch split and hardware signature as unverified.", "milestone_before": ""}

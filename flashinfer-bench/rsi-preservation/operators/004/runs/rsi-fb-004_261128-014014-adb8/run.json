@@ -1,0 +1,11 @@
+{
+  "task": "rsi-fb-004",
+  "id": "261128-014014-adb8",
+  "created": "2026-11-28T01:40:14+0000",
+  "updated": "2026-11-28T02:52:27+0000",
+  "snapshot_sha256": "74f57aea40ba2d38077bbfb82a21bb8934c0f85cc3c5d86c7dc90efe7790f822",
+  "rsi_kernel_tune_commit": "45734a93ea2c7bc7895b24d22279fced210abbed",
+  "status": "stopped",
+  "stop": "agent_failed",
+  "target_met": false
+}

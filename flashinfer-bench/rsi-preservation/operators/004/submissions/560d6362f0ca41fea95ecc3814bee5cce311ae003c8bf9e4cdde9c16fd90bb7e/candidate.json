@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "560d6362f0ca41fea95ecc3814bee5cce311ae003c8bf9e4cdde9c16fd90bb7e",
+  "rsi_commit": "9a272b5b229530be189fe78b446497cad3204130",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261127-194007-8eaa",
+  "decision_id": "D1.1",
+  "change": "Specialized short-route GEMV to omit row predicates on full tiles and mask both the input load and destination store in the final partial tile using the compile-time row remainder.",
+  "ready_at": "2026-11-27T22:42:33.504937+00:00"
+}

@@ -1,0 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+case "${3:-}" in
+  -lgc|-lmc|-rgc|-rmc)
+    [[ "${1:-}" == -i && -n "${2:-}" ]]
+    exec sudo -n /usr/bin/nvidia-smi "$@"
+    ;;
+  *) exec /usr/bin/nvidia-smi "$@" ;;
+esac

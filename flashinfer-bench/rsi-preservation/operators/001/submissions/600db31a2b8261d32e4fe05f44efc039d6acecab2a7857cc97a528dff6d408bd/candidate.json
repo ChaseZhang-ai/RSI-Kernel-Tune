@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "600db31a2b8261d32e4fe05f44efc039d6acecab2a7857cc97a528dff6d408bd",
+  "rsi_commit": "1fbd9b9fac42f5dfdc2bdda9f456f5a71c9c43c5",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-181733-a0d3",
+  "decision_id": "D1.1",
+  "change": "Increased batch-1 replication from 8 to 32 CTAs, each reducing the full row and writing a disjoint 64-column slice, with offline B200 and B300 builds confirming 26 registers per thread, 32 bytes of dynamic shared memory per CTA, and zero spill instructions.",
+  "ready_at": "2026-11-27T19:21:34.030300+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 12,
+  "kernel_id": 221,
+  "sha256": "2a6f711848ef2fac3298765735ebc62887d471f7c63680ef028b6a4ff15c3258",
+  "rsi_commit": "f3b2aa631a18bf299a35cfe5d10ed4a7be2c2199",
+  "run": "/home/dc/RSI/12/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-012_261127-222522-eb94",
+  "decision_id": "D0.3",
+  "change": "The 128-token single-row path uses register-resident BF16 MMA with FP32 accumulation for both attention products, reducing B200 dynamic shared memory from 53,256 to 20,480 bytes and eliminating tensor-memory allocation in cross-compilation, with official runtime coverage pending.",
+  "ready_at": "2026-11-27T22:55:54.589521+00:00"
+}

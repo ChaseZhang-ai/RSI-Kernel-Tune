@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Author the missing D0.1 M0 topology contract for this run using measured architecture-reference evidence, since the archived board T_b supplies timing alone.", "milestone_before": ""}

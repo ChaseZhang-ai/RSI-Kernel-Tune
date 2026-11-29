@@ -1,0 +1,10 @@
+{
+  "worker": 13,
+  "kernel_id": 222,
+  "sha256": "89416abbe549f4e6de969bdaf6020b35e29994d5646a8474d272e3827f2df1bf",
+  "rsi_commit": "a38a58001b77308fb4ea14ee5e5b0656f4515169",
+  "run": "/home/dc/RSI/13/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-013_261128-000555-6c18",
+  "decision_id": "D0.4",
+  "change": "Share one masked page-index lookup between K and V in all decode paths, using the indexed-feed probe that passed with zero error and compiling 19 B200 specializations without spills for the replay prompted by submission 107707 (0.814879, 44 of 48 workloads timed).",
+  "ready_at": "2026-11-28T01:05:55.973247+00:00"
+}

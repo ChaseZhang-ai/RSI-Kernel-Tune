@@ -1,0 +1,10 @@
+{
+  "worker": 26,
+  "kernel_id": 235,
+  "sha256": "99a9f121c06a252450873b2c2af011e082a4e28c5652333415db3c0329cf39c9",
+  "rsi_commit": "80f2e45186c1434eda2b401598cb34752fb670fe",
+  "run": "/home/dc/RSI/26/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-026_261127-182947-7098",
+  "decision_id": "D1.1",
+  "change": "Split the replicated RMSNorm square accumulation into two independent lane-local FP32 partials, then merged them before the existing warp and CTA reduction.",
+  "ready_at": "2026-11-27T20:26:59.332598+00:00"
+}

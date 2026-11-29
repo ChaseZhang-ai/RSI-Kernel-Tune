@@ -1,0 +1,10 @@
+{"event": "policy", "gate_window": "device", "hours": 1.0, "max_teacher_turns_per_phase": 12, "min_student_iters": 5, "target_ms": 0.0088362181, "teacher_share": 0.5, "ts": 3810157.735}
+{"brakes": [], "elapsed_s": 53.104, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 0, "ts": 3810225.949, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 308.755, "error": "", "escape": false, "event": "turn", "phase": "diagnose", "role": "teacher", "student_iters": 0, "ts": 3810534.707, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 224.925, "error": "", "escape": false, "event": "turn", "phase": "patch", "role": "teacher", "student_iters": 0, "ts": 3810759.632, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 184.413, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 0, "ts": 3810944.058, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 84.544, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 0, "ts": 3811460.78, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 72.578, "error": "", "escape": false, "event": "turn", "phase": "m0_audit", "role": "teacher", "student_iters": 1, "ts": 3811893.568, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 388.092, "error": "", "escape": false, "event": "turn", "phase": "patch", "role": "teacher", "student_iters": 1, "ts": 3812281.661, "turns_in_phase": 1}
+{"brakes": [], "elapsed_s": 217.517, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 1, "ts": 3812499.194, "turns_in_phase": 0}
+{"brakes": [], "elapsed_s": 122.537, "error": "", "escape": false, "event": "turn", "phase": "student", "role": "student", "student_iters": 1, "ts": 3814071.126, "turns_in_phase": 0}

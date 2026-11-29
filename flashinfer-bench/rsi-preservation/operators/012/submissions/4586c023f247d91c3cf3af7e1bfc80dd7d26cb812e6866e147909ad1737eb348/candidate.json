@@ -1,0 +1,10 @@
+{
+  "worker": 12,
+  "kernel_id": 221,
+  "sha256": "4586c023f247d91c3cf3af7e1bfc80dd7d26cb812e6866e147909ad1737eb348",
+  "rsi_commit": "3a86e43650e60bc4948f68d22514bf94e78be25a",
+  "run": "/home/dc/RSI/12/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-012_261127-053600-2459",
+  "decision_id": "D0.4",
+  "change": "Documented the existing CTA-local BF16 probability handoff in kernel.py and verified on both target compilers that 16- and 32-token tiles use `STSM.16.M88.2` and 64- and 128-token tiles use `STS.128` to feed `UTCHMMA` operand B through a shared-memory descriptor.",
+  "ready_at": "2026-11-27T18:17:47.350937+00:00"
+}

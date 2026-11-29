@@ -1,0 +1,18 @@
+{
+  "id": 106583,
+  "kernel_id": 212,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": true,
+  "is_disqualified": false,
+  "timed": 8,
+  "expected": 8,
+  "verified_sol": 0.678822,
+  "reported_sol": 0.678822,
+  "outcomes": {
+    "timed": 8
+  },
+  "worker": 3,
+  "sha256": "a6a50bb01f67fd25e6bd51fa5fb4e3a8b8dee8a356d3f64551db90bc76f12be0",
+  "checked_at": "2026-11-27T04:30:49.386446+00:00"
+}

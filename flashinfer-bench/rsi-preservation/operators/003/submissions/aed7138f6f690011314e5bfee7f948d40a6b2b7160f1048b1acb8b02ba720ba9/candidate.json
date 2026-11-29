@@ -1,0 +1,10 @@
+{
+  "worker": 3,
+  "kernel_id": 212,
+  "sha256": "aed7138f6f690011314e5bfee7f948d40a6b2b7160f1048b1acb8b02ba720ba9",
+  "rsi_commit": "4f13e5c6a1c8490ee1c3867568454be43fbec2e2",
+  "run": "/home/dc/RSI/3/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-003_261127-194155-19f1",
+  "decision_id": "D0.1",
+  "change": "Replaced the native CUDA launch path with one Triton kernel per call, using FP32 reduction, shape-keyed output striping for small batches, and one CTA per row for larger batches.",
+  "ready_at": "2026-11-27T20:09:19.145865+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 22,
+  "kernel_id": 231,
+  "sha256": "b9923c129da69da50c11f82e6518919276c078162a5f9bde6ca1ccfe685692b3",
+  "rsi_commit": "7f7a5e84266dd216d34bf914db6840e04fcece79",
+  "run": "/home/dc/RSI/22/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-022_261127-180257-70bd",
+  "decision_id": "D1.1",
+  "change": "Set batches of 1–64 rows to one warp per row CTA with the existing grid and FP32 reduction, with zero collective scratch and zero spills in the paired GB300 probe and successful B200 cross-compilation.",
+  "ready_at": "2026-11-27T19:23:39.437410+00:00"
+}

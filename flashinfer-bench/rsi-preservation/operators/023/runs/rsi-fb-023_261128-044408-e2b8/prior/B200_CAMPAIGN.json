@@ -1,0 +1,116 @@
+{
+  "operator": 23,
+  "official_b200_kernel_id": 232,
+  "public_b200_leader": 0.929768,
+  "campaign_best_b200_sol": 0.829062,
+  "seed_submission_id": 106230,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 41,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 2 (D1.1, [CLOSES: M1-gate]): same tree 0c93176fab, reading of iter 2 \u2014 no separate gate turn or eval",
+      "source_sha256": "a6511c15ab0d9e93a849587c0bf1f0bb30f03bf83499d0626a185901357760e9",
+      "prepared_at": "2026-11-28T01:59:09.711006+00:00",
+      "official_submission": 107848,
+      "official_score": 0.822578
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the eligible single-row launch that returned `RUNTIME_ERROR` in B200 submission 107412 with the standard Triton split-row kernel from submission 106708 (0.813159 SOL, 8/8 workloads), using two independent four-warp CTAs, one stage, and PDL disabled, with the B200 cross-compile reporting 28 registers per thread",
+      "source_sha256": "4114d0f3b17b117aa1953c7dbe7e8deb9d43b19614a349dc67c371ddcac85010",
+      "prepared_at": "2026-11-28T01:32:45.190323+00:00",
+      "official_submission": 107827,
+      "official_score": 0.613638
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "aa8af5da133cf2e2a788929449d9aa2914dbe9d07a92c3d4ea6bcbf1cc51d3d7",
+      "prepared_at": "2026-11-27T18:03:41.753309+00:00",
+      "official_submission": 107412,
+      "official_score": 0.737735
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "c2cd962e0c20a31f0cf669b726d3cd83c17970b0a812df1f7ee31ef583631f1e",
+      "prepared_at": "2026-11-27T06:50:23.896487+00:00",
+      "official_submission": 106708,
+      "official_score": 0.813159
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107848,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.822578,
+      "reported_sol": 0.822578,
+      "failed_workloads": [],
+      "source_sha256": "a6511c15ab0d9e93a849587c0bf1f0bb30f03bf83499d0626a185901357760e9"
+    },
+    {
+      "id": 107827,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.613638,
+      "failed_workloads": [
+        {
+          "uuid": "40f74bf7-a557-494c-b93d-8d863e6319f2",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "1a428793-51ec-4eba-9d7c-9b7032d059eb",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "4114d0f3b17b117aa1953c7dbe7e8deb9d43b19614a349dc67c371ddcac85010"
+    },
+    {
+      "id": 107412,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.737735,
+      "failed_workloads": [
+        {
+          "uuid": "88f9970d-0b80-4ccf-9b9a-7790fd916b48",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "aa8af5da133cf2e2a788929449d9aa2914dbe9d07a92c3d4ea6bcbf1cc51d3d7"
+    },
+    {
+      "id": 106708,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.813159,
+      "reported_sol": 0.813159,
+      "failed_workloads": [],
+      "source_sha256": "c2cd962e0c20a31f0cf669b726d3cd83c17970b0a812df1f7ee31ef583631f1e"
+    },
+    {
+      "id": 106230,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.829062,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "4d294ae5cded66441711e9a517b2e9e897819d61af2933a264f691b725c55639"
+    }
+  ]
+}

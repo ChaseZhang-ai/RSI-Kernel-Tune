@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "9f2d8551a94f93285186b1461949a1e49697428b4f745b2fbcb6c79675571976",
+  "rsi_commit": "6242b6795166089ceefccf7f55fabfef2cb47e86",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261128-000844-6341",
+  "decision_id": "D0.1",
+  "change": "Selected one FP32 accumulator slot for wide persistent launches with more than four tiles per worker, reducing B200-compiled TMEM from 512 to 256 columns for wl40, the workload that returned `RUNTIME_ERROR` in submission 107431 (0.396165 SOL, 42/43 timed).",
+  "ready_at": "2026-11-28T02:05:14.167844+00:00"
+}

@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.2"], "patch_direction": "Establish the missing D0.1 resource-topology contract in this run’s milestone.md using route-matched B200 reference evidence before M0 closes.", "milestone_before": ""}

@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "22853639c1bb2f8a925b57be7469d3a70c94e40d62565dd8ea46ea938d17567d",
+  "rsi_commit": "d8f93955d393825c37c68c8191fea0449f79d96f",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-191422-c583",
+  "decision_id": "D0.1",
+  "change": "Routed the single-sequence cohort with seven query tokens and seven KV tokens through the existing `_short` tensor path using grid `(2, 8)`, two warps, and one stage.",
+  "ready_at": "2026-11-27T20:24:40.955572+00:00"
+}

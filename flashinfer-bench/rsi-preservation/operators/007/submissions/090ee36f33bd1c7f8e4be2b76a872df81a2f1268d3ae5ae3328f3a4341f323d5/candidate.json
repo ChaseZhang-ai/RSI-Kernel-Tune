@@ -1,0 +1,10 @@
+{
+  "worker": 7,
+  "kernel_id": 216,
+  "sha256": "090ee36f33bd1c7f8e4be2b76a872df81a2f1268d3ae5ae3328f3a4341f323d5",
+  "rsi_commit": "0db00b42cdee5d38044309648510ead20db1b443",
+  "run": "/home/dc/RSI/7/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-007_261127-233359-2a42",
+  "decision_id": "D0.4",
+  "change": "With no milestone file supplied, added four-way split-K and FP32 reduction for contiguous, aligned FP16 GEMMs with 17–128 rows, covering the 32-row runtime error in B200 submission 107418 (0.410859, 42/43 timed) and the 35- and 70-row errors in 107609 (0.386715, 40/43 timed), with all 20 CPU interpreter shape checks pa",
+  "ready_at": "2026-11-27T23:56:45.338679+00:00"
+}

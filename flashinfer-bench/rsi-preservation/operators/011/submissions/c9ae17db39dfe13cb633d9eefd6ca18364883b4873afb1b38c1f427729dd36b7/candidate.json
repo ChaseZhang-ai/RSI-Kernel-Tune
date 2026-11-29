@@ -1,0 +1,10 @@
+{
+  "worker": 11,
+  "kernel_id": 220,
+  "sha256": "c9ae17db39dfe13cb633d9eefd6ca18364883b4873afb1b38c1f427729dd36b7",
+  "rsi_commit": "29b14b40c819ef6306fab10c76dcce7ff2b9aab8",
+  "run": "/home/dc/RSI/11/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-011_261127-182859-06f1",
+  "decision_id": "D0.5",
+  "change": "Added a dedicated `M=16` Triton GEMM with unmasked vector loads, FP32 warp MMA, a 16×64×128 tile, four warps, and one stage, with compile-only verification on B200 and GB300 showing 12 KiB shared memory per CTA and 60 registers per thread.",
+  "ready_at": "2026-11-27T19:23:33.422262+00:00"
+}

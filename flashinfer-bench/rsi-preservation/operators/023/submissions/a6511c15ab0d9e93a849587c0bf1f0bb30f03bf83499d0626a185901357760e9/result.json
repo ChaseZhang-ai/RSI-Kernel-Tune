@@ -1,0 +1,20 @@
+{
+  "id": 107848,
+  "kernel_id": 232,
+  "status": "COMPLETED",
+  "result_available_at": null,
+  "is_correct": true,
+  "is_disqualified": false,
+  "timed": 8,
+  "expected": 8,
+  "verified_sol": 0.822578,
+  "reported_sol": 0.822578,
+  "failed_workloads": [],
+  "workload_status_counts": {
+    "None": 8
+  },
+  "worker": 23,
+  "sha256": "a6511c15ab0d9e93a849587c0bf1f0bb30f03bf83499d0626a185901357760e9",
+  "checked_at": "2026-11-28T01:59:32.025233+00:00",
+  "details_checked": true
+}

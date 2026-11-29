@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "cd63df4fa5fc76fbc0109b66f9ff3ac187f6733a85633047dcac8c1863ad35d8",
+  "rsi_commit": "0714962992850c460e1001838591be72fc4b4c12",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261128-001837-890a",
+  "decision_id": "D0.6",
+  "change": "With the milestone absent, used B200 submission 107453 (0.30316 SOL, 43/43 timed) as the seed and targeted the M=129–256 failures in submissions 107763 and 106689 with grouped 128×64×64 FP16 GEMM tiles, two K splits, and FP32 accumulation, using 73,744 B of shared memory per CTA and passing dispatch and cross-compilati",
+  "ready_at": "2026-11-28T00:36:20.725815+00:00"
+}

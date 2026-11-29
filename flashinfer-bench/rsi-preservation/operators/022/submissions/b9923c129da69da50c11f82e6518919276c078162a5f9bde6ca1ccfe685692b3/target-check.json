@@ -1,0 +1,34 @@
+{
+  "source": "/home/dc/RSI/.fleet/rsi/spool/022/b9923c129da69da50c11f82e6518919276c078162a5f9bde6ca1ccfe685692b3/submission.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "triton",
+      "status": "ok",
+      "detail": "Triton 3.6.0 compiled it to a 60184-byte cubin for CC 10.0",
+      "line": 17
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

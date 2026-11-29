@@ -1,0 +1,10 @@
+{
+  "worker": 8,
+  "kernel_id": 217,
+  "sha256": "a879eb90887349788755f7842fef0ceb7cc779aa386e0f1b6f2064355cb32207",
+  "rsi_commit": "1780cb0dc55d781db21abd213f7911f65677e816",
+  "run": "/home/dc/RSI/8/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-008_261127-230822-0da1",
+  "decision_id": "D1.3",
+  "change": "Unrolled the upper split-K producer by two after Triton pipeline scheduling and recomputed K offsets per beat, preserving the operand depths used to address the runtime failures in B200 submissions 107670 (0.341692, 41/43) and 106689 (0.39931, 38/43), with all 43 workload dispatches checked and B200 and GB300 cross-com",
+  "ready_at": "2026-11-28T00:13:10.877961+00:00"
+}

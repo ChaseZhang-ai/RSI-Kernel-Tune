@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "390cabcb4209bcc39bf1928e08590a0195aaeac2b7c4a4e753e4fb4a2b05a2bd",
+  "rsi_commit": "2601451ecb45cf100f8314e0420be451aefcaa32",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261128-005016-f5db",
+  "decision_id": "D0.2",
+  "change": "Narrowed the scalar dispatch in the hash-verified 107416 seed (0.857106 SOL, 14/15 timed, wl0 RUNTIME_ERROR) so single requests with 1–64 queries and 2–8 KV tokens use the existing 16×16 BF16 route with four warps and one stage, which compiled for B200 with 43 registers per thread, 9 KiB shared memory per CTA, and zero",
+  "ready_at": "2026-11-28T01:50:17.516156+00:00"
+}

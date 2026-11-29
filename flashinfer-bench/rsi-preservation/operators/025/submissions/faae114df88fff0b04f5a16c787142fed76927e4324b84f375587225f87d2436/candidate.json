@@ -1,0 +1,10 @@
+{
+  "worker": 25,
+  "kernel_id": 234,
+  "sha256": "faae114df88fff0b04f5a16c787142fed76927e4324b84f375587225f87d2436",
+  "rsi_commit": "530d3248ad8d729ef23529feeeac34b7bf057c86",
+  "run": "/home/dc/RSI/25/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-025_261127-231945-1937",
+  "decision_id": "M0-gate",
+  "change": "Submit the fused FP32 RMSNorm with SM-capped output partitions, whole-row CTAs, and weight-sharing row pairs with a stride-aware fallback, backed by GB300 smoke job 1795825914 covering one launch on each of the 14 card shapes, ownership job 1795826406 reporting max_diff=0.0, and B200 cross-compilation showing zero spil",
+  "ready_at": "2026-11-28T00:54:00.623850+00:00"
+}

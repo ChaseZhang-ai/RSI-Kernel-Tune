@@ -1,0 +1,97 @@
+{
+  "operator": 3,
+  "official_b200_kernel_id": 212,
+  "public_b200_leader": 0.863498,
+  "campaign_best_b200_sol": 0.678822,
+  "seed_submission_id": 106583,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "4f13e5c6a1c8490ee1c3867568454be43fbec2e2"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "1d4268509ce0e568ff76473ec8247a489025532526c1b555eae0c4161606129e",
+      "rsi_commit": "03a11deea8eb9296a831241341f14f8f1e5f2627",
+      "decision_id": "D1.2",
+      "change": "Set `tl.load(cache_modifier=\".ca\")` for hidden-state and residual reads at batch 539, with compile-only `PROBE PASS max_diff=n/a` on SM100 and SM103 confirming the cache-policy change, matching 128-bit input and weight access widths, 54 registers per thread, 32 bytes of shared scratch, zero spills, and the same four-CT",
+      "submission_id": 107642,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T21:48:19.827903+00:00"
+    }
+  ],
+  "generation": 6,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D1.2",
+      "change": "Set `tl.load(cache_modifier=\".ca\")` for hidden-state and residual reads at batch 539, with compile-only `PROBE PASS max_diff=n/a` on SM100 and SM103 confirming the cache-policy change, matching 128-bit input and weight access widths, 54 registers per thread, 32 bytes of shared scratch, zero spills, and the same four-CT",
+      "source_sha256": "1d4268509ce0e568ff76473ec8247a489025532526c1b555eae0c4161606129e",
+      "prepared_at": "2026-11-27T21:48:19.827903+00:00",
+      "official_submission": 107642,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the native CUDA launch path with one Triton kernel per call, using FP32 reduction, shape-keyed output striping for small batches, and one CTA per row for larger batches.",
+      "source_sha256": "aed7138f6f690011314e5bfee7f948d40a6b2b7160f1048b1acb8b02ba720ba9",
+      "prepared_at": "2026-11-27T20:09:19.145865+00:00",
+      "official_submission": 107545,
+      "official_score": 0.610409
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "fc21dfe8baf293a899063b5463805b960009d0b7d3e643abe641541362d24e3f",
+      "prepared_at": "2026-11-27T06:29:05.025405+00:00",
+      "official_submission": 106685,
+      "official_score": 0.549072
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107545,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.610409,
+      "reported_sol": 0.610409,
+      "failed_workloads": [],
+      "source_sha256": "aed7138f6f690011314e5bfee7f948d40a6b2b7160f1048b1acb8b02ba720ba9"
+    },
+    {
+      "id": 106685,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 8,
+      "full_sol": null,
+      "reported_sol": 0.549072,
+      "failed_workloads": [
+        {
+          "uuid": "042aaf83-e452-482a-844f-0267918beaf2",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "fc21dfe8baf293a899063b5463805b960009d0b7d3e643abe641541362d24e3f"
+    },
+    {
+      "id": 106583,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.678822,
+      "reported_sol": 0.678822,
+      "failed_workloads": [],
+      "source_sha256": "a6a50bb01f67fd25e6bd51fa5fb4e3a8b8dee8a356d3f64551db90bc76f12be0"
+    },
+    {
+      "id": 106235,
+      "status": "COMPLETED",
+      "timed": 8,
+      "expected": 8,
+      "full_sol": 0.651831,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c04baf5492ac7df7a6caa905aad12bd7bb92a18ff00a16ebed49c8c8b787f918"
+    }
+  ]
+}

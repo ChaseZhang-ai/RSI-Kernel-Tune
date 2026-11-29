@@ -1,0 +1,205 @@
+{
+  "operator": 1,
+  "official_b200_kernel_id": 210,
+  "public_b200_leader": 0.721444,
+  "campaign_best_b200_sol": 0.615563,
+  "seed_submission_id": 106232,
+  "previous_rsi_round": {
+    "stop": "target",
+    "rsi_commit": "02c8007e68c6a55907cb707705b16fefab94a0d5"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "94347ed97370a463eccf6ffe32d047d15148efeae85ab6bd85445be2be6c53b9",
+      "rsi_commit": "ea28b8dfec9565cafad50bd085ff6e8725a7e171",
+      "decision_id": "M0-gate",
+      "change": "The gate snapshot includes the alignment-independent strided fallback in kernel.py, passed the GB300 smoke with 18 launches across nine cases and zero spills, and cross-compiled every route for B200 with 16\u201332 bytes of shared memory per CTA.",
+      "submission_id": 107721,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T23:08:34.635162+00:00"
+    },
+    {
+      "source_sha256": "8d2a2a90cb62254975f2b1bb23b14106e8bff7474cdf0efac344a09839507792",
+      "rsi_commit": "02c8007e68c6a55907cb707705b16fefab94a0d5",
+      "decision_id": "D0.1",
+      "change": "Used the campaign\u2019s D0.1 decision because the milestone file was absent, porting fused add and RMSNorm to a single Triton launch with 32-byte vector accesses, packed FP32 arithmetic, SM-capped row replication, and paired-row weight reuse, with B200 and GB300 cross-compilation and CPU emulation checks for all seven shap",
+      "submission_id": 107709,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T22:47:37.670947+00:00"
+    }
+  ],
+  "generation": 8,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "M0-gate",
+      "change": "The gate snapshot includes the alignment-independent strided fallback in kernel.py, passed the GB300 smoke with 18 launches across nine cases and zero spills, and cross-compiled every route for B200 with 16\u201332 bytes of shared memory per CTA.",
+      "source_sha256": "94347ed97370a463eccf6ffe32d047d15148efeae85ab6bd85445be2be6c53b9",
+      "prepared_at": "2026-11-27T23:08:34.635162+00:00",
+      "official_submission": 107721,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Used the campaign\u2019s D0.1 decision because the milestone file was absent, porting fused add and RMSNorm to a single Triton launch with 32-byte vector accesses, packed FP32 arithmetic, SM-capped row replication, and paired-row weight reuse, with B200 and GB300 cross-compilation and CPU emulation checks for all seven shap",
+      "source_sha256": "8d2a2a90cb62254975f2b1bb23b14106e8bff7474cdf0efac344a09839507792",
+      "prepared_at": "2026-11-27T22:47:37.670947+00:00",
+      "official_submission": 107709,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the CUDA launch path with single-launch Triton FP32 fused add and RMSNorm using SM-capped output slicing, whole-row CTAs, and masked four-row streaming with weight reuse, with one CTA-local reduction buffer and two barriers per route verified in offline B200 and GB300 builds.",
+      "source_sha256": "a9cf0850c34fad82c4c7e31bee670305f993b85c54bbb09f277f588e2bfcacff",
+      "prepared_at": "2026-11-27T20:36:29.530801+00:00",
+      "official_submission": 107572,
+      "official_score": 0.49284
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the CUDA launch path with single-launch FP32 Triton RMSNorm using SM-capped output slicing for batches 1, 6, and 34, one CTA per row for batches 64 and 79, and masked four-row streaming tiles for large batches, with all seven workloads passing CPU interpreter checks and B200 GPU correctness and timing pending.",
+      "source_sha256": "96461c957bab33252aa0672eff8a94bd65736292070752f01c3e9453a3bb986b",
+      "prepared_at": "2026-11-27T19:37:21.544711+00:00",
+      "official_submission": 107502,
+      "official_score": 0.356168
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Increased batch-1 replication from 8 to 32 CTAs, each reducing the full row and writing a disjoint 64-column slice, with offline B200 and B300 builds confirming 26 registers per thread, 32 bytes of dynamic shared memory per CTA, and zero spill instructions.",
+      "source_sha256": "600db31a2b8261d32e4fe05f44efc039d6acecab2a7857cc97a528dff6d408bd",
+      "prepared_at": "2026-11-27T19:21:34.030300+00:00",
+      "official_submission": 107478,
+      "official_score": 0.538098
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replaced the CUDA launch path with single-launch Triton RMSNorm using FP32 reductions, shape-keyed CTA replication capped by the target SM count for small batches, and two-row tiles with masked tails for large batches.",
+      "source_sha256": "d5c8c4fbd6d902e35674c418773e37668d0ba71ab6e85134069b619e7a4a8abf",
+      "prepared_at": "2026-11-27T18:42:47.278629+00:00",
+      "official_submission": 107456,
+      "official_score": 0.474375
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "abe8d4c55f0a7594e95ab8761f4cfccbc2e72c25f1a2bcd9f1e2f52ca32e77f7",
+      "prepared_at": "2026-11-27T06:09:11.687986+00:00",
+      "official_submission": 106670,
+      "official_score": 0.456552
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107572,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 7,
+      "full_sol": 0.49284,
+      "reported_sol": 0.49284,
+      "failed_workloads": [],
+      "source_sha256": "a9cf0850c34fad82c4c7e31bee670305f993b85c54bbb09f277f588e2bfcacff"
+    },
+    {
+      "id": 107502,
+      "status": "COMPLETED",
+      "timed": 5,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.356168,
+      "failed_workloads": [
+        {
+          "uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "96461c957bab33252aa0672eff8a94bd65736292070752f01c3e9453a3bb986b"
+    },
+    {
+      "id": 107478,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 7,
+      "full_sol": 0.538098,
+      "reported_sol": 0.538098,
+      "failed_workloads": [],
+      "source_sha256": "600db31a2b8261d32e4fe05f44efc039d6acecab2a7857cc97a528dff6d408bd"
+    },
+    {
+      "id": 107456,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.474375,
+      "failed_workloads": [
+        {
+          "uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "d5c8c4fbd6d902e35674c418773e37668d0ba71ab6e85134069b619e7a4a8abf"
+    },
+    {
+      "id": 106670,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": 0.456552,
+      "failed_workloads": [
+        {
+          "uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "abe8d4c55f0a7594e95ab8761f4cfccbc2e72c25f1a2bcd9f1e2f52ca32e77f7"
+    },
+    {
+      "id": 106232,
+      "status": "COMPLETED",
+      "timed": 7,
+      "expected": 7,
+      "full_sol": 0.615563,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "e8cdfd8fd54725feb46ea6ad91cf93308ad89851a3657ba5dd1fee3ca252e44d"
+    },
+    {
+      "id": 106097,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    },
+    {
+      "id": 105954,
+      "status": "COMPLETED",
+      "timed": 6,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    },
+    {
+      "id": 105846,
+      "status": "COMPLETED",
+      "timed": 2,
+      "expected": 7,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": null
+    }
+  ]
+}

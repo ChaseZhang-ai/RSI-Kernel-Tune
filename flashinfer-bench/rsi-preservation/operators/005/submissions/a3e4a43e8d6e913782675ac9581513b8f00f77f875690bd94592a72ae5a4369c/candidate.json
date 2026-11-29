@@ -1,0 +1,10 @@
+{
+  "worker": 5,
+  "kernel_id": 214,
+  "sha256": "a3e4a43e8d6e913782675ac9581513b8f00f77f875690bd94592a72ae5a4369c",
+  "rsi_commit": "546413620cf1049c793553fc057145d3714a87e6",
+  "run": "/home/dc/RSI/5/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-005_261127-212049-291d",
+  "decision_id": "D0.1",
+  "change": "Capped persistent Triton TMA workers by the output tile count, the queried SM count, and any positive `FK_TARGET_SMS` override.",
+  "ready_at": "2026-11-27T22:35:20.925038+00:00"
+}

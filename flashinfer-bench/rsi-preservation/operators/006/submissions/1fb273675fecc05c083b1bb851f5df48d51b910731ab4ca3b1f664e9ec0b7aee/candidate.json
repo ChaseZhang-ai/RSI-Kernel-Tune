@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "1fb273675fecc05c083b1bb851f5df48d51b910731ab4ca3b1f664e9ec0b7aee",
+  "rsi_commit": "e6ab419cbe2073ee12cf8161da48a6d2779fc56b",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261127-205610-d9bf",
+  "decision_id": "D0.1",
+  "change": "Replaced TMA writeback for GEMMs with M > 1024 with row-masked vector stores in 32-column slices and verified B200 and B300 compilation, with GPU correctness and timing pending.",
+  "ready_at": "2026-11-27T21:26:07.787514+00:00"
+}

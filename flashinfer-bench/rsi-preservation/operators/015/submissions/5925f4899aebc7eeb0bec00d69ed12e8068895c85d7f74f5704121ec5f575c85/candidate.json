@@ -1,0 +1,10 @@
+{
+  "worker": 15,
+  "kernel_id": 224,
+  "sha256": "5925f4899aebc7eeb0bec00d69ed12e8068895c85d7f74f5704121ec5f575c85",
+  "rsi_commit": "888ef69a826db539c48d01f9f8de09b2393f09b3",
+  "run": "/home/dc/RSI/15/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-015_261127-204915-d6f9",
+  "decision_id": "D0.1",
+  "change": "Replaced the tensor-descriptor zero-fill branch with masked vector stores for all empty-prefix tiles in both the fused and split-KV kernels.",
+  "ready_at": "2026-11-27T22:29:14.499717+00:00"
+}

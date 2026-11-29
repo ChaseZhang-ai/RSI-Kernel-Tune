@@ -1,0 +1,236 @@
+{
+  "operator": 12,
+  "official_b200_kernel_id": 221,
+  "public_b200_leader": 0.992633,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 106717,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "27aa8a98cd1b9c0ba34316e21e62ba28c2cbef6a"
+  },
+  "pending_or_in_flight_trials": [
+    {
+      "source_sha256": "4b62cc4ac31be715983a3de1ceb54c2246e58dd8cfcbfcd1c24706abc42617e1",
+      "rsi_commit": "ed115f9fb609ca24fb187c76254e5f1b031fdd37",
+      "decision_id": "D0.2",
+      "change": "Large-batch decode halves the split tile from 128 to 64 tokens at four warps and one stage, uses the shared tile for slot ownership and scratch sizing, and applies the device-clamped split cap to merge record counts and terminal continuation, with spill-free B200 compilation and zero error in the GB300 terminal-tail pr",
+      "submission_id": 107535,
+      "state": "PENDING_RESULT",
+      "ready_at": "2026-11-27T20:00:51.735074+00:00"
+    }
+  ],
+  "generation": 4,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.2",
+      "change": "Large-batch decode halves the split tile from 128 to 64 tokens at four warps and one stage, uses the shared tile for slot ownership and scratch sizing, and applies the device-clamped split cap to merge record counts and terminal continuation, with spill-free B200 compilation and zero error in the GB300 terminal-tail pr",
+      "source_sha256": "4b62cc4ac31be715983a3de1ceb54c2246e58dd8cfcbfcd1c24706abc42617e1",
+      "prepared_at": "2026-11-27T20:00:51.735074+00:00",
+      "official_submission": 107535,
+      "official_score": null
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Single-row decode for 65\u2013128 tokens now uses one 128-token CTA per query head in a single four-warp launch, with FP32 reductions and no split scratch; the B200 specialization compiled with 2,048 bytes of dynamic shared memory, and the GB300 launch smoke passed on wl9, wl10, and wl13.",
+      "source_sha256": "698271a25d239de13c8aad14463e3d6cffe05088270ee25aa7eebe6ff36d5ef1",
+      "prepared_at": "2026-11-27T18:54:41.390910+00:00",
+      "official_submission": 107463,
+      "official_score": 0.728642
+    },
+    {
+      "decision_id": "D0.4",
+      "change": "Documented the existing CTA-local BF16 probability handoff in kernel.py and verified on both target compilers that 16- and 32-token tiles use `STSM.16.M88.2` and 64- and 128-token tiles use `STS.128` to feed `UTCHMMA` operand B through a shared-memory descriptor.",
+      "source_sha256": "4586c023f247d91c3cf3af7e1bfc80dd7d26cb812e6866e147909ad1737eb348",
+      "prepared_at": "2026-11-27T18:17:47.350937+00:00",
+      "official_submission": 107424,
+      "official_score": 0.763904
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "976a0f75e725bc4c57f62983dfdd0394d0299fa23692b517ddf6605e55e6aef8",
+      "prepared_at": "2026-11-27T17:59:37.155888+00:00",
+      "official_submission": 107409,
+      "official_score": 0.832615
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "ee0dda1218fa6a81dac5e82fad0ef4339efc207ba389540edb9290b175662aa7",
+      "prepared_at": "2026-11-27T06:57:46.877001+00:00",
+      "official_submission": 106717,
+      "official_score": 0.841698
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107463,
+      "status": "COMPLETED",
+      "timed": 39,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.728642,
+      "failed_workloads": [
+        {
+          "uuid": "262cf846-f7d5-42f5-9df0-b6ca9f2586b4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "4b9dd400-879c-4797-9187-3cd546d6dd1b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "0bc37876-1ce8-4ffb-bbe3-355246307e21",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "092f2c35-bc7c-4500-8d8b-bbab6db5faa4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "976ad3c3-9a44-4f30-91b9-2a7652bcf000",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "75643386-e1af-43d9-82bf-badbf5a9b877",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "31ddf43a-da73-43c4-bfa0-8c44970b0e53",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d3c2bf15-9685-4915-a0d8-f642d338627f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5975bd50-c06b-44fe-85a0-de0aa5de227d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "698271a25d239de13c8aad14463e3d6cffe05088270ee25aa7eebe6ff36d5ef1"
+    },
+    {
+      "id": 107424,
+      "status": "COMPLETED",
+      "timed": 41,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.763904,
+      "failed_workloads": [
+        {
+          "uuid": "ed598540-88a0-4012-a7f7-420fa29d92d1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "bc5abb2d-95bc-4f3f-94bb-41ff53aecd5d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cd278c2b-6d8f-4d0b-8be4-fdd9f6616a64",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "06b8480d-04de-46d7-a2cc-a74af941675b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "d0698b8f-a20f-4902-8bab-3a59cf746154",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "334513ed-8eb6-4a94-bfa9-71293cec8228",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7b7fd47c-f5c0-4231-b96a-ddd3679b097c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "4586c023f247d91c3cf3af7e1bfc80dd7d26cb812e6866e147909ad1737eb348"
+    },
+    {
+      "id": 107409,
+      "status": "COMPLETED",
+      "timed": 44,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.832615,
+      "failed_workloads": [
+        {
+          "uuid": "19ae8812-a673-45c1-97c1-8c51b3b50d37",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "314855fd-ecaa-4022-bb02-0a441aaa6a7d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "24e86029-a42d-4454-8e86-c61c1e7a42bf",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "7b7fd47c-f5c0-4231-b96a-ddd3679b097c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "976a0f75e725bc4c57f62983dfdd0394d0299fa23692b517ddf6605e55e6aef8"
+    },
+    {
+      "id": 106717,
+      "status": "COMPLETED",
+      "timed": 45,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.841698,
+      "failed_workloads": [
+        {
+          "uuid": "092f2c35-bc7c-4500-8d8b-bbab6db5faa4",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cd278c2b-6d8f-4d0b-8be4-fdd9f6616a64",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "eaae4f8a-f881-4562-9f3b-07c4535ac6b1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "ee0dda1218fa6a81dac5e82fad0ef4339efc207ba389540edb9290b175662aa7"
+    },
+    {
+      "id": 106233,
+      "status": "COMPLETED",
+      "timed": 37,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "b293696f31b3959a16556349f9b51a1e653877a4c526c15ab9bba7bfad0cf70e"
+    }
+  ]
+}

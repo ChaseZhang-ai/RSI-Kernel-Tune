@@ -1,0 +1,1 @@
+{"meta_step": 0, "cause_class": "G1", "deficient_locus": "D0.1", "patch_class": "additive", "changed_entries": ["D0.1"], "patch_direction": "Create the missing M0 milestone and define D0.1 as an evidence-backed RMSNorm topology contract, treating the B200 baseline as timing-only until structural measurements are available.", "milestone_before": ""}

@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "d7b12e0901456e57ddeb0418264c2120777fe4e19b7d0a6175bd0ce5f8e03632",
+  "rsi_commit": "801d959c9cd8cb07a1d1c67c438314e18aefe7cb",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261128-014014-adb8",
+  "decision_id": "D0.1",
+  "change": "With the milestone absent, implemented Triton GEMV, intra-CTA split-K, and single-launch streamed FP16 GEMM with FP32 accumulation and masked tails, targeting the M=14,915 workload `63929760-1e74-4c64-8016-4d8e1223f97a` that reported runtime errors in B200 submissions 107430 and 107794 (four presets cross-compiled for ",
+  "ready_at": "2026-11-28T01:47:18.280781+00:00"
+}

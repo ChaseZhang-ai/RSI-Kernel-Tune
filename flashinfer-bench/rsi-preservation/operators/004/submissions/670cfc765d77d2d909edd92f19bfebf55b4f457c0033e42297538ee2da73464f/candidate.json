@@ -1,0 +1,10 @@
+{
+  "worker": 4,
+  "kernel_id": 213,
+  "sha256": "670cfc765d77d2d909edd92f19bfebf55b4f457c0033e42297538ee2da73464f",
+  "rsi_commit": "292f7d6b06eac3e0353d5734ae2fa45feb3865ad",
+  "run": "/home/dc/RSI/4/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-004_261127-181921-3111",
+  "decision_id": "D0.1",
+  "change": "With the milestone file absent, used the campaign brief to replace native CUDA and persistent Gluon staging with Triton GEMV, intra-CTA split-K GEMM, and nonpersistent tiled GEMM using FP32 accumulation.",
+  "ready_at": "2026-11-27T18:43:25.549038+00:00"
+}

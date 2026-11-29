@@ -1,0 +1,35 @@
+# rsi-fb-019 -- one sol-execbench problem, frozen from the board (`forge init --leaderboard`).
+# The board decides the judge, the inputs and the clock; the card below carries them.
+
+[task]
+language = "triton"
+arch     = "sm100"
+dev_arch = "sm103"
+
+[leaderboard]
+suite = "sol-execbench"
+card  = "leaderboard/card"
+
+# Everything else takes its value from global_config/; write only what changes.
+# [target]
+# ratio  = 1.2                       # x the reference the card declares
+# [budget]                                # omitted: unbounded; the run stops at the target
+# hours    = 0                              # 0 = no wall-clock gate
+# max_meta = 0                              # 0 = unbounded teacher rounds
+
+[agent.teacher]
+backend = "codex"
+model = "gpt-6.2-sol"
+effort = "high"
+
+[agent.student]
+backend = "codex"
+model = "gpt-6.2-sol"
+effort = "high"
+
+[budget]
+hours = 1
+max_meta = 2
+
+[target]
+ms = 0.0011783232

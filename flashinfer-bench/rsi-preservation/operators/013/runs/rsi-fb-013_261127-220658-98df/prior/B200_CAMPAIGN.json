@@ -1,0 +1,282 @@
+{
+  "operator": 13,
+  "official_b200_kernel_id": 222,
+  "public_b200_leader": 0.979799,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107599,
+  "previous_rsi_round": {
+    "stop": "budget",
+    "rsi_commit": "47c5fb04d2428027de08162a58708eb87767a779"
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 5,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1+D0.2",
+      "change": "Make the FP32 split and packed scratch layouts explicit for the same-stream merge handoff and select launch settings from shape-keyed constants, preserving the seed\u2019s scratch byte counts, grids, tile sizes, split counts, warp counts, and stages.",
+      "source_sha256": "6531930482d53c70352de29327599d5e449f624e25e4768e46d1f2ccfeea7a4c",
+      "prepared_at": "2026-11-27T20:57:45.743788+00:00",
+      "official_submission": 107599,
+      "official_score": 0.813041
+    },
+    {
+      "decision_id": "D1.1",
+      "change": "Enable L1 caching with `.ca` for both grouped single-tile direct K/V loads, with offline B200 and B300 compilation confirming 128-bit vector loads and identical resource usage at tile sizes 16, 64, and 128.",
+      "source_sha256": "cb6fe209b34a77709babec84da3687e2875d02e7c93a62701987938f00f657b3",
+      "prepared_at": "2026-11-27T19:43:50.817757+00:00",
+      "official_submission": 107507,
+      "official_score": 0.701691
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Replace programmatic dependent launch with standard CUDA stream ordering for the packed decode and merge kernels.",
+      "source_sha256": "221382a76aaefdefe92f742adeb05691f28dccd25fb1a0025af94780b65a29e0",
+      "prepared_at": "2026-11-27T18:41:39.790973+00:00",
+      "official_submission": 107454,
+      "official_score": 0.774735
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "dc22cba2da06aeba7ccdf3ff6346257c6ac0e4a274f3020a4d01504f87722f2d",
+      "prepared_at": "2026-11-27T18:04:26.235665+00:00",
+      "official_submission": 107414,
+      "official_score": 0.794557
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "467e071d1fe11cf2d332e6a98cc1f62210d2509b379565bd20d5edee2a88f03a",
+      "prepared_at": "2026-11-27T06:39:26.074581+00:00",
+      "official_submission": 106695,
+      "official_score": 0.755977
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107599,
+      "status": "COMPLETED",
+      "timed": 44,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.813041,
+      "failed_workloads": [
+        {
+          "uuid": "55b7d182-cd32-4c5c-b8e0-127a85c64e03",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "39ca5ed6-85af-4435-a3aa-05933a316ac1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "0ea2f83b-bed0-449d-841f-6aebe3c34002",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ebe29c4a-2bbc-49df-88ea-02426250269e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "6531930482d53c70352de29327599d5e449f624e25e4768e46d1f2ccfeea7a4c"
+    },
+    {
+      "id": 107507,
+      "status": "COMPLETED",
+      "timed": 38,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.701691,
+      "failed_workloads": [
+        {
+          "uuid": "e2142798-a0ce-49dd-9eaa-72727ad69f0f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "233743f3-440b-45af-ae7c-828eaba7f438",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "62aad293-0e5f-440f-84b5-f2de59b14f6f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "db2de7f1-0077-4ddc-817d-9e7dc2d9e51a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "1e15ed03-50f2-4b20-a6bb-3e3ff382747f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ccdc67b6-94de-4838-9ed7-f01d18c67c67",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f248b828-81ae-47f7-bd2e-0ea51ec2e316",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "27b811f9-0d50-4dc0-8e92-e439bb170357",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "12b921da-3478-4b47-8c38-0c252d5bfbbd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "116916f0-0dd6-4bcd-899e-b74b40cb1e2d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "cb6fe209b34a77709babec84da3687e2875d02e7c93a62701987938f00f657b3"
+    },
+    {
+      "id": 107454,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.774735,
+      "failed_workloads": [
+        {
+          "uuid": "e2142798-a0ce-49dd-9eaa-72727ad69f0f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "2849bdc5-329b-43b3-af42-fdabec986ae3",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "85fac3ed-ed41-490c-9de6-f906755f8e9b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f31598f9-8cf2-4ecb-85ba-a3e2bb7c8f0b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "12b921da-3478-4b47-8c38-0c252d5bfbbd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e165c254-4e5d-4e4d-8ad6-1f759743932b",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "221382a76aaefdefe92f742adeb05691f28dccd25fb1a0025af94780b65a29e0"
+    },
+    {
+      "id": 107414,
+      "status": "COMPLETED",
+      "timed": 43,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.794557,
+      "failed_workloads": [
+        {
+          "uuid": "2849bdc5-329b-43b3-af42-fdabec986ae3",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cc152036-c9f2-4286-a344-0a6b309e3d31",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "434980b4-9192-405d-a280-371854923614",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "0ea2f83b-bed0-449d-841f-6aebe3c34002",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "556fea1d-30dd-4f5c-a336-97a3c0c2f8c1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "dc22cba2da06aeba7ccdf3ff6346257c6ac0e4a274f3020a4d01504f87722f2d"
+    },
+    {
+      "id": 106695,
+      "status": "COMPLETED",
+      "timed": 41,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": 0.755977,
+      "failed_workloads": [
+        {
+          "uuid": "39ca5ed6-85af-4435-a3aa-05933a316ac1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "8a1fd5df-d694-4390-83c4-3a6ff4725432",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "434980b4-9192-405d-a280-371854923614",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f248b828-81ae-47f7-bd2e-0ea51ec2e316",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9608dc13-942a-41bb-9533-af6577a757fe",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "12b921da-3478-4b47-8c38-0c252d5bfbbd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "817a4061-fb48-41ff-8bf2-aed83ac93bf1",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "467e071d1fe11cf2d332e6a98cc1f62210d2509b379565bd20d5edee2a88f03a"
+    },
+    {
+      "id": 106237,
+      "status": "COMPLETED",
+      "timed": 45,
+      "expected": 48,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "c46e52f4c079774cfaa1a938d1387c693aed5d991535315e05683eef82bdab02"
+    }
+  ]
+}

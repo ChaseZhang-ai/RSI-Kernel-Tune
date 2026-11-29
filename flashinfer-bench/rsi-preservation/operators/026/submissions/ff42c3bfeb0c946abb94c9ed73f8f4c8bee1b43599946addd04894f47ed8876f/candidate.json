@@ -1,0 +1,10 @@
+{
+  "worker": 26,
+  "kernel_id": 235,
+  "sha256": "ff42c3bfeb0c946abb94c9ed73f8f4c8bee1b43599946addd04894f47ed8876f",
+  "rsi_commit": "55cc66900739e38bcb2a7261025f6419f0416a19",
+  "run": "/home/dc/RSI/26/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-026_261127-233618-23d5",
+  "decision_id": "D1.1",
+  "change": "Advanced all four 128-bit weight loads ahead of `MUFU.RSQ` on the two lowest-scoring workloads from B200 submission 106095 (0.788612 SOL) by keeping upper-half activations packed as BF16 until the epilogue, with 54 registers per thread, 32 B of shared scratch, zero spills, and a four-CTA-per-SM residency bound in the B",
+  "ready_at": "2026-11-28T01:15:03.543571+00:00"
+}

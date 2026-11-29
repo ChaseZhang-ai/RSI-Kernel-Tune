@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "76bc90291698ec405fcdf17c011ac8b6a0ee03fe5e3f4e157c03a4c8a934d633",
+  "rsi_commit": "7b85e3825f3cb65033fe9b2ea6e5729c7bba1a9a",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261128-044317-4767",
+  "decision_id": "D0.1",
+  "change": "Kept reciprocal normalization and output stores on the eight live MMA rows in the single-request 64-key path exercised by `bad384fa-037d-474f-9a09-0e9f1bb8f43e`, which reported `RUNTIME_ERROR` in B200 submission 107655 (0.852834 SOL, 20/21 timed), and cross-compiled every official shape on B200 and B300, with the chang",
+  "ready_at": "2026-11-28T04:53:07.925609+00:00"
+}

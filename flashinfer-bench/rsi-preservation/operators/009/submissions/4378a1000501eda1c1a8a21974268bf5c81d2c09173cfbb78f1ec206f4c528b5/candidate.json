@@ -1,0 +1,10 @@
+{
+  "worker": 9,
+  "kernel_id": 218,
+  "sha256": "4378a1000501eda1c1a8a21974268bf5c81d2c09173cfbb78f1ec206f4c528b5",
+  "rsi_commit": "ae8b4af7cf174ecf9a82e84ddeaf7d155ed926d3",
+  "run": "/home/dc/RSI/9/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-009_261127-224038-cb28",
+  "decision_id": "D0.1",
+  "change": "Delivered the GPU-probed dispatch in kernel.py with layout, alignment, toolchain and launch-resource checks, a stride-aware FP32 pointer fallback and an FK_TARGET_SMS grid cap, with synchronized launches at all 25 card shapes including the shapes that failed official B200 submissions 107614 (wl6 and wl13) and 107417 (w",
+  "ready_at": "2026-11-27T23:29:52.070334+00:00"
+}

@@ -1,0 +1,298 @@
+{
+  "operator": 10,
+  "official_b200_kernel_id": 219,
+  "public_b200_leader": 1.0,
+  "campaign_best_b200_sol": null,
+  "seed_submission_id": 107431,
+  "previous_rsi_round": {
+    "stop": "agent_failed",
+    "rsi_commit": null
+  },
+  "pending_or_in_flight_trials": [],
+  "generation": 621,
+  "recent_rsi_variants": [
+    {
+      "decision_id": "D0.1",
+      "change": "Selected one FP32 accumulator slot for wide persistent launches with more than four tiles per worker, reducing B200-compiled TMEM from 512 to 256 columns for wl40, the workload that returned `RUNTIME_ERROR` in submission 107431 (0.396165 SOL, 42/43 timed).",
+      "source_sha256": "9f2d8551a94f93285186b1461949a1e49697428b4f745b2fbcb6c79675571976",
+      "prepared_at": "2026-11-28T02:05:14.167844+00:00",
+      "official_submission": 107852,
+      "official_score": 0.386125
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Added M=8192 to the existing row-masked Triton GEMM dispatch, using a 32\u00d764\u00d764 tile, four warps, three stages, and a 256\u00d796 grid.",
+      "source_sha256": "5c7ddcc59fc834b10ace649806e91719cce0f528087d2f03ed6eef91f5c23746",
+      "prepared_at": "2026-11-27T23:45:44.173357+00:00",
+      "official_submission": 107744,
+      "official_score": 0.336599
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Routed descriptor-eligible M=112, 120, and 248 through the existing row-masked Triton GEMM with a 32\u00d764\u00d764 tile, four warps, and three stages, preserving the wide persistent route at M=8192.",
+      "source_sha256": "96412834bb16d151cd5bba2e04e7722d8e23fc89bbcb74d06c9343f762e8755e",
+      "prepared_at": "2026-11-27T22:17:08.179956+00:00",
+      "official_submission": 107660,
+      "official_score": 0.363842
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Routed the descriptor-eligible M=8192 workload through the existing stride-aware Triton GEMM with a 32\u00d764\u00d764 tile, four warps, three stages, and a 256\u00d796 grid.",
+      "source_sha256": "eeac9d8bbedf46da7c42502368bfe91d060f9baabcabb7170e477accc3cd9ab2",
+      "prepared_at": "2026-11-27T21:01:46.483829+00:00",
+      "official_submission": 107603,
+      "official_score": 0.374524
+    },
+    {
+      "decision_id": "D0.4",
+      "change": "Replaced the contiguous GEMM path for M \u2265 4096 with one CTA per 128\u00d7256 output tile, grouping eight M tiles for B reuse and using four warps, two-stage asynchronous loads, and FP32 accumulation.",
+      "source_sha256": "9e78421b34949bf24fcdea81b4fc426b79cefdd82ff29731ae05f05ee1d9e16a",
+      "prepared_at": "2026-11-27T20:07:56.234205+00:00",
+      "official_submission": 107542,
+      "official_score": 0.33888
+    },
+    {
+      "decision_id": "M0-gate",
+      "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.2+D0.3, [CLOSES: M0-gate]): same tree 44ff943103, reading of iter 1 \u2014 no separate gate turn or eval",
+      "source_sha256": "5e8f961d3239ff5a40eb914be3de471dc7db5f37ab4272419bc96fef0ef3eb19",
+      "prepared_at": "2026-11-27T18:23:39.781179+00:00",
+      "official_submission": 107437,
+      "official_score": 0.363493
+    },
+    {
+      "decision_id": "D0.1",
+      "change": "Added an explicit TMEM epilogue register layout, a shape-keyed launch table and a device-clamped persistent grid, then verified that all 10 specializations compiled within B200 resource limits with Triton 3.6.0 and that all 43 official workloads plus the representative strided case completed synchronized GB300 smoke la",
+      "source_sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b",
+      "prepared_at": "2026-11-27T18:17:45.712446+00:00",
+      "official_submission": 107431,
+      "official_score": 0.396165
+    },
+    {
+      "decision_id": null,
+      "change": null,
+      "source_sha256": "0f624d7a19873ed1f791b7841dfcaa1bf304af240ca51b31418342bc4f01624c",
+      "prepared_at": "2026-11-27T06:47:09.198284+00:00",
+      "official_submission": 106704,
+      "official_score": null
+    }
+  ],
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107852,
+      "status": "COMPLETED",
+      "timed": 41,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.386125,
+      "failed_workloads": [
+        {
+          "uuid": "39b0275d-3832-4e0c-857e-23f93b4a49cd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "973e9b89-5cb2-4bf7-921d-5aa195cd483e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9f2d8551a94f93285186b1461949a1e49697428b4f745b2fbcb6c79675571976"
+    },
+    {
+      "id": 107744,
+      "status": "COMPLETED",
+      "timed": 38,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.336599,
+      "failed_workloads": [
+        {
+          "uuid": "342e6dfa-076a-499f-8921-054f503100b7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "70741a6a-fb7f-4a85-95e3-f53a23877d6a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "8c2d42fd-2a7f-46f9-b1f5-9bcb9197486d",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "b0931dc6-2aed-46aa-9199-afbfbc630edf",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "0fa99f0b-1334-417d-b5a9-087806b5b511",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "5c7ddcc59fc834b10ace649806e91719cce0f528087d2f03ed6eef91f5c23746"
+    },
+    {
+      "id": 107660,
+      "status": "COMPLETED",
+      "timed": 40,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.363842,
+      "failed_workloads": [
+        {
+          "uuid": "fa90185a-1549-434f-8b2d-da007c55d3d0",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f0d7afa3-602d-4b39-bf81-6b269da7da1f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "ba973a1f-ae70-4542-9456-1179812aa0a6",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "96412834bb16d151cd5bba2e04e7722d8e23fc89bbcb74d06c9343f762e8755e"
+    },
+    {
+      "id": 107603,
+      "status": "COMPLETED",
+      "timed": 40,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.374524,
+      "failed_workloads": [
+        {
+          "uuid": "342e6dfa-076a-499f-8921-054f503100b7",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "5b2af05a-42ea-427e-9252-8477591651d3",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "973e9b89-5cb2-4bf7-921d-5aa195cd483e",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "eeac9d8bbedf46da7c42502368bfe91d060f9baabcabb7170e477accc3cd9ab2"
+    },
+    {
+      "id": 107542,
+      "status": "COMPLETED",
+      "timed": 37,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.33888,
+      "failed_workloads": [
+        {
+          "uuid": "a73527f6-7701-43ac-8032-077e7461926c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "c5c256fc-8483-44f4-8e20-e6ca0a7de69a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "4bc7f138-6225-4981-a282-a7f63c9ba77c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "e2a669f0-171e-4e7e-9a8f-8371097345bd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "9c87618b-7b6e-43b5-9169-dc68e949097a",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "74c12c29-4826-400f-a5ab-30eea79defcc",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "9e78421b34949bf24fcdea81b4fc426b79cefdd82ff29731ae05f05ee1d9e16a"
+    },
+    {
+      "id": 107437,
+      "status": "COMPLETED",
+      "timed": 39,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.363493,
+      "failed_workloads": [
+        {
+          "uuid": "39b0275d-3832-4e0c-857e-23f93b4a49cd",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "f0d7afa3-602d-4b39-bf81-6b269da7da1f",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "245cb53f-3029-4153-bcdd-a01789ff8142",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        },
+        {
+          "uuid": "cd17170b-a377-49cc-a779-3728c0287a1c",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "5e8f961d3239ff5a40eb914be3de471dc7db5f37ab4272419bc96fef0ef3eb19"
+    },
+    {
+      "id": 107431,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.396165,
+      "failed_workloads": [
+        {
+          "uuid": "33a78bbf-0071-43b4-874b-60aee52b5f08",
+          "status": "RUNTIME_ERROR",
+          "detail": ""
+        }
+      ],
+      "source_sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b"
+    },
+    {
+      "id": 106704,
+      "status": "FAILED",
+      "timed": 0,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "0f624d7a19873ed1f791b7841dfcaa1bf304af240ca51b31418342bc4f01624c"
+    },
+    {
+      "id": 106234,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": null,
+      "failed_workloads": [],
+      "source_sha256": "db4f7ec81aa274a8599c401635d2904b09e744dfcaa7719df6e84ff9f9e66206"
+    }
+  ]
+}

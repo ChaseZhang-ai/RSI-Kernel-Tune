@@ -1,0 +1,10 @@
+{
+  "worker": 16,
+  "kernel_id": 225,
+  "sha256": "e1e54cac36b855487558fb80ae556407f29247015a8ac2daa4be2517d7fdd23b",
+  "rsi_commit": "c228c4e27e665ca5d7736dbd5c121d6d340fa2f8",
+  "run": "/home/dc/RSI/16/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-016_261128-005016-f5db",
+  "decision_id": "D0.1",
+  "change": "Share masked K/V loads across two adjacent query rows per head in the tiny Triton route, targeting the six-token RUNTIME_ERROR in B200 submission 107416 (0.857106 SOL), with one warp, one pipeline stage, and 72 registers per thread in the contiguous B200 build.",
+  "ready_at": "2026-11-28T01:01:38.046221+00:00"
+}

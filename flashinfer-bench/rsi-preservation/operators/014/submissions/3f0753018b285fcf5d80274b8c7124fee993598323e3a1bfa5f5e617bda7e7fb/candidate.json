@@ -1,0 +1,10 @@
+{
+  "worker": 14,
+  "kernel_id": 223,
+  "sha256": "3f0753018b285fcf5d80274b8c7124fee993598323e3a1bfa5f5e617bda7e7fb",
+  "rsi_commit": "d3d751e5ed80be618874a227c28b7ac14ff88afd",
+  "run": "/home/dc/RSI/14/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-014_261127-225040-c291",
+  "decision_id": "B200-sparse-fp32-head",
+  "change": "Added a single-launch FP32 attention path for multi-request batches with 1–64 KV indices and at least max(512, 32 × KV indices) query rows, using one CTA per visible query head, 16-key tiles, four warps, one stage, and eight-row zero-fill tiles.",
+  "ready_at": "2026-11-27T23:25:42.615858+00:00"
+}

@@ -1,0 +1,10 @@
+{
+  "worker": 1,
+  "kernel_id": 210,
+  "sha256": "96461c957bab33252aa0672eff8a94bd65736292070752f01c3e9453a3bb986b",
+  "rsi_commit": "424674d22a87361867831638e71b25f557734541",
+  "run": "/home/dc/RSI/1/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-001_261127-192905-fbf4",
+  "decision_id": "D0.1",
+  "change": "Replaced the CUDA launch path with single-launch FP32 Triton RMSNorm using SM-capped output slicing for batches 1, 6, and 34, one CTA per row for batches 64 and 79, and masked four-row streaming tiles for large batches, with all seven workloads passing CPU interpreter checks and B200 GPU correctness and timing pending.",
+  "ready_at": "2026-11-27T19:37:21.544711+00:00"
+}

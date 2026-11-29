@@ -1,0 +1,10 @@
+{
+  "worker": 6,
+  "kernel_id": 215,
+  "sha256": "423f3106ad18b4970aa7e912c1fde73e7141e71bd33ea9f029018b8fe96db220",
+  "rsi_commit": "ed88f563ced9e63d73d0a80255132f7cafe236f6",
+  "run": "/home/dc/RSI/6/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-006_261127-222631-fea9",
+  "decision_id": "D1.1",
+  "change": "For `wl1`, which returned `RUNTIME_ERROR` in B200 submissions 107629 and 107661, changed `_gemv` to accumulate eight 512-element K chunks in FP32 and perform one CTA reduction before the FP16 store, preserving the 512-CTA, 256-thread launch geometry with 34 registers per thread, 32 bytes of dynamic shared memory, zero ",
+  "ready_at": "2026-11-27T23:48:57.664247+00:00"
+}

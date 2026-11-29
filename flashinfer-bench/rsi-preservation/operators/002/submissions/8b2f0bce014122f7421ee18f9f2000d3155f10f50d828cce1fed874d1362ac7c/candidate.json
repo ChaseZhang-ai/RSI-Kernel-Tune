@@ -1,0 +1,10 @@
+{
+  "worker": 2,
+  "kernel_id": 211,
+  "sha256": "8b2f0bce014122f7421ee18f9f2000d3155f10f50d828cce1fed874d1362ac7c",
+  "rsi_commit": "fed450c607aa2c45c4ce5ae7a1c70e603735b10b",
+  "run": "/home/dc/RSI/2/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-002_261127-225518-ab2f",
+  "decision_id": "D0.1",
+  "change": "Delivered a single-launch Triton kernel with FP32 RMS reduction, disjoint BF16 output slices, and a stride-aware fallback, with GB300 smoke coverage for all 14 workloads and both fallback layouts, six B200 cross-builds using at most 60 registers per thread and 32 bytes of shared memory per CTA with zero spills, and loc",
+  "ready_at": "2026-11-27T23:49:14.040050+00:00"
+}

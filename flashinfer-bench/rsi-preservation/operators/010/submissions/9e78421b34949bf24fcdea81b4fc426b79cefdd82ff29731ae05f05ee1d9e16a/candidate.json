@@ -1,0 +1,10 @@
+{
+  "worker": 10,
+  "kernel_id": 219,
+  "sha256": "9e78421b34949bf24fcdea81b4fc426b79cefdd82ff29731ae05f05ee1d9e16a",
+  "rsi_commit": "40f59638a9ca50816ccc5ea324a25afbec9104c0",
+  "run": "/home/dc/RSI/10/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-010_261127-184607-5709",
+  "decision_id": "D0.4",
+  "change": "Replaced the contiguous GEMM path for M ≥ 4096 with one CTA per 128×256 output tile, grouping eight M tiles for B reuse and using four warps, two-stage asynchronous loads, and FP32 accumulation.",
+  "ready_at": "2026-11-27T20:07:56.234205+00:00"
+}

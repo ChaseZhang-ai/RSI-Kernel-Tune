@@ -1,0 +1,10 @@
+{
+  "worker": 21,
+  "kernel_id": 230,
+  "sha256": "bfeaaa571b7279975410e3391326931433506d4d6c0fb90a261137e6fa71b7dd",
+  "rsi_commit": "3bf90b26b64d776de2fb6430b7e247ba59a25d70",
+  "run": "/home/dc/RSI/21/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-021_261128-002444-abf2",
+  "decision_id": "D0.1",
+  "change": "With the milestone file absent, ported one-pass BF16 RMSNorm to standard Triton with fixed batch-based tiles and warp-local FP32 reductions, then cross-compiled the variants for all 14 workloads on B200 and B300, including batches 4, 256, and 396256 that returned runtime errors in B200 submission 107764 (0.537541, 11/1",
+  "ready_at": "2026-11-28T00:37:46.383307+00:00"
+}

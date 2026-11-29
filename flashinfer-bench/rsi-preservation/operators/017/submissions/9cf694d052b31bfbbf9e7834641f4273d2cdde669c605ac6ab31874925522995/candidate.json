@@ -1,0 +1,10 @@
+{
+  "worker": 17,
+  "kernel_id": 226,
+  "sha256": "9cf694d052b31bfbbf9e7834641f4273d2cdde669c605ac6ab31874925522995",
+  "rsi_commit": "c7d2ce1cd16f9404322b1a0f4f58b9cfa761c820",
+  "run": "/home/dc/RSI/17/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-017_261127-180257-3aa2",
+  "decision_id": "D1.1",
+  "change": "Reused one guarded FP32 `rcp.approx.f32` per output row across the 32- and 64-key short tensor tiles, preserving the original denominator for LSE and reducing the compiled B200 reciprocal sites from two to one on wl9 and wl10.",
+  "ready_at": "2026-11-27T19:06:46.898842+00:00"
+}

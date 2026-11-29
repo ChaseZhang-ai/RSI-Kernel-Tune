@@ -1,0 +1,10 @@
+{
+  "worker": 9,
+  "kernel_id": 218,
+  "sha256": "902d4962b9aa758b93494e3637106b048c2c516c01f4ef63cb060776289b00ec",
+  "rsi_commit": "4e3b541289d3081fb81a1a0574494da03425c63d",
+  "run": "/home/dc/RSI/9/RSI-Kernel-Tune/.artifacts/rsi-instance/.artifacts/rsi-fb-009_261128-001116-94eb",
+  "decision_id": "D0.1",
+  "change": "Reduced the raster row tile from 128 to 32 for inputs with 65–96 rows, including wl12 reported as a runtime error by B200 submission 106738, and capped persistent grids with `FK_TARGET_SMS` after local replays synchronized for 107417 wl9 and 107614 wl6 and wl13, with all 25 candidate workloads covered by offline compil",
+  "ready_at": "2026-11-28T00:48:53.695574+00:00"
+}

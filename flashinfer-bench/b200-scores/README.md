@@ -26,6 +26,16 @@ SOL Bench reported the following scores with incomplete workload coverage.
 
 | Operator | Reported SOL | Timed workloads | Submission |
 | --- | ---: | ---: | ---: |
+| 006 | 0.381394 | 23/29 | 107954 |
+| 014 | 0.836808 | 26/30 | 107952 |
+| 005 | 0.354655 | 15/17 | 107949 |
+| 007 | 0.360346 | 40/43 | 107948 |
+| 004 | 0.362581 | 18/25 | 107947 |
+| 001 | 0.460736 | 6/7 | 107944 |
+| 008 | 0.265789 | 37/43 | 107943 |
+| 015 | 0.903692 | 35/38 | 107942 |
+| 017 | 0.728499 | 17/21 | 107940 |
+| 025 | 0.682590 | 13/14 | 107938 |
 | 021 | 0.555174 | 12/14 | 107871 |
 | 025 | 0.678736 | 13/14 | 107859 |
 | 009 | 0.350364 | 23/25 | 107858 |
@@ -184,3 +194,5 @@ SOL Bench reported the following scores with incomplete workload coverage.
 ## Official collection results
 
 - Submission 107101 scored 0.084839 (partial coverage).
+- Submission 107677 scored 0.203732 (partial coverage).
+- Submission 107909 scored 0.141023 (partial coverage).

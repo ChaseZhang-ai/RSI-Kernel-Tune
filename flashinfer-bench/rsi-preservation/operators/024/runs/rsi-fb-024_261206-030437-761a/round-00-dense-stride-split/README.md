@@ -9,3 +9,5 @@ The independent milestone used board baseline parity as the driver's stop. That 
 Replay through the repaired card's locked full-group `all` job on SM100 at verified 1500/3996 MHz clocks. Require cold-L2 CUPTI timing and numeric correctness for all seven workloads. Use the [student's row contract probe](../m0-row-contract-probe.py) to exercise independent strided storage and check destination canaries.
 
 The independent row contract probe also passed on this exact changed kernel in locked GPU 2 job `1796498541`, with `max_diff=0.0` and intact strided destination canaries. [Exact candidate probe evidence](b200-gpu2-stride-probe-job-1796498541.json)
+
+The teacher's first-green audit collected a valid stall ledger for batch 16254 in locked job `1796498673`. The repaired fallback resolved all 1,061 PC samples. Its largest stall classes were long scoreboard (40.7%), short scoreboard (18%), and barriers (16.3%). Use this profile to prioritize hypotheses. Full-workload scores still come from the CUPTI timing jobs. [Scoped NCU evidence](b200-gpu2-wl4-profile-job-1796498673.json)

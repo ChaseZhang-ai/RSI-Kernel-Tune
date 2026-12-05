@@ -1,0 +1,25 @@
+{
+  "rsi_run": "rsi-fb-024_261206-030437-761a",
+  "job": "1796498673",
+  "source_sha256": "fdb0f7e164dea2a7e651ff06fb36a53cf7c0248dec760462f817c966ba7c235a",
+  "native_commit": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+  "gpu_index": 2,
+  "workload": "wl4",
+  "batch": 16254,
+  "kernel": "_rms_stream",
+  "mode": "NCU fallback without unavailable PM WarpStates section",
+  "pc_samples": 1061,
+  "resolved_pct": 100.0,
+  "duration_ns": 21376.0,
+  "straight_region": {
+    "exposed_ns": 21376,
+    "exposed_pct": 100.0,
+    "regions": 1,
+    "share_pct": 100.0,
+    "stalls": {
+      "barrier": 16.3,
+      "long_scoreboard": 40.7,
+      "short_scoreboard": 18.0
+    }
+  }
+}

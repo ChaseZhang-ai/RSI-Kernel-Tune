@@ -16,3 +16,13 @@ while compiling Triton's launcher. Locked D0.1 evaluation job 1796479676
 reproduced that build error on M=256 in correctness round 0. It timed
 zero workloads. D0.1 awaits a replay after the shared compiler environment
 is repaired. Official submission 107615 remains the confirmed seed.
+
+The first post-repair smoke retry, job 1796480157, reached the remote lock
+queue and timed out after 1,980 seconds without starting the benchmark.
+[Exact smoke test](m0-smoke.py)
+
+The December 6 campaign check targets the public fifth-place B200 v1.1
+score, **0.661728** from submission **75984**. The synthetic SOL reference
+is excluded. Staging requires all 43 workloads to pass and time on the
+local B200 and a local mean score that meets the live cutoff.
+[NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/220/B200)

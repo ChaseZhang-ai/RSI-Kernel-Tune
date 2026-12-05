@@ -46,5 +46,20 @@
     "workloads_timed": 0,
     "launcher": "__triton_launcher.c",
     "error": "fatal error: Python.h: No such file or directory"
+  },
+  "replay_smoke": {
+    "job": 1796480157,
+    "status": "delivery_timeout",
+    "timeout_s": 1980,
+    "observed": "SSH reached the remote flock queue. The log contains no gpu_entry banner or PROBE verdict.",
+    "probe_commit": "31510e8",
+    "script_sha256": "617ed96fb2930655c14b3d90f8f5f2edb9f825134c6e4a142937972ec3435c45"
+  },
+  "top_five_reference": {
+    "checked_date_asia_shanghai": "2026-12-06",
+    "gpu": "B200",
+    "evaluation_stack": "v1.1",
+    "submission_id": 75984,
+    "sol": 0.661728
   }
 }

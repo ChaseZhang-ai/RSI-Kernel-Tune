@@ -13,3 +13,7 @@ The [M=1 NCU profile](ncu-wl0.json) recorded eight launches of the seed’s `gem
 The separate Codex student session at iteration 0 reported `EXHAUSTED` because the milestone and decision ledger were empty. The kernel remained byte-identical to the warm start. The native driver entered teacher diagnostics and submitted its profiling jobs. The [optional stall report](ncu-compatibility.json) identifies the shared Nsight Compute format mismatch observed on job 1796479927.
 
 The campaign supervisor held operator 005 while its two queued GPU jobs drained. Job 1796480090 is a full CUPTI test of the exact seed. Job 1796480182 is a teacher diagnostic on the live native run. This checkpoint precedes the first candidate and carries only preflight results.
+
+## Partial seed run
+
+After a long shared-lock wait, job 1796480090 passed six workloads and timed five before the SSH runner’s 1,980-second wall deadline. The [partial CUPTI record](seed-b200-partial.json) carries each observed workload result. The supervisor reopened with one active job, and the local coordinator resumed its native run.

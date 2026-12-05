@@ -1,0 +1,51 @@
+{
+  "job_id": "1796480090",
+  "source_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "device": "NVIDIA B200",
+  "sm_mhz": 1500,
+  "memory_mhz": 3996,
+  "timing": "cupti_kernel_span",
+  "outcome": "SSH runner deadline while the workload group was in progress after a shared lock wait",
+  "wall_deadline_s": 1980,
+  "expected_workloads": 17,
+  "correctness_passes_observed": 6,
+  "timed_workloads_observed": 5,
+  "workloads": [
+    {
+      "workload": "wl0",
+      "M": 1,
+      "correctness": "PASSED",
+      "latency_ms": 0.0037
+    },
+    {
+      "workload": "wl1",
+      "M": 32,
+      "correctness": "PASSED",
+      "latency_ms": 0.0045
+    },
+    {
+      "workload": "wl2",
+      "M": 80,
+      "correctness": "PASSED",
+      "latency_ms": 0.0063
+    },
+    {
+      "workload": "wl3",
+      "M": 901,
+      "correctness": "PASSED",
+      "latency_ms": 0.0255
+    },
+    {
+      "workload": "wl4",
+      "M": 16,
+      "correctness": "PASSED",
+      "latency_ms": 0.0041
+    },
+    {
+      "workload": "wl5",
+      "M": 15,
+      "correctness": "PASSED",
+      "latency_ms": null
+    }
+  ]
+}

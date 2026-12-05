@@ -1,0 +1,13 @@
+{
+  "run": "rsi-fb-015_261205-232720-dc21",
+  "ncu_counter_probe": {"id": 1796484468, "status": "Succeeded"},
+  "loop_rc": 2,
+  "stop": "Native throughput governor rejected hours = 0 with `hours must be a positive number, got 0.0`.",
+  "teacher_turns": 0,
+  "student_turns": 0,
+  "evaluations": 0,
+  "next_run": "rsi-fb-015_261205-233720-beff",
+  "next_budget": {"hours": 8, "max_meta": 2},
+  "next_budget_validation": "Native GovernorPolicy accepted eight hours before the replacement run was created.",
+  "supervisor_gate": "The replacement launch passed the gate. Each native Codex call checks the gate again through the supported FK_CODEX_BIN launcher override."
+}

@@ -1,0 +1,10 @@
+{
+  "job_id": "1796479927",
+  "gpu": "NVIDIA B200",
+  "probe": "stall_price_run.py --pm",
+  "pm_sampling_error": "Option '--section PmSampling_WarpStates' did not match any section.",
+  "fallback_rc": 0,
+  "fallback_report": "stallprice.ncu-repz",
+  "collector_outcome": "STALL-FAIL reason=no-report (expects a .ncu-rep artifact)",
+  "effect": "Native loop proceeded without a stall ledger. The normal NCU launch preflight passed."
+}

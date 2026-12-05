@@ -1,0 +1,13 @@
+# Operator 005 native B200 run
+
+Run `sol-campaign-005_261205-215901-de1d` uses the [frozen task](task.toml), framework commit `a4b51e89aff931360875bb463206316e7c58df44`, and the exact warm start tied to official submission 106581. The warm-start SHA-256 is `7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51`.
+
+The SSH runner successfully acquired the shared GPU 0 lock and verified an NVIDIA B200 at SM 1500 MHz and memory 3996 MHz. The remote interpreter reported PyTorch 2.9.0 with CUDA 13.0 and Triton 3.5.0. CUPTI, CUDA bindings, NVRTC, and safetensors imported successfully. Plain Nsight Compute collected `gpu__time_active.sum` in job 1796479147. The runner’s job-environment check in job 1796479391 and its NCU launch preflight in job 1796479640 completed.
+
+The original staged run, `sol-campaign-005_261205-214427-8ae2`, exposed two setup issues. Forge’s generated card lacked the existing `eval/ncu_probe.py`, and the loop governor rejected a zero-hour budget. The corrected card copies the repo’s probe and uses the archived one-hour, two-meta-round budget. The card’s correctness and timing paths use their original code.
+
+## Checkpoint during the supervisor hold
+
+The separate Codex student session at iteration 0 reported `EXHAUSTED` because the milestone and decision ledger were empty. The kernel remained byte-identical to the warm start. The native driver entered teacher diagnostics and submitted its profiling jobs. The [optional stall report](ncu-compatibility.json) identifies the shared Nsight Compute format mismatch observed on job 1796479927.
+
+The campaign supervisor held operator 005 while its two queued GPU jobs drained. Job 1796480090 is a full CUPTI test of the exact seed. Job 1796480182 is a teacher diagnostic on the live native run. This checkpoint precedes the first candidate and carries only preflight results.

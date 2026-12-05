@@ -1,0 +1,16 @@
+{
+  "meta_step": 1,
+  "cause_class": "G1",
+  "deficient_locus": "D0.1",
+  "changed_entries": [
+    "D0.2",
+    "M0-gate"
+  ],
+  "outcome": "KEEP_PATCH",
+  "patch_landed": true,
+  "resume_after": "D0.1",
+  "best_before": 0.0051,
+  "best_after": 0.0051,
+  "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+  "confirmation_job": "1796485598"
+}

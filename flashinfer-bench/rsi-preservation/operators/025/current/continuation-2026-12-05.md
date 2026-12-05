@@ -14,6 +14,8 @@ The card calls `run(hidden_states, weight, output)` with BF16 tensors. The opera
 
 The stock `forge target compile-check --arch sm100` passed static checks and returned an unknown Triton result with synthetic arguments. A targeted offline build then used Triton 3.5.0 `ASTSource` with BF16 pointers, width 4096, one stage, and the seed's actual `(partitions, warps)` pairs `(8, 16)`, `(2, 16)`, `(1, 16)` and `(1, 4)`. Each pair produced an SM100 cubin for both contiguous strides and stride-two inputs and output. The eight builds exercised code generation only.
 
+The focused CPU suite passed 136 tests covering the agent backend, board policy and validation, warmstart validation, and leaderboard runtime. The public submission validator accepted the exact seed. A Triton CPU interpreter smoke applied the card's numerical gate to batch sizes 1, 34, 79 and 257 with contiguous tensors and stride-two views. All eight cases matched the tolerance at every element. These results cover the seed on the control machine.
+
 The shipped Codex backend completed independent teacher and student smoke calls at the requested `gpt-6.2-sol` medium setting. The staged native run uses the open leaderboard path, with the seed in the shared `prior/` slot and the framework's role-specific prompts. The local run ID is `rsi-fb-025_261205-214321-fdc4`.
 
 ## Round status

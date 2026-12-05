@@ -1,0 +1,4 @@
+3.5.0 stages=1 shared=147712 async_gathers=0 tensor_mmas=3
+3.5.0 stages=2 shared=221712 async_gathers=6 tensor_mmas=6
+3.7.0+fb.beta stages=1 shared=147752 async_gathers=0 tensor_mmas=3
+3.7.0+fb.beta stages=2 shared=221768 async_gathers=6 tensor_mmas=6

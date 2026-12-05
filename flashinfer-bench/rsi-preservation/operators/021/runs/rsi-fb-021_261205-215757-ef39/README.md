@@ -12,3 +12,9 @@ The independent teacher's code-free [pre-run guidance](../2026-12-05-b200-bootst
 Both evaluations called GCC to compile Triton's generated `__triton_launcher.c` for CPython 3.12. GCC searched `/usr/include/python3.12` and emitted `fatal error: Python.h: No such file or directory`. The evaluator reported `RUNTIME_ERROR`; the remaining 13 workloads and performance timing did not run. Separately, all 16 preserved seed variants lowered to SM100 cubins with Triton 3.5.0 on the coordinator CPU.
 
 The coordinator stopped this run after confirming the shared launcher build blocker and preserved the exact source. No candidate was promoted or staged for official dispatch. The shared environment requires the interpreter's matching CPython development headers. The next native card locally declares a teacher-only oracle so the native teacher can distill before student implementation.
+
+## Repair verification
+
+The campaign coordinator installed matching headers. A CPU-only GCC syntax check including `Python.h` subsequently passed using the include directory from the shared CPython 3.12.3 environment. The remote package metadata also reports `packaging 26.4`, `safetensors 0.7.0`, and `cupti-python 13.0.1`. The archived D0.1 candidate passed [eight offline SM100 compiler checks](D0.1-compile.md) using the same Triton version as the B200.
+
+The restarted native run is `rsi-fb-021_261205-221853-67b8`. Its preflight jobs use the shared GPU lock and are tracked under IDs 1796480333 and 1796482329. Agent launches check the campaign gate before starting each teacher or student session.

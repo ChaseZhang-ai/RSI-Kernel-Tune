@@ -1,0 +1,66 @@
+{
+  "checked_on": "2026-12-06",
+  "kernel_id": 218,
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "rank_ten": {
+    "rank": 10,
+    "submission_id": 30976,
+    "sol_score": 0.52514
+  },
+  "control": {
+    "source_sha256": "5114cf13bae2cb134b23b96ad7f9c86b54c218033fedf608f41d3917a71ebdbe",
+    "job": "1796479989",
+    "local_sol": 0.3952,
+    "device_geomean_us": 24.82402298567797,
+    "basis": "cupti_kernel_span",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)"
+  },
+  "distinct_current_campaign_candidates": {
+    "698dafd9a6282e2593db5d5ca51cec226fae47da5e88803744a1598b318f8d94": {
+      "source": "candidates/d01.py",
+      "rsi_commit": "f567b141cd2d95aa2f2b584f593490b315301df8",
+      "passes": 25,
+      "timed": 25,
+      "samples": [
+        {
+          "job": "1796485935",
+          "local_sol": 0.3868,
+          "device_geomean_ms": 0.0252
+        }
+      ],
+      "peak_local_sol": 0.3868,
+      "meets_local_cutoff": false
+    },
+    "9e852f15717fb4124e72feb07401c5e3c9a045f7ca25e072c8a8cb875609831f": {
+      "source": "candidates/d02.py",
+      "rsi_commit": "e059c9377f90771e49d88713f68b5b54d20f6d6a",
+      "passes": 25,
+      "timed": 25,
+      "samples": [
+        {
+          "job": "1796488759",
+          "local_sol": 0.3986,
+          "device_geomean_ms": 0.0247
+        },
+        {
+          "job": "1796490457",
+          "local_sol": 0.3878,
+          "device_geomean_ms": 0.0251
+        },
+        {
+          "job": "1796490854",
+          "local_sol": 0.389,
+          "device_geomean_ms": 0.0251
+        },
+        {
+          "job": "1796491748",
+          "local_sol": 0.3963,
+          "device_geomean_ms": 0.0248
+        }
+      ],
+      "peak_local_sol": 0.3986,
+      "meets_local_cutoff": false
+    }
+  }
+}

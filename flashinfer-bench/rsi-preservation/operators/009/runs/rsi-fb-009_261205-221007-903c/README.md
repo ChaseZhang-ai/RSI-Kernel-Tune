@@ -35,3 +35,9 @@ forge bench tasks/rsi-fb-009 --candidate "$archive/candidates/d02.py" --json .ar
 ```
 
 The native pointer probe builds three exact-data cases for aligned, strided and misaligned pointers and checks the complete destination buffer including its untouched sentinel region. In a GPU-locked probe workspace, place `candidates/d02.py` at `kernel.py` and run `python3 tests/d02_pointer_coordinates.py`. Expected output is `PROBE PASS max_diff=0.0`.
+
+## Top-ten qualification recheck
+
+The B200 v1.1 cutoff on December 6 moved to ranked entry **#30976**, with **0.525140 SOL**. The archived variants' peak local estimates were **0.3868** and **0.3986**. Neither qualifies for the dispatcher. The exact warmstart from B200 job **1796479989** remains the control. [Verified source hashes and score recheck](b200-top-ten-recheck.json) · [Public B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/218/B200)
+
+The next round uses the same 25 workload UUIDs, 1500/3996 MHz clock lock and CUPTI kernel-span timing as the seed. Compare immutable candidate and control sources in interleaved repeated runs. Retain each job's workload timings, aggregate score estimate and spread. Promotion requires a consistent gain beyond that spread. An initial local score at the live cutoff goes to the central dispatcher under the campaign's separate qualification rule.

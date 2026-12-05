@@ -1,0 +1,24 @@
+{
+  "iter": 2,
+  "decision_id": "D0.3",
+  "change": "Derive the shared CKV and KPE gather cutoff from the tile\u2019s last valid query and the score cutoff from each query\u2019s own causal position, with all 25 attention specializations cross-compiled for B200.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0473,
+  "device_window_basis": "cupti_kernel_span",
+  "metric_before": 0.0466,
+  "sha": "3793cf820c3655b7594d73653616426622c65ba1",
+  "base_sha": "aa7579acad1aabc18e62ff19d0d7836807022fb8",
+  "n_workloads": 38,
+  "rsi_run": "rsi-fb-019_261206-004917-29d2",
+  "ncu_job_id": "1796495199",
+  "ncu_scope": "wl0 representative",
+  "ncu_summary": {
+    "time_ns": 10732,
+    "regs_per_thread": 158,
+    "smem_dynamic": 149504,
+    "spill_ld_sectors": 0,
+    "spill_st_sectors": 0,
+    "dominant_launches": 8
+  }
+}

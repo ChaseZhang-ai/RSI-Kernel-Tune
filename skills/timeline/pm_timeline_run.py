@@ -22,6 +22,7 @@ what keeps fast kernels above the sample floor.
 import os
 import subprocess
 import sys
+import tempfile
 
 REPORT = "/tmp/pm_timeline"
 INTERVAL = 8192            # cycles; phase-resolving default — see --interval
@@ -46,25 +47,28 @@ def main(argv=None) -> int:
     cmd = build_cmd(interval)
     # a GPU machine keeps /tmp across jobs: a collection that produces nothing must
     # not be read off the previous job's report (the existence check below is the gate)
-    try:
-        os.remove(REPORT + ".ncu-rep")
-    except FileNotFoundError:
-        pass
-    except OSError as e:
-        print(f"[pm_timeline] could not remove the previous report ({e})", flush=True)
+    reports = [REPORT + suffix for suffix in (".ncu-rep", ".ncu-repz")]
+    for report in reports:
+        try:
+            os.remove(report)
+        except FileNotFoundError:
+            pass
     print(f"[pm_timeline] collecting: {' '.join(cmd)}", flush=True)
     proc = subprocess.run(cmd, capture_output=True, text=True)
     tail = (proc.stdout + proc.stderr)[-1500:]
     print(f"[pm_timeline] ncu rc={proc.returncode}; output tail:\n{tail}", flush=True)
-    if not os.path.exists(REPORT + ".ncu-rep"):
-        print("PMTL-FAIL reason=no-report (ncu produced no .ncu-rep — see tail above)")
+    report = next((path for path in reports if os.path.exists(path)), None)
+    if report is None:
+        print("PMTL-FAIL reason=no-report (ncu produced no report — see tail above)")
         return 0  # verdict travels in the line, not the exit code
 
     sys.path.insert(0, "notes")
     import pm_timeline_tools
-    pm_timeline_tools.timeline_report(REPORT + ".ncu-rep")
+    pm_timeline_tools.timeline_report(report)
     return 0  # ditto: a FAIL verdict is a result, not a job failure
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    with tempfile.TemporaryDirectory(prefix="forge-pm-") as scratch:
+        REPORT = os.path.join(scratch, "timeline")
+        sys.exit(main())

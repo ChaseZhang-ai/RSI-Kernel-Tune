@@ -1,0 +1,45 @@
+{
+  "run": "rsi-fb-020_261206-001428-d8b3",
+  "checkpoint_local_date": "2026-12-06",
+  "state": "paused_by_user",
+  "native_controller": "terminated",
+  "teacher_guidance_in_this_run": "no completed turn at checkpoint",
+  "student_decisions_in_this_run": "no completed turn at checkpoint",
+  "profiling_preflight": {
+    "job_id": 1796491951,
+    "status": "Succeeded",
+    "gpu": "NVIDIA B200",
+    "compute_capability": "10.0",
+    "clock_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "metric": "gpu__time_active.sum",
+    "probe_kernel_active_ns": [
+      3776,
+      3872,
+      8576
+    ]
+  },
+  "job_env_check": {
+    "job_id": 1796492847,
+    "status_at_checkpoint": "Failed",
+    "owner_for_cancellation": "campaign coordinator"
+  },
+  "strongest_measured_local_source": {
+    "sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
+    "local_job_id": 1796485763,
+    "local_sol": 0.9321,
+    "workloads_passed": 19,
+    "workloads_timed": 19,
+    "device_geomean_ms": 0.4437,
+    "matched_seed_device_geomean_ms": 0.4451,
+    "candidate": "../rsi-fb-020_261205-214335-f18e/candidate.py",
+    "evidence": "../rsi-fb-020_261205-214335-f18e/b200-abba-confirmation.json",
+    "teacher_guidance": "../rsi-fb-020_261205-214335-f18e/teacher-guidance.md",
+    "student_decision": "../rsi-fb-020_261205-214335-f18e/student-decision.md"
+  },
+  "official_control_evaluation_id": 106686,
+  "official_candidate_staged": false,
+  "top_ten_cutoff_evidence": "top-ten-cutoff.json"
+}

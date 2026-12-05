@@ -1,0 +1,3 @@
+# Shared B200 queue observation
+
+Two read-only snapshots of `/home/solbench/solbench-rsi/.gpu0.lock` showed the same lock holder and immediate `bash` child. The child elapsed time grew from 8 seconds to 562 seconds. At the second snapshot the campaign reported 38 active GPU jobs, and operator 016's supervisor gate was paused with three outstanding jobs (`1796480197`, `1796480198`, and `1796479977`). The most recent operator logs still showed either their pre-lock entry marker or an empty log for a locally queued job. The new native run retained its in-flight job record on checkpoint. No shared process or lock was changed.

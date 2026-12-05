@@ -31,6 +31,11 @@
       "job": 1796479388,
       "phase": "full_evaluation",
       "error": "ModuleNotFoundError: No module named 'packaging' in safetensors.torch"
+    },
+    {
+      "job": 1796479634,
+      "phase": "ncu_diagnostic",
+      "error": "Triton launcher compilation: fatal error: Python.h: No such file or directory"
     }
   ],
   "recovery": {
@@ -41,7 +46,15 @@
       "triton",
       "cupti",
       "safetensors.torch"
-    ]
+    ],
+    "python_headers": {
+      "package": "libpython3.12-dev",
+      "version": "3.12.3-1ubuntu0.17",
+      "architecture": "amd64",
+      "sha256": "c123ddab7763e45199e21b4ac8545e705f20a0315b9ada4c236b52fb088c4e16",
+      "package_source": "https://snapshot.ubuntu.com/ubuntu/20261201T000000Z/pool/main/p/python3.12/libpython3.12-dev_3.12.3-1ubuntu0.17_amd64.deb",
+      "proof": "Matching Ubuntu index digest and compiler header version; Triton 3.5.0 compiled and imported a CPython extension using the operator job-local include path."
+    }
   },
   "record_type": "initial environment evidence",
   "agent_sessions": [

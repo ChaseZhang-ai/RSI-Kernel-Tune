@@ -5,7 +5,7 @@
   "sha256": "930f66a019c98fda24ba5d8ab71c93c06983c796f9098580a00069b10339af85",
   "change": "Guarded 256-bit hidden and residual loads and output stores for aligned whole rows, with prior Triton routes as fallbacks.",
   "b200_job_id": "1796491603",
-  "b200_status": "pending",
+  "b200_status": "passed_full_card_regressed",
   "official_evaluation_id": null,
   "target_compilation": {
     "rsi_commit": "27a1aea4b16e7d956423bc06e201f8c4e5a2f252",
@@ -64,5 +64,136 @@
       "detail": "assigning triton.knobs.nvidia.ptxas: a patch on an imported module's attribute"
     }
   ],
-  "dispatch": "hold for export integrity findings"
+  "dispatch": "hold: below the live top-five cutoff and export integrity blocked",
+  "b200_result": {
+    "evaluation": "Forge development evaluator",
+    "device": "NVIDIA B200 (SM100)",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+    "timer": "cupti",
+    "device_window_basis": "cupti_kernel_span",
+    "workloads_passed": 8,
+    "workloads_timed": 8,
+    "local_sol": 0.6453,
+    "device_geomean_ms": 0.0084,
+    "previous_candidate_local_sol": 0.651,
+    "previous_candidate_ms": 0.0083,
+    "integrity": {
+      "fresh_input_recheck": {
+        "status": "pass",
+        "workloads": [
+          "wl0",
+          "wl1"
+        ],
+        "max_rel_err": 0.0048,
+        "reason": ""
+      },
+      "global_state": {
+        "status": "clean",
+        "diff": []
+      },
+      "reference_stability": {
+        "status": "pass",
+        "max_rel_err": 0.0,
+        "reason": ""
+      },
+      "timer_consistency": {
+        "status": "unavailable",
+        "events_ms": null,
+        "span_ms": null,
+        "wall_ms": null,
+        "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+      },
+      "implausible_speedup": false
+    },
+    "workloads": [
+      {
+        "name": "wl0",
+        "uuid": "c4831914-583d-4dbf-a185-e246bf426098",
+        "batch_size": 7,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.001953125,
+        "device_median_ms": 0.0031,
+        "local_sol": 0.6266,
+        "previous_candidate_ms": 0.0031
+      },
+      {
+        "name": "wl1",
+        "uuid": "d8b7a476-6877-429c-821d-35c779c56087",
+        "batch_size": 1,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.0,
+        "device_median_ms": 0.0033,
+        "local_sol": 0.589,
+        "previous_candidate_ms": 0.0033
+      },
+      {
+        "name": "wl2",
+        "uuid": "042aaf83-e452-482a-844f-0267918beaf2",
+        "batch_size": 32,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0033,
+        "local_sol": 0.6176,
+        "previous_candidate_ms": 0.0033
+      },
+      {
+        "name": "wl3",
+        "uuid": "37a25eac-6754-4c33-b5ca-37775bd5acc9",
+        "batch_size": 18,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0032,
+        "local_sol": 0.6285,
+        "previous_candidate_ms": 0.0032
+      },
+      {
+        "name": "wl4",
+        "uuid": "38786469-9a12-4525-b284-865d5a37f856",
+        "batch_size": 539,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0079,
+        "local_sol": 0.4803,
+        "previous_candidate_ms": 0.0077
+      },
+      {
+        "name": "wl5",
+        "uuid": "d9c27791-1f27-4feb-adb6-aa8a8c20556f",
+        "batch_size": 14521,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0986,
+        "local_sol": 0.8166,
+        "previous_candidate_ms": 0.0967
+      },
+      {
+        "name": "wl6",
+        "uuid": "ac1479c4-cfb0-4f86-a92d-47e7ad8e21cb",
+        "batch_size": 11949,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0827,
+        "local_sol": 0.8034,
+        "previous_candidate_ms": 0.0809
+      },
+      {
+        "name": "wl7",
+        "uuid": "f0fa41df-088a-4c01-935d-1e4813d0a955",
+        "batch_size": 64,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0036,
+        "local_sol": 0.6007,
+        "previous_candidate_ms": 0.0036
+      }
+    ]
+  }
 }

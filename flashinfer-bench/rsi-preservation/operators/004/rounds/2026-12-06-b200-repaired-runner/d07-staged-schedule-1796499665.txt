@@ -1,0 +1,14 @@
+M=8828 grid=138 K_stride=5 beats=16 stages=4 lead=3
+M=8828 grid=4 K_stride=5 beats=16 stages=4 lead=3
+M=8828 shared=196852 operand_payload=196608 TMEM_payload=65536 spills=0
+M=8828 role=_load control_words=39/56 max_payload_bytes_per_thread=0 max_fp16_only_bytes_per_thread=0
+M=8828 role=_multiply control_words=30/44 max_payload_bytes_per_thread=0 max_fp16_only_bytes_per_thread=0
+M=8828 role=_store control_words=225/244 max_payload_bytes_per_thread=258 max_fp16_only_bytes_per_thread=128
+M=16294 grid=128 K_stride=5 beats=32 stages=6 lead=5
+M=16294 grid=4 K_stride=5 beats=32 stages=6 lead=5
+M=16294 shared=196884 operand_payload=196608 TMEM_payload=131072 spills=0
+M=16294 role=_load control_words=36/53 max_payload_bytes_per_thread=0 max_fp16_only_bytes_per_thread=0
+M=16294 role=_multiply control_words=29/42 max_payload_bytes_per_thread=0 max_fp16_only_bytes_per_thread=0
+M=16294 role=_store control_words=414/430 max_payload_bytes_per_thread=514 max_fp16_only_bytes_per_thread=256
+PROBE PASS max_diff=n/a
+PROBE PASS max_diff=0.0

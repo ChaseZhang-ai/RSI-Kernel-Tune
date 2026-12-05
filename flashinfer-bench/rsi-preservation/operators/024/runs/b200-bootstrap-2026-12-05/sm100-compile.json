@@ -1,0 +1,31 @@
+{
+  "arch": "sm100",
+  "triton": "3.9.0",
+  "sha256": "f21be2479b207d02f46262624afc51df8db7e4398949a189fb655c0ca0b31b53",
+  "results": [
+    {
+      "case": "rows-shards4-warps8",
+      "cubin_bytes": 18088
+    },
+    {
+      "case": "rows-shards4-warps4",
+      "cubin_bytes": 21328
+    },
+    {
+      "case": "rows-shards2-warps4",
+      "cubin_bytes": 23104
+    },
+    {
+      "case": "rows-shards1-warps4",
+      "cubin_bytes": 32880
+    },
+    {
+      "case": "stream-even-True",
+      "cubin_bytes": 21776
+    },
+    {
+      "case": "stream-even-False",
+      "cubin_bytes": 22456
+    }
+  ]
+}

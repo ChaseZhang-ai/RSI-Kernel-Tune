@@ -49,6 +49,6 @@
       "D1.1"
     ],
     "patch_direction": "Add a post-M0 decision that profiles the clustered specializations, moves independent work ahead of the largest verified wait within its existing segment, and gates the change on scoped SASS and NCU verification, paired device timing, and full-group correctness.",
-    "outcome": "PENDING"
+    "outcome": "HOLD_PATCH"
   }
 ]

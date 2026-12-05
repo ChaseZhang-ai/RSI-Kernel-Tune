@@ -79,3 +79,5 @@ Both additional five-stage candidate confirmations used GPU 5 and passed and tim
 After the student closed M1, the native teacher transaction returned `REVERT_PATCH` for no measurable full-group gain. Forge restored the seed workspace and prior milestone. The exact five-stage source, its repeated full-group readings, and the reproducible positive result at M=901 remain archived for a later combined change.
 
 After the rollback, the teacher [opened a clustered-path experiment](milestone-m1-cluster.md). It asks the student to scope wait PCs to the exact compiled seed and move independent work ahead of a measured wait only when dependency and resource checks allow it. Paired timing and the full-group numerical gate determine acceptance.
+
+The clustered patch reused the completed D1.1 and M1-gate labels from the reverted staging sweep. The student reported exhaustion at the seed checkpoint and the driver marked the new patch `HOLD_PATCH`. The [decision checkpoint](cluster-decision-checkpoint.json) records the conflict. There is no clustered candidate or new performance measurement from this patch.

@@ -1,0 +1,8 @@
+{
+  "status": "HOLD_PATCH",
+  "reason": "The replacement cluster D1.1 reused a decision ID already completed by a reverted trial.",
+  "reverted_delivery": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+  "new_trial_executed": false,
+  "native_reading": "EXHAUSTED",
+  "retained_kernel": "byte-exact warm start"
+}

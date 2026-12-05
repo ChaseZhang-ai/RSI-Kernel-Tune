@@ -35,3 +35,5 @@ Job 1796484489 evaluated decision D0.1 at delivery commit `91c4f84add5d0375b3a7f
 Forge recorded D0.1 as `KEEP` and classified the result as the first numerically correct checkpoint. The [student ledger](student-decisions.json) records the exact decision and commit. The native framework entered its foundation audit next.
 
 The independent teacher’s [foundation audit](milestone-audit.md) added D0.3 to measure issue and wait order and segment register budgets on the clustered and tiled routes. The [teacher ledger](teacher-decisions.json) records the accepted patch. The loop reached its budget after accepting the patch and entered final confirmation of the seed. D0.2 and D0.3 remain open.
+
+All three [confirmation replicates](seed-b200-confirmation.json) passed the 17-workload numerical gate. Their CUPTI geomeans were 7.3, 7.4, and 7.4 µs on one B200, with a median of 7.4 µs. Forge queued the separate correctness monitor afterward.

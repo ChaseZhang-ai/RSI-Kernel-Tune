@@ -1,0 +1,115 @@
+{
+  "rsi_commit": "91c4f84add5d0375b3a7fde6b8dfc2b737216a3d",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "device": "NVIDIA B200",
+  "physical_nodes": 1,
+  "timing": "cupti_kernel_span",
+  "repeat_median_ms": 0.0074,
+  "jobs": [
+    {
+      "job_id": "1796486133",
+      "passed": 17,
+      "expected": 17,
+      "device_geomean_ms": 0.0073
+    },
+    {
+      "job_id": "1796487145",
+      "passed": 17,
+      "expected": 17,
+      "device_geomean_ms": 0.0074
+    },
+    {
+      "job_id": "1796487457",
+      "passed": 17,
+      "expected": 17,
+      "device_geomean_ms": 0.0074
+    }
+  ],
+  "workload_medians": [
+    {
+      "name": "wl0",
+      "n": 3,
+      "device_median_ms": 0.0037
+    },
+    {
+      "name": "wl1",
+      "n": 3,
+      "device_median_ms": 0.0045
+    },
+    {
+      "name": "wl2",
+      "n": 3,
+      "device_median_ms": 0.0063
+    },
+    {
+      "name": "wl3",
+      "n": 3,
+      "device_median_ms": 0.0256
+    },
+    {
+      "name": "wl4",
+      "n": 3,
+      "device_median_ms": 0.0041
+    },
+    {
+      "name": "wl5",
+      "n": 3,
+      "device_median_ms": 0.004
+    },
+    {
+      "name": "wl6",
+      "n": 3,
+      "device_median_ms": 0.004
+    },
+    {
+      "name": "wl7",
+      "n": 3,
+      "device_median_ms": 0.0039
+    },
+    {
+      "name": "wl8",
+      "n": 3,
+      "device_median_ms": 0.0742
+    },
+    {
+      "name": "wl9",
+      "n": 3,
+      "device_median_ms": 0.0727
+    },
+    {
+      "name": "wl10",
+      "n": 3,
+      "device_median_ms": 0.0055
+    },
+    {
+      "name": "wl11",
+      "n": 3,
+      "device_median_ms": 0.0055
+    },
+    {
+      "name": "wl12",
+      "n": 3,
+      "device_median_ms": 0.0055
+    },
+    {
+      "name": "wl13",
+      "n": 3,
+      "device_median_ms": 0.0054
+    },
+    {
+      "name": "wl14",
+      "n": 3,
+      "device_median_ms": 0.0054
+    },
+    {
+      "name": "wl15",
+      "n": 3,
+      "device_median_ms": 0.0054
+    },
+    {
+      "name": "wl16",
+      "n": 3,
+      "device_median_ms": 0.0054
+    }
+  ]
+}

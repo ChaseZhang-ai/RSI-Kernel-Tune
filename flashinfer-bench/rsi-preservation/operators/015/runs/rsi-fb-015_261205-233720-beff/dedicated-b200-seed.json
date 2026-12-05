@@ -455,5 +455,60 @@
       "device_window_basis": "cupti_kernel_span"
     }
   ],
-  "official_evaluation_id": null
+  "official_evaluation_id": null,
+  "repeat": {
+    "job": {
+      "id": 1796494016,
+      "status": "Succeeded"
+    },
+    "rsi_commit": "f174d984097f3415c7f23d16fbb2fc1cfd25e4b7",
+    "decision": "M0-gate",
+    "matched_source_sha256": "6600c4aae18ac8a75c3a3975e45735361f47bf4367756e46c8d54bf26a4421f2",
+    "passed": 38,
+    "timed": 38,
+    "local_sol": 0.981,
+    "device_median_ms": 0.0087,
+    "per_workload_device_median_ms": {
+      "wl0": 0.0039,
+      "wl1": 0.0056,
+      "wl2": 0.0212,
+      "wl3": 0.0204,
+      "wl4": 0.0044,
+      "wl5": 0.0044,
+      "wl6": 0.02,
+      "wl7": 0.0156,
+      "wl8": 0.0107,
+      "wl9": 0.0159,
+      "wl10": 0.0056,
+      "wl11": 0.0141,
+      "wl12": 0.007,
+      "wl13": 0.0045,
+      "wl14": 0.0055,
+      "wl15": 0.0132,
+      "wl16": 0.0244,
+      "wl17": 0.0044,
+      "wl18": 0.005,
+      "wl19": 0.0044,
+      "wl20": 0.012,
+      "wl21": 0.0135,
+      "wl22": 0.0043,
+      "wl23": 0.0056,
+      "wl24": 0.0145,
+      "wl25": 0.017,
+      "wl26": 0.0055,
+      "wl27": 0.0138,
+      "wl28": 0.0072,
+      "wl29": 0.0078,
+      "wl30": 0.0039,
+      "wl31": 0.0173,
+      "wl32": 0.0107,
+      "wl33": 0.0054,
+      "wl34": 0.0042,
+      "wl35": 0.0169,
+      "wl36": 0.0041,
+      "wl37": 0.0258
+    },
+    "largest_absolute_relative_workload_delta": 0.025000000000000022,
+    "gate_behavior": "The supervisor briefly reported the GPU unavailable. The controller was checkpointed and the already executing job finished successfully under its original GPU lock."
+  }
 }

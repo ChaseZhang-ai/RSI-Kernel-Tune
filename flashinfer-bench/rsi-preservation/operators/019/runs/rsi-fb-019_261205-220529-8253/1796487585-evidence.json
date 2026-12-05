@@ -1,0 +1,28 @@
+{
+  "job_id": "1796487585",
+  "rsi_run": "rsi-fb-019_261205-220529-8253",
+  "student_probe_commit": "bb1eb553eeb55ce1cbb72984035a1ed11ece770b",
+  "student_probe_sha256": "912d9789beefa656745cd545ab084f448fa0a02ad6075aa7ce66b37cb68f7fe2",
+  "gpu": "NVIDIA B200",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "pytorch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "job_status": "Succeeded",
+  "verdict": "PROBE PASS (non-numeric)",
+  "scope": "Synthetic inputs with wl7 launch dimensions",
+  "grid": [
+    299
+  ],
+  "threads_per_block": 256,
+  "query_head_rows": 64,
+  "key_rows": 64,
+  "num_stages": 2,
+  "registers_per_thread": 255,
+  "shared_bytes_per_cta": 221712,
+  "reported_n_spills": 70,
+  "ttgir_async_copy_sites": 6,
+  "ttgir_tcgen5_mma_sites": 6
+}

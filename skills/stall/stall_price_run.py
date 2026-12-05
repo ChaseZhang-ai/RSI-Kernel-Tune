@@ -47,6 +47,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 
 REPORT = "/tmp/stallprice"
 IR_DIR = "/tmp/dsl_ir"
@@ -148,6 +149,14 @@ def build_cmd(pm: bool, pm_interval: int = PM_INTERVAL, app: list | None = None)
             + list(app or DEFAULT_APP))
 
 
+def report_path(base: str) -> str:
+    for suffix in (".ncu-rep", ".ncu-repz"):
+        path = base + suffix
+        if os.path.exists(path):
+            return path
+    return base + ".ncu-rep"
+
+
 def clear_report(base: str) -> None:
     """Remove the report a previous job left at ``base``.ncu-rep before collecting.
 
@@ -155,13 +164,11 @@ def clear_report(base: str) -> None:
     re-collection), and a GPU machine keeps /tmp across jobs: a collection that
     produced nothing would otherwise be analyzed off the PREVIOUS job's report --
     another tree, another workload -- and printed as this one's verdict."""
-    try:
-        os.remove(base + ".ncu-rep")
-    except FileNotFoundError:
-        pass
-    except OSError as e:
-        print(f"[stall_price] could not remove the previous report {base}.ncu-rep ({e}); "
-              f"a failed collection below may read it", flush=True)
+    for suffix in (".ncu-rep", ".ncu-repz"):
+        try:
+            os.remove(base + suffix)
+        except FileNotFoundError:
+            pass
 
 
 def _collect(pm: bool, pm_interval: int = PM_INTERVAL, app: list | None = None) -> bool:
@@ -180,7 +187,7 @@ def _collect(pm: bool, pm_interval: int = PM_INTERVAL, app: list | None = None) 
     proc = subprocess.run(cmd, capture_output=True, text=True)
     tail = (proc.stdout + proc.stderr)[-1500:]
     print(f"[stall_price] ncu rc={proc.returncode}; output tail:\n{tail}", flush=True)
-    exists = os.path.exists(REPORT + ".ncu-rep")
+    exists = os.path.exists(report_path(REPORT))
     if exists and proc.returncode != 0:
         print("[stall_price] ncu exited nonzero but the report exists "
               "(teardown-crash class) — analyzing it; per-tool self-checks "
@@ -198,7 +205,7 @@ def _render_page(stall_tools):
     render = getattr(stall_tools, "render_sass_text", None)
     if render is not None:
         try:
-            sass_text, err = render(REPORT + ".ncu-rep")
+            sass_text, err = render(report_path(REPORT))
             if err:
                 print(f"[stall_price] SASS page unavailable ({err})", flush=True)
                 sass_text = None
@@ -209,7 +216,7 @@ def _render_page(stall_tools):
     pick = getattr(stall_tools, "dominant_launch", None)
     if sass_text is not None and pick is not None:
         try:
-            launch, name = pick(REPORT + ".ncu-rep")
+            launch, name = pick(report_path(REPORT))
             print(f"[stall_price] dominant launch index={launch} name={name}",
                   flush=True)
         except Exception as e:  # noqa: BLE001
@@ -254,7 +261,7 @@ def _timeline(pm_timeline_tools, pm_interval: int, app: list | None) -> None:
     reports interval-too-coarse. The first attempt's block is held back when the
     retry replaces it: the driver banks the FIRST PM TIMELINE block in a log."""
     lines: list = []
-    pm_timeline_tools.timeline_report(REPORT + ".ncu-rep", out=lines.append)
+    pm_timeline_tools.timeline_report(report_path(REPORT), out=lines.append)
     m = next((m for m in map(_COARSE_RE.match, lines) if m), None)
     finer = finer_interval(pm_interval, int(m.group(1)), int(m.group(2))) if m else None
     if finer is None:
@@ -267,14 +274,14 @@ def _timeline(pm_timeline_tools, pm_interval: int, app: list | None) -> None:
     clear_report(REPORT_PM)
     print(f"[stall_price] collecting: {' '.join(cmd)}", flush=True)
     proc = subprocess.run(cmd, capture_output=True, text=True)
-    if not os.path.exists(REPORT_PM + ".ncu-rep"):
+    if not os.path.exists(report_path(REPORT_PM)):
         tail = (proc.stdout + proc.stderr)[-800:]
         print(f"[stall_price] finer PM collection produced no report (rc="
               f"{proc.returncode}); keeping the first verdict. tail:\n{tail}", flush=True)
         for ln in lines:
             print(ln)
         return
-    pm_timeline_tools.timeline_report(REPORT_PM + ".ncu-rep")
+    pm_timeline_tools.timeline_report(report_path(REPORT_PM))
 
 
 def _kw_if_accepted(fn, name: str, value) -> dict:
@@ -311,7 +318,7 @@ def _orch_dossier(sass_text=None, launch=None, kernel=None) -> None:
         import orch_tools
         if sass_text is None:
             proc = subprocess.run(
-                ["ncu", "--import", REPORT + ".ncu-rep", "--page", "source",
+                ["ncu", "--import", report_path(REPORT), "--page", "source",
                  "--print-source", "sass"],
                 capture_output=True, text=True, timeout=900)
             sass_text = proc.stdout
@@ -337,7 +344,7 @@ def _role_exposure(sass_text=None, launch=None, kernel=None) -> None:
     any failure degrades to the pre-join behavior and never costs the ledger."""
     try:
         import role_exposure_tools
-        role_exposure_tools.report(REPORT + ".ncu-rep", sass_text=sass_text,
+        role_exposure_tools.report(report_path(REPORT), sass_text=sass_text,
                                    launch=launch,
                                    **_kw_if_accepted(role_exposure_tools.report,
                                                      "kernel_substr", kernel or ""))
@@ -379,7 +386,7 @@ def main(argv=None) -> int:
     os.environ.setdefault("FK_CUDA_LINEINFO", "1")
     os.environ["CUTE_DSL_KEEP_IR"] = "1"
     os.environ["CUTE_DSL_DUMP_DIR"] = IR_DIR
-    os.environ["CUTE_DSL_CACHE_DIR"] = "/tmp/dslcache_lineinfo"
+    os.environ["CUTE_DSL_CACHE_DIR"] = os.path.join(os.path.dirname(IR_DIR), "dslcache_lineinfo")
     os.makedirs(IR_DIR, exist_ok=True)
 
     pm_collected = pm
@@ -392,7 +399,7 @@ def main(argv=None) -> int:
         pm_collected = False
         ok = _collect(False, **({"app": app} if app else {}))
     if not ok:
-        print("STALL-FAIL reason=no-report (ncu produced no .ncu-rep — see tail above)")
+        print("STALL-FAIL reason=no-report (ncu produced no report — see tail above)")
         if pm:
             print("PMTL-FAIL reason=no-report (same collection)")
         return 0  # verdict travels in the line, not the exit code
@@ -411,13 +418,13 @@ def main(argv=None) -> int:
 
 def _analyze(stall_tools, pm: bool, pm_collected: bool, pm_interval: int = PM_INTERVAL,
              app: list | None = None) -> None:
-    stall_tools.price_report(REPORT + ".ncu-rep", ir=IR_DIR)
+    stall_tools.price_report(report_path(REPORT), ir=IR_DIR)
     # Per-segment account on top of the row ledger: the row ledger keys on source
     # lines and ~30% of samples (every HGMMA/DEPBAR/barrier — the @cute.jit
     # decorator has no line) pile into one unresolved bucket, hiding exactly the
     # scheduling rows a diagnosis needs. The segment ledger keys on PC.
     sass_text, launch, kernel = _render_page(stall_tools)
-    stall_tools.segment_ledger(REPORT + ".ncu-rep", sass_text=sass_text)
+    stall_tools.segment_ledger(report_path(REPORT), sass_text=sass_text)
     _orch_dossier(sass_text, launch, kernel)
     _role_exposure(sass_text, launch, kernel)
 
@@ -432,4 +439,9 @@ def _analyze(stall_tools, pm: bool, pm_collected: bool, pm_interval: int = PM_IN
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    # Each remote command owns a separate directory, even on a shared multi-GPU VM.
+    with tempfile.TemporaryDirectory(prefix="forge-stall-") as scratch:
+        REPORT = os.path.join(scratch, "stallprice")
+        REPORT_PM = os.path.join(scratch, "stallprice_pm")
+        IR_DIR = os.path.join(scratch, "dsl_ir")
+        sys.exit(main())

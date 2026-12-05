@@ -1,0 +1,37 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "job": {
+    "id": 1796488707,
+    "status": "Succeeded"
+  },
+  "kernel_sha256": "de8dde4acf322a94165b4528f6ee68c64782eaa6fbc59e96cfc46b05c3bb79d3",
+  "rsi_commit": "149538d4e97089522dc6881e86b4b51f0421b85d",
+  "device": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "student": {
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "effort_configured": "medium",
+    "session_fingerprint": "a0681696e828c0c25f5dd2666a224f6dfb804c18209d0d1a7b339653231c9dd5"
+  },
+  "synchronized_workloads": [
+    "wl0",
+    "wl30",
+    "wl1",
+    "wl2",
+    "wl3",
+    "wl26",
+    "wl37"
+  ],
+  "historical_failure_ids_by_workload": {
+    "wl1": 106734,
+    "wl2": 107942,
+    "wl3": 107942,
+    "wl26": 107942
+  },
+  "outcome": "All seven launches synchronized successfully. Numerical correctness and performance were outside this smoke probe.",
+  "new_official_evaluation_id": null
+}

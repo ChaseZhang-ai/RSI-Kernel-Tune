@@ -1,0 +1,31 @@
+{
+  "teacher": {
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "effort": "medium",
+    "meta_step": 1,
+    "cause_class": "G1",
+    "deficient_locus": "D0.2",
+    "patch_class": "additive",
+    "changed_entries": [
+      "D2.2"
+    ],
+    "patch_direction": "Complete D0.2\u2019s M0 live-set contract by pairing each route\u2019s reduction and epilogue issue order with the fragments allowed to coexist and a quantitative per-thread non-accumulator register cap for each segment, backed by a measured target live-range report.",
+    "phase_verdict": "close"
+  },
+  "student": {
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "effort": "medium",
+    "iter": 1,
+    "decision_id": "M0-gate",
+    "sha": "63727c315cfd4a4b4b930952aa52ad0994f7ed67",
+    "verdict": "KEEP",
+    "correctness": true,
+    "device_median_ms": 0.0083,
+    "change": "Submitted the retained M0 kernel at the iteration 0 KEEP reading of 0.0083 ms CUPTI device span, with no shifted-route smoke result recorded in status.",
+    "source_unchanged_from": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+    "reused_evaluation_job": "1796484712",
+    "new_official_evaluation_id": null
+  }
+}

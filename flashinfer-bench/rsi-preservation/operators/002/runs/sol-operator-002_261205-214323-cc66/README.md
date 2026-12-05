@@ -13,3 +13,11 @@ Forge GPU job `1796479511` executed the dense launch loop through all 14 batch s
 The card generator omitted the repository's existing `eval/ncu_probe.py` from this run's snapshot. Its NCU capability command in job `1796479075` failed with `[Errno 2] No such file or directory`. The subsequent native NCU entry in job `1796479154` passed the launch preflight. The operator-local task card for future snapshots now includes the existing probe helper from `src/rsi_kernel_tune/card_template/eval/ncu_probe.py`. The live run's judge, timer and kernel were left as frozen.
 
 The first GPU round remains in progress. This snapshot contains no new correctness verdict, SOL estimate or official result.
+
+## Post-fix smoke reached the SSH deadline
+
+The student retried without kernel changes. On job `1796479869`, workspace commit `ebba61b` confirmed the CPython headers were absent at the time. The coordinator installed matching Python 3.12 development headers. The next job, `1796480158` at workspace commit `1abe7b7`, used the [updated smoke](workspace/notes/seed_smoke_postfix.py), which located `/usr/include/python3.12/Python.h` and selected the normal Triton launcher.
+
+The remote process waited on the shared GPU lock from about 22:16:22 to 22:49:19 China Standard Time. A read-only observation during the wait counted 39 processes waiting on the shared lock and one holder. After acquiring the lock, the job read back 1500 MHz SM and 3996 MHz memory clocks and printed the selected headers and seed hash. Forge then stopped it at its 1,980-second SSH deadline, leaving no smoke verdict. This attempt did not reach full-card correctness or timing.
+
+The SSH direct runner starts its wait timeout before the remote `flock` acquires the shared GPU. The supervisor issue records the queue deadline as the remaining blocker. No official submission was staged.

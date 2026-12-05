@@ -1,0 +1,109 @@
+{
+  "job": "1796482398",
+  "correct": true,
+  "mean_s": 0.8955,
+  "cold_start_s": 2.0,
+  "integrity": {
+    "repeat": {
+      "n": 1
+    },
+    "cold_start": "ok",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+    "reading_basis": "cupti_kernel_span"
+  },
+  "scope": "matched seed replay, 6 of 48",
+  "seed_sha256": "ee0dda1218fa6a81dac5e82fad0ef4339efc207ba389540edb9290b175662aa7",
+  "watchdog_status": "Failed",
+  "workloads": [
+    {
+      "name": "wl9",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9347,
+        "len_indptr": 2,
+        "num_kv_indices": 102
+      },
+      "t_ms": 0.0075,
+      "t_b": 0.08624,
+      "t_sol": 2.9398231473511232e-05,
+      "s": 0.9199,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "name": "wl10",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9317,
+        "len_indptr": 2,
+        "num_kv_indices": 72
+      },
+      "t_ms": 0.0075,
+      "t_b": 0.08568,
+      "t_sol": 2.1385084904922136e-05,
+      "s": 0.9199,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "name": "wl13",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9332,
+        "len_indptr": 2,
+        "num_kv_indices": 87
+      },
+      "t_ms": 0.0076,
+      "t_b": 0.086848,
+      "t_sol": 2.5391658189216686e-05,
+      "s": 0.9202,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "name": "wl18",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 33183,
+        "len_indptr": 65,
+        "num_kv_indices": 33167
+      },
+      "t_ms": 0.0457,
+      "t_b": 0.2628645,
+      "t_sol": 0.008996893862326211,
+      "s": 0.8736,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "name": "wl19",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 35359,
+        "len_indptr": 65,
+        "num_kv_indices": 35343
+      },
+      "t_ms": 0.0479,
+      "t_b": 0.269024,
+      "t_sol": 0.009578114093434544,
+      "s": 0.8712,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "name": "wl20",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 37535,
+        "len_indptr": 65,
+        "num_kv_indices": 37519
+      },
+      "t_ms": 0.05,
+      "t_b": 0.273057,
+      "t_sol": 0.010159334324542869,
+      "s": 0.8683,
+      "correct": true,
+      "error": ""
+    }
+  ]
+}

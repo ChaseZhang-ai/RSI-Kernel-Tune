@@ -1,0 +1,10 @@
+{
+  "rsi_run": "sol-operator-002_261205-214323-cc66",
+  "iteration": 0,
+  "state": "in_flight_at_supervisor_hold",
+  "job_id": "1796482266",
+  "workspace_probe_commit": "60abb6f7fed440d04fb62ce21a3098cddd38f44b",
+  "source_sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837",
+  "official_evaluation_id": null,
+  "note": "One native probe in the current iteration was queued before the hold took effect. It remains with the shared SSH runner. No correctness or timing verdict was available at this checkpoint."
+}

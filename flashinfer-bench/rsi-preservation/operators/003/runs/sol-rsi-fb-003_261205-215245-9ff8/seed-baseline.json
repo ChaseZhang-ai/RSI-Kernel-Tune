@@ -1,0 +1,116 @@
+{
+  "rsi_run": "sol-rsi-fb-003_261205-215245-9ff8",
+  "harness_commit": "691d1f2a3e345d2c5c31db5735f78fd495ad82f9",
+  "seed_official_submission_id": 106583,
+  "seed_sha256": "a6a50bb01f67fd25e6bd51fa5fb4e3a8b8dee8a356d3f64551db90bc76f12be0",
+  "device": "NVIDIA B200 (SM100)",
+  "evaluation": "Forge development evaluator",
+  "jobs": [
+    {
+      "job_id": "1796479100",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "timer": "cupti",
+      "device_window_basis": "cupti_kernel_span",
+      "geomean_ms": 0.0076,
+      "mean_sol": 0.6809,
+      "workloads": [
+        {
+          "name": "wl0",
+          "uuid": "c4831914-583d-4dbf-a185-e246bf426098",
+          "batch_size": 7,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.001953125,
+          "device_median_ms": 0.0028,
+          "t_b_ms": 0.004992,
+          "t_sol_ms": 0.0004,
+          "sol_score": 0.6598
+        },
+        {
+          "name": "wl1",
+          "uuid": "d8b7a476-6877-429c-821d-35c779c56087",
+          "batch_size": 1,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.0,
+          "device_median_ms": 0.0027,
+          "t_b_ms": 0.004608,
+          "t_sol_ms": 0.0004,
+          "sol_score": 0.6478
+        },
+        {
+          "name": "wl2",
+          "uuid": "042aaf83-e452-482a-844f-0267918beaf2",
+          "batch_size": 32,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.015625,
+          "device_median_ms": 0.003,
+          "t_b_ms": 0.004928,
+          "t_sol_ms": 0.0006,
+          "sol_score": 0.6395
+        },
+        {
+          "name": "wl3",
+          "uuid": "37a25eac-6754-4c33-b5ca-37775bd5acc9",
+          "batch_size": 18,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.015625,
+          "device_median_ms": 0.0028,
+          "t_b_ms": 0.0050555,
+          "t_sol_ms": 0.0005,
+          "sol_score": 0.6599
+        },
+        {
+          "name": "wl4",
+          "uuid": "38786469-9a12-4525-b284-865d5a37f856",
+          "batch_size": 539,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.015625,
+          "device_median_ms": 0.0073,
+          "t_b_ms": 0.007584,
+          "t_sol_ms": 0.0034,
+          "sol_score": 0.5158
+        },
+        {
+          "name": "wl5",
+          "uuid": "d9c27791-1f27-4feb-adb6-aa8a8c20556f",
+          "batch_size": 14521,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.03125,
+          "device_median_ms": 0.0948,
+          "t_b_ms": 0.156384,
+          "t_sol_ms": 0.0819,
+          "sol_score": 0.8525
+        },
+        {
+          "name": "wl6",
+          "uuid": "ac1479c4-cfb0-4f86-a92d-47e7ad8e21cb",
+          "batch_size": 11949,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.03125,
+          "device_median_ms": 0.0787,
+          "t_b_ms": 0.1299045,
+          "t_sol_ms": 0.0674,
+          "sol_score": 0.8467
+        },
+        {
+          "name": "wl7",
+          "uuid": "f0fa41df-088a-4c01-935d-1e4813d0a955",
+          "batch_size": 64,
+          "status": "PASSED",
+          "matched_ratio": 1.0,
+          "max_abs": 0.015625,
+          "device_median_ms": 0.0033,
+          "t_b_ms": 0.0049759999999999,
+          "t_sol_ms": 0.0008,
+          "sol_score": 0.6251
+        }
+      ]
+    }
+  ]
+}

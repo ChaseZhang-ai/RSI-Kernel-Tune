@@ -28,6 +28,8 @@ forge init "$task" --leaderboard sol-execbench --dataset "$dataset" \
 
 task_dir="tasks/$task"
 cp "$current/task.toml" "$task_dir/task.toml"
+# forge run uses this shipped probe before it enables Nsight Compute channels.
+cp src/rsi_kernel_tune/card_template/eval/ncu_probe.py "$task_dir/leaderboard/card/eval/"
 
 # The benchmark's math reference is the source oracle. Each comparison job
 # restores the archived seed in its fresh execution tree before using the same judge.

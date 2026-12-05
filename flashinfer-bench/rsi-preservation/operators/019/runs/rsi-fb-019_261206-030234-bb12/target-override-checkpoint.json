@@ -1,0 +1,8 @@
+{
+  "teacher_milestone_sha256": "53d8f0ba6addf71743bb6386025eff3c57f51899898794c33d58e81645e97136",
+  "active_milestone_sha256": "5bf8fadae5f419c57123a7d249c1f5f48ab834dd33beb4182c9a41cc51acaede",
+  "teacher_equivalence_ms": 1.9569179874062397,
+  "configured_device_stop_ms": 0.0011783232,
+  "checkpointed_job_id": "1796498899",
+  "correction": "Use the task-configured threshold in the machine-readable field. The archived milestone and teacher-authored decision gates are preserved."
+}

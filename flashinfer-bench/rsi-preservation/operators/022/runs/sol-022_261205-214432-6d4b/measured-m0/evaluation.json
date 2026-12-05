@@ -1,0 +1,306 @@
+{
+  "operator": "022_rmsnorm_h512",
+  "kernel_id": 231,
+  "rsi_run": "sol-022_261205-214432-6d4b",
+  "stage_eligible": false,
+  "source_sha256": "8433d9cfa9a887aaa0b5afee2946a2a06e0bd042f3e1cfad763942c529c5ac61",
+  "identical_official_submission_id": 106855,
+  "new_official_submission_id": null,
+  "public_rank_five": {
+    "checked_on": "2026-12-06",
+    "gpu": "B200",
+    "evaluation_stack": "v1.1",
+    "rank": 5,
+    "sol_score": 0.750804,
+    "submission_id": 37858,
+    "latency_ms": 0.002503
+  },
+  "student_decision": {
+    "decision_id": "D0.1",
+    "change": "Deliver the checked-in fused BF16 RMSNorm DPS kernel with FP32 arithmetic, CTA-wide reduction for single rows, warp-local reduction for packed rows, and masked tail rows, with the B200 smoke probe confirming one launch at the prescribed geometry for all eight workloads (`PROBE PASS max_diff=n/a`).",
+    "sha": "9196b8dec8c5d801c84369830efd56474feaff1a",
+    "base_sha": "e9e86015c3598c3862a9084f732d0e0d6c57fd8c",
+    "verdict": "KEEP",
+    "correctness": true,
+    "profiler": {
+      "time_ns": 3532,
+      "regs_per_thread": 21,
+      "spill_ld_sectors": 0,
+      "spill_st_sectors": 0,
+      "bankconf_st": 0,
+      "bankconf_ld": 0,
+      "tensor_pct": 0,
+      "warp_active_pct": 0.1,
+      "stall_long_sb": 16.88,
+      "stall_mio": 0,
+      "stall_barrier": 0.47,
+      "dram_pct": 0.04,
+      "dram_bytes_read": 11840,
+      "dram_bytes_write": 0,
+      "smem_static": 0,
+      "smem_dynamic": 16,
+      "block_size": 128,
+      "block_size_dims": "128x1x1",
+      "grid_size": 7,
+      "grid_size_dims": "7x1x1",
+      "dominant_launches": 8,
+      "kernel_count": 1,
+      "total_launches": 8,
+      "total_time_ns": 28256.0,
+      "dominant_time_pct": 100.0
+    }
+  },
+  "teacher_decisions": [
+    {
+      "meta_step": 0,
+      "cause_class": "G1",
+      "deficient_locus": "M0",
+      "patch_direction": "Supply the initial milestone with an actionable M0 entry decision, a dependency order, and a verifiable first-green gate that preserves the configured target.",
+      "changed_entries": [
+        "D0.1"
+      ],
+      "patch_landed": true,
+      "outcome": "PENDING"
+    },
+    {
+      "meta_step": 1,
+      "cause_class": "G1",
+      "deficient_locus": "D0.1",
+      "patch_direction": "Complete D0.1\u2019s topology contract by documenting the fragments that coexist in each stage of the scalar load, reduction and writeback sequence and sourcing a measured non-accumulator working-set cap for each stage and dispatch regime.",
+      "changed_entries": [
+        "D0.2",
+        "M0-gate"
+      ],
+      "patch_landed": true,
+      "outcome": "HOLD_PATCH"
+    }
+  ],
+  "probe_attempts": [
+    {
+      "job_id": "1796485553",
+      "verdict": "FAIL",
+      "detail": "First workload completed, but the initial Kineto profiling session emitted no CUDA event."
+    },
+    {
+      "job_id": "1796485994",
+      "verdict": "PASS",
+      "detail": "Bootstrap the first Kineto profiling session separately. All eight workload geometries matched."
+    }
+  ],
+  "stop": "budget",
+  "checks": [
+    {
+      "local_job_id": "1796487076",
+      "workloads_passed": 8,
+      "workloads_timed": 8,
+      "local_sol": 0.6431,
+      "clock": "locked at SM 1500 MHz and memory 3996 MHz",
+      "timing_basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0037,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5798
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0031,
+          "local_sol": 0.5739
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5827
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5824
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.003,
+          "local_sol": 0.5808
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.0084,
+          "local_sol": 0.8374
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0076,
+          "local_sol": 0.8146
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5929
+        }
+      ]
+    },
+    {
+      "local_job_id": "1796488805",
+      "workloads_passed": 8,
+      "workloads_timed": 8,
+      "local_sol": 0.6433,
+      "clock": "locked at SM 1500 MHz and memory 3996 MHz",
+      "timing_basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0037,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5847
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0031,
+          "local_sol": 0.5725
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5827
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0027,
+          "local_sol": 0.5857
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.003,
+          "local_sol": 0.5793
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.0084,
+          "local_sol": 0.8368
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0077,
+          "local_sol": 0.8125
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5921
+        }
+      ]
+    },
+    {
+      "local_job_id": "1796489684",
+      "workloads_passed": 8,
+      "workloads_timed": 8,
+      "local_sol": 0.6427,
+      "clock": "locked at SM 1500 MHz and memory 3996 MHz",
+      "timing_basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0037,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5847
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0031,
+          "local_sol": 0.5725
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5795
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5824
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.003,
+          "local_sol": 0.5769
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.0083,
+          "local_sol": 0.8385
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0076,
+          "local_sol": 0.8155
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5913
+        }
+      ]
+    },
+    {
+      "local_job_id": "1796490497",
+      "workloads_passed": 8,
+      "workloads_timed": 8,
+      "local_sol": 0.6424,
+      "clock": "locked at SM 1500 MHz and memory 3996 MHz",
+      "timing_basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0037,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5831
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0031,
+          "local_sol": 0.5739
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5819
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5807
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.003,
+          "local_sol": 0.5785
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.0084,
+          "local_sol": 0.8361
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0077,
+          "local_sol": 0.8128
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.5921
+        }
+      ]
+    }
+  ],
+  "confirmation_median_local_sol": 0.6427,
+  "correctness_monitor": {
+    "job_id": "1796491005",
+    "status": "ok",
+    "passed_profiles": 9,
+    "not_applicable": [
+      "int_edges"
+    ]
+  }
+}

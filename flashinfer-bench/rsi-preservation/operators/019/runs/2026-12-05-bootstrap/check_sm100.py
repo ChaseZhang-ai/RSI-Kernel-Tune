@@ -1,6 +1,7 @@
 """Compile archived MLA prefill specializations without launching a GPU kernel."""
 
 import argparse
+import ast
 import importlib.util
 import inspect
 import json
@@ -14,9 +15,10 @@ from triton.compiler import ASTSource
 
 
 class TensorArgument:
-    def __init__(self, dtype, count=0):
+    def __init__(self, dtype, count=0, shape=()):
         self.dtype = dtype
         self.count = count
+        self.shape = shape
         self.device = 'cuda:0'
 
     def size(self, axis):
@@ -35,8 +37,8 @@ class KernelLaunch:
     def __getitem__(self, grid):
         return self.record
 
-    def record(self, *args, num_warps, num_stages=CUDAOptions().num_stages):
-        arguments = inspect.signature(self.kernel.fn).bind(*args)
+    def record(self, *args, num_warps, num_stages=CUDAOptions().num_stages, **kwargs):
+        arguments = inspect.signature(self.kernel.fn).bind(*args, **kwargs)
         arguments.apply_defaults()
         constant_names = {self.kernel.arg_names[i] for i in self.kernel.constexprs}
         signature = {}
@@ -49,9 +51,12 @@ class KernelLaunch:
             elif isinstance(value, TensorArgument):
                 signature[name] = '*' + value.dtype
                 attributes[(i,)] = [['tt.divisibility', 16]]
-            else:
-                assert isinstance(value, float)
+            elif isinstance(value, int):
+                signature[name] = 'i32'
+            elif isinstance(value, float):
                 signature[name] = 'fp32'
+            else:
+                raise TypeError(f'Unsupported launch argument {name}: {type(value).__name__}')
         key = (self.kernel.__name__, tuple(signature.items()), tuple(constants.items()),
                num_warps, num_stages)
         self.cases[key] = (self.kernel, attributes)
@@ -72,19 +77,29 @@ def main():
         float32='fp32',
     )
     cases = {}
-    for name in ('_direct', '_prefill', '_merge'):
-        setattr(candidate, name, KernelLaunch(getattr(candidate, name), cases))
+    run_source = ast.parse(inspect.getsource(candidate.run))
+    launch_names = dict.fromkeys(
+        node.func.value.id for node in ast.walk(run_source)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Subscript)
+        and isinstance(node.func.value, ast.Name)
+    )
+    for name in launch_names:
+        kernel = getattr(candidate, name)
+        setattr(candidate, name, KernelLaunch(kernel, cases))
     records = [json.loads(line) for line in args.workloads.read_text().splitlines() if line]
     for record in records:
         workload = record.get('workload', record)
         axes = workload['axes']
         candidate.run(
-            TensorArgument('bf16', axes['total_q']), TensorArgument('bf16'),
+            TensorArgument('bf16', axes['total_q'], (axes['total_q'], 16, 512)),
+            TensorArgument('bf16', axes['total_q'], (axes['total_q'], 16, 64)),
             TensorArgument('bf16'), TensorArgument('bf16'),
             TensorArgument('i32', axes['len_indptr']), TensorArgument('i32'),
             TensorArgument('i32', axes['num_kv_indices']), workload['inputs']['sm_scale']['value'],
             TensorArgument('bf16'), TensorArgument('fp32'),
         )
+    if not cases:
+        raise ValueError('No Triton launches were captured from run()')
     failures = 0
     for (name, signature, constants, warps, stages), (kernel, attrs) in cases.items():
         source = ASTSource(kernel, dict(signature), dict(constants), attrs=attrs)

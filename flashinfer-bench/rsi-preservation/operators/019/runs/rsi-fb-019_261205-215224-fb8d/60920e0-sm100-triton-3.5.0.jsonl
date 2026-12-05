@@ -1,0 +1,8 @@
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 1, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 4, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 2, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 64, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 32, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 8, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_attention", "constants": {"REQUEST_TILE": 16, "HEAD_TILE": 16, "KEY_TILE": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"workloads": 38, "specializations": 7, "arch": "sm100", "triton": "3.5.0", "failures": 0}

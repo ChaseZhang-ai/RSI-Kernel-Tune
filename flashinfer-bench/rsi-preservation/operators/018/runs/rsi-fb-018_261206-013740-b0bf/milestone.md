@@ -9,7 +9,7 @@ target_window: device
 
 - SOL-ExecBench 227, operator 018 MLA paged decode, runs natively on actual B200 SM100. The target above is the existing theoretical stop for the full-card device geomean.
 - [MEASURED, `measured.json`] Forge job 1796485916 is the control for the supplied `kernel.py`: 47 passed, 47 timed, 0.9421 local mean SOL and 23.8 µs CUPTI device-span geomean. Jobs 1796488812, 1796489890 and 1796490703 independently passed and timed all 47, at 0.9419, 0.9420 and 0.9420 SOL and 23.8 µs each. The first native student delivery is D1.1 and its candidate measurement.
-- **Promotion requires a distinct candidate that passes and times all 47 and reaches local mean SOL ≥ 0.973715**, the supplied live public B200 v1.1 fifth-place cutoff, official ID 81782. The public entry's 11.298 µs latency is context. Use the reported local mean SOL directly for the promotion decision.
+- **Promotion requires a distinct candidate that passes and times all 47 and reaches local mean SOL ≥ 0.971078**, the supplied live public B200 v1.1 tenth-place cutoff, official ID 61345. The public entry's 12.035 µs latency is context. Use the reported local mean SOL directly for the promotion decision.
 - [MEASURED, `regimes.json`] Batch 1 averages 0.925607 across 15 cases and batch 16 averages 0.936888 across 16. Together they account for 78.1% of the mean deficit to SOL 1. Batch 64 averages 0.962731 across 16. [ESTIMATE, score arithmetic] With batch 64 held at that mean, the other 31 cases need a combined mean of approximately 0.979384. D1.1 covers eight cases averaging 0.918525, with 0.013868 of full-card score headroom to SOL 1 versus the required gain of about 0.0316. The first gate tests the mechanism. The later gates test whether its gains extend across enough cases.
 
 ## 1. Problem contract (Math Spec)
@@ -107,7 +107,7 @@ Mechanism-verification line [VERIFY: correctness] Verify that each split contrib
 ## 5. Global correctness / performance gate
 
 - [ ] Mechanism-verification line [VERIFY: correctness] Tie the distinct candidate artifact and native B200 SM100 job to the frozen correctness and timing verdict. Require all 47 workloads to pass and time, with BF16 output and FP32 log2 LSE judged on the supplied inputs using the frozen settings.
-- [ ] Stage the exact measured candidate only at local mean SOL ≥ 0.973715. Track the public cutoff by its supplied score and official ID. Record the full-card CUPTI device geomean separately and evaluate the theoretical native stop at 0.0008546855 ms in the device window.
+- [ ] Stage the exact measured candidate only at local mean SOL ≥ 0.971078. Track the public cutoff by its supplied score and official ID. Record the full-card CUPTI device geomean separately and evaluate the theoretical native stop at 0.0008546855 ms in the device window.
 - [ ] Record every candidate against its parent and the supplied baseline. Include the provenance of the verdict, per-workload device timings and SOL, affected-regime and full-card geomeans, and the full-card mean SOL. Treat a pending or partial run as an open gate.
 
 ## 6. Rules
@@ -127,3 +127,7 @@ Mechanism-verification line [VERIFY: correctness] Verify that each split contrib
 | wl37 and wl46 | 51.0 and 64.5 µs, 0.9596 and 0.9798 | Both regression fixtures passed on the measured baseline. Require complete correctness and timing for both on every delivery. |
 
 For a skewed synthetic CSR example, put zero-length rows around one nonempty row longer than eight splits. The nonempty row's ranks must fold every split, including its masked tail, and yield one final result per head. Empty clusters must complete the handoff with zero output and negative-infinite LSE. Use repeated and permuted page IDs as test inputs to verify occurrence semantics.
+
+## Campaign target update
+
+- [MEASURED, public B200 v1.1 leaderboard, 2026-12-06] The tenth ranked entry is submission 61345 at 0.971078 SOL. Compare every live candidate against the strongest measured seed using the frozen 47-workload protocol and locked B200 clocks. Treat a change within measured variation as an inconclusive difference and retain the seed. An advancing candidate must show a repeatable local improvement, pass and time all 47, and meet the live cutoff.

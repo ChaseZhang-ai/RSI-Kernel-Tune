@@ -1,0 +1,225 @@
+{
+  "rsi_run": "sol-fb-006_261205-215233-d5a9",
+  "rsi_commit": "c6bc9ab1f9295e47206477d74016192aef32c9cc",
+  "sha256": "91abc8b87dc031952fa41df06a119f759fe0a93d023d2f5f11f95fc79ba03556",
+  "local_job_id": 1796491933,
+  "local_job_status": "Succeeded",
+  "clocks_verified": true,
+  "evaluator_json_present": true,
+  "correctness_status": "PASSED",
+  "workloads_passed": 29,
+  "workloads_timed": 29,
+  "workload_results": [
+    {
+      "name": "wl0",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl1",
+      "status": "PASSED",
+      "max_abs": 0.0625
+    },
+    {
+      "name": "wl2",
+      "status": "PASSED",
+      "max_abs": 0.0625
+    },
+    {
+      "name": "wl3",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl4",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl5",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl6",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl7",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl8",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl9",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl10",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl11",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl12",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl13",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl14",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl15",
+      "status": "PASSED",
+      "max_abs": 0.0625
+    },
+    {
+      "name": "wl16",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl17",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl18",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl19",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl20",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl21",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl22",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl23",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl24",
+      "status": "PASSED",
+      "max_abs": 0.125
+    },
+    {
+      "name": "wl25",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl26",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl27",
+      "status": "PASSED",
+      "max_abs": 0.0
+    },
+    {
+      "name": "wl28",
+      "status": "PASSED",
+      "max_abs": 0.0
+    }
+  ],
+  "device_median_ms_by_workload": {
+    "wl0": 0.0088,
+    "wl1": 0.0067,
+    "wl2": 0.0147,
+    "wl3": 0.0223,
+    "wl4": 0.0089,
+    "wl5": 0.0088,
+    "wl6": 0.2159,
+    "wl7": 0.1804,
+    "wl8": 0.0146,
+    "wl9": 0.013,
+    "wl10": 0.0224,
+    "wl11": 0.0149,
+    "wl12": 0.2274,
+    "wl13": 0.1712,
+    "wl14": 0.0147,
+    "wl15": 0.0092,
+    "wl16": 0.0147,
+    "wl17": 0.0087,
+    "wl18": 0.0181,
+    "wl19": 0.0086,
+    "wl20": 0.0133,
+    "wl21": 0.0089,
+    "wl22": 0.0185,
+    "wl23": 0.211,
+    "wl24": 0.0131,
+    "wl25": 0.1724,
+    "wl26": 0.1671,
+    "wl27": 0.1318,
+    "wl28": 0.0147
+  },
+  "local_sol_by_workload": {
+    "wl0": 0.6682,
+    "wl1": 0.7493,
+    "wl2": 0.4673,
+    "wl3": 0.4664,
+    "wl4": 0.6619,
+    "wl5": 0.5671,
+    "wl6": 0.3451,
+    "wl7": 0.3138,
+    "wl8": 0.4702,
+    "wl9": 0.4434,
+    "wl10": 0.4841,
+    "wl11": 0.4635,
+    "wl12": 0.3162,
+    "wl13": 0.3479,
+    "wl14": 0.4156,
+    "wl15": 0.6496,
+    "wl16": 0.4153,
+    "wl17": 0.668,
+    "wl18": 0.3837,
+    "wl19": 0.6749,
+    "wl20": 0.4346,
+    "wl21": 0.6662,
+    "wl22": 0.4379,
+    "wl23": 0.3581,
+    "wl24": 0.5429,
+    "wl25": 0.412,
+    "wl26": 0.3308,
+    "wl27": 0.3722,
+    "wl28": 0.4195
+  },
+  "local_sol": 0.4809,
+  "cutoff": 0.602027,
+  "local_eligible": false,
+  "official_submission_id": null
+}

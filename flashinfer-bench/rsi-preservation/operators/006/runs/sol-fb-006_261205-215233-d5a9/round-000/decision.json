@@ -35,7 +35,7 @@
   "numeric_result": null,
   "timing_result": null,
   "retry_job_id": 1796491933,
-  "retry_state": "pending",
+  "retry_state": "passed_29_timed_29",
   "top_five_cutoff": 0.619785,
   "cutoff_as_of": "2026-12-06",
   "source_job_log_sanitized": true,
@@ -46,5 +46,10 @@
     "effort": "medium",
     "guidance": "teacher-guidance.md",
     "timing": "generated while exact retry was pending"
-  }
+  },
+  "retry_score_estimate": 0.4809,
+  "campaign_cutoff": 0.602027,
+  "campaign_target_rank": 10,
+  "locally_qualified": false,
+  "retry_evidence": "b200-gate-1796491933.json"
 }

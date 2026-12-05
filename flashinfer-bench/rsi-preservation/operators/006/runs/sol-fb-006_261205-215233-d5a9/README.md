@@ -23,3 +23,9 @@ To reproduce offline, materialize the [diagnostic patch](diagnostics/legacy-comp
 Forge recorded a REVERT for exact RSI commit `c6bc9ab1f9295e47206477d74016192aef32c9cc` because job 1796482177 exceeded its 1,980-second SSH deadline before the card printed `gpu_entry.sh`. The runner reported an absent evaluator JSON block. Numerical correctness and timing were unmeasured. The parent native run exhausted its wall budget before a teacher turn. The exact same branch and bytes were queued for a fresh locked all-workload test as job 1796491933.
 
 On 2026-12-06 the ranked B200 v1.1 score at fifth place was 0.619785. The candidate gate requires all 29 workloads to pass and time and the local SOL estimate to meet the live cutoff. [NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/215/B200)
+
+## Measured seed and top-ten cutoff
+
+Exact retry job 1796491933 passed and timed all 29 workloads on the shared development B200 using cold-L2 CUPTI with verified 1500 MHz SM and 3996 MHz memory clocks. The geomean latency was 26.2 µs and the mean local SOL estimate was 0.4809. The candidate now serves as the measured seed for controlled comparisons. [Sanitized per-workload result](round-000/b200-gate-1796491933.json)
+
+The current top-ten cutoff is 0.602027 SOL, leaving a 0.121127 score gap. The candidate has no official evaluation ID. Keep this exact measured seed when paired changes regress or remain within measurement noise. [NVIDIA B200 v1.1 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/215/B200)

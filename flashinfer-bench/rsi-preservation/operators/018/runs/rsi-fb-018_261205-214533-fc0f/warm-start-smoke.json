@@ -1,0 +1,13 @@
+{
+  "warm_start_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+  "job": 1796479964,
+  "result": "PASS",
+  "cases": 47,
+  "inputs": "synthetic tensors and CSR with all official workload axis combinations",
+  "scope": "Triton build and synchronous CUDA launch only",
+  "nvidia_b200_clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "full_gate_job": 1796480347
+}

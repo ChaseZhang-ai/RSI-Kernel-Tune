@@ -1,0 +1,39 @@
+{
+  "device": "NVIDIA B200 (SM100)",
+  "mode": "scoped memory copy probes",
+  "triton_default_ptxas": "12.8 (PTX ISA 8.7)",
+  "experimental_ptxas": "13.4 from the B200 job PATH",
+  "conclusion": "Natural groups of 8 and 16 BF16 values both lowered to 128-bit accesses under the default compiler. The 256-bit inline path used the newer assembler and passed the revised copy and guard probe. Production portability, full-card correctness, and speed remain unverified for the inline route.",
+  "probes": [
+    {
+      "job_id": "1796490161",
+      "rsi_probe_commit": "65d1ef6650b28eb51d84c125f7c2fe5a5547b9e5",
+      "verdict": "FAIL",
+      "max_diff": 1.0,
+      "instructions_and_guards": [
+        "group=0 shifted=True PTX={'ld.global.b16': 32, 'st.global.b16': 64}",
+        "group=8 shifted=False PTX={'ld.global.v4.b32': 4, 'st.global.v4.b32': 8}",
+        "group=16 shifted=False PTX={'ld.global.v4.b32': 4, 'st.global.v4.b32': 8}",
+        "group=16 shifted=False PTX={'ld.global.v4.b64': 2, 'st.global.v4.b64': 2, 'st.global.v4.b32': 4}",
+        "group=16 inline SASS={'LDG.E.ENL2.256': 2, 'STG.E.ENL2.256': 2, 'STG.E.128': 4}"
+      ]
+    },
+    {
+      "job_id": "1796490762",
+      "rsi_probe_commit": "7c989da5321e617a0f4fab81a38e7efe94fc6f84",
+      "verdict": "PASS",
+      "max_diff": 0.0,
+      "instructions_and_guards": [
+        "group=0 shifted=True PTX={'ld.global.b16': 32, 'st.global.b16': 64}",
+        "group=0 shifted=True errors={'output': 0.0, 'copied_lanes': 0.0, 'padded_lanes': 0.0, 'leading_guard': 0.0, 'trailing_guard': 0.0}",
+        "group=8 shifted=False PTX={'ld.global.v4.b32': 4, 'st.global.v4.b32': 8}",
+        "group=8 shifted=False errors={'output': 0.0, 'copied_lanes': 0.0, 'padded_lanes': 0.0, 'leading_guard': 0.0, 'trailing_guard': 0.0}",
+        "group=16 shifted=False PTX={'ld.global.v4.b32': 4, 'st.global.v4.b32': 8}",
+        "group=16 shifted=False errors={'output': 0.0, 'copied_lanes': 0.0, 'padded_lanes': 0.0, 'leading_guard': 0.0, 'trailing_guard': 0.0}",
+        "group=16 shifted=False PTX={'ld.global.v4.b64': 2, 'st.global.v4.b64': 2, 'st.global.v4.b32': 4}",
+        "group=16 shifted=False errors={'output': 0.0, 'copied_lanes': 0.0, 'padded_lanes': 0.0, 'leading_guard': 0.0, 'trailing_guard': 0.0}",
+        "group=16 inline SASS={'LDG.E.ENL2.256': 2, 'STG.E.ENL2.256': 2, 'STG.E.128': 4}"
+      ]
+    }
+  ]
+}

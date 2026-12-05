@@ -8,6 +8,8 @@ The second independent student turn submitted job 1796479723 from probe commit `
 
 The campaign owner installed matching Python 3.12 development headers. A read-only GCC preprocessor check then succeeded, and sourcing the configured shared environment resolved `packaging`, `safetensors`, and Triton 3.5.0 from the shared virtual environment. Forge kept the active run and its queued third probe (job 1796480097, probe commit `b50b2a7ddce148ac199665a99c1fa57469e0b792`) on the same GPU lock.
 
+The [third student probe](diagnostics/seed_m11006_memcheck_legacy.py) compiled a probe-only translation using Triton 3.5.0's tensor memory layout and warp specialization signatures. Under the shared lock, the B200 synchronized the M=11006 launch and Compute Sanitizer reported zero errors. Forge recorded `PROBE PASS max_diff=n/a`. This establishes memory-safety evidence for that translated launch only. [Job evidence](diagnostics/b200-memcheck.json)
+
 ## Compiler compatibility diagnostic
 
 The unmodified seed fails offline SM100 lowering with the development image's Triton 3.5.0 at `TensorMemoryLayout([TM, TN], col_stride=1)` with `TypeError: TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'`. Substituting the old constructor exposes a second mismatch. Gluon 3.5 requires the six-argument warp specialization call and explicit tensor-memory load layouts. A scratch adapter using extra nested device functions also failed at LLVM lowering with an unexpected `ttg.num-warps` attribute.

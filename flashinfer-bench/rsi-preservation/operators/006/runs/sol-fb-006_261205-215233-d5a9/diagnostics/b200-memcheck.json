@@ -1,0 +1,26 @@
+{
+  "rsi_run": "sol-fb-006_261205-215233-d5a9",
+  "job_id": 1796480097,
+  "student_rsi_commit": "b50b2a7ddce148ac199665a99c1fa57469e0b792",
+  "model_requested": "gpt-6.2-sol",
+  "effort": "medium",
+  "development_gpu": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "triton": "3.5.0",
+  "workload": {
+    "id": "5ead6f71a44e46e2968fe3da8124b6af",
+    "M": 11006,
+    "N": 2048,
+    "K": 4096
+  },
+  "probe": "legacy API translation of the seed, synchronize, Compute Sanitizer memcheck",
+  "probe_verdict": "PASS",
+  "sanitizer_error_count": 0,
+  "numerical_correctness": null,
+  "timing": null,
+  "official_submission_id": null
+}

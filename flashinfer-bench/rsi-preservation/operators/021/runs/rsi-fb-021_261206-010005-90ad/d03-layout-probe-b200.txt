@@ -1,0 +1,19 @@
+wl0 seed/student=0.92519 seed_us=2.480 student_us=2.680
+wl1 seed/student=0.92395 seed_us=2.336 student_us=2.528
+wl2 seed/student=0.92405 seed_us=2.336 student_us=2.528
+wl3 seed/student=0.90645 seed_us=2.248 student_us=2.480
+wl4 seed/student=0.92391 seed_us=2.720 student_us=2.944
+wl5 seed/student=0.92452 seed_us=2.456 student_us=2.656
+wl6 seed/student=0.92315 seed_us=2.880 student_us=3.120
+wl7 seed/student=0.94168 seed_us=2.591 student_us=2.752
+wl8 seed/student=0.82938 seed_us=42.272 student_us=50.968
+wl9 seed/student=0.81648 seed_us=8.256 student_us=10.112
+wl10 seed/student=0.82771 seed_us=32.864 student_us=39.705
+wl11 seed/student=0.83190 seed_us=7.088 student_us=8.520
+wl12 seed/student=0.92632 seed_us=2.816 student_us=3.040
+wl13 seed/student=0.92991 seed_us=2.544 student_us=2.736
+PROBE PASS max_diff=0.03125 # control: frozen card tolerance on both entries
+PROBE PASS max_diff=matching=5/5 # control: sampled entries launch the same grid and CTA geometry
+PROBE PASS max_diff=distinct=2/2,wl0_ld_student_seed=8/4,wl3_ld_student_seed=8/4 # decisive: compiled memory/shuffle issue sequence differs on both untouched small paths
+PROBE PASS max_diff=seed_over_student=0.91577 # decisive: seed is >1.5% faster on wl0/wl3 where D1 leaves the student path unchanged
+PROBE PASS max_diff=seed_over_head=0.89558,wl8=0.82938,wl9=0.81648,wl11=0.83190 # control: whole existing seed is >1.5% faster than current HEAD over all card shapes

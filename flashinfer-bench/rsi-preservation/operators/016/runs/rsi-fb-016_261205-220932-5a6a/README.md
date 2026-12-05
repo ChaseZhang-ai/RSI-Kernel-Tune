@@ -12,3 +12,7 @@ Both jobs used CUPTI on SM100 at 1500 MHz SM and 3996 MHz memory. D0.2 changed s
 The longest workloads remain the lowest-scoring cases at 0.8308 and 0.8357. The five 34-token workloads also score about 0.900 to 0.903. Both decisions remain below the cutoff for central evaluation. The earlier standalone prototype job 1796480198 passed its first two correctness workloads before its 1,980-second job deadline, with only the first timed. Its partial log carries no eligible score.
 
 The campaign moved to top ten after these measurements. The December 6 B200 v1.1 cutoff is **0.943486 SOL**, submission 112180. Both full-workload measurements remain below it. [Top-ten snapshot](top-ten-cutoff.json)
+
+## Native packed-stage trial
+
+D1.1 reduced the largest packed bucket's compiler staging from three to two. Job `1796494388` passed and timed all 15 workloads at **0.9198 local SOL**. Under the same B200 CUPTI protocol, the two largest workloads took 635.8 and 461.4 µs, compared with 696.4 and 488.3 µs for the byte-identical TMA repeat. This is the strongest individual reading so far, with repeatability pending. The confirmed TMA source remains the preferred development seed until that comparison repeats. [Exact native source](decisions/D1.1/submission.py) · [Student decision](decisions/D1.1/student.md) · [Controlled result](decisions/D1.1/b200-result.json)

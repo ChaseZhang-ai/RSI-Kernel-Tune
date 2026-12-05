@@ -1,0 +1,97 @@
+{
+  "rsi_run": "rsi-fb-004_261206-030205-b2e3",
+  "gpu": 4,
+  "workload_control_sha256": "ecffc63c378dfaaa9f2a334e91228792af8dee990f949ef4ac29c8001df7f1cb",
+  "jobs": [
+    {
+      "job_id": 1796498623,
+      "target": "default",
+      "evidence": [
+        {
+          "log_line": 18,
+          "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+        },
+        {
+          "log_line": 19,
+          "text": "==ERROR== Use --list-sections to see the list of available sections."
+        },
+        {
+          "log_line": 75,
+          "text": "STALL-OK kernel=_gemv samples=744 rows=10 coverage=99.9"
+        },
+        {
+          "log_line": 181,
+          "text": "ROLE-OK roles=1 samples=744 resolved=100.0 tensor=0.0"
+        },
+        {
+          "log_line": 182,
+          "text": "PMTL-FAIL reason=combined-collection-failed (ncu crashed with the PM sections; ledger was recollected without them \u2014 retry the timeline standalone: python3 notes/pm_timeline_run.py)"
+        },
+        {
+          "log_line": 192,
+          "text": "[gpu_entry.sh] task=cmd finished"
+        }
+      ]
+    },
+    {
+      "job_id": 1796498695,
+      "target": "wl1",
+      "evidence": [
+        {
+          "log_line": 19,
+          "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+        },
+        {
+          "log_line": 20,
+          "text": "==ERROR== Use --list-sections to see the list of available sections."
+        },
+        {
+          "log_line": 74,
+          "text": "STALL-OK kernel=_gemv samples=606 rows=7 coverage=100.0"
+        },
+        {
+          "log_line": 180,
+          "text": "ROLE-OK roles=1 samples=606 resolved=100.0 tensor=0.0"
+        },
+        {
+          "log_line": 181,
+          "text": "PMTL-FAIL reason=combined-collection-failed (ncu crashed with the PM sections; ledger was recollected without them \u2014 retry the timeline standalone: python3 notes/pm_timeline_run.py)"
+        },
+        {
+          "log_line": 192,
+          "text": "[gpu_entry.sh] task=cmd finished"
+        }
+      ]
+    },
+    {
+      "job_id": 1796498773,
+      "target": "wl7",
+      "evidence": [
+        {
+          "log_line": 19,
+          "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+        },
+        {
+          "log_line": 20,
+          "text": "==ERROR== Use --list-sections to see the list of available sections."
+        },
+        {
+          "log_line": 76,
+          "text": "STALL-OK kernel=_staged samples=697 rows=10 coverage=96.7"
+        },
+        {
+          "log_line": 264,
+          "text": "ROLE-OK roles=3 samples=697 resolved=94.7 tensor=47.3"
+        },
+        {
+          "log_line": 265,
+          "text": "PMTL-FAIL reason=combined-collection-failed (ncu crashed with the PM sections; ledger was recollected without them \u2014 retry the timeline standalone: python3 notes/pm_timeline_run.py)"
+        },
+        {
+          "log_line": 276,
+          "text": "[gpu_entry.sh] task=cmd finished"
+        }
+      ]
+    }
+  ]
+}

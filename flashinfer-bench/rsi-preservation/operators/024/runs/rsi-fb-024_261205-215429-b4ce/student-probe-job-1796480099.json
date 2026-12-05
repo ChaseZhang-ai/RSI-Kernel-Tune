@@ -1,0 +1,24 @@
+{
+  "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+  "job": "1796480099",
+  "commit": "79afba55ca144fcd5c173aafd3db8363c2e23d99",
+  "gpu": "NVIDIA B200",
+  "clocks_mhz": [
+    1500,
+    3996
+  ],
+  "verdict": "PROBE FAIL",
+  "first_missing_activity": "wl0, batch 6",
+  "observations": [
+    "wl0: observed=[] expected=('_rms_rows', (6, 4, 1), (256, 1, 1))",
+    "wl1: observed=[('_rms_rows', (1, 4, 1), (256, 1, 1))] expected=('_rms_rows', (1, 4, 1), (256, 1, 1))",
+    "wl2: observed=[('_rms_rows', (34, 4, 1), (128, 1, 1))] expected=('_rms_rows', (34, 4, 1), (128, 1, 1))",
+    "wl3: observed=[('_rms_rows', (79, 2, 1), (128, 1, 1))] expected=('_rms_rows', (79, 2, 1), (128, 1, 1))",
+    "wl4: observed=[('_rms_stream', (8127, 1, 1), (256, 1, 1))] expected=('_rms_stream', (8127, 1, 1), (256, 1, 1))",
+    "wl5: observed=[('_rms_stream', (6192, 1, 1), (256, 1, 1))] expected=('_rms_stream', (6192, 1, 1), (256, 1, 1))",
+    "wl6: observed=[('_rms_rows', (64, 2, 1), (128, 1, 1))] expected=('_rms_rows', (64, 2, 1), (128, 1, 1))",
+    "strided: observed=[('_rms_rows', (12383, 1, 1), (128, 1, 1))] expected=('_rms_rows', (12383, 1, 1), (128, 1, 1))",
+    "unaligned: observed=[('_rms_rows', (12383, 1, 1), (128, 1, 1))] expected=('_rms_rows', (12383, 1, 1), (128, 1, 1))",
+    "empty: observed=[] expected=None"
+  ]
+}

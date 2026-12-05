@@ -48,4 +48,8 @@ OMP_NUM_THREADS=2 pytest -q tests/test_agentbackends.py tests/test_agent_policy.
 
 ## GPU and official evaluation
 
-Direct non-interactive SSH to the designated development machine returned exit 255 with a port 22 connection timeout. The bounded native launch reached NCU preflight and returned no benchmark result. The official dispatcher credentials were pending. No GPU correctness, timings, promotion, or official submission was recorded in this preflight.
+The initial direct SSH route timed out. After the shared B200 route was verified, native run `rsi-fb-020_261205-214335-f18e` resumed through the shared `flock` queue and reached the remote NCU smoke. Job `1796479073` confirmed NVIDIA B200 at the required 1500/3996 MHz clocks, PyTorch 2.9.0+cu130, and an available CUPTI Python import. The smoke exited with `python3: can't open file 'eval/ncu_probe.py': [Errno 2] No such file or directory`. The generated card had omitted the repository's NCU smoke file, so the active run continued with the timing-only fallback. The operator-local task now includes the unchanged repository smoke file for the next launch.
+
+The candidate also compiled all 24 launch specializations offline for SM100 with Triton 3.5.0, the version on the development B200. [Triton 3.5 compiler record](candidate-sm100-triton-3.5.json)
+
+The full-workload candidate check was queued separately as `benchx_261205-215825-13cf` with the same remote lock. The dispatcher credentials were pending at this checkpoint.

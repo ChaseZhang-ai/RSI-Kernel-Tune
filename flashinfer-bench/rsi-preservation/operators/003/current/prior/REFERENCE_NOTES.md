@@ -1,0 +1,28 @@
+# Operator 003 reference evidence
+
+## Archived results
+
+- Use #106583 as the control. Replicated FP32 reductions with disjoint output stripes for small batches and a 224-thread whole-row CTA for the larger batches improved on #106235's 0.651831 SOL. The new control reached 0.678822 with all eight workloads timed. The GB300 isolation attributed most of its short-batch improvement to CTA placement and scheduling. [Operator 003 follow-up](../../../../../../reports/flashinfer-bench-results/003_fused_add_rmsnorm_h7168/followup-2026-11-27.md)
+- The per-workload B200 record available for the older #106235 source has five short batches at 0.592088–0.621212 SOL, batch 539 at 0.511366 SOL, and the two largest at 0.835080 and 0.849426. Those readings identify short- and medium-batch opportunities for fresh measurement against #106583. [Archived standalone readings](baseline-b200.json)
+- #107840 changed the four-stripe launch to a plain driver launch and scored 0.669344 with full coverage. #107665 cut the reported static register count from 46 to 40 by changing the cross-warp fold and had runtime errors at 32 and 18. #107642 changed the B=539 Triton cache path and scored 0.621530. #107545's full Triton rewrite scored 0.610409. The full-coverage seed remains the comparison for each mechanism. [Trial ledger](B200_CAMPAIGN.json)
+- GB300 evidence for the related non-fused H=7168 operator supports testing register retention and an exact-width layout. Its cold-L2 profile saw less than 0.3% L2 sector hits on the two largest shapes. Its two-CTA Triton candidates failed during compilation, and persistent CTA caps regressed both large batches. The additional residual read changes the fused operator's traffic. [Operator 026 report](../../../../../../reports/flashinfer-bench-results/026_rmsnorm_h7168/README.md)
+
+## Public implementation provenance
+
+| Source | Transferable mechanism | License |
+| --- | --- | --- |
+| NVIDIA SOL-ExecBench `examples/triton/rmsnorm` at `a9fa0804` | Masked padded FP32 reduction and DPS store. This is the provenance of the seed's unaligned fallback. | Apache-2.0 |
+| NVIDIA SOL-ExecBench `examples/triton/nemotron_rms_norm` at `a9fa0804` | Fused load, reduction, and store pattern. It uses BF16 intermediates and returns an allocated output, so operator 003 needs its original FP32 intermediate and DPS semantics. | Apache-2.0 |
+| NVIDIA SOL-ExecBench `examples/cuda_cpp/rmsnorm` at `a9fa0804` | Warp shuffle and shared warp totals with a row CTA. Its H=4096 shape and 1024-thread CTA require fresh resource calculations for H=7168. | Apache-2.0 |
+| AKO4X `reference/rmsnorm-h128/variants/triton_tiered_rows/kernel.py` at `ce030eb` | Genuine pointer alignment specialization and separation of CTA underfill from large-workload ILP. Its H=128 tuning constants and results apply to that operator. | MIT |
+| QianQu CompoundingKernel-Explorer, FlashInfer operator 003 | The current seed credits this design for replicated reductions, wide memory operations, and load-balanced placement. | Seed attribution retained. Verify the upstream terms before importing additional code. |
+
+The first four examples are indexed in `kernel_library` with entry metadata and source commits. The public leaderboard API exposes #112212's score and submission metadata. Downloading that entry's source returned HTTP 401. This brief uses published metadata and repository evidence. [NVIDIA examples](https://github.com/NVIDIA/SOL-ExecBench/tree/a9fa0804c793d438e70850c33fe34426e66d53dd/examples), [AKO4X source](https://github.com/TongmingLAIC/AKO4X/tree/ce030ebd855dffb7ba6bdaef7ba7504a92cb9393/reference/rmsnorm-h128), [CompoundingKernel reference](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/tree/main/kernels/FlashInfer/003_fused_add_rmsnorm_h7168)
+
+## Mechanisms to price on B200
+
+- Short batches. First reproduce the seed on 32 and 18. Then distinguish underfill, the CTA fold, and launch scheduling through a same-clock comparison of independent shape routes. A one-CTA-per-stripe partial reduction with a small cluster exchange could reduce duplicate data reads and arithmetic. It adds inter-CTA synchronization, so keep it an experiment until the measured kernel span and profile justify it. The existing plain-CTA trial already prices removal of the four-stripe launch attributes in aggregate. Use `hw_kb/cuda/sm100/cluster_xchg_transport_ladder.md` for the peer lifetime and completion requirements. [Blackwell tuning guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html#thread-block-clusters)
+- Batch 539. Compare a whole-row CTA with an earlier independent weight fetch against the seed's late fetch. Capture dependency stalls and register residency to test whether overlapping memory with FP32 reduction helps. The short stripe path already preloads its owned weights. The archived cache-only trial and GB300 cache sweep give less reason to repeat an undirected cache search. Use `hw_kb/cuda/sm100/gmem_256bit_ldg_stg.md` for the real 32-byte pointer and lane alignment requirement.
+- Large batches. Start from the one-row 256-bit CUDA path. Preserve the unaligned fallback and inspect actual SM100 SASS and bandwidth before changing retention or memory policy. The paired packed FP32 instructions and 32-byte accesses are already present in the seed. Use `hw_kb/cuda/sm100/packed_f32x2_chain_single_asm.md` to evaluate any change in packing or instruction count.
+
+For any measured candidate, run the full frozen group and compare against the same source hash at the locked B200 clocks. Changes to data movement or reductions also merit shifted-pointer and cancellation checks. The official evaluator decides promotion.

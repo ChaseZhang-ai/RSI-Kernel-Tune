@@ -22,6 +22,7 @@ forge init "$task" --leaderboard sol-execbench --dataset "$dataset" \
     --prior "$current/prior/B200_CAMPAIGN.json" \
     --prior "$current/prior/CAMPAIGN.md" \
     --prior "$current/prior/HARDWARE.md" \
+    --prior "$current/prior/REFERENCE_NOTES.md" \
     --prior "$current/official-feedback.json" \
     --prior "$current/prior/baseline-b200.json"
 

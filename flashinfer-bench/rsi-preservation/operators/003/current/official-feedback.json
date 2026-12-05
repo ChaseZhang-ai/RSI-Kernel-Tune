@@ -1,9 +1,9 @@
 {
   "operator": 3,
-  "public_b200_leader": 0.912799,
+  "public_b200_leader": 0.753472,
   "best_full_b200_sol": 0.678822,
   "hardware_policy": {
-    "local_test_device": "GB300/B300, compute capability 10.3",
+    "local_test_device": "Shared Nebius NVIDIA B200, compute capability 10.0 (connection pending at bootstrap)",
     "optimization_target": "Official NVIDIA B200 SOL-ExecBench v1.1, compute capability 10.0",
     "normalized_b200_ceiling": 1.0,
     "capacity_example": {
@@ -12,7 +12,7 @@
       "allowed_in_b200_model": 1.0
     },
     "normalized_rule": "For each operation and data type, model at most the smaller of the verified local capacity and the B200 capacity. Use B200 resources to choose kernel configurations.",
-    "local_measurement": "Local correctness, compatibility, and profiling only. Throughput projections are hardware budgets. They cannot predict official SOL or globally throttle the B300 hardware.",
+    "local_measurement": "Shared B200 development correctness, compatibility, profiling and paired comparisons. The official evaluator controls rankings and published SOL.",
     "four_bit_paths": "Identify whether the kernel uses INT4 integer instructions, packed INT4 storage, or NVFP4 floating point. Verify its exact SM100 path. NVIDIA's 1.5x Blackwell Ultra example is for FP4 inference, and supplies no general INT4 multiplier.",
     "sources": [
       "https://developer.nvidia.com/blog/nvidia-blackwell-ultra-for-the-era-of-ai-reasoning/",
@@ -78,5 +78,57 @@
       "expected": 8,
       "failed_workloads": []
     }
-  ]
+  ],
+  "previous_snapshot_public_b200_leader": 0.912799,
+  "public_b200_leader_snapshot": {
+    "checked_on": "2026-12-05",
+    "url": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200",
+    "evaluation_stack": "v1.1",
+    "rank": 1,
+    "user": "laozhou",
+    "latency_ms": 0.006282,
+    "fast1": "8/8",
+    "submission_id": 112212,
+    "api": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/212/B200?evaluation_stack_version=v1.1",
+    "fetched_at": "2026-12-05T13:39:51.634660+00:00"
+  },
+  "public_api_recheck": {
+    "checked_on": "2026-12-05",
+    "source_url_template": "https://research.nvidia.com/benchmarks/sol-execbench/api/submissions/{id}",
+    "submissions": [
+      {
+        "id": 106583,
+        "status": "COMPLETED",
+        "is_correct": true,
+        "sol_score": 0.678822,
+        "latency_ms": 0.007685,
+        "fast_1_count": 8,
+        "fast_1_total": 8,
+        "evaluation_stack_version": "v1.1",
+        "is_disqualified": false
+      },
+      {
+        "id": 107840,
+        "status": "COMPLETED",
+        "is_correct": true,
+        "sol_score": 0.669344,
+        "latency_ms": 0.007975,
+        "fast_1_count": 8,
+        "fast_1_total": 8,
+        "evaluation_stack_version": "v1.1",
+        "is_disqualified": false
+      },
+      {
+        "id": 106685,
+        "status": "COMPLETED",
+        "is_correct": false,
+        "sol_score": 0.549072,
+        "latency_ms": 0.01058,
+        "fast_1_count": 6,
+        "fast_1_total": 7,
+        "evaluation_stack_version": "v1.1",
+        "is_disqualified": false
+      }
+    ]
+  }
 }

@@ -1,0 +1,17 @@
+--- kernel-bc48fd8.py
++++ kernel-bc48fd8.py
+@@ -143,8 +143,12 @@
+             legal = keys < stop
+             values, positional = _gather(Values, PositionKeys, Pages, base, keys, legal)
+             if FEATURE_MAJOR:
+-                pos_score = tl.dot(query_pos, tl.trans(positional), out_dtype=tl.float32)
+-                scores = tl.dot(query, tl.trans(values), acc=pos_score, out_dtype=tl.float32)
++                # Give the score MMAs a live-tile region so their generated waits
++                # stay local when the loop pipelines the CKV and KPE gathers.
++                scores = tl.full((ROWS, KEYS), 0.0, tl.float32)
++                if trip * KEYS < stop:
++                    pos_score = tl.dot(query_pos, tl.trans(positional), out_dtype=tl.float32)
++                    scores = tl.dot(query, tl.trans(values), acc=pos_score, out_dtype=tl.float32)
+             else:
+                 scores = (
+                     tl.dot(query, tl.trans(values), out_dtype=tl.float32)

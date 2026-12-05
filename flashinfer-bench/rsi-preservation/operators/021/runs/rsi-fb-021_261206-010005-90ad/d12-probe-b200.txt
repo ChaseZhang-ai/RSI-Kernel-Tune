@@ -1,0 +1,7 @@
+batch=65016 vector=16 full=False branch=False unpredicated=[] predicated=['ld.global.v4.b32', 'st.global.v4.b32'] shared=0 registers=38 spills=0
+batch=65016 vector=16 full=False branch=True unpredicated=['ld.global.v4.b32', 'st.global.v4.b32'] predicated=['ld.global.v4.b32', 'st.global.v4.b32'] shared=0 registers=50 spills=0
+batch=49532 vector=16 full=False branch=False unpredicated=[] predicated=['ld.global.v4.b32', 'st.global.v4.b32'] shared=0 registers=38 spills=0
+batch=49532 vector=16 full=False branch=True unpredicated=['ld.global.v4.b32', 'st.global.v4.b32'] predicated=['ld.global.v4.b32', 'st.global.v4.b32'] shared=0 registers=50 spills=0
+batch=520128 vector=16 full=True branch=True unpredicated=['ld.global.v4.b32', 'st.global.v4.b32'] predicated=[] shared=0 registers=18 spills=0
+PROBE PASS max_diff=0.0
+PROBE PASS max_diff=n/a

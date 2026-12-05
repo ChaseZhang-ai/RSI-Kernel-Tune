@@ -1,0 +1,444 @@
+{
+  "rsi_run": "rsi-fb-019_261206-030234-bb12",
+  "job_id": "1796497370",
+  "student_commit": "6d68303372af8166e7f491529e80dd2f8c929b1d",
+  "kernel_sha256": "72b016970ee6317508115f51937c8bb9debc6ca06601dac0a788047cec1052ef",
+  "runner_commit": "c86db59",
+  "gpu": "NVIDIA B200",
+  "gpu_index": 0,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timing_basis": "cupti_kernel_span",
+  "timed": 38,
+  "passed": 38,
+  "local_sol": 0.9705,
+  "device_geomean_ms": 0.0466,
+  "end_to_end_geomean_ms": 0.0926,
+  "integrity_timer_consistency": {
+    "status": "ok",
+    "events_ms": 0.0134,
+    "span_ms": 0.0092,
+    "wall_ms": 0.0351,
+    "event_overhead_ms": 0.0029,
+    "compared_events_ms": 0.0134
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0093,
+      "local_sol": 0.9809,
+      "kernel_per_set_ms": [
+        0.0093
+      ]
+    },
+    {
+      "name": "wl1",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0101,
+      "local_sol": 0.9772,
+      "kernel_per_set_ms": [
+        0.0101
+      ]
+    },
+    {
+      "name": "wl2",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0083,
+      "local_sol": 0.9829,
+      "kernel_per_set_ms": [
+        0.0083
+      ]
+    },
+    {
+      "name": "wl3",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0123,
+      "local_sol": 0.9934,
+      "kernel_per_set_ms": [
+        0.0123
+      ]
+    },
+    {
+      "name": "wl4",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0571,
+      "local_sol": 0.907,
+      "kernel_per_set_ms": [
+        0.0571
+      ]
+    },
+    {
+      "name": "wl5",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0385,
+      "local_sol": 0.9304,
+      "kernel_per_set_ms": [
+        0.0385
+      ]
+    },
+    {
+      "name": "wl6",
+      "status": "PASSED",
+      "max_abs": 0.00390625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0071,
+      "local_sol": 0.9847,
+      "kernel_per_set_ms": [
+        0.0071
+      ]
+    },
+    {
+      "name": "wl7",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.1595,
+      "local_sol": 0.9475,
+      "kernel_per_set_ms": [
+        0.1595
+      ]
+    },
+    {
+      "name": "wl8",
+      "status": "PASSED",
+      "max_abs": 0.0078125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0127,
+      "local_sol": 0.9731,
+      "kernel_per_set_ms": [
+        0.0127
+      ]
+    },
+    {
+      "name": "wl9",
+      "status": "PASSED",
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.007,
+      "local_sol": 0.9849,
+      "kernel_per_set_ms": [
+        0.007
+      ]
+    },
+    {
+      "name": "wl10",
+      "status": "PASSED",
+      "max_abs": 0.0078125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0129,
+      "local_sol": 0.973,
+      "kernel_per_set_ms": [
+        0.0129
+      ]
+    },
+    {
+      "name": "wl11",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0083,
+      "local_sol": 0.991,
+      "kernel_per_set_ms": [
+        0.0083
+      ]
+    },
+    {
+      "name": "wl12",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.879,
+      "local_sol": 0.9811,
+      "kernel_per_set_ms": [
+        0.879
+      ]
+    },
+    {
+      "name": "wl13",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0093,
+      "local_sol": 0.9807,
+      "kernel_per_set_ms": [
+        0.0093
+      ]
+    },
+    {
+      "name": "wl14",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.01,
+      "local_sol": 0.9882,
+      "kernel_per_set_ms": [
+        0.01
+      ]
+    },
+    {
+      "name": "wl15",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.1236,
+      "local_sol": 0.9362,
+      "kernel_per_set_ms": [
+        0.1236
+      ]
+    },
+    {
+      "name": "wl16",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.057,
+      "local_sol": 0.9943,
+      "kernel_per_set_ms": [
+        0.057
+      ]
+    },
+    {
+      "name": "wl17",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0082,
+      "local_sol": 0.9828,
+      "kernel_per_set_ms": [
+        0.0082
+      ]
+    },
+    {
+      "name": "wl18",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0122,
+      "local_sol": 0.9913,
+      "kernel_per_set_ms": [
+        0.0122
+      ]
+    },
+    {
+      "name": "wl19",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.632,
+      "local_sol": 0.9459,
+      "kernel_per_set_ms": [
+        0.632
+      ]
+    },
+    {
+      "name": "wl20",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.084,
+      "local_sol": 0.9942,
+      "kernel_per_set_ms": [
+        0.084
+      ]
+    },
+    {
+      "name": "wl21",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.031,
+      "local_sol": 0.9406,
+      "kernel_per_set_ms": [
+        0.031
+      ]
+    },
+    {
+      "name": "wl22",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0474,
+      "local_sol": 0.9808,
+      "kernel_per_set_ms": [
+        0.0474
+      ]
+    },
+    {
+      "name": "wl23",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0138,
+      "local_sol": 0.9719,
+      "kernel_per_set_ms": [
+        0.0138
+      ]
+    },
+    {
+      "name": "wl24",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.6344,
+      "local_sol": 0.958,
+      "kernel_per_set_ms": [
+        0.6344
+      ]
+    },
+    {
+      "name": "wl25",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 14.7575,
+      "local_sol": 0.9176,
+      "kernel_per_set_ms": [
+        14.7575
+      ]
+    },
+    {
+      "name": "wl26",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0097,
+      "local_sol": 0.9799,
+      "kernel_per_set_ms": [
+        0.0097
+      ]
+    },
+    {
+      "name": "wl27",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0129,
+      "local_sol": 0.9949,
+      "kernel_per_set_ms": [
+        0.0129
+      ]
+    },
+    {
+      "name": "wl28",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0962,
+      "local_sol": 0.963,
+      "kernel_per_set_ms": [
+        0.0962
+      ]
+    },
+    {
+      "name": "wl29",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0099,
+      "local_sol": 0.9795,
+      "kernel_per_set_ms": [
+        0.0099
+      ]
+    },
+    {
+      "name": "wl30",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0147,
+      "local_sol": 0.9849,
+      "kernel_per_set_ms": [
+        0.0147
+      ]
+    },
+    {
+      "name": "wl31",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0128,
+      "local_sol": 0.9924,
+      "kernel_per_set_ms": [
+        0.0128
+      ]
+    },
+    {
+      "name": "wl32",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.2627,
+      "local_sol": 0.9809,
+      "kernel_per_set_ms": [
+        0.2627
+      ]
+    },
+    {
+      "name": "wl33",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 2.38,
+      "local_sol": 0.962,
+      "kernel_per_set_ms": [
+        2.38
+      ]
+    },
+    {
+      "name": "wl34",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 1.7659,
+      "local_sol": 0.976,
+      "kernel_per_set_ms": [
+        1.7659
+      ]
+    },
+    {
+      "name": "wl35",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0199,
+      "local_sol": 0.9894,
+      "kernel_per_set_ms": [
+        0.0199
+      ]
+    },
+    {
+      "name": "wl36",
+      "status": "PASSED",
+      "max_abs": 0.0078125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0096,
+      "local_sol": 0.9797,
+      "kernel_per_set_ms": [
+        0.0096
+      ]
+    },
+    {
+      "name": "wl37",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 4.0828,
+      "local_sol": 0.9064,
+      "kernel_per_set_ms": [
+        4.0828
+      ]
+    }
+  ]
+}

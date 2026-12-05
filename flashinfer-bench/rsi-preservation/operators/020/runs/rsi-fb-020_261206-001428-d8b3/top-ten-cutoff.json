@@ -1,0 +1,24 @@
+{
+  "checked_local_date": "2026-12-06",
+  "kernel_id": 229,
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "rank": 10,
+  "user": "QiMeng-KernelAgent",
+  "official_sol": 0.985821,
+  "latency_ms": 0.182237,
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200",
+  "synthetic_bound_excluded": true,
+  "workloads_passed": 19,
+  "workloads_timed": 19,
+  "development_qualification": {
+    "candidate_sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
+    "local_job_id": 1796485763,
+    "local_sol": 0.9321,
+    "workloads_passed": 19,
+    "workloads_timed": 19,
+    "gap_to_cutoff_sol": 0.053721,
+    "ready": false,
+    "evidence": "../rsi-fb-020_261205-214335-f18e/b200-abba-confirmation.json"
+  }
+}

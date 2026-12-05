@@ -23,3 +23,7 @@ After a long shared-lock wait, job 1796480090 passed six workloads and timed fiv
 The independent Codex teacher diagnosed G1 at M0 and authored the accepted [milestone](milestone.md). It gives the student two foundation decisions. First qualify the exact destination-passing warm start on all workloads, then certify the seed’s fused reduction and writeback topology. The separate student session has started the first decision. The [role ledger](agent-turns.json) records the requested model and successful turns observed by this checkpoint.
 
 The student implemented [D0.1’s probe](m0-smoke.py) and submitted it as locked job 1796482814. Its [decision record](student-smoke-decision.json) identifies the authored and Forge delivery commits. The kernel in the delivery still matches the exact warm-start hash. The probe’s scope is launch coverage.
+
+## Student smoke result
+
+Job 1796482814 returned `PROBE PASS` after launching and synchronizing every official workload and one strided, unaligned case. Its [result](seed-b200-smoke.json) records the captured counts separately from launch completion. Torch Profiler captured a single CUDA activity on each workload from wl1 through wl16 and zero activities on wl0. The independent [M=1 NCU result](ncu-wl0.json) observed the seed’s GEMV launch. The launch probe supplied no numerical error or board-style timing measurements.

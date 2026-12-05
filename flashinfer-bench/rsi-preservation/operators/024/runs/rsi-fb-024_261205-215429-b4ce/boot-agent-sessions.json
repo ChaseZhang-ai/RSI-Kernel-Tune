@@ -1,0 +1,26 @@
+[
+  {
+    "role": "student",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "refusal_check": "clean",
+    "rc": 0,
+    "session_id": "01a24685-2d56-73c2-ac4c-0788218343a3"
+  },
+  {
+    "role": "teacher",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "refusal_check": "clean",
+    "rc": 0,
+    "session_id": "01a24685-c143-7910-a226-23d73c78ee81"
+  },
+  {
+    "role": "teacher",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "refusal_check": "clean",
+    "rc": 0,
+    "session_id": "01a24686-74da-7e60-aa7a-a5f29bf7d495"
+  }
+]

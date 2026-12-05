@@ -227,12 +227,13 @@ def test_derive_tokens_skips_dunders_and_stoplisted_file_names(tmp_path):
     (observed: helpers.py / __init__ / SharedStorage / NamedBarrier tripped 99 findings)."""
     (tmp_path / "helpers.py").write_text(
         "class SharedStorage:\n    pass\nclass NamedBarrier:\n    pass\n"
-        "def __post_init__(self):\n    pass\ndef specific_thing_here():\n    pass\n")
+        "def __post_init__(self):\n    pass\ndef specific_thing_here():\n    pass\n"
+        "def _store():\n    pass\n")
     (tmp_path / "schedule.py").write_text("def __init__(self):\n    pass\n")
     toks = derive_reference_tokens(tmp_path)
     assert "specific_thing_here" in toks
     for bad in ("helpers.py", "helpers", "schedule.py", "schedule", "__init__",
-                "__post_init__", "SharedStorage", "NamedBarrier"):
+                "__post_init__", "SharedStorage", "NamedBarrier", "_store"):
         assert bad not in toks
 
 

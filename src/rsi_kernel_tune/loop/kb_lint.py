@@ -117,6 +117,7 @@ _DERIVE_STOPLIST = {
     "forward", "backward", "kernel", "kernels", "common", "config", "configs",
     "helpers", "launch", "params", "static", "template", "test", "tests",
     "utils", "wrapper", "interface", "benchmark", "setup", "schedule",
+    "_store",  # Generic write helper, also a substring of masked_vector_load_store.
     # CuTe DSL idioms every warp-specialized kernel spells the same way — a KB
     # entry naming them cites the DSL, not the reference.
     "sharedstorage", "namedbarrier",

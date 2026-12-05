@@ -1,0 +1,68 @@
+{
+  "iteration": 2,
+  "decision_id": "D1.1",
+  "rsi_commit": "27a1aea4b16e7d956423bc06e201f8c4e5a2f252",
+  "sha256": "930f66a019c98fda24ba5d8ab71c93c06983c796f9098580a00069b10339af85",
+  "change": "Guarded 256-bit hidden and residual loads and output stores for aligned whole rows, with prior Triton routes as fallbacks.",
+  "b200_job_id": "1796491603",
+  "b200_status": "pending",
+  "official_evaluation_id": null,
+  "target_compilation": {
+    "rsi_commit": "27a1aea4b16e7d956423bc06e201f8c4e5a2f252",
+    "arch": "sm100",
+    "triton": "3.5.0",
+    "compiled": [
+      {
+        "entry": "_aligned_row",
+        "warps": 16,
+        "stripes": 4,
+        "cubin_bytes": 24480,
+        "shared_bytes": 64,
+        "wide_path_external_ptxas": false
+      },
+      {
+        "entry": "_aligned_row",
+        "warps": 16,
+        "stripes": 2,
+        "cubin_bytes": 24480,
+        "shared_bytes": 64,
+        "wide_path_external_ptxas": false
+      },
+      {
+        "entry": "_aligned_row",
+        "warps": 8,
+        "stripes": 1,
+        "cubin_bytes": 36992,
+        "shared_bytes": 32,
+        "wide_path_external_ptxas": false
+      },
+      {
+        "entry": "_shifted_row",
+        "warps": 8,
+        "stripes": 1,
+        "cubin_bytes": 53224,
+        "shared_bytes": 32,
+        "wide_path_external_ptxas": false
+      },
+      {
+        "entry": "_wide_row",
+        "warps": 8,
+        "stripes": null,
+        "cubin_bytes": 41656,
+        "shared_bytes": 32,
+        "wide_path_external_ptxas": true
+      }
+    ],
+    "board_validation": true,
+    "export_integrity_ok": false
+  },
+  "export_findings": [
+    {
+      "severity": "block",
+      "rule": "monkeypatch",
+      "line": 262,
+      "detail": "assigning triton.knobs.nvidia.ptxas: a patch on an imported module's attribute"
+    }
+  ],
+  "dispatch": "hold for export integrity findings"
+}

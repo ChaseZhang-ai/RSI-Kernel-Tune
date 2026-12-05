@@ -1,0 +1,26 @@
+[
+  {
+    "iter": 3,
+    "decision_id": "D0.4+D0.5",
+    "change": "Verified the existing 64\u00d764, eight-warp, two-stage wide path with a B200 launch smoke that showed guarded BF16 score dots with FP32 accumulation, CKV reuse across score and value dots, a single feature-major FP32 numerator, and compiler-managed waits across two CKV slots and one KPE slot.",
+    "correctness": true,
+    "verdict": "KEEP",
+    "sha": "efc2e728903a6410b84c0bc6a53c3bc6b003be4a",
+    "base_sha": "3793cf820c3655b7594d73653616426622c65ba1",
+    "reading_of": 2,
+    "device_median_ms": 0.0473,
+    "device_window_basis": "cupti_kernel_span"
+  },
+  {
+    "iter": 4,
+    "decision_id": "D0.6",
+    "change": "Verified the existing single-launch tiny route for up to 16 KV indices, with one FP32 reduction program per query and head, against the B200 probe covering empty and partially visible prefixes and repeated page IDs (max_diff=0.0009765419424077604).",
+    "correctness": true,
+    "verdict": "KEEP",
+    "sha": "4678172d9d8d9577a278c221b57d5e9e5689756b",
+    "base_sha": "efc2e728903a6410b84c0bc6a53c3bc6b003be4a",
+    "reading_of": 2,
+    "device_median_ms": 0.0473,
+    "device_window_basis": "cupti_kernel_span"
+  }
+]

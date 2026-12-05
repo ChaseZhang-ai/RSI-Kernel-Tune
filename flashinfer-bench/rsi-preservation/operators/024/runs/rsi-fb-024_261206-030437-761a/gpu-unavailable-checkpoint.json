@@ -1,0 +1,19 @@
+{
+  "native_run": "rsi-fb-024_261206-030437-761a",
+  "state": "checkpointed",
+  "local_time": "2026-12-06T03:43:18.249900+08:00",
+  "supervisor_gate": "pause",
+  "supervisor_reason": "Assigned GPU is unavailable",
+  "gpu_host": "nebius-b200-8",
+  "gpu_index": 2,
+  "live_rsi_jobs": 0,
+  "native_head": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+  "last_completed_optimization_iteration": 4,
+  "last_completed_full_candidate_job": "1796499533",
+  "best_local_job": "1796498451",
+  "queued_profiler_job": "1796499690",
+  "profiler_entered_gpu_job": false,
+  "profiler_retries_stopped": true,
+  "transport_error": "Connection timed out during banner exchange",
+  "transport_exit_code": 255
+}

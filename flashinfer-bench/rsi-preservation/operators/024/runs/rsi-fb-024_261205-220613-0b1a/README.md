@@ -23,3 +23,9 @@ The supervisor assigned GPU 2 on `nebius-b200-8`. The previous delivery had fini
 | Restored streaming weight retention | 0.6897 | [Byte-identical store-cache replay](round-08-restore-weight-cache/README.md) |
 
 All rows passed and timed seven workloads with full numeric gates, cold-L2 CUPTI timing, and clock readback at 1500/3996 MHz. The strongest local reading was 0.6897, with aggregate latency overlapping the seed at the card's reporting precision. The exact #106629 source remains the operator seed. The live B200 v1.1 rank-10 score on December 6, 2026 was 0.786506. No measured candidate qualified for the central evaluation queue. [NVIDIA SOL-ExecBench B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/233/B200)
+
+## Campaign hold checkpoint
+
+The controller stopped under the campaign-wide evaluator-parity hold on December 6, 2026. Native commit `4d0acaf2e3965ec971eabbbcd6eb674942e6a69e`, student iteration 9, and the milestone ledger through iteration 10 were preserved. The second diagnosis was interrupted before another milestone was accepted. The assigned GPU stayed reserved and all launched jobs had finished when the supervisor reported the hold. The last complete candidate and seed comparison are archived above.
+
+Optional stall jobs `1796495539` and `1796495626` rejected `PmSampling_WarpStates`. Their fallback profiling produced `.ncu-repz` and the probe then reported it found no `.ncu-rep` file. The locked full-workload CUPTI results are available. [Exact sanitized profiler diagnostics](pause-stall-probe-diagnostics.json)

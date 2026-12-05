@@ -1,0 +1,67 @@
+{
+  "run": "rsi-fb-024_261205-220613-0b1a",
+  "host": "nebius-b200-8",
+  "gpu": 2,
+  "jobs": [
+    {
+      "job_id": "1796495539",
+      "launcher_status": "Succeeded",
+      "diagnostic_lines": [
+        {
+          "line": 18,
+          "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+        },
+        {
+          "line": 21,
+          "text": "[stall_price] combined collection produced no report \u2014 retrying WITHOUT PM sections (the ledger must not regress)"
+        },
+        {
+          "line": 23,
+          "text": "[stall_price] ncu rc=0; output tail:"
+        },
+        {
+          "line": 37,
+          "text": "==PROF== Report: /tmp/stallprice.ncu-repz"
+        },
+        {
+          "line": 39,
+          "text": "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)"
+        },
+        {
+          "line": 40,
+          "text": "PMTL-FAIL reason=no-report (same collection)"
+        }
+      ]
+    },
+    {
+      "job_id": "1796495626",
+      "launcher_status": "Succeeded",
+      "diagnostic_lines": [
+        {
+          "line": 18,
+          "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+        },
+        {
+          "line": 21,
+          "text": "[stall_price] combined collection produced no report \u2014 retrying WITHOUT PM sections (the ledger must not regress)"
+        },
+        {
+          "line": 23,
+          "text": "[stall_price] ncu rc=0; output tail:"
+        },
+        {
+          "line": 37,
+          "text": "==PROF== Report: /tmp/stallprice.ncu-repz"
+        },
+        {
+          "line": 39,
+          "text": "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)"
+        },
+        {
+          "line": 40,
+          "text": "PMTL-FAIL reason=no-report (same collection)"
+        }
+      ]
+    }
+  ]
+}

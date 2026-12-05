@@ -1,0 +1,77 @@
+{
+  "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+  "job": "1796490506",
+  "commit": "7dc4ae2f1f252e91d68d5c5041c09a481010d12f",
+  "source_sha256": "7f4ffb6928a881c8e33d31cf586af3bd59a5d36f75db928f3c6e7d4c871c3c02",
+  "gpu": "NVIDIA B200",
+  "evaluator": "native Forge SOL-ExecBench card",
+  "clock_locked": true,
+  "full_correctness": true,
+  "full_timing": true,
+  "device_median_ms": 0.0051,
+  "device_window_basis": "cupti_kernel_span",
+  "workloads": [
+    {
+      "name": "wl0",
+      "batch": 6,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0027,
+      "local_sol": 0.6742
+    },
+    {
+      "name": "wl1",
+      "batch": 1,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0029,
+      "local_sol": 0.7037
+    },
+    {
+      "name": "wl2",
+      "batch": 34,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0028,
+      "local_sol": 0.6667
+    },
+    {
+      "name": "wl3",
+      "batch": 79,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0029,
+      "local_sol": 0.6592
+    },
+    {
+      "name": "wl4",
+      "batch": 16254,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0254,
+      "local_sol": 0.7461
+    },
+    {
+      "name": "wl5",
+      "batch": 12383,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0205,
+      "local_sol": 0.7268
+    },
+    {
+      "name": "wl6",
+      "batch": 64,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "median_ms": 0.0028,
+      "local_sol": 0.6599
+    }
+  ],
+  "local_sol": 0.6909,
+  "workloads_passed": 7,
+  "workloads_timed": 7,
+  "top_five_cutoff": 0.800261,
+  "qualifies_for_dispatch": false,
+  "official_submission_id": null
+}

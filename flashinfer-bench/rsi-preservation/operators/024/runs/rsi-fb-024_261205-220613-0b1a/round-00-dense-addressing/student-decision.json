@@ -1,0 +1,16 @@
+{
+  "iter": 0,
+  "decision_id": "D0.1+D0.2",
+  "change": "Preserved the fused FP32 RMSNorm and affine stride fallback, specialized contiguous row addressing to reuse one offset and eliminate it for the singleton, and verified the singleton shard affected by submission #106672\u2019s runtime error in the Triton CPU interpreter at the prescribed shard counts, warp counts, and single-stage setting.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0051,
+  "device_window_basis": "cupti_kernel_span",
+  "host_enqueue_ms": 0.015,
+  "sha": "7dc4ae2f1f252e91d68d5c5041c09a481010d12f",
+  "base_sha": "f908e40cd19e60a02d9d8ac4b3c3b0520a2ea5ab",
+  "n_workloads": 7,
+  "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+  "full_card_job": "1796490506",
+  "ncu_job": "1796491038"
+}

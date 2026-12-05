@@ -1,0 +1,132 @@
+{
+  "job_id": "1796494586",
+  "probe_commit": "f6b42dc3d5e8ed204eb14f0054ac13bdafcba46d",
+  "gpu_index": 5,
+  "device": "NVIDIA B200",
+  "sm_mhz": 1500,
+  "mem_mhz": 3996,
+  "workload": {
+    "wl": "wl3",
+    "M": 901
+  },
+  "seed_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "baseline_depth": 4,
+  "compiles": {
+    "4": {
+      "realized_depth": 4,
+      "cubin_sha256": "3d2c8cc1e9dab178fe263304bd81b06d33e040fe38c553c28024dab7dab44afa",
+      "shared_memory_bytes": 102448
+    },
+    "2": {
+      "realized_depth": 2,
+      "cubin_sha256": "8541d98990b9a6a549149d4d01fae9a48b4c805b2c06632af543337c0fcaf4ec",
+      "shared_memory_bytes": 53280
+    },
+    "3": {
+      "realized_depth": 3,
+      "cubin_sha256": "fe9d7f4ec099cca61b9ac8923b882f31e98a2d60e4ba532e24889182ca66816e",
+      "shared_memory_bytes": 77872
+    },
+    "5": {
+      "realized_depth": 5,
+      "cubin_sha256": "3681285c6e41d1b76ef557471027b7044aa7128c8aafc1e5b4f77597172f94ee",
+      "shared_memory_bytes": 127040
+    }
+  },
+  "paired_results": [
+    {
+      "candidate_requested": 2.0,
+      "realized": 2.0,
+      "slot_delta": -2.0,
+      "registers": 40.0,
+      "ncu_spill_load_sectors": 0.0,
+      "ncu_spill_store_sectors": 0.0,
+      "median_gain_us": -37.248,
+      "noise_us": 0.255,
+      "baseline_us": [
+        25.712,
+        25.536,
+        25.536,
+        25.52,
+        25.536
+      ],
+      "candidate_us": [
+        62.976,
+        62.928,
+        62.88,
+        62.736,
+        62.944
+      ],
+      "paired_gain_us": [
+        -37.1845,
+        -37.44,
+        -37.248,
+        -37.216,
+        -37.4245
+      ]
+    },
+    {
+      "candidate_requested": 3.0,
+      "realized": 3.0,
+      "slot_delta": -1.0,
+      "registers": 40.0,
+      "ncu_spill_load_sectors": 0.0,
+      "ncu_spill_store_sectors": 0.0,
+      "median_gain_us": -8.864,
+      "noise_us": 0.255,
+      "baseline_us": [
+        25.6,
+        25.584,
+        25.5365,
+        25.536,
+        25.424
+      ],
+      "candidate_us": [
+        34.336,
+        34.192,
+        34.48,
+        34.224,
+        34.416
+      ],
+      "paired_gain_us": [
+        -8.864,
+        -8.704,
+        -9.0075,
+        -8.656,
+        -8.896
+      ]
+    },
+    {
+      "candidate_requested": 5.0,
+      "realized": 5.0,
+      "slot_delta": 1.0,
+      "registers": 40.0,
+      "ncu_spill_load_sectors": 0.0,
+      "ncu_spill_store_sectors": 0.0,
+      "median_gain_us": 2.32,
+      "noise_us": 0.255,
+      "baseline_us": [
+        25.616,
+        25.52,
+        25.616,
+        25.472,
+        25.44
+      ],
+      "candidate_us": [
+        23.2955,
+        23.232,
+        23.168,
+        23.2,
+        23.12
+      ],
+      "paired_gain_us": [
+        2.3685,
+        2.2245,
+        2.4,
+        2.3195,
+        2.288
+      ]
+    }
+  ],
+  "recommended_depth": 5
+}

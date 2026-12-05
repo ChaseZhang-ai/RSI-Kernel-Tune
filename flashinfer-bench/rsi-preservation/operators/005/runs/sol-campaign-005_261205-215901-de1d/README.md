@@ -69,3 +69,5 @@ Forge kept D0.3 and closed M0 after [job 1796494022](seed-b200-gpu5-repeat.json)
 ## First optimization decision
 
 After M0 closed, the independent teacher authored [D1.1](milestone-m1.md). It holds the descriptor path fixed and sweeps compiler-managed staging at M=901. The teacher requires evidence that staging actually changed, register and spill limits, paired B200 timing, and the full 17-workload correctness gate. The separate student turn took over the decision on GPU 5.
+
+The [D1.1 stage sweep](d1-stage-sweep.json) on GPU 5 measured M=901 against depth 4 in five paired groups per setting. Depth 5 improved all five pairs, saving a median 2.320 µs versus a 0.255 µs noise allowance. Depths 2 and 3 regressed by paired medians of 37.248 and 8.864 µs. Each requested setting realized its reported staging depth and showed zero spill sectors. The [exact probe](d1-stage-probe.py) records compilation and timing. Whole-group qualification remains a separate measurement.

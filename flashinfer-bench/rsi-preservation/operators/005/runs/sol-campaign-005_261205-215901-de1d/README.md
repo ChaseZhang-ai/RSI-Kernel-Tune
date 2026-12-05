@@ -49,3 +49,5 @@ After the supervisor returned `run`, Forge resumed the same lineage from the acc
 The live B200 v1.1 ranked [snapshot](top-five-cutoff.json) gives a fifth-place cutoff of **0.734492 SOL**. The measured seed estimate is 0.6768, a local gap of 0.057692. Eligibility requires numerical correctness and time for every workload on distinct source. The dispatcher rechecks rank five before an official upload.
 
 Student D0.2’s [Kineto probe](d0.2-kineto-probe.py) synchronized all workloads and observed one kernel on every case except the M=1 GEMV. Its count gate failed. The student switched to [direct CUPTI capture](d0.2-cupti-probe.py) on the same source hash and queued the retry. The [probe record](d0.2-probe.json) carries both exact delivery commits and job IDs.
+
+The direct CUPTI retry in job 1796491756 passed. It captured exactly one kernel for every official workload and the strided case, with zero unassigned activities. D0.2 changed only the probe and notes. Forge kept it using D0.1’s existing timing for the same source and advanced to D0.3.

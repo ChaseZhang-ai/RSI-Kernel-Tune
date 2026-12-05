@@ -31,6 +31,28 @@
   "cupti_retry": {
     "job": "1796491756",
     "delivery_commit": "1f19b3cf90ce0795f9a21da37aabbc0b1c1f65db",
-    "scope": "direct CUPTI activity capture"
+    "scope": "direct CUPTI activity capture",
+    "verdict": "PROBE PASS",
+    "counts": {
+      "wl0": 1,
+      "wl1": 1,
+      "wl2": 1,
+      "wl3": 1,
+      "wl4": 1,
+      "wl5": 1,
+      "wl6": 1,
+      "wl7": 1,
+      "wl8": 1,
+      "wl9": 1,
+      "wl10": 1,
+      "wl11": 1,
+      "wl12": 1,
+      "wl13": 1,
+      "wl14": 1,
+      "wl15": 1,
+      "wl16": 1,
+      "wl7_strided_unaligned": 1
+    },
+    "unassigned_kernels": 0
   }
 }

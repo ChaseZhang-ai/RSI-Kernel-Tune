@@ -6,9 +6,23 @@
     "base_sha": "78365ebf8b4c6164a8d6b392f9f0382b71d2af92",
     "verdict": "KEEP",
     "correctness": true,
+    "reading_of": null,
     "device_median_ms": 0.0073,
     "device_window_basis": "cupti_kernel_span",
     "n_workloads": 17,
     "change": "The checked-in kernel SHA-256 matched the milestone, and GPU probe job 1796482814 returned `PROBE PASS max_diff=n/a` for the positional destination-passing entry on wl0\u2013wl16 and the strided, unaligned wl7 case."
+  },
+  {
+    "iter": 1,
+    "decision_id": "D0.2",
+    "sha": "95aa97228d205888bb7984349ae2944aaf6502aa",
+    "base_sha": "91c4f84add5d0375b3a7fde6b8dfc2b737216a3d",
+    "verdict": "KEEP",
+    "correctness": true,
+    "reading_of": 0,
+    "device_median_ms": 0.0073,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "The warmed CUPTI trace measured exactly one device kernel per call on wl0\u2013wl16 and the strided, unaligned wl7 case, certifying the checked-in FP32 reduction and direct FP16 writeback within each launch."
   }
 ]

@@ -1,5 +1,6 @@
-"""Cross-compile both Gluon launch configurations from the preserved warmstart."""
+"""Cross-compile Gluon configurations from the preserved warmstart."""
 
+import argparse
 import importlib.util
 from pathlib import Path
 import sys
@@ -17,7 +18,12 @@ def descriptor_type(rows, columns):
 
 
 def main():
-    path = Path(sys.argv[1]).resolve()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("source", type=Path)
+    parser.add_argument("--config", type=int, nargs=3, metavar=("BM", "BK", "STAGES"),
+                        action="append", help="Repeat for each preset to compile")
+    args = parser.parse_args()
+    path = args.source.resolve()
     spec = importlib.util.spec_from_file_location("operator_004_warmstart", path)
     warmstart = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = warmstart
@@ -25,7 +31,7 @@ def main():
     sys.modules.setdefault("torch", ModuleType("torch"))
     spec.loader.exec_module(warmstart)
 
-    for bm, bk, stages in [(64, 128, 4), (128, 64, 6)]:
+    for bm, bk, stages in args.config or [(64, 128, 4), (128, 64, 6)]:
         signature = {
             "a": descriptor_type(bm, bk),
             "b": descriptor_type(128, bk),

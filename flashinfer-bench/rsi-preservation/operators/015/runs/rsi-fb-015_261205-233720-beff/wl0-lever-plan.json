@@ -1,0 +1,82 @@
+{
+ "rounds": 2,
+ "levers": [
+  {
+   "name": "short_q_early",
+   "decisions": [
+    "D0.2"
+   ],
+   "expect": "Issue the independent short-path query load before the page-index load so the scalar CTA can hide part of query latency under page lookup and operand address generation.",
+   "edits": [
+    {
+     "old": "    idx = ks + n\n    page = tl.load(Pages + idx, idx < cutoff, 0)\n    addr = page[:, None].to(tl.int64) * 1024 + kh * 128 + d[None, :]\n    q = tl.load(Q + row * 4096 + h[:, None] * 128 + d[None, :]).to(tl.float32)",
+     "new": "    q = tl.load(Q + row * 4096 + h[:, None] * 128 + d[None, :]).to(tl.float32)\n    idx = ks + n\n    page = tl.load(Pages + idx, idx < cutoff, 0)\n    addr = page[:, None].to(tl.int64) * 1024 + kh * 128 + d[None, :]"
+    }
+   ],
+   "in_stack": true
+  },
+  {
+   "name": "short_v_early",
+   "decisions": [
+    "D0.2"
+   ],
+   "expect": "Issue the short-path value load with the key load so the scalar CTA can overlap it with score reduction and normalization.",
+   "edits": [
+    {
+     "old": "    k = tl.load(K + addr, idx[:, None] < cutoff, 0).to(tl.float32)\n    score = tl.sum",
+     "new": "    k = tl.load(K + addr, idx[:, None] < cutoff, 0).to(tl.float32)\n    v = tl.load(V + addr, idx[:, None] < cutoff, 0).to(tl.float32)\n    score = tl.sum"
+    },
+    {
+     "old": "    v = tl.load(V + addr, idx[:, None] < cutoff, 0).to(tl.float32)\n    output = tl.sum",
+     "new": "    output = tl.sum"
+    }
+   ],
+   "in_stack": true
+  },
+  {
+   "name": "grouped_v_early",
+   "decisions": [
+    "D0.2",
+    "D0.4"
+   ],
+   "expect": "Issue grouped-path values alongside keys after the current tile resolves its page addresses so the cooperative CTA can hide value-load latency under the score dot and softmax.",
+   "edits": [
+    {
+     "old": "        k = tl.load(K + kv, index[:, None] < limit, 0)\n        score = tl.dot",
+     "new": "        k = tl.load(K + kv, index[:, None] < limit, 0)\n        v = tl.load(V + kv, index[:, None] < limit, 0)\n        score = tl.dot"
+    },
+    {
+     "old": "        v = tl.load(V + kv, index[:, None] < limit, 0)\n        accum = tl.dot",
+     "new": "        accum = tl.dot"
+    }
+   ],
+   "in_stack": true
+  },
+  {
+   "name": "fused_offset_reuse",
+   "decisions": [
+    "D0.1"
+   ],
+   "expect": "Select the fused CTA request bounds from the offset vectors already loaded for request selection to remove the dependent global reloads on the multi-request path.",
+   "edits": [
+    {
+     "old": "        qe = tl.load(QO + req + 1, req < REQUESTS, 0)\n        ks = tl.load(KO + req, req < REQUESTS, 0)\n        ke = tl.load(KO + req + 1, req < REQUESTS, 0)\n        active = tl.sum(tl.where(r == req, active_vec, 0), 0)",
+     "new": "        selected = (r == req) & (r < REQUESTS)\n        qe = tl.sum(tl.where(selected, qe_vec, 0), 0)\n        ks = tl.sum(tl.where(selected, ks_vec, 0), 0)\n        ke = tl.sum(tl.where(selected, ke_vec, 0), 0)\n        active = tl.sum(tl.where(selected, active_vec, 0), 0)"
+    }
+   ],
+   "in_stack": true
+  }
+ ],
+ "variants": [
+  {
+   "name": "short_operand_overlap",
+   "levers": [
+    "short_q_early",
+    "short_v_early"
+   ],
+   "question": "Do the short-path issue changes improve overlap together without the grouped-path or request-offset edits?"
+  }
+ ],
+ "ablations": [],
+ "kernel_file": "kernel.py"
+}

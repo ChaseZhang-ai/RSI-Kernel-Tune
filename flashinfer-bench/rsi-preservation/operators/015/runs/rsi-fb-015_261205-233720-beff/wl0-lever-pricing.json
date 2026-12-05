@@ -1,0 +1,68 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "job": {
+    "id": 1796495166,
+    "status": "Succeeded"
+  },
+  "rsi_probe_commit": "593d9161573530e36b3f76a5dd7118bb448c4543",
+  "base_source_sha256": "6600c4aae18ac8a75c3a3975e45735361f47bf4367756e46c8d54bf26a4421f2",
+  "host": "nebius-b200-8",
+  "gpu": 1,
+  "workload": "wl0",
+  "rounds": 2,
+  "timer_metric": "device_ms",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "noise_floor_pct": 3.52,
+  "sample_sigma_pct": 0.93,
+  "base_ms": 0.004,
+  "all_changes_ms": 0.0039,
+  "levers": {
+    "short_q_early": {
+      "add_pct": 0.0,
+      "remove_pct": 0.0,
+      "add_ms": 0.004,
+      "remove_ms": 0.0039,
+      "classification": "null"
+    },
+    "short_v_early": {
+      "add_pct": 2.56,
+      "remove_pct": 0.0,
+      "add_ms": 0.0039,
+      "remove_ms": 0.0039,
+      "classification": "null"
+    },
+    "grouped_v_early": {
+      "add_pct": 0.0,
+      "remove_pct": 0.0,
+      "add_ms": 0.004,
+      "remove_ms": 0.0039,
+      "classification": "null"
+    },
+    "fused_offset_reuse": {
+      "add_pct": 0.0,
+      "remove_pct": 0.0,
+      "add_ms": 0.004,
+      "remove_ms": 0.0039,
+      "classification": "null"
+    }
+  },
+  "variants": [
+    {
+      "name": "short_operand_overlap",
+      "levers": [
+        "short_q_early",
+        "short_v_early"
+      ],
+      "delta_pct": 2.56,
+      "ms": 0.0039
+    }
+  ],
+  "fixture": "warmstart-b200.py",
+  "reproducible_plan": "wl0-lever-plan.json",
+  "runner": "skills/lever-pricing/lever_pricing_run.py",
+  "outcome": "All individual levers were classified null. The combined short-path change measured about 2.56% in this scoped comparison, within the measured noise floor. The seed remains the best full candidate. The held continuation scopes were not launched.",
+  "official_evaluation_id": null
+}

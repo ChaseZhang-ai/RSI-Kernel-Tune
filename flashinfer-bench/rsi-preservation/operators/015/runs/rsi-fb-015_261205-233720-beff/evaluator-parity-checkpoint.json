@@ -1,0 +1,23 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "checkpointed_at_utc": "2026-12-05T18:39:54.954595+00:00",
+  "hold": "User requested an evaluator-parity and reliability hold before any further optimization",
+  "controller_exit_code": 130,
+  "drained_benchmark": {
+    "id": 1796495166,
+    "status": "Succeeded"
+  },
+  "no_new_model_turns_or_jobs": true,
+  "retained_assignment": "new-1",
+  "last_full_workload_best": {
+    "local_sol": 0.981,
+    "workloads_passed": 38,
+    "workloads_timed": 38,
+    "device_geomean_ms": 0.0087,
+    "comparison": "dedicated-b200-seed.json"
+  },
+  "verified_top_ten_cutoff_at_last_check": 0.988595,
+  "staged_candidate": null,
+  "paired_probe_evidence": "wl0-lever-pricing.json",
+  "resume_only_after": "Coordinator clears the global hold."
+}

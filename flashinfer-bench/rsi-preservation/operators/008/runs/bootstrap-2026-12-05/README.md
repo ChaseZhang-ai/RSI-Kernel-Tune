@@ -5,6 +5,8 @@
 - [B200 evidence](b200-evidence.json) joins the archived failed-workload UUIDs to the official input shapes. Evaluation `106689` reported 0.399310 across 38 timed workloads and missed M=144, 208, 2053, 2379 and 8192. Evaluation `107670` timed 41 workloads and missed M=40 and 184. Both remain incomplete. The latest archived result, `107943`, timed 37 of 43.
 - Base repository commit `bef6779a571ac1d7210a86d2d32e6d9999e8a068`. Native RSI run `rsi-fb-008_261205-214429-31fc` was created from the official 43-workload card. Both role smoke calls through `scripts/agent-codex.sh` returned successfully in independent sessions, requesting `gpt-6.2-sol` at medium effort. The Codex launcher reported clean refusal checks and did not report a resolved model ID.
 
+The [reference review](references.md) records exact-source B200 comparisons, GB300 follow-up evidence and upstream provenance for the teacher.
+
 ## Workload and evaluation checks
 
 The definition is FP16 DPS with `run(A, B, C)`, preallocated C, and `C = A @ B.T`. The shared official definition and workload list matched an independent extraction from the NVIDIA dataset. The 43 workloads have distinct UUIDs and matching board axes in board order. Every workload declares random inputs and inherits the pinned SOL judge defaults. The native card uses seed 200 and 10 correctness rounds. Each element passes at `abs(error) <= 0.01 + 0.01 * abs(reference)`, with a minimum matched fraction of 0.99 and the evaluator's shape, dtype, non-finite and integrity checks. Timing is cold L2 with 10 warmups, 50 samples, shifted addresses and CUPTI kernel span. The card's evaluator and timer both matched the repository templates byte for byte. [NVIDIA SOL-ExecBench source](https://github.com/NVIDIA/SOL-ExecBench/tree/a9fa0804c793d438e70850c33fe34426e66d53dd)
@@ -37,6 +39,8 @@ PYTHONPATH=src python "$bootstrap/check_seed_sm100.py" "$operator/current/kernel
     "$SOL_DATASET/FlashInfer-Bench/008_gemm_n4096_k14336/workload.jsonl"
 ```
 
+The focused repository suite finished with 281 passed and 4 skipped. It covered agent backends, role policy and exposure, leaderboard cards, target compilation, integrity, the board client, campaign targets and the job lock.
+
 ## Current blockers
 
-Direct SSH to the private development host timed out on two probes. The coordinator prepared SSH delivery on GPU 0 with the campaign's shared remote work directory, which is the scope of the repository runner's GPU lock. The official dispatcher is pending account access and live quota verification. This bootstrap has no new GPU correctness or timing result, candidate decision, or official evaluation.
+Direct SSH to the private development host timed out on repeated probes. The coordinator prepared SSH delivery on GPU 0 with the campaign's shared remote work directory, which is the scope of the repository runner's GPU lock. The official dispatcher is pending account access and live quota verification. This bootstrap has no new GPU correctness or timing result, candidate decision, or official evaluation.

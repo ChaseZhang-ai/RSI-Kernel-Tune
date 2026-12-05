@@ -218,6 +218,23 @@ def _ssh_run(cfg, fake):
     return status, log.read_text()
 
 
+def test_ssh_lock_wait_does_not_spend_the_execution_budget(tmp_path):
+    runner = direct.DirectRunner(_ssh_cfg(tmp_path))
+    waits = []
+    with (tmp_path / "wait.log").open("a+", encoding="utf-8") as log:
+        class Process:
+            def wait(self, timeout):
+                waits.append(timeout)
+                if len(waits) == 1:
+                    log.write(f"{ds.BEGIN_MARKER}\n")
+                    log.flush()
+                    raise subprocess.TimeoutExpired("ssh", timeout)
+                return 0
+
+        assert runner._wait_for_entry(Process(), log, 0, queue_timeout=7200) == 0
+    assert waits == [direct.LOCK_POLL_S, runner.deadline_s]
+
+
 def test_ssh_run_syncs_the_tree_then_runs_under_the_host_gpu_lock(tmp_path):
     cfg = _ssh_cfg(tmp_path, env='FK_REF_KEY = "s3cret"\n')
     fake = _FakeSsh([(0, True)])
@@ -230,7 +247,9 @@ def test_ssh_run_syncs_the_tree_then_runs_under_the_host_gpu_lock(tmp_path):
     remote = fake.execs[0][-1]
     assert remote.startswith(f"cd {tree}") and ". /opt/env.sh" in remote
     assert "export CUDA_VISIBLE_DEVICES=1" in remote and "export A=1" in remote
-    assert "setsid --wait sh -c" in remote and "/data/fk/.gpu1.lock bash gpu_entry.sh perf" in remote
+    assert "setsid --wait sh -c" in remote and "/data/fk/.gpu1.lock bash -c" in remote
+    assert remote.index("/data/fk/.gpu1.lock") < remote.index("echo FK_JOB_BEGIN")
+    assert remote.endswith("bash gpu_entry.sh perf")
     assert "s3cret" not in remote and fake.stdin_text == "s3cret\n"
 
 

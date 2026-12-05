@@ -1,0 +1,252 @@
+{
+  "rsi_run": "sol-operator-014_261205-214346-0fd1",
+  "local_job_id": "1796482322",
+  "native_commit": "937687b3b4bcebb90828ff614edb4013e6f90cef",
+  "source_sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2",
+  "device": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "kind": "NCU diagnostic",
+  "workload": "wl0",
+  "kernel": "_one_query",
+  "grid": [
+    32,
+    1,
+    1
+  ],
+  "block": [
+    128,
+    1,
+    1
+  ],
+  "launches": 8,
+  "gpu_entry_started_utc": "2026-12-05T15:24:06Z",
+  "metrics": {
+    "dram__bytes_read.sum": {
+      "unit": "byte",
+      "samples": [
+        87808.0,
+        87808.0,
+        87808.0,
+        87808.0,
+        88064.0,
+        87808.0,
+        87808.0,
+        87808.0
+      ],
+      "median": 87808.0
+    },
+    "dram__bytes_write.sum": {
+      "unit": "byte",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    },
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        0.18,
+        0.18,
+        0.18,
+        0.17,
+        0.17,
+        0.18,
+        0.18,
+        0.17
+      ],
+      "median": 0.18
+    },
+    "gpu__time_active.sum": {
+      "unit": "ns",
+      "samples": [
+        6496.0,
+        6400.0,
+        6432.0,
+        6688.0,
+        6688.0,
+        6464.0,
+        6368.0,
+        6624.0
+      ],
+      "median": 6480.0
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+      "unit": "",
+      "samples": [
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0
+      ],
+      "median": 15360.0
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+      "unit": "",
+      "samples": [
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0,
+        15360.0
+      ],
+      "median": 15360.0
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+      "unit": "sector",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+      "unit": "sector",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    },
+    "launch__registers_per_thread": {
+      "unit": "register/thread",
+      "samples": [
+        48.0,
+        48.0,
+        48.0,
+        48.0,
+        48.0,
+        48.0,
+        48.0,
+        48.0
+      ],
+      "median": 48.0
+    },
+    "launch__shared_mem_per_block_dynamic": {
+      "unit": "byte/block",
+      "samples": [
+        2048.0,
+        2048.0,
+        2048.0,
+        2048.0,
+        2048.0,
+        2048.0,
+        2048.0,
+        2048.0
+      ],
+      "median": 2048.0
+    },
+    "launch__shared_mem_per_block_static": {
+      "unit": "byte/block",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    },
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    },
+    "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        0.84,
+        0.85,
+        0.85,
+        0.85,
+        0.83,
+        0.88,
+        0.86,
+        0.88
+      ],
+      "median": 0.85
+    },
+    "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        1.3,
+        1.62,
+        1.76,
+        1.7,
+        1.64,
+        1.6,
+        1.61,
+        1.78
+      ],
+      "median": 1.63
+    },
+    "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        6.14,
+        6.23,
+        5.95,
+        5.86,
+        6.04,
+        6.22,
+        6.12,
+        6.08
+      ],
+      "median": 6.1
+    },
+    "smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "median": 0.0
+    }
+  }
+}

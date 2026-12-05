@@ -18,3 +18,9 @@ The student authored the [launch-only probe](d01_seed_smoke.py) at native commit
 - Run `python sparse_ownership.py` from the repository root with NumPy and safetensors, using the restored card described in [the bootstrap record](README.md). The coordinator's host model matched the causal rule for all 18 sparse workloads against the official indptr arrays. For workload 22 it assigned one owner per row to 36 visible and 10,107 empty rows. The check covers integer ownership in the host model.
 
 The campaign gate returned `pause` after the transport failure was recorded. The coordinator paused the native controller and verified that the separate runner for queued follow-up NCU job 1796482322 remained alive. The blocked full-workload validation is recorded for campaign coordination. Candidate staging awaits a distinct source with complete correctness evidence.
+
+## December 6 evidence and campaign cutoff
+
+The queued NCU job 1796482322 finished after the checkpoint. It profiled eight launches of `_one_query` on the first workload, wl0, with 32 CTAs, 128 threads per CTA, 48 registers per thread, and 2,048 bytes of dynamic shared memory per CTA. Median NCU GPU active time was 6.480 µs. The profiler sampled only wl0. The full numerical and timing gate remains open. [B200 profiler evidence](b200-ncu-1796482322.json)
+
+The eligible B200 v1.1 fifth-place entry is 67218 at 0.989596, with 30 workloads. Local SOL at or above this cutoff and complete 30/30 accuracy and timing are required for a distinct source to enter the central dispatcher. The supervisor still reports the lock-wait transport timeout as blocking. [Ranked snapshot](top-five-2026-12-06.json) · [NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/223/B200?evaluation_stack_version=v1.1)

@@ -9,3 +9,7 @@ Full-card B200 correctness and device timing are pending. The dispatcher thresho
 ## First controlled B200 reading
 
 Forge job `1796493845` passed and timed 15/15 workloads at **0.9183 local SOL** (+0.0065 versus D0.1) and 8.6 µs geometric-mean kernel latency. The two affected workloads improved from 953.6 to 696.3 µs and from 671.9 to 488.4 µs. The short routes remained unchanged in source. The measured gain is below the teacher’s +0.015 screening target for this decision and the aggregate remains below the top-ten cutoff. A second full-card run on the same bytes is required to establish reproducibility. [Exact B200 evidence](b200-result.json)
+
+## Repeat and seed decision
+
+The byte-identical descriptor candidate repeated at **0.9184 local SOL** with 15/15 workloads passing and timed, against **0.9116** for the retimed, execution-equivalent D0.1 control. The long medians repeated at 696.4 and 488.3 µs, compared with 953.7 and 671.8 µs in the retimed control. The first and repeat readings both support a gain well above the observed control variation. This candidate is the preferred measured development seed. Its 0.9183–0.9184 local range remains below the 0.943486 top-ten cutoff, so there is no dispatcher entry. [Repeat and control](b200-repeat.json)

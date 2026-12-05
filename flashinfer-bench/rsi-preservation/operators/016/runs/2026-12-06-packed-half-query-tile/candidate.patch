@@ -1,0 +1,5 @@
+--- baseline.py
++++ kernel.py
+@@ -59 +59 @@
+-    4096: (16, 64, 2, 4, True, True),
++    4096: (8, 64, 2, 4, True, True),

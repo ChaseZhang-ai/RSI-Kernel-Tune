@@ -1,0 +1,16 @@
+{
+  "job_id": "1796490022",
+  "rsi_run": "rsi-fb-019_261206-004917-29d2",
+  "student_probe_commit": "a730aaf70587bda718b6017ba22b6bd01874498c",
+  "student_probe_sha256": "6f5f39a9e88aa524d995ce2a1edf5ddff02b16635bcfb0103fbce7ff52bc1229",
+  "candidate_sha256": "72b016970ee6317508115f51937c8bb9debc6ca06601dac0a788047cec1052ef",
+  "gpu": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "verdict": "PROBE PASS",
+  "max_diff": 0.0,
+  "scope": "Split producer and merge with empty partition sentinels, poisoned scratch, and changed live values",
+  "performance": null
+}

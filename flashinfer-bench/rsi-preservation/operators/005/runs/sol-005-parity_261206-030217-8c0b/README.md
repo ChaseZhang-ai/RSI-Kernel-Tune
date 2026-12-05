@@ -7,3 +7,7 @@ The run starts from the byte-exact confirmed seed and the previously authored cl
 For within-kernel diagnosis, Nsight Compute samples warp state at instruction addresses. Source and SASS context are needed to connect a sampled wait with its dependency. Use sampled waits to diagnose the mechanism and keep the separate CUPTI timing window for latency comparisons. [NVIDIA Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/)
 
 Admission to the central queue requires the live rank-ten cutoff and a full replay receipt for the exact standalone source. The replay uses the pinned evaluator image, GPU 5 and the shared native lock. The dispatcher owns scoring and its submission budget.
+
+## Repaired-card seed qualification
+
+The [student smoke](d01-smoke.py) passed before the numerical gate. On the repaired card, [job 1796497574](seed-b200.json) passed and timed 17/17 at 7.4 µs CUPTI geomean, with a local SOL estimate of 0.6766. The repaired advisory timer check returned `ok` on the assigned B200. The focused CPU delivery and leaderboard suite passed all 60 tests on rerun.

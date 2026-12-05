@@ -1,0 +1,14 @@
+[
+  {
+    "iter": 0,
+    "decision_id": "D0.1",
+    "sha": "ee8f87afa9c5c1d9697aaf04b6f1ccf764f5b038",
+    "base_sha": "e45031bcdcff8343591b8f239aedcf2ea1be2a6f",
+    "verdict": "KEEP",
+    "correctness": true,
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "Verified the checked-in kernel SHA-256 against the milestone and recorded launch-only PROBE PASS max_diff=n/a from job 1796482814 after the positional run(A, B, C) call synchronized for wl0\u2013wl16 and wl7_strided_unaligned."
+  }
+]

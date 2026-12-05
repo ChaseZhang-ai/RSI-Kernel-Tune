@@ -86,6 +86,28 @@
       "artifact": "native-milestone.md",
       "basis": "board baseline and archived full-coverage seed",
       "gpu_measurements": "none for the candidate at teacher turn"
+    },
+    "shared_dependency_recovery": {
+      "packaging": "26.4",
+      "safetensors_torch_import": "pass",
+      "matching_python312_headers": "installed by coordinator",
+      "issue_cleared": true
+    },
+    "retry": {
+      "bench_run": "benchx_261205-221745-9865",
+      "cold_start_job_id": 1796480266,
+      "dependency_scope": "job-local only",
+      "locked_gpu": true,
+      "verdict": "pending"
+    },
+    "supervisor_checkpoint": {
+      "gate_exit": 3,
+      "reason": "Drain existing GPU jobs before starting another iteration",
+      "inflight_job_ids": [
+        1796480231,
+        1796480076,
+        1796480266
+      ]
     }
   }
 }

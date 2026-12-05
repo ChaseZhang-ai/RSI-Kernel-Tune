@@ -131,5 +131,45 @@
       "seed_median_ms": 0.0033,
       "candidate_sol": 0.5993
     }
-  ]
+  ],
+  "native_verdict": "KEEP",
+  "ncu_profile": {
+    "job_id": "1796485222",
+    "scope": "representative workload wl0 (batch 7)",
+    "kernels": [
+      {
+        "name": "_aligned_row",
+        "launches": 8,
+        "time_ns": 32960.0,
+        "pct": 100.0
+      }
+    ],
+    "metrics": {
+      "time_ns": 4120,
+      "regs_per_thread": 32,
+      "spill_ld_sectors": 0,
+      "spill_st_sectors": 0,
+      "bankconf_st": 0,
+      "bankconf_ld": 0,
+      "tensor_pct": 0,
+      "warp_active_pct": 1.82,
+      "stall_long_sb": 4.87,
+      "stall_mio": 0.49,
+      "stall_barrier": 0.85,
+      "dram_pct": 0.68,
+      "dram_bytes_read": 220288,
+      "dram_bytes_write": 0,
+      "smem_static": 0,
+      "smem_dynamic": 64,
+      "block_size": 512,
+      "block_size_dims": "512x1x1",
+      "grid_size": 28,
+      "grid_size_dims": "7x4x1",
+      "dominant_launches": 8,
+      "kernel_count": 1,
+      "total_launches": 8,
+      "total_time_ns": 32960.0,
+      "dominant_time_pct": 100.0
+    }
+  }
 }

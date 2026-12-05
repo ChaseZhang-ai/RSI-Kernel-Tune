@@ -1,0 +1,12 @@
+{
+  "job_id": "1796492174",
+  "rsi_run": "rsi-fb-019_261206-004917-29d2",
+  "scope": "wl0 representative",
+  "summary": "Optional native stall pricing could not read the installed NCU reports. NCU has no PmSampling_WarpStates section and its successful fallback writes .ncu-repz, while the native collector only looks for .ncu-rep. The core B200 correctness/CUPTI path passed and the loop continues without a stall ledger.",
+  "ncu_fallback_launches": 8,
+  "combined_failure": "Option '--section PmSampling_WarpStates' did not match any section.",
+  "fallback_report_extension": ".ncu-repz",
+  "collector_expected_extension": ".ncu-rep",
+  "native_outcome": "STALL-FAIL reason=no-report; diagnosing without one",
+  "successor_job_id": "1796493182"
+}

@@ -1,0 +1,63 @@
+{
+  "sha": "08d5cff9f298d5dd7eaad31a0c50fe1484c81f9e",
+  "window": "device",
+  "keep_ms": 0.0051,
+  "median_ms": 0.0051,
+  "keep_disputed": false,
+  "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+  "gpu": "NVIDIA B200",
+  "same_node_repetitions": [
+    {
+      "job": "1796485598",
+      "device_median_ms": 0.0051,
+      "full_correctness": true
+    },
+    {
+      "job": "1796486007",
+      "device_median_ms": 0.0051,
+      "full_correctness": true
+    },
+    {
+      "job": "1796487063",
+      "device_median_ms": 0.0051,
+      "full_correctness": true
+    }
+  ],
+  "workload_medians": [
+    {
+      "name": "wl0",
+      "n": 3,
+      "device_median_ms": 0.0027
+    },
+    {
+      "name": "wl1",
+      "n": 3,
+      "device_median_ms": 0.0029
+    },
+    {
+      "name": "wl2",
+      "n": 3,
+      "device_median_ms": 0.0027
+    },
+    {
+      "name": "wl3",
+      "n": 3,
+      "device_median_ms": 0.0029
+    },
+    {
+      "name": "wl4",
+      "n": 3,
+      "device_median_ms": 0.0254
+    },
+    {
+      "name": "wl5",
+      "n": 3,
+      "device_median_ms": 0.0205
+    },
+    {
+      "name": "wl6",
+      "n": 3,
+      "device_median_ms": 0.0029
+    }
+  ]
+}

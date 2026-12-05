@@ -1,12 +1,14 @@
-"""Compile each distinct contiguous official seed launch without executing on a GPU."""
+"""Compile each distinct contiguous operator 008 launch without using a GPU."""
 
 import argparse
 import importlib.util
+import inspect
 import json
 from pathlib import Path
 from unittest.mock import patch
 
 import torch
+from triton.runtime import JITFunction
 
 from rsi_kernel_tune.triton_check import check_file
 
@@ -17,21 +19,25 @@ class LaunchCapture:
         self.launches = launches
 
     def __getitem__(self, grid):
-        def capture(*args, num_warps, num_stages):
+        def capture(*args, num_warps, num_stages, **kwargs):
             assert all(dimension > 0 for dimension in grid)
             signature = {}
             constants = {}
-            for name, value in zip(self.kernel.arg_names, args, strict=True):
+            bound = inspect.signature(self.kernel.fn).bind(*args, **kwargs)
+            constexprs = {self.kernel.arg_names[index] for index in self.kernel.constexprs}
+            for name, value in bound.arguments.items():
                 if isinstance(value, torch.Tensor):
                     signature[name] = {
                         torch.float16: "*fp16",
                         torch.float32: "*fp32",
                     }[value.dtype]
-                elif name == "M":
-                    signature[name] = "i32"
-                else:
+                elif name in constexprs:
                     signature[name] = "constexpr"
                     constants[name] = value
+                elif isinstance(value, int):
+                    signature[name] = "i32"
+                else:
+                    raise TypeError(f"unsupported runtime argument {name}: {type(value).__name__}")
             self.launches.append((self.kernel.__name__, signature, constants,
                                   num_warps, num_stages))
 
@@ -50,12 +56,12 @@ def main():
     launches = []
     workloads = [json.loads(line) for line in args.workloads.read_text().splitlines()]
     specializations = {}
-    with patch.multiple(
-        seed,
-        _gemm=LaunchCapture(seed._gemm, launches),
-        _gemv=LaunchCapture(seed._gemv, launches),
-        _sum_partials=LaunchCapture(seed._sum_partials, launches),
-    ):
+    captures = {
+        name: LaunchCapture(kernel, launches)
+        for name, kernel in vars(seed).items()
+        if isinstance(kernel, JITFunction)
+    }
+    with patch.multiple(seed, **captures):
         for workload in workloads:
             m = workload["axes"]["M"]
             a = torch.empty((m, 14336), device="meta", dtype=torch.float16)

@@ -1,0 +1,34 @@
+[
+  {
+    "role": "student",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24683-03d5-7890-9358-6ddac81a18f6",
+    "refusal_check": "clean",
+    "rc": 0
+  },
+  {
+    "role": "teacher",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24684-88d6-70b0-a342-7d1c9785f982",
+    "refusal_check": "clean",
+    "rc": 0
+  },
+  {
+    "role": "teacher",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24685-4d0d-7d40-aa51-784506f19cda",
+    "refusal_check": "clean",
+    "rc": 0
+  },
+  {
+    "role": "student",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24688-14fb-7dc3-84e6-25730fbce713",
+    "refusal_check": "clean",
+    "rc": 0
+  }
+]

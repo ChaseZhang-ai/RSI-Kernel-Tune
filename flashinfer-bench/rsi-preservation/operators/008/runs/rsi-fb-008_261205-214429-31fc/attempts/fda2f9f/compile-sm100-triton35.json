@@ -1,0 +1,498 @@
+{
+  "workloads": 43,
+  "specializations": [
+    {
+      "kernel": "_split_producer",
+      "m": [
+        256
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 256,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 154307 bytes"
+    },
+    {
+      "kernel": "_split_merge",
+      "m": [
+        256,
+        248,
+        240,
+        232,
+        224,
+        216,
+        208,
+        200,
+        192,
+        184,
+        176,
+        168,
+        160,
+        152,
+        144,
+        136,
+        128,
+        120,
+        112,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8,
+        4,
+        2,
+        7,
+        35,
+        70,
+        15
+      ],
+      "signature": {
+        "BLOCK": "constexpr",
+        "c": "*fp16",
+        "partial": "*fp32",
+        "plane_size": "i32"
+      },
+      "constants": {
+        "BLOCK": 256
+      },
+      "num_warps": 4,
+      "num_stages": 1,
+      "status": "ok",
+      "detail": "ptx 5479 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        248,
+        240,
+        232,
+        224,
+        216,
+        208,
+        200,
+        192,
+        184,
+        176,
+        168,
+        160,
+        152,
+        144,
+        136
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 256,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 161811 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        128
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 128,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 4,
+      "status": "ok",
+      "detail": "ptx 93079 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        120,
+        112,
+        104,
+        96,
+        88,
+        80,
+        72,
+        70
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 128,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 4,
+      "status": "ok",
+      "detail": "ptx 96808 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        64
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 64,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 77374 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        56,
+        48,
+        40,
+        35
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 64,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 86932 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        32
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 32,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 60117 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        24
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 32,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 64847 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        16
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 16,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 51267 bytes"
+    },
+    {
+      "kernel": "_split_producer",
+      "m": [
+        8,
+        4,
+        2,
+        7,
+        15
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "SPLITS": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "m": "i32",
+        "partial": "*fp32"
+      },
+      "constants": {
+        "BK": 128,
+        "BM": 16,
+        "BN": 64,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true,
+        "SPLITS": 2
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "status": "ok",
+      "detail": "ptx 53766 bytes"
+    },
+    {
+      "kernel": "_single_row",
+      "m": [
+        1
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BN": "constexpr",
+        "K": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "c": "*fp16"
+      },
+      "constants": {
+        "BK": 2048,
+        "BN": 2,
+        "K": 14336
+      },
+      "num_warps": 4,
+      "num_stages": 1,
+      "status": "ok",
+      "detail": "ptx 27280 bytes"
+    },
+    {
+      "kernel": "_direct",
+      "m": [
+        972,
+        2053,
+        2379
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "GROUP": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "c": "*fp16",
+        "m": "i32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 128,
+        "BN": 128,
+        "GROUP": 8,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": true
+      },
+      "num_warps": 4,
+      "num_stages": 4,
+      "status": "ok",
+      "detail": "ptx 166096 bytes"
+    },
+    {
+      "kernel": "_direct",
+      "m": [
+        8192
+      ],
+      "signature": {
+        "BK": "constexpr",
+        "BM": "constexpr",
+        "BN": "constexpr",
+        "GROUP": "constexpr",
+        "K": "constexpr",
+        "N": "constexpr",
+        "ROW_TAIL": "constexpr",
+        "a": "*fp16",
+        "b": "*fp16",
+        "c": "*fp16",
+        "m": "i32"
+      },
+      "constants": {
+        "BK": 64,
+        "BM": 128,
+        "BN": 128,
+        "GROUP": 8,
+        "K": 14336,
+        "N": 4096,
+        "ROW_TAIL": false
+      },
+      "num_warps": 4,
+      "num_stages": 4,
+      "status": "ok",
+      "detail": "ptx 144648 bytes"
+    }
+  ]
+}

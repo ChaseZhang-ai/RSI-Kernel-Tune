@@ -64,3 +64,17 @@ keyed on `REMOTE_WORKDIR=/home/solbench/solbench-rsi` and `FK_GPU=0`.
 The official dispatcher and authenticated quota check are also pending.
 This preflight produced zero teacher turns, student decisions, new B200 runs,
 and new official evaluation IDs.
+
+## Nebius startup
+
+The verified Nebius SSH alias reaches an NVIDIA B200 with compute capability
+10.0. The first Forge job acquired the shared GPU lock and read back the
+requested 1500 MHz SM and 3996 MHz memory clocks. It failed in the NCU
+availability check because the leaderboard generator had omitted
+`eval/ncu_probe.py`. The generator now packages the existing probe with all
+new leaderboard cards. This file only checks access to NCU counters.
+The frozen correctness evaluator and timing implementation are unchanged.
+
+The compile replay also completed for all 43 dispatches using Triton 3.5.0,
+the development host's Triton release.
+[SM100 compile results with Triton 3.5.0](compile-seed-3.5.json)

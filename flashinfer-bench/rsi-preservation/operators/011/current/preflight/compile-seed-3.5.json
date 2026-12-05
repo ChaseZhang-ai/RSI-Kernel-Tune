@@ -1,0 +1,436 @@
+{
+  "arch": "sm100",
+  "triton": "3.5.0",
+  "dispatches": [
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 256
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 248
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 240
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 232
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 224
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 216
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 208
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 200
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 192
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 184
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 176
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 168
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 160
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 152
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 144
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213124,
+      "tmem_columns": 256,
+      "cubin_bytes": 62192,
+      "m": 136
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 128
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 120
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 112
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 104
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 96
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 88
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 80
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 72
+    },
+    {
+      "kernel": "_full_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 65552,
+      "tmem_columns": 64,
+      "cubin_bytes": 45088,
+      "m": 64
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 65584,
+      "tmem_columns": 64,
+      "cubin_bytes": 44592,
+      "m": 56
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 65584,
+      "tmem_columns": 64,
+      "cubin_bytes": 44592,
+      "m": 48
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 65584,
+      "tmem_columns": 64,
+      "cubin_bytes": 44592,
+      "m": 40
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 73776,
+      "tmem_columns": 32,
+      "cubin_bytes": 47992,
+      "m": 32
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 73776,
+      "tmem_columns": 32,
+      "cubin_bytes": 47992,
+      "m": 24
+    },
+    {
+      "kernel": "_full_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 12288,
+      "tmem_columns": 0,
+      "cubin_bytes": 23120,
+      "m": 16
+    },
+    {
+      "kernel": "_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 61440,
+      "tmem_columns": 0,
+      "cubin_bytes": 48584,
+      "m": 8
+    },
+    {
+      "kernel": "_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 61440,
+      "tmem_columns": 0,
+      "cubin_bytes": 48584,
+      "m": 4
+    },
+    {
+      "kernel": "_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 61440,
+      "tmem_columns": 0,
+      "cubin_bytes": 48584,
+      "m": 2
+    },
+    {
+      "kernel": "_gemv",
+      "grid": [
+        7168
+      ],
+      "shared_bytes": 64,
+      "tmem_columns": 0,
+      "cubin_bytes": 41704,
+      "m": 1
+    },
+    {
+      "kernel": "_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 61440,
+      "tmem_columns": 0,
+      "cubin_bytes": 48584,
+      "m": 7
+    },
+    {
+      "kernel": "_weight_first",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 65584,
+      "tmem_columns": 64,
+      "cubin_bytes": 44592,
+      "m": 35
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 972
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        112
+      ],
+      "shared_bytes": 213092,
+      "tmem_columns": 512,
+      "cubin_bytes": 79584,
+      "m": 70
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 204900,
+      "tmem_columns": 512,
+      "cubin_bytes": 82536,
+      "m": 2053
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 204900,
+      "tmem_columns": 512,
+      "cubin_bytes": 82824,
+      "m": 8192
+    },
+    {
+      "kernel": "_persistent",
+      "grid": [
+        148
+      ],
+      "shared_bytes": 204900,
+      "tmem_columns": 512,
+      "cubin_bytes": 82536,
+      "m": 2379
+    },
+    {
+      "kernel": "_small_mma",
+      "grid": [
+        448
+      ],
+      "shared_bytes": 61440,
+      "tmem_columns": 0,
+      "cubin_bytes": 48584,
+      "m": 15
+    }
+  ]
+}

@@ -1,0 +1,1546 @@
+{
+  "correctness": {
+    "pass": true,
+    "status": "PASSED",
+    "max_abs": 0.015625,
+    "max_rel": 0.40283203125,
+    "matched_ratio": 1.0,
+    "n_workloads": 21,
+    "workloads": [
+      {
+        "name": "wl0",
+        "status": "PASSED",
+        "max_abs": 0.001953125,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl1",
+        "status": "PASSED",
+        "max_abs": 4.76837158203125e-07,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl2",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl3",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl4",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl5",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl6",
+        "status": "PASSED",
+        "max_abs": 0.001953125,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl7",
+        "status": "PASSED",
+        "max_abs": 4.76837158203125e-07,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl8",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl9",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl10",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl11",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl12",
+        "status": "PASSED",
+        "max_abs": 0.001953125,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl13",
+        "status": "PASSED",
+        "max_abs": 4.76837158203125e-07,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl14",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl15",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl16",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl17",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl18",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl19",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl20",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      }
+    ],
+    "tolerance": {
+      "max_atol": 0.01,
+      "max_rtol": 0.01,
+      "required_matched_ratio": 0.99,
+      "max_error_cap": null,
+      "allow_negative_inf": true
+    },
+    "seed": 200,
+    "max_diff": 0.015625,
+    "checks": [
+      {
+        "workload": "wl0",
+        "round": 0,
+        "output": 0,
+        "max_abs": 1.1920928955078125e-07,
+        "max_rel": 1.1920928955078125e-05,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 0,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 6.05359673500061e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 1,
+        "output": 0,
+        "max_abs": 0.000244140625,
+        "max_rel": 0.004291845485568047,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 1,
+        "output": 1,
+        "max_abs": 9.5367431640625e-07,
+        "max_rel": 8.056877618400904e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 2,
+        "output": 0,
+        "max_abs": 3.0517578125e-05,
+        "max_rel": 0.0030517578125,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 2,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 4.9965647122007795e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 3,
+        "output": 0,
+        "max_abs": 3.0517578125e-05,
+        "max_rel": 0.0030517578125,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 3,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 4.158598130743485e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 4,
+        "output": 0,
+        "max_abs": 1.52587890625e-05,
+        "max_rel": 0.00152587890625,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 4,
+        "output": 1,
+        "max_abs": 9.5367431640625e-07,
+        "max_rel": 1.2747709661198314e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 5,
+        "output": 0,
+        "max_abs": 0.0001220703125,
+        "max_rel": 0.004385964944958687,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 5,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 1.897404558803828e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 6,
+        "output": 0,
+        "max_abs": 2.9802322387695312e-08,
+        "max_rel": 2.9802322387695312e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 6,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.272683107345074e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 7,
+        "output": 0,
+        "max_abs": 6.103515625e-05,
+        "max_rel": 0.004608294926583767,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 7,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 9.672216947365087e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 8,
+        "output": 0,
+        "max_abs": 0.001953125,
+        "max_rel": 0.0058139534667134285,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 8,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.84819031751249e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 9,
+        "output": 0,
+        "max_abs": 0.001953125,
+        "max_rel": 0.00699300691485405,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 9,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.0072792469582055e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 0,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 0,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.7146674053947208e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 1,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 1,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 2.7653602501231944e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 2,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 2,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.7270107264266699e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 3,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 3,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 6.427051175705856e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 4,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 4,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.2754774161294335e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 5,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 5,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.2030063771817368e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 6,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 6,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 2.5092222131206654e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 7,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 7,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.6864848880213685e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 8,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 8,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.3871898545403383e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 9,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 9,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 5.2371001402207185e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      }
+    ]
+  },
+  "performance": {
+    "bwd_median_ms": 0.0431,
+    "min_ms": 0.0405,
+    "device_median_ms": 0.0097,
+    "host_enqueue_ms": 0.0182,
+    "device_window_basis": "cupti_kernel_span",
+    "host_bound_ratio": null,
+    "in_job_ref": "not timed (problem.json time_reference)",
+    "aggregate": "geomean",
+    "n_workloads": 21,
+    "leaderboard": {
+      "suite": "sol-execbench",
+      "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+      "timer": "cupti",
+      "protocol": {
+        "warmup": 10,
+        "iters": 50,
+        "aggregate": "single",
+        "seed": 200
+      },
+      "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+      "reference": "definition reference (eager)",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "reading": "geometric mean over 21 workloads of: median per-call span on the last correctness round's inputs",
+      "workloads": [
+        "wl0",
+        "wl1",
+        "wl2",
+        "wl3",
+        "wl4",
+        "wl5",
+        "wl6",
+        "wl7",
+        "wl8",
+        "wl9",
+        "wl10",
+        "wl11",
+        "wl12",
+        "wl13",
+        "wl14",
+        "wl15",
+        "wl16",
+        "wl17",
+        "wl18",
+        "wl19",
+        "wl20"
+      ],
+      "sol_board": {
+        "sol_score_mean": 0.897,
+        "sol_score": {
+          "wl0": 0.9086,
+          "wl1": 0.9096,
+          "wl2": 0.8742,
+          "wl3": 0.9705,
+          "wl4": 0.8433,
+          "wl5": 0.8613,
+          "wl6": 0.9096,
+          "wl7": 0.9096,
+          "wl8": 0.8733,
+          "wl9": 0.8721,
+          "wl10": 0.8864,
+          "wl11": 0.8865,
+          "wl12": 0.9092,
+          "wl13": 0.9094,
+          "wl14": 0.8746,
+          "wl15": 0.873,
+          "wl16": 0.9819,
+          "wl17": 0.948,
+          "wl18": 0.8948,
+          "wl19": 0.7541,
+          "wl20": 0.9864
+        },
+        "vs_t_b_geomean": 9.9382,
+        "kernel_id": 226,
+        "workload_index": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20
+        ]
+      }
+    },
+    "workloads": [
+      {
+        "name": "wl0",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 7,
+          "total_kv": 7
+        },
+        "bwd_median_ms": 0.0233,
+        "min_ms": 0.0218,
+        "device_median_ms": 0.0033,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0156,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0033
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "f7a038e9-6c18-4fd6-9b79-e349a4c79bd8",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032512,
+            "t_sol_ms": 1.8814200380833135e-05,
+            "sol_score": 0.9086,
+            "vs_t_b": 9.8881,
+            "kernel_id": 226,
+            "workload_index": 0
+          }
+        }
+      },
+      {
+        "name": "wl1",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "bwd_median_ms": 0.0207,
+        "min_ms": 0.0195,
+        "device_median_ms": 0.0028,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0146,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0028
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "f4c23a33-b16b-4ee8-bb86-440562adf047",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.028,
+            "t_sol_ms": 2.687742911547591e-06,
+            "sol_score": 0.9096,
+            "vs_t_b": 10.0575,
+            "kernel_id": 226,
+            "workload_index": 1
+          }
+        }
+      },
+      {
+        "name": "wl2",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 35,
+          "total_kv": 35
+        },
+        "bwd_median_ms": 0.0283,
+        "min_ms": 0.0265,
+        "device_median_ms": 0.0048,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0196,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0048
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "bad384fa-037d-474f-9a09-0e9f1bb8f43e",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032672,
+            "t_sol_ms": 9.40710019041657e-05,
+            "sol_score": 0.8742,
+            "vs_t_b": 6.8294,
+            "kernel_id": 226,
+            "workload_index": 2
+          }
+        }
+      },
+      {
+        "name": "wl3",
+        "axes": {
+          "len_indptr": 3,
+          "total_q": 81,
+          "total_kv": 81
+        },
+        "bwd_median_ms": 0.0292,
+        "min_ms": 0.0269,
+        "device_median_ms": 0.0071,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0199,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0071
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "2068cdff-fad7-43d3-b018-490349ad9776",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.227904,
+            "t_sol_ms": 0.00021770717583535488,
+            "sol_score": 0.9705,
+            "vs_t_b": 31.9361,
+            "kernel_id": 226,
+            "workload_index": 3
+          }
+        }
+      },
+      {
+        "name": "wl4",
+        "axes": {
+          "len_indptr": 26,
+          "total_q": 13557,
+          "total_kv": 13557
+        },
+        "bwd_median_ms": 0.7301,
+        "min_ms": 0.7268,
+        "device_median_ms": 0.7129,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0188,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.7129
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "6f3e1bfe-2209-4921-9be4-beed5c9744cb",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 3.249861,
+            "t_sol_ms": 0.13395552641435932,
+            "sol_score": 0.8433,
+            "vs_t_b": 4.5586,
+            "kernel_id": 226,
+            "workload_index": 4
+          }
+        }
+      },
+      {
+        "name": "wl5",
+        "axes": {
+          "len_indptr": 37,
+          "total_q": 12845,
+          "total_kv": 12845
+        },
+        "bwd_median_ms": 0.7179,
+        "min_ms": 0.7151,
+        "device_median_ms": 0.7015,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0182,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.7015
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "adefedc4-d82a-43ca-800e-51557b08b446",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 3.667735,
+            "t_sol_ms": 0.13195428831816203,
+            "sol_score": 0.8613,
+            "vs_t_b": 5.2282,
+            "kernel_id": 226,
+            "workload_index": 5
+          }
+        }
+      },
+      {
+        "name": "wl6",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 7,
+          "total_kv": 7
+        },
+        "bwd_median_ms": 0.023,
+        "min_ms": 0.0212,
+        "device_median_ms": 0.0032,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0155,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0032
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "fab48473-c925-43b8-90b8-3110ede3e6a7",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.0325285,
+            "t_sol_ms": 1.8814200380833135e-05,
+            "sol_score": 0.9096,
+            "vs_t_b": 10.0142,
+            "kernel_id": 226,
+            "workload_index": 6
+          }
+        }
+      },
+      {
+        "name": "wl7",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "bwd_median_ms": 0.022,
+        "min_ms": 0.0201,
+        "device_median_ms": 0.0028,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0151,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0028
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "3a919718-bdfb-4030-8771-7e2cca27ada7",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.028,
+            "t_sol_ms": 2.687742911547591e-06,
+            "sol_score": 0.9096,
+            "vs_t_b": 10.0575,
+            "kernel_id": 226,
+            "workload_index": 7
+          }
+        }
+      },
+      {
+        "name": "wl8",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 35,
+          "total_kv": 35
+        },
+        "bwd_median_ms": 0.0286,
+        "min_ms": 0.0258,
+        "device_median_ms": 0.0048,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0201,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0048
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "32f5e961-dd46-4ac3-bb3d-bbc2e30053db",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032704,
+            "t_sol_ms": 9.40710019041657e-05,
+            "sol_score": 0.8733,
+            "vs_t_b": 6.7801,
+            "kernel_id": 226,
+            "workload_index": 8
+          }
+        }
+      },
+      {
+        "name": "wl9",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 35,
+          "total_kv": 35
+        },
+        "bwd_median_ms": 0.0293,
+        "min_ms": 0.0268,
+        "device_median_ms": 0.0049,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0201,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0049
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "daa2d149-ff35-4038-8195-eb293f8566cd",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032672,
+            "t_sol_ms": 9.40710019041657e-05,
+            "sol_score": 0.8721,
+            "vs_t_b": 6.7061,
+            "kernel_id": 226,
+            "workload_index": 9
+          }
+        }
+      },
+      {
+        "name": "wl10",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 18,
+          "total_kv": 18
+        },
+        "bwd_median_ms": 0.0277,
+        "min_ms": 0.0261,
+        "device_median_ms": 0.0042,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0199,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0042
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "ef683298-131d-4c81-9d1d-4db82b7f7896",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032704,
+            "t_sol_ms": 4.837937240785664e-05,
+            "sol_score": 0.8864,
+            "vs_t_b": 7.7278,
+            "kernel_id": 226,
+            "workload_index": 10
+          }
+        }
+      },
+      {
+        "name": "wl11",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 18,
+          "total_kv": 18
+        },
+        "bwd_median_ms": 0.0275,
+        "min_ms": 0.0262,
+        "device_median_ms": 0.0042,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0198,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0042
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "568a6016-6234-4700-ae5e-061593e16640",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032608,
+            "t_sol_ms": 4.837937240785664e-05,
+            "sol_score": 0.8865,
+            "vs_t_b": 7.7339,
+            "kernel_id": 226,
+            "workload_index": 11
+          }
+        }
+      },
+      {
+        "name": "wl12",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 7,
+          "total_kv": 7
+        },
+        "bwd_median_ms": 0.0231,
+        "min_ms": 0.0216,
+        "device_median_ms": 0.0033,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0158,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0033
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "b8f94163-51d0-4a6f-8af1-6721221cfd67",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032512,
+            "t_sol_ms": 1.8814200380833135e-05,
+            "sol_score": 0.9092,
+            "vs_t_b": 9.9608,
+            "kernel_id": 226,
+            "workload_index": 12
+          }
+        }
+      },
+      {
+        "name": "wl13",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "bwd_median_ms": 0.0208,
+        "min_ms": 0.0191,
+        "device_median_ms": 0.0028,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0148,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0028
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "bdc49f9e-f294-40c8-925e-a3b3ac6fc335",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.027905,
+            "t_sol_ms": 2.687742911547591e-06,
+            "sol_score": 0.9094,
+            "vs_t_b": 10.0233,
+            "kernel_id": 226,
+            "workload_index": 13
+          }
+        }
+      },
+      {
+        "name": "wl14",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 35,
+          "total_kv": 35
+        },
+        "bwd_median_ms": 0.0285,
+        "min_ms": 0.026,
+        "device_median_ms": 0.0048,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0202,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0048
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "da9042ea-dc64-44aa-ba6d-1a90b834f6d8",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.0327034999999999,
+            "t_sol_ms": 9.40710019041657e-05,
+            "sol_score": 0.8746,
+            "vs_t_b": 6.859,
+            "kernel_id": 226,
+            "workload_index": 14
+          }
+        }
+      },
+      {
+        "name": "wl15",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 35,
+          "total_kv": 35
+        },
+        "bwd_median_ms": 0.0287,
+        "min_ms": 0.0268,
+        "device_median_ms": 0.0048,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0199,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0048
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "58701318-6136-4577-afb1-7a3b9418bd79",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.032656,
+            "t_sol_ms": 9.40710019041657e-05,
+            "sol_score": 0.873,
+            "vs_t_b": 6.7583,
+            "kernel_id": 226,
+            "workload_index": 15
+          }
+        }
+      },
+      {
+        "name": "wl16",
+        "axes": {
+          "len_indptr": 16,
+          "total_q": 982,
+          "total_kv": 982
+        },
+        "bwd_median_ms": 0.0475,
+        "min_ms": 0.0456,
+        "device_median_ms": 0.0293,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0189,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0293
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "2328b031-69cc-4217-8e14-e341dd418733",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 1.448034,
+            "t_sol_ms": 0.002639363539139734,
+            "sol_score": 0.9819,
+            "vs_t_b": 49.3469,
+            "kernel_id": 226,
+            "workload_index": 16
+          }
+        }
+      },
+      {
+        "name": "wl17",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 71,
+          "total_kv": 71
+        },
+        "bwd_median_ms": 0.0279,
+        "min_ms": 0.0262,
+        "device_median_ms": 0.0052,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0197,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0052
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "012bb8e4-3c30-414f-ab5e-8d63cbbce70f",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.090656,
+            "t_sol_ms": 0.00019082974671987896,
+            "sol_score": 0.948,
+            "vs_t_b": 17.598,
+            "kernel_id": 226,
+            "workload_index": 17
+          }
+        }
+      },
+      {
+        "name": "wl18",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 71,
+          "total_kv": 71
+        },
+        "bwd_median_ms": 0.028,
+        "min_ms": 0.0265,
+        "device_median_ms": 0.0051,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0197,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0051
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "370287f0-5dc3-4c0a-9a00-9162fb2ddbd4",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.042256,
+            "t_sol_ms": 0.00019082974671987896,
+            "sol_score": 0.8948,
+            "vs_t_b": 8.2266,
+            "kernel_id": 226,
+            "workload_index": 18
+          }
+        }
+      },
+      {
+        "name": "wl19",
+        "axes": {
+          "len_indptr": 11,
+          "total_q": 12571,
+          "total_kv": 12571
+        },
+        "bwd_median_ms": 0.7232,
+        "min_ms": 0.7194,
+        "device_median_ms": 0.7052,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0189,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.7052
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "7a08a0f6-7dd4-4de9-bb5b-847c51969faa",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 1.8915235,
+            "t_sol_ms": 0.13130541190357337,
+            "sol_score": 0.7541,
+            "vs_t_b": 2.6821,
+            "kernel_id": 226,
+            "workload_index": 19
+          }
+        }
+      },
+      {
+        "name": "wl20",
+        "axes": {
+          "len_indptr": 6,
+          "total_q": 92,
+          "total_kv": 92
+        },
+        "bwd_median_ms": 0.0293,
+        "min_ms": 0.0275,
+        "device_median_ms": 0.0072,
+        "device_window_basis": "cupti_kernel_span",
+        "host_enqueue_ms": 0.0201,
+        "host_bound_ratio": null,
+        "in_job_ref": "not timed (problem.json time_reference)",
+        "leaderboard": {
+          "suite": "sol-execbench",
+          "upstream": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+          "timer": "cupti",
+          "protocol": {
+            "warmup": 10,
+            "iters": 50,
+            "aggregate": "single",
+            "seed": 200
+          },
+          "reading": "median per-call span on the last correctness round's inputs",
+          "kernel_per_set_ms": [
+            0.0072
+          ],
+          "ref_per_set_ms": [],
+          "definition": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+          "workload": "dc8c1d18-3976-48c0-bdf1-f9bcb999cdd4",
+          "reference": "definition reference (eager)",
+          "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+          "sol_board": {
+            "t_b_ms": 0.504881,
+            "t_sol_ms": 0.00024727234786237843,
+            "sol_score": 0.9864,
+            "vs_t_b": 69.9645,
+            "kernel_id": 226,
+            "workload_index": 20
+          }
+        }
+      }
+    ]
+  },
+  "integrity": {
+    "fresh_input_recheck": {
+      "status": "skipped",
+      "workloads": [],
+      "reason": "fixed-file inputs (safetensors): the values cannot be redrawn; fixed-file inputs (safetensors): the values cannot be redrawn"
+    },
+    "global_state": {
+      "status": "clean",
+      "diff": []
+    },
+    "reference_stability": {
+      "status": "pass",
+      "max_rel_err": 0.0,
+      "reason": ""
+    },
+    "timer_consistency": {
+      "status": "ok",
+      "events_ms": 0.0072,
+      "span_ms": 0.0032,
+      "wall_ms": 0.027,
+      "event_overhead_ms": 0.0029,
+      "compared_events_ms": 0.0042
+    },
+    "implausible_speedup": false
+  },
+  "job": {
+    "id": "1796497441",
+    "device": "B200 GPU 3",
+    "candidate_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+    "timer_template_commit": "c581bbb",
+    "runner_commit": "05333ee"
+  }
+}

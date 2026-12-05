@@ -1,0 +1,11 @@
+{
+  "iter": 3,
+  "decision_id": "D1.1",
+  "change": "Set all three contiguous short-batch bands to one warp per CTA with the existing shard counts and full-row replication, and verified that the compiled B200 variants use zero shared memory and no CTA barriers.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "d376e366d9819de33a30b42b2e64d80feb2b3b8d",
+  "base_sha": "39cb226f3a0ff4f7dfead86b94efe1c08e7787bd",
+  "full_job": "1796499393",
+  "ncu_job": "1796499447"
+}

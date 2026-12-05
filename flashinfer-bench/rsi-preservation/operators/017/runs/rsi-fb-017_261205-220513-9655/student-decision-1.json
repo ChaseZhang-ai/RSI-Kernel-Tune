@@ -1,0 +1,170 @@
+{
+  "iter": 1,
+  "decision_id": "D0.5",
+  "change": "part 1 of 3 adds the long-route TMA producer with a stationary Q tile, a two-slot paired K/V ring, 128-byte swizzling, and phase-tracked waits for slot release, ready for consumer integration in D0.6 and D0.7.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "bwd_median_ms": 0.0445,
+  "mfu": null,
+  "ref_median_ms": null,
+  "vs_ref": null,
+  "device_median_ms": 0.0097,
+  "ref_device_ms": null,
+  "vs_ref_device": null,
+  "host_enqueue_ms": 0.0185,
+  "host_bound_ratio": null,
+  "ref_host_bound_ratio": null,
+  "device_window_basis": "cupti_kernel_span",
+  "metric_before": 0.0097,
+  "error": "",
+  "profiler": {
+    "time_ns": 4876,
+    "regs_per_thread": 52,
+    "spill_ld_sectors": 0,
+    "spill_st_sectors": 0,
+    "bankconf_st": 0,
+    "bankconf_ld": 0,
+    "tensor_pct": 0,
+    "warp_active_pct": 0.74,
+    "stall_long_sb": 2.09,
+    "stall_mio": 0,
+    "stall_barrier": 0,
+    "dram_pct": 0.25,
+    "dram_bytes_read": 95328,
+    "dram_bytes_write": 0,
+    "smem_static": 0,
+    "smem_dynamic": 0,
+    "block_size": 32,
+    "block_size_dims": "32x1x1",
+    "grid_size": 224,
+    "grid_size_dims": "7x32x1",
+    "dominant_launches": 8,
+    "kernel_count": 1,
+    "total_launches": 8,
+    "total_time_ns": 39008.0,
+    "dominant_time_pct": 100.0
+  },
+  "sha": "92e0ad601da5d73ab5ef19722175cee8fd9e16e3",
+  "cluster": "B200 GPU 3",
+  "base_sha": "973fb47b3eba7fe530798d811655a34fce8adbcd",
+  "orch_summary": {},
+  "kernels": [
+    {
+      "name": "_simt_short",
+      "launches": 8,
+      "time_ns": 39008.0,
+      "pct": 100.0
+    }
+  ],
+  "prep": {},
+  "n_workloads": 21,
+  "workloads": [
+    {
+      "name": "wl0",
+      "device_median_ms": 0.0032,
+      "bwd_median_ms": 0.0426
+    },
+    {
+      "name": "wl1",
+      "device_median_ms": 0.0028,
+      "bwd_median_ms": 0.0206
+    },
+    {
+      "name": "wl2",
+      "device_median_ms": 0.0048,
+      "bwd_median_ms": 0.0278
+    },
+    {
+      "name": "wl3",
+      "device_median_ms": 0.0071,
+      "bwd_median_ms": 0.0301
+    },
+    {
+      "name": "wl4",
+      "device_median_ms": 0.7126,
+      "bwd_median_ms": 0.7297
+    },
+    {
+      "name": "wl5",
+      "device_median_ms": 0.7014,
+      "bwd_median_ms": 0.7188
+    },
+    {
+      "name": "wl6",
+      "device_median_ms": 0.0033,
+      "bwd_median_ms": 0.0229
+    },
+    {
+      "name": "wl7",
+      "device_median_ms": 0.0028,
+      "bwd_median_ms": 0.0207
+    },
+    {
+      "name": "wl8",
+      "device_median_ms": 0.0048,
+      "bwd_median_ms": 0.0282
+    },
+    {
+      "name": "wl9",
+      "device_median_ms": 0.0048,
+      "bwd_median_ms": 0.0278
+    },
+    {
+      "name": "wl10",
+      "device_median_ms": 0.0042,
+      "bwd_median_ms": 0.0284
+    },
+    {
+      "name": "wl11",
+      "device_median_ms": 0.0042,
+      "bwd_median_ms": 0.0285
+    },
+    {
+      "name": "wl12",
+      "device_median_ms": 0.0033,
+      "bwd_median_ms": 0.0225
+    },
+    {
+      "name": "wl13",
+      "device_median_ms": 0.0028,
+      "bwd_median_ms": 0.0209
+    },
+    {
+      "name": "wl14",
+      "device_median_ms": 0.0048,
+      "bwd_median_ms": 0.0281
+    },
+    {
+      "name": "wl15",
+      "device_median_ms": 0.0048,
+      "bwd_median_ms": 0.028
+    },
+    {
+      "name": "wl16",
+      "device_median_ms": 0.0293,
+      "bwd_median_ms": 0.0472
+    },
+    {
+      "name": "wl17",
+      "device_median_ms": 0.0052,
+      "bwd_median_ms": 0.0344
+    },
+    {
+      "name": "wl18",
+      "device_median_ms": 0.0051,
+      "bwd_median_ms": 0.0282
+    },
+    {
+      "name": "wl19",
+      "device_median_ms": 0.7051,
+      "bwd_median_ms": 0.7225
+    },
+    {
+      "name": "wl20",
+      "device_median_ms": 0.0071,
+      "bwd_median_ms": 0.0288
+    }
+  ],
+  "reading_of": null,
+  "precision": {}
+}

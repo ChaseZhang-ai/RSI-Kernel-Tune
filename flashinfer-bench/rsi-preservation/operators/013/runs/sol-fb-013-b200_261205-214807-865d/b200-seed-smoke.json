@@ -208,5 +208,7 @@
       "route": "packed-chunk producer and merge",
       "launches": 2
     }
-  }
+  },
+  "probe_commit": "aedc394f134c63a010dd1bfeee340f4cefd775d8",
+  "probe_sha256": "2aae9ec01f6893428f3ce10eadf3f17bb7a1eb25daaaf79d8ccf55f74f4c98a3"
 }

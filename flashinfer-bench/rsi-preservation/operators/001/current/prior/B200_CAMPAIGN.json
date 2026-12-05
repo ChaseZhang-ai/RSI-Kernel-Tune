@@ -1,7 +1,9 @@
 {
   "operator": 1,
   "official_b200_kernel_id": 210,
-  "public_b200_leader": 0.833515,
+  "public_b200_leader": 0.691217,
+  "public_b200_leader_submission_id": 112206,
+  "public_b200_leader_checked_date": "2026-12-05",
   "campaign_best_b200_sol": 0.615563,
   "seed_submission_id": 106232,
   "previous_rsi_round": {

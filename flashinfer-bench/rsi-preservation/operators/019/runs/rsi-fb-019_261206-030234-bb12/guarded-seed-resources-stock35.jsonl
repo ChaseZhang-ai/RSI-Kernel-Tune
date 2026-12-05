@@ -1,0 +1,10 @@
+{"rows": 32, "keys": 32, "warps": 4, "stages": 1, "triton": "3.5.0", "shared": 102400, "resource": {"REG": "255", "STACK": "24", "LOCAL": "0"}}
+{"rows": 32, "keys": 32, "warps": 4, "stages": 2, "triton": "3.5.0", "shared": 75776, "resource": {"REG": "255", "STACK": "72", "LOCAL": "0"}}
+{"rows": 32, "keys": 64, "warps": 4, "stages": 1, "triton": "3.5.0", "shared": 135168, "resource": {"REG": "255", "STACK": "288", "LOCAL": "0"}}
+{"rows": 32, "keys": 64, "warps": 4, "stages": 2, "triton": "3.5.0", "shared": 114688, "resource": {"REG": "255", "STACK": "112", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 4, "stages": 1, "triton": "3.5.0", "shared": 110848, "resource": {"REG": "255", "STACK": "1320", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 4, "stages": 2, "triton": "3.5.0", "shared": 147728, "resource": {"REG": "255", "STACK": "1376", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 8, "stages": 1, "triton": "3.5.0", "shared": 110848, "resource": {"REG": "255", "STACK": "256", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 8, "stages": 2, "triton": "3.5.0", "shared": 147984, "resource": {"REG": "255", "STACK": "248", "LOCAL": "0"}}
+{"rows": 64, "keys": 64, "warps": 8, "stages": 1, "triton": "3.5.0", "shared": 147712, "resource": {"REG": "255", "STACK": "320", "LOCAL": "0"}}
+{"rows": 64, "keys": 64, "warps": 8, "stages": 2, "triton": "3.5.0", "shared": 221712, "resource": {"REG": "255", "STACK": "280", "LOCAL": "0"}}

@@ -1,0 +1,10 @@
+{"rows": 32, "keys": 32, "warps": 4, "stages": 1, "triton": "3.7.0+fb.beta", "shared": 73728, "resource": {"REG": "255", "STACK": "248", "LOCAL": "0"}}
+{"rows": 32, "keys": 32, "warps": 4, "stages": 2, "triton": "3.7.0+fb.beta", "shared": 75776, "resource": {"REG": "255", "STACK": "128", "LOCAL": "0"}}
+{"rows": 32, "keys": 64, "warps": 4, "stages": 1, "triton": "3.7.0+fb.beta", "shared": 106496, "resource": {"REG": "255", "STACK": "736", "LOCAL": "0"}}
+{"rows": 32, "keys": 64, "warps": 4, "stages": 2, "triton": "3.7.0+fb.beta", "shared": 114688, "resource": {"REG": "255", "STACK": "144", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 4, "stages": 1, "triton": "3.7.0+fb.beta", "shared": 110888, "resource": {"REG": "255", "STACK": "1160", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 4, "stages": 2, "triton": "3.7.0+fb.beta", "shared": 147784, "resource": {"REG": "255", "STACK": "1128", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 8, "stages": 1, "triton": "3.7.0+fb.beta", "shared": 110888, "resource": {"REG": "255", "STACK": "208", "LOCAL": "0"}}
+{"rows": 64, "keys": 32, "warps": 8, "stages": 2, "triton": "3.7.0+fb.beta", "shared": 148040, "resource": {"REG": "255", "STACK": "200", "LOCAL": "0"}}
+{"rows": 64, "keys": 64, "warps": 8, "stages": 1, "triton": "3.7.0+fb.beta", "shared": 147752, "resource": {"REG": "255", "STACK": "312", "LOCAL": "0"}}
+{"rows": 64, "keys": 64, "warps": 8, "stages": 2, "triton": "3.7.0+fb.beta", "shared": 221768, "resource": {"REG": "255", "STACK": "240", "LOCAL": "0"}}

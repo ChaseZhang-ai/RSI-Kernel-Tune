@@ -27,3 +27,7 @@ The student implemented [D0.1’s probe](m0-smoke.py) and submitted it as locked
 ## Student smoke result
 
 Job 1796482814 returned `PROBE PASS` after launching and synchronizing every official workload and one strided, unaligned case. Its [result](seed-b200-smoke.json) records the captured counts separately from launch completion. Torch Profiler captured a single CUDA activity on each workload from wl1 through wl16 and zero activities on wl0. The independent [M=1 NCU result](ncu-wl0.json) observed the seed’s GEMV launch. The launch probe supplied no numerical error or board-style timing measurements.
+
+## Full numerical seed qualification
+
+Job 1796484489 evaluated decision D0.1 at delivery commit `91c4f84add5d0375b3a7fde6b8dfc2b737216a3d`. The byte-exact seed passed all 17 workloads on the shared B200 with a 7.3 µs CUPTI device geomean. The card calculated a local SOL estimate of 0.676800. The [full result](seed-b200-full.json) records each workload and the applied tolerance. The three TMA workloads at M=901, 11948, and 14104 had local SOL estimates of 0.4019, 0.3264, and 0.3326 respectively. Official result 106581 remains the historical board evidence for this source.

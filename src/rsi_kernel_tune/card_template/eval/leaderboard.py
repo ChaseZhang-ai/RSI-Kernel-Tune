@@ -3003,7 +3003,8 @@ def _timer_consistency(problem: dict, impl, dps: bool, device, inp: list) -> dic
             _reset_persisting_l2()
             flush_buf.zero_()
 
-        spans = time_profiler_spans(call, lambda: args, flush, warmup=2, iters=TIMER_ITERS,
+        spans = time_profiler_spans(lambda values: impl(*values), lambda: args, flush,
+                                   warmup=2, iters=TIMER_ITERS,
                                    include_memory=(problem["suite"] == SUITE_SOL))
     except Exception as exc:  # noqa: BLE001 -- a check may not break the evaluation
         return {"status": "unavailable", "events_ms": None, "span_ms": None,

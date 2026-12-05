@@ -19,3 +19,7 @@ The resumed native controller checks the supervisor gate before starting and at 
 On 2026-12-06 the fifth-ranked B200 v1.1 entry was GLM | ZWarp at **0.935353 SOL**. The native run retains its device-latency guidance. Qualification for the central dispatcher uses the live fifth-place score and all 48 passing and timed workloads. [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200)
 
 Job **1796480062** completed its detached environment check, and Forge adopted it on resume. Job **1796482634** completed the native NCU profiling preflight on the seed. The standalone cold-start probe **1796480232** made its first successful seed call in 1.529 seconds under the B200 clock lock. These diagnostics carry neither the full numeric verdict nor the aggregate SOL estimate.
+
+## Top-ten campaign endpoint
+
+The coordinator superseded the top-five goal with top ten. On 2026-12-06 the tenth-ranked B200 v1.1 entry was Donglin Zhuang at **0.926614 SOL**. The controller carries this score and requires a repeatable gain over the strongest measured seed under the same B200 protocol before promotion. Job **1796491949** (profiling probe) and job **1796492021** (untouched 48-workload seed benchmark) were preserved when the controller was checkpointed to update the teacher and student prompt. The revised controller waits on the supervisor gate. [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200)

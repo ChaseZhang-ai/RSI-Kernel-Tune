@@ -1,0 +1,9 @@
+# Nebius B200 launch and toolchain
+
+The first native start `sol-rsi-fb-007_261205-220336-f398` refused the framework default of zero run hours. Retry `sol-rsi-fb-007_261205-220830-51d1` restores the repository NCU launch probe and sets a six-hour run budget with two teacher rounds. It uses SM100 for development and target. Its milestone was authored by a separate Codex teacher session with `gpt-6.2-sol` at medium effort. The coordinator set the machine-readable stop threshold to the preserved 0.0060404858 ms device target. Competition comparisons remain based on official full-card SOL.
+
+The first exact-seed cold probe (forge job 1796479077) entered the shared SSH runner. The B200 clock was 1500/3996 MHz, PyTorch was 2.9.0 CUDA 13.0 and CUPTI imported. Triton could not build `cuda_utils.c` because GCC could not find `Python.h`. The attempt supplied neither a candidate correctness verdict nor timing. The initial frozen four-workload run (1796479182) also stopped during the same helper build, on the first workload M=80.
+
+The operator-local recovery used the matching Ubuntu package `libpython3.12-dev` version `3.12.3-1ubuntu0.17`, SHA-256 `c123ddab7763e45199e21b4ac8545e705f20a0315b9ada4c236b52fb088c4e16`. The verified headers passed a GCC include check on the remote host. The native run and retry source the campaign environment plus operator-local include paths. GPU jobs continue to share the same forge work directory and lock. [Ubuntu snapshot package](https://snapshot.ubuntu.com/ubuntu/20261201T120000Z/pool/main/p/python3.12/libpython3.12-dev_3.12.3-1ubuntu0.17_amd64.deb)
+
+The restored NCU probe job 1796479710 measured `gpu__time_active.sum` on CC 10.0. The [compatibility evidence](compatibility.md) records the first candidate-specific finding and the separate student preparation turn.

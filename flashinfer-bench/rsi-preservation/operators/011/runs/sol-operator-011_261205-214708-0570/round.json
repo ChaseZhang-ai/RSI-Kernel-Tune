@@ -61,5 +61,26 @@
     "evaluation_stack": "v1.1",
     "submission_id": 75984,
     "sol": 0.661728
+  },
+  "repaired_environment_smoke": {
+    "job": 1796482210,
+    "status": "pass",
+    "workload_rows": [
+      1,
+      35,
+      256,
+      8192
+    ],
+    "test_commit": "81e6346e96f2e88e098bd3957974febe2efbc7d0",
+    "test_sha256": "4a8c6a7e19ee391fc7188468be44638bec59875eb330dcd86dcdd502be6ab0a0",
+    "source_sha256": "1f7f3a8315b1ca03333e7327529af7ab861ae7fc3b0a06bed74c721a8685370a",
+    "locked_clocks_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "python": "3.12.3",
+    "python_header_present": true,
+    "scope": "launch and CUDA synchronization only",
+    "workloads_timed": 0
   }
 }

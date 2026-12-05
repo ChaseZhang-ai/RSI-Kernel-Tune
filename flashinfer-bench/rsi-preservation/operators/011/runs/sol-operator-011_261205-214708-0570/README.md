@@ -26,3 +26,9 @@ score, **0.661728** from submission **75984**. The synthetic SOL reference
 is excluded. Staging requires all 43 workloads to pass and time on the
 local B200 and a local mean score that meets the live cutoff.
 [NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/220/B200)
+
+A second post-repair smoke retry on the exact D0.1 source, job 1796482210,
+completed calls and synchronized for M=1, 35, 256, and 8192 on the locked
+B200. The probe verified the Python 3.12 header and reported `PROBE PASS`.
+Its scope was launch verification. The full-workload gate and timing still
+have to run. [Exact successful probe](m0-smoke-retry.py)

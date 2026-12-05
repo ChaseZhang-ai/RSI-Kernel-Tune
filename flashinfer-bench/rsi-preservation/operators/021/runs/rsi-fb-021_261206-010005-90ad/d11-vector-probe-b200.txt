@@ -1,0 +1,10 @@
+16:batch=520128 vector=8 full=True aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=18 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [2, 16], warpsPerCTA = [4, 1], order = [1, 0]}>']
+17:batch=520128 vector=16 full=True aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=18 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [4, 8], warpsPerCTA = [4, 1], order = [1, 0]}>']
+18:batch=65016 vector=8 full=False aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=48 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [2, 16], warpsPerCTA = [2, 1], order = [1, 0]}>']
+19:batch=65016 vector=16 full=False aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=38 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [4, 8], warpsPerCTA = [2, 1], order = [1, 0]}>']
+20:batch=49532 vector=8 full=False aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=48 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [2, 16], warpsPerCTA = [2, 1], order = [1, 0]}>']
+21:batch=49532 vector=16 full=False aligned=True X=ld.global.v4.b32 Y=st.global.v4.b32 shared=0 registers=38 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 8], threadsPerWarp = [4, 8], warpsPerCTA = [2, 1], order = [1, 0]}>']
+22:batch=131088 vector=16 full=True aligned=False X=ld.global.b16 Y=st.global.b16 shared=0 registers=32 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [2, 2], order = [1, 0]}>']
+23:batch=4129 vector=16 full=False aligned=False X=ld.global.b16 Y=st.global.b16 shared=0 registers=199 spills=0 layouts=['#blocked = #ttg.blocked<{sizePerThread = [1, 1], threadsPerWarp = [1, 32], warpsPerCTA = [1, 2], order = [1, 0]}>']
+24:PROBE PASS max_diff=0.0
+25:PROBE PASS max_diff=n/a

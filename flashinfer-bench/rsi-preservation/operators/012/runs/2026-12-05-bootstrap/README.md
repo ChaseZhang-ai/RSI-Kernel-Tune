@@ -1,8 +1,10 @@
 # Operator 012 bootstrap on 2026-12-05
 
-Source checkout `bef6779a571ac1d7210a86d2d32e6d9999e8a068`. Native RSI run `rsi-fb-012_261205-214415-d270` was created from the shared campaign cache with the preserved seed, the SOL-ExecBench card, and two Codex roles configured as `gpt-6.2-sol` at medium effort. The preserved one-hour and two-teacher-round budgets carry forward. Set both development and target architectures to `sm100` for the shared B200.
+Source checkout `bef6779a571ac1d7210a86d2d32e6d9999e8a068`. Native RSI run `rsi-fb-012_261205-215504-bd88` was created from the shared campaign cache with the preserved seed, the SOL-ExecBench card, and two Codex roles configured as `gpt-6.2-sol` at medium effort. The preserved one-hour and two-teacher-round budgets carry forward. Set both development and target architectures to `sm100` for the shared B200.
 
 [Official B200 evidence](official-b200.md) is included in the run card's `prior/` and referenced by the generated prior manifest. It gives both roles the seed's official outcomes and the first measurements to reproduce. Agent role prompts govern access to the reference and evaluator. The shipped backend returned the expected output for a connectivity probe and recorded no fallback. The backend reported no explicit model identity in that probe. Independent RSI teacher guidance and student decisions are pending the development GPU run.
+
+The native loop dry run confirmed it will measure the definition reference through the card’s `ref` mode before distillation. The stock SOL card supplies the published scoring baseline but leaves the teacher’s source input and the local `ref` measurement unspecified. The local task’s `loop.toml.example` names the historical hybrid and [coordinator reference review](reference-review.md) as teacher inputs, retains the published scoring baseline, and adds the reference archives and upstream code sources to the student’s deny lists. The Codex backend carries these lists in its role prompts. The frozen definition, judge and timing code are the original generated files.
 
 ## Card and checks
 

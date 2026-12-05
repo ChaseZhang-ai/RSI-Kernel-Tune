@@ -1,0 +1,98 @@
+{
+  "job_id": "1796479796",
+  "decision_id": "D0.1+D0.2+D0.3",
+  "rsi_commit": "adef694ca807b7d782d0afd38302d0fc8ea507b6",
+  "source_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+  "passed": 21,
+  "total": 21,
+  "device_median_ms": 0.0097,
+  "timing_basis": "cupti_kernel_span",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "local_sol_mean": 0.8972,
+  "workloads": {
+    "wl0": {
+      "device_median_ms": 0.0033,
+      "local_sol": 0.9094
+    },
+    "wl1": {
+      "device_median_ms": 0.0028,
+      "local_sol": 0.9106
+    },
+    "wl2": {
+      "device_median_ms": 0.0048,
+      "local_sol": 0.8745
+    },
+    "wl3": {
+      "device_median_ms": 0.0071,
+      "local_sol": 0.9706
+    },
+    "wl4": {
+      "device_median_ms": 0.7096,
+      "local_sol": 0.8441
+    },
+    "wl5": {
+      "device_median_ms": 0.6985,
+      "local_sol": 0.8619
+    },
+    "wl6": {
+      "device_median_ms": 0.0032,
+      "local_sol": 0.9098
+    },
+    "wl7": {
+      "device_median_ms": 0.0028,
+      "local_sol": 0.9103
+    },
+    "wl8": {
+      "device_median_ms": 0.0048,
+      "local_sol": 0.8735
+    },
+    "wl9": {
+      "device_median_ms": 0.0048,
+      "local_sol": 0.8727
+    },
+    "wl10": {
+      "device_median_ms": 0.0043,
+      "local_sol": 0.8853
+    },
+    "wl11": {
+      "device_median_ms": 0.0042,
+      "local_sol": 0.8865
+    },
+    "wl12": {
+      "device_median_ms": 0.0033,
+      "local_sol": 0.9094
+    },
+    "wl13": {
+      "device_median_ms": 0.0027,
+      "local_sol": 0.9108
+    },
+    "wl14": {
+      "device_median_ms": 0.0048,
+      "local_sol": 0.8741
+    },
+    "wl15": {
+      "device_median_ms": 0.0049,
+      "local_sol": 0.8722
+    },
+    "wl16": {
+      "device_median_ms": 0.0293,
+      "local_sol": 0.9819
+    },
+    "wl17": {
+      "device_median_ms": 0.0052,
+      "local_sol": 0.948
+    },
+    "wl18": {
+      "device_median_ms": 0.0052,
+      "local_sol": 0.8943
+    },
+    "wl19": {
+      "device_median_ms": 0.7027,
+      "local_sol": 0.7549
+    },
+    "wl20": {
+      "device_median_ms": 0.0072,
+      "local_sol": 0.9864
+    }
+  }
+}

@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import importlib.util
+import inspect
 import json
 import sys
 from pathlib import Path
@@ -24,12 +25,16 @@ TRITON_POINTER_TYPES = {
 def launch_specializations(module, workloads):
     specializations = {}
 
-    def record_grid(function, grid):
+    def record_grid(function, _grid):
         def record_launch(*args, **options):
             constexpr_names = {function.arg_names[i] for i in function.constexprs}
+            named_arguments = {name: options.pop(name) for name in function.arg_names
+                               if name in options}
+            call = inspect.signature(function.fn).bind(*args, **named_arguments)
+            call.apply_defaults()
             signature = {}
             constants = {}
-            for name, argument in zip(function.arg_names, args, strict=True):
+            for name, argument in call.arguments.items():
                 if name in constexpr_names:
                     signature[name] = "constexpr"
                     constants[name] = argument

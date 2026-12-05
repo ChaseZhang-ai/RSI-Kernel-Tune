@@ -1,0 +1,444 @@
+{
+  "source_sha256": "9b71cacea29bd18178bcf29516e32814ba38ad1ad4ad0878dbe560c4a1e525e5",
+  "triton": "3.7.0+fb.beta",
+  "workloads": 47,
+  "serial": [
+    {
+      "kernel": "_small",
+      "constants": {
+        "T": 8,
+        "N": 8
+      },
+      "options": {},
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 0,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 32,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 8,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 16,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 64,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 64,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 64,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 128,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 128,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 64,
+        "CHUNK": 128,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "instructions": []
+    }
+  ],
+  "pdl": [
+    {
+      "kernel": "_small",
+      "constants": {
+        "T": 8,
+        "N": 8
+      },
+      "options": {},
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 0,
+        "N": 32,
+        "PDL": false
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "instructions": []
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 32,
+        "N": 32,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.launch_dependents",
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 8,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 16,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 64,
+        "N": 32,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.launch_dependents",
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 64,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 64,
+        "N": 32,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.launch_dependents",
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 128,
+        "N": 32,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.launch_dependents",
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 128,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.wait"
+      ]
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 64,
+        "CHUNK": 128,
+        "N": 32,
+        "PDL": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3,
+        "launch_pdl": true
+      },
+      "instructions": [
+        "griddepcontrol.launch_dependents",
+        "griddepcontrol.wait"
+      ]
+    }
+  ]
+}

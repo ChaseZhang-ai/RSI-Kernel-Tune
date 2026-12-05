@@ -1,0 +1,5 @@
+# Large-path compiler follow-up
+
+On the exact [compatibility probe source](stock35_compat_probe.py), stock Triton 3.5.0 and fbtriton 3.7.1 both compiled the two-stage, one-slot, 128-register arm with a two-CTA static ceiling and zero reported stack and local bytes. At M=2053, 2379 and 8192, shared memory was 107,580 bytes in stock 3.5 and 107,724 bytes in fbtriton. Both used 256 TMEM columns and 256 threads. The uncapped variants stayed at 255 registers and one CTA per SM. Both compilers rejected the two-warp arm at M=8192. [Stock Triton matrix](large-stock35.csv) · [fbtriton matrix](large-fbtriton37.csv)
+
+Run the [probe script](../sol-rsi-fb-007_261205-214436-fb63/probe-large-sm100.py) from the repository root using the matching installed compiler and bundled `cuobjdump` on `PATH`. Pass this directory's `stock35_compat_probe.py` as the candidate input, with both paths relative to the repository root. Stock 3.5 uses a different TTGIR format, so its rows cover code generation and resource checks. Runtime overlap and timing still require locked B200 evaluation. Keep tile, epilogue, allocation cap, and clocks fixed when comparing worker-grid arms.

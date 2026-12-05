@@ -40,9 +40,12 @@ for workload in workloads:
     b = torch.empty((6144, 4096), dtype=torch.float16, device='meta')
     c = torch.empty((m, 6144), dtype=torch.float16, device='meta')
     bm, bn, bk, warps, stages = kernel._CONFIGS[6144, 4096]
-    bound, specialization, kwargs = bind(a, b, c, m, *a.stride(), *b.stride(), *c.stride(),
-        N=6144, K=4096, BLOCK_M=bm, BLOCK_N=bn, BLOCK_K=bk,
-        num_warps=warps, num_stages=stages)
+    signature_values = {"N": 6144} if "N" in jit.signature.parameters else {"MASK_ROWS": m % bm != 0}
+    bound, specialization, kwargs = bind(
+        a, b, c, m, *a.stride(), *b.stride(), *c.stride(),
+        K=4096, BLOCK_M=bm, BLOCK_N=bn, BLOCK_K=bk,
+        num_warps=warps, num_stages=stages, **signature_values,
+    )
     options, signature, constants, attrs = jit._pack_args(backend, kwargs, bound, specialization, None)
     compiled = triton.compile(ASTSource(jit, signature, constants, attrs),
         target=target, options=vars(options))

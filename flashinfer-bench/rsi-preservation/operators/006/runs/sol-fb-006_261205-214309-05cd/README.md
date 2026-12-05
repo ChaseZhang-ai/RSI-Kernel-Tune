@@ -32,3 +32,7 @@ uv run --python 3.12 --no-project --with triton==3.6.0 -- python \
   "$record/compile_launches.py" "$archive/current/kernel.py" \
   ../.campaign/dataset/FlashInfer-Bench/006_gemm_n2048_k4096/workload.jsonl
 ```
+
+## Reference handoff
+
+The next staged native run is `sol-fb-006_261205-215233-d5a9`. Its snapshot SHA-256 is `657e24bfadae17b31523217a55ae840cfd6c49a25c3a76cf500802e01a4f6f2a` and its framework commit is `0aa801ee6d7e7a3e373c50549faf81bb7bc2f8b3`. This snapshot carries Forge's generated prior manifest and the [exact-source evidence and open reference index](CAMPAIGN.md). I verified that it retains the byte-identical warm start, destination-passing entry, and all 29 workloads. The B200 connection still timed out before launch.

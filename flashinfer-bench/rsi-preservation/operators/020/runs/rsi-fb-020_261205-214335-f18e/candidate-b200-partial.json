@@ -1,0 +1,136 @@
+{
+  "job_id": 1796482309,
+  "scope": "partial log before submit runner timeout; no final card verdict",
+  "gpu": "NVIDIA B200",
+  "clocks_mhz": [
+    1500,
+    3996
+  ],
+  "timer": "cupti_kernel_span",
+  "cold_start_s": 3.353,
+  "correctness_passed_count": 15,
+  "timed_count": 14,
+  "expected_count": 19,
+  "runner_deadline_seconds": 1980,
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "seq_len": 7
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.1891
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "seq_len": 1
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.1699
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "seq_len": 32
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.3866
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "seq_len": 80
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.4145
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "seq_len": 901
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.9086
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "seq_len": 16
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.2401
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "seq_len": 15
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.1844
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "seq_len": 14
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.2352
+    },
+    {
+      "name": "wl8",
+      "axes": {
+        "seq_len": 14107
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 7.8754
+    },
+    {
+      "name": "wl9",
+      "axes": {
+        "seq_len": 11948
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 5.238
+    },
+    {
+      "name": "wl10",
+      "axes": {
+        "seq_len": 62
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.265
+    },
+    {
+      "name": "wl11",
+      "axes": {
+        "seq_len": 59
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.3528
+    },
+    {
+      "name": "wl12",
+      "axes": {
+        "seq_len": 58
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.4023
+    },
+    {
+      "name": "wl13",
+      "axes": {
+        "seq_len": 57
+      },
+      "correctness": "PASSED",
+      "device_median_ms": 0.4002
+    },
+    {
+      "name": "wl14",
+      "axes": {
+        "seq_len": 56
+      },
+      "correctness": "PASSED"
+    }
+  ]
+}

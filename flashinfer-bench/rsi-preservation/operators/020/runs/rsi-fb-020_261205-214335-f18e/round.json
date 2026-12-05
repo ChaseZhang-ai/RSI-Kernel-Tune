@@ -101,7 +101,11 @@
       "verdict": "pending",
       "cold_start_seconds": 3.353,
       "cold_start_status": "passed on locked B200",
-      "eval_status": "resumed after gate opened"
+      "eval_status": "runner timeout; partial log only",
+      "eval_job_id": 1796482309,
+      "observed_correctness_passes": 15,
+      "observed_timed_workloads": 14,
+      "expected_workloads": 19
     },
     "supervisor_checkpoint": {
       "gate_exit": 3,

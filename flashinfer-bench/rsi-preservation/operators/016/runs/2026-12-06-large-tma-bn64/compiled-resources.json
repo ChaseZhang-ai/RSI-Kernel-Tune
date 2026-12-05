@@ -1,0 +1,232 @@
+{
+  "source_sha256": "19ac62c6449c69f98e330825ea36091ec051efd74af5fcf14cbee9ce2dae4fed",
+  "target": "sm100",
+  "b200_job": null,
+  "tools": [
+    "compile_specializations.py",
+    "cuobjdump --dump-resource-usage",
+    "Triton cached PTX"
+  ],
+  "rows": [
+    {
+      "compiler": "3.5.0",
+      "label": "control",
+      "workload": 4,
+      "cubin_hash": "1c5073c07d14f41b31d86a1dc6372d7e50467020fbfd8673b9064dd93628505b",
+      "dynamic_shared_bytes": 164156,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 72,
+      "threads_per_cta": 256,
+      "tmem_columns": 512,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.5.0",
+      "label": "control",
+      "workload": 5,
+      "cubin_hash": "c6910c1a9b6a9cba58e7633d9dd5fee8c259d80f20636ec5a98fdc41f33ad944",
+      "dynamic_shared_bytes": 164156,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 72,
+      "threads_per_cta": 256,
+      "tmem_columns": 512,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.5.0",
+      "label": "candidate",
+      "workload": 5,
+      "cubin_hash": "1608cd8f64e9123efeebc34d5bf95ffce26ad72d8f79b36b317999e3ca6228f6",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.5.0",
+      "label": "candidate",
+      "workload": 4,
+      "cubin_hash": "70ea315084a011b9be4e9c83fe10783cf20406e7583265efdc84d521a16b674b",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "control",
+      "workload": 4,
+      "cubin_hash": "640ca4f38c73ccc64dd1a68e391a729d339267441a5c9fa6629ea1f500584e7d",
+      "dynamic_shared_bytes": 164156,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 64,
+      "threads_per_cta": 256,
+      "tmem_columns": 512,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "control",
+      "workload": 14,
+      "cubin_hash": "c00760e95898bbb82af68c8610eccfc0f4ec7135793a7db02ed90440837e85f4",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "control",
+      "workload": 5,
+      "cubin_hash": "c9f93ba44d5e7d70b6acd0b2c62aa8625d9caaa4ccc25c1d458ddd0a95b4080c",
+      "dynamic_shared_bytes": 164156,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 64,
+      "threads_per_cta": 256,
+      "tmem_columns": 512,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "candidate",
+      "workload": 5,
+      "cubin_hash": "de728f12e956f5f3ec790d656e09d0a31527aa5c4c466d17bb5cb21963d49015",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "candidate",
+      "workload": 4,
+      "cubin_hash": "a21151d511536c4e4a54886ce7f700f80d5dc74d41b78e798e194258408d48d4",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    },
+    {
+      "compiler": "3.6.0",
+      "label": "candidate",
+      "workload": 14,
+      "cubin_hash": "c00760e95898bbb82af68c8610eccfc0f4ec7135793a7db02ed90440837e85f4",
+      "dynamic_shared_bytes": 98620,
+      "static_shared_bytes": 1024,
+      "registers_per_thread": 255,
+      "stack_bytes_per_thread": 0,
+      "threads_per_cta": 256,
+      "tmem_columns": 256,
+      "setmaxnreg": [
+        [
+          "dec",
+          "24"
+        ],
+        [
+          "inc",
+          "256"
+        ]
+      ]
+    }
+  ]
+}

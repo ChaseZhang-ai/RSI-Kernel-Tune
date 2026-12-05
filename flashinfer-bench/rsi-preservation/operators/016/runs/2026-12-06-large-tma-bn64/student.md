@@ -1,0 +1,1 @@
+Both stock Triton versions compiled all 18 probe cases. The narrowed large kernels saved 64 KiB of dynamic shared memory and halved TMEM allocation, but the cubins still report 255 registers per thread for 256-thread CTAs. That register footprint rules out two resident CTAs per SM.

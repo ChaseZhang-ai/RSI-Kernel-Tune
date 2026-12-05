@@ -1,0 +1,234 @@
+{
+  "triton": "3.6.0",
+  "target": "sm100",
+  "results": [
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "de285bf4a2a7b56001b43d265ad2fbb38db201cb1d760c0bb6a7b00ca358b210",
+      "shared_bytes": 0,
+      "cubin_bytes": 37104,
+      "workload": 0,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "696272c05f32708597944a9f145d40e4d3be1259d7cbc06b72e3a4bde5f82198",
+      "shared_bytes": 0,
+      "cubin_bytes": 12664,
+      "workload": 1,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "91822105fb0f07b58848d4e9cdd995cd21a25d28fbbc04382291bb8756d909f5",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52408,
+      "workload": 2,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        87,
+        4
+      ],
+      "status": "compiled",
+      "hash": "12a6e958f2dc2feb8d202ac0abc37cd5289e181d5b4e781db17e2f208dbca7ca",
+      "shared_bytes": 22528,
+      "cubin_bytes": 68000,
+      "workload": 3,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        4196
+      ],
+      "status": "compiled",
+      "hash": "a21151d511536c4e4a54886ce7f700f80d5dc74d41b78e798e194258408d48d4",
+      "shared_bytes": 98620,
+      "cubin_bytes": 143736,
+      "workload": 4,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        1049,
+        4
+      ],
+      "status": "compiled",
+      "hash": "0e0592a0e307eed253881cddaa11cf1084c496c92a60a7c77d268c3df911e004",
+      "shared_bytes": 132096,
+      "cubin_bytes": 412272,
+      "workload": 4,
+      "layout": "strided_q"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        3164
+      ],
+      "status": "compiled",
+      "hash": "de728f12e956f5f3ec790d656e09d0a31527aa5c4c466d17bb5cb21963d49015",
+      "shared_bytes": 98620,
+      "cubin_bytes": 139920,
+      "workload": 5,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        791,
+        4
+      ],
+      "status": "compiled",
+      "hash": "9cb56806b7fe9671c4b802f01d5f77d99f9970a25cee9e9e7db1a2d27fb516fb",
+      "shared_bytes": 132096,
+      "cubin_bytes": 408768,
+      "workload": 5,
+      "layout": "strided_q"
+    },
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "de285bf4a2a7b56001b43d265ad2fbb38db201cb1d760c0bb6a7b00ca358b210",
+      "shared_bytes": 0,
+      "cubin_bytes": 37104,
+      "workload": 6,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "696272c05f32708597944a9f145d40e4d3be1259d7cbc06b72e3a4bde5f82198",
+      "shared_bytes": 0,
+      "cubin_bytes": 12664,
+      "workload": 7,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "91822105fb0f07b58848d4e9cdd995cd21a25d28fbbc04382291bb8756d909f5",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52408,
+      "workload": 8,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "91822105fb0f07b58848d4e9cdd995cd21a25d28fbbc04382291bb8756d909f5",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52408,
+      "workload": 9,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "de285bf4a2a7b56001b43d265ad2fbb38db201cb1d760c0bb6a7b00ca358b210",
+      "shared_bytes": 0,
+      "cubin_bytes": 37104,
+      "workload": 10,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "696272c05f32708597944a9f145d40e4d3be1259d7cbc06b72e3a4bde5f82198",
+      "shared_bytes": 0,
+      "cubin_bytes": 12664,
+      "workload": 11,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "91822105fb0f07b58848d4e9cdd995cd21a25d28fbbc04382291bb8756d909f5",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52408,
+      "workload": 12,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "91822105fb0f07b58848d4e9cdd995cd21a25d28fbbc04382291bb8756d909f5",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52408,
+      "workload": 13,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        296
+      ],
+      "status": "compiled",
+      "hash": "c00760e95898bbb82af68c8610eccfc0f4ec7135793a7db02ed90440837e85f4",
+      "shared_bytes": 98620,
+      "cubin_bytes": 142832,
+      "workload": 14,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        134,
+        4
+      ],
+      "status": "compiled",
+      "hash": "0912cc762151a594ef301ba93c0626438c73907d25657982a8e99acd6b97e9a0",
+      "shared_bytes": 115712,
+      "cubin_bytes": 298456,
+      "workload": 14,
+      "layout": "strided_q"
+    }
+  ]
+}

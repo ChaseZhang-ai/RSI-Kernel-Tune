@@ -1,0 +1,36 @@
+# Suggested loop.toml for this leaderboard card — copy to loop.toml and review.
+# SOL-ExecBench scores S = 1 / (1 + (T_k - T_SOL) / (T_b - T_SOL)) per workload against its
+# scoring baseline T_b and the hardware floor T_SOL, timed by the board at SM 1500 /
+# memory 3996 MHz (the lock this card's gpu_entry.sh holds). This card is a GROUP of
+# 15 workloads of board problem 225; the gate is the geomean over them:
+#   wl0    T_b = 0.0390085 ms   T_SOL = 1.45238e-05 ms
+#   wl1    T_b = 0.032896 ms   T_SOL = 2.42064e-06 ms
+#   wl2    T_b = 0.040112 ms   T_SOL = 8.23017e-05 ms
+#   wl3    T_b = 0.226321 ms   T_SOL = 0.00041635 ms
+#   wl4    T_b = 3.93559 ms   T_SOL = 0.190994 ms
+#   wl5    T_b = 2.88228 ms   T_SOL = 0.131221 ms
+#   wl6    T_b = 0.040592 ms   T_SOL = 1.45238e-05 ms
+#   wl7    T_b = 0.032896 ms   T_SOL = 2.42064e-06 ms
+#   wl8    T_b = 0.04008 ms   T_SOL = 8.23017e-05 ms
+#   wl9    T_b = 0.040192 ms   T_SOL = 8.23017e-05 ms
+#   wl10   T_b = 0.040592 ms   T_SOL = 1.45238e-05 ms
+#   wl11   T_b = 0.032896 ms   T_SOL = 2.42064e-06 ms
+#   wl12   T_b = 0.039072 ms   T_SOL = 8.23017e-05 ms
+#   wl13   T_b = 0.03904 ms   T_SOL = 8.23017e-05 ms
+#   wl14   T_b = 1.46691 ms   T_SOL = 0.0023456 ms
+# The reference below is the geomean of their T_b (the board's numbers, not re-measured
+# here), so target_ms = geomean T_b / --equivalence-ratio. The eval JSON's
+# leaderboard.sol_board carries every workload's S and their mean.
+# The definition's eager reference is not timed in-job (problem.json time_reference).
+[loop]
+language    = "triton"           # what the student writes the kernel in
+kb_arch     = "sm100"            # B200
+gate_window = "device"           # = the leaderboard reading (per-call span, cold L2)
+
+arch_ref_name         = "SOL-ExecBench T_b (the board's scoring baseline), geomean over the group"
+arch_ref_ms           = 0.09891694713202798
+arch_ref_device_ms    = 0.09891694713202798
+arch_ref_device_basis = "cupti_kernel_span"   # the board's per-call CUPTI span
+arch_ref_workloads    = ["wl0", "wl1", "wl2", "wl3", "wl4", "wl5", "wl6", "wl7", "wl8", "wl9", "wl10", "wl11", "wl12", "wl13", "wl14"]
+ref_shape             = "016_gqa_ragged_prefill_causal_h32_kv4_d128 group of 15 workloads (wl0, wl1, wl2, wl3, wl4, wl5, wl6, wl7, wl8, wl9, wl10, wl11, wl12, wl13, wl14; geomean)"
+ref_hardware          = "B200"

@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "sources": [
+    {
+      "path": "kernel.py",
+      "kind": "file",
+      "origin": "flashinfer-bench/rsi-preservation/operators/016/current/kernel.py",
+      "license": "Apache-2.0",
+      "role": "init-kernel",
+      "files": [
+        {
+          "path": "kernel.py",
+          "sha256": "f44f2ccd344665c47a7f03dd98a2189deef6350610bc79a1f8709d9c32c667d4",
+          "bytes": 23365
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+The student retained the exact rejected experiment in candidate.patch and restored the initialized kernel.py after both offline compiler runs. Candidate SHA256 is 7f5d07489c29c931ed4ec37d0d867c249499dde1d5a68825bfc1a30d4657f167. Reproduced numerical execution, performance and official scoring are pending.

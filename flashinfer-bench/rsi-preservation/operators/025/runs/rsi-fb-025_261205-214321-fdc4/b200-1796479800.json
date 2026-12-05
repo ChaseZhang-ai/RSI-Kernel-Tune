@@ -1,0 +1,23 @@
+{
+  "run": "rsi-fb-025_261205-214321-fdc4",
+  "job_id": "1796479800",
+  "workspace_commit": "c1ab4bcb34c6172f20a4dedd5ada6772ea4be0aa",
+  "source_sha256": "073e09b04b534a75af7e10da4a900b992a904d5d13f3ffb082d100ec6ee04fd8",
+  "hardware": "B200",
+  "locked_clocks_mhz": {
+    "graphics": 1500,
+    "memory": 3996
+  },
+  "correctness_status": "RUNTIME_ERROR",
+  "expected_workloads": 14,
+  "workloads_reached": [
+    {
+      "name": "wl0",
+      "status": "RUNTIME_ERROR"
+    }
+  ],
+  "completed_numeric_checks": 0,
+  "timed_workloads": 0,
+  "error": "Triton GCC build of __triton_launcher.c failed: Python.h: No such file or directory.",
+  "official_submission_id": null
+}

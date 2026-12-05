@@ -1,0 +1,9 @@
+# Operator 020 native RSI run
+
+This native run started from the exact source behind official submission 106686. It uses the schema-validated milestone from the independent native teacher session. Both Codex roles request `gpt-6.2-sol` at medium effort. [Teacher milestone](../rsi-fb-020_261205-214335-f18e/native-milestone.md)
+
+The student's D0.1 decision consolidates expert counts, row offsets, tile offsets, totals, and tile owners into one INT32 metadata allocation. The clear kernel initializes the live counts and accumulation ranges. Locked B200 job `1796485993` exercised one token, a partial last clear tile, and guard sentinels. It passed with maximum difference 0.0. The exact student commit also compiled all 24 SM100 launch specializations offline with Triton 3.5.0. The probe and compilation give no full-workload verdict or latency result for this decision. [Student kernel](kernel.py) · [Probe source](notes/d01_clear.py) · [SM100 compilation](d01-sm100-triton-3.5.json)
+
+Run the probe within the native card using `python3 notes/d01_clear.py` through its locked `cmd` entry. The probe source imports the staged kernel from the card root.
+
+The separate, fully verified bounded down-projection candidate remains the warm start prepared for the next native run. [Alternating B200 comparison](../rsi-fb-020_261205-214335-f18e/b200-abba-confirmation.json)

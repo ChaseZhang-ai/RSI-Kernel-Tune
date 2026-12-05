@@ -1,0 +1,20 @@
+{
+  "run": "rsi-fb-020_261205-232258-6a6a",
+  "teacher_guidance_origin": "rsi-fb-020_261205-214335-f18e/native-milestone.md",
+  "backend": "codex",
+  "requested_model": "gpt-6.2-sol",
+  "requested_effort": "medium",
+  "student_decision": "D0.1",
+  "student_probe_commit": "63767438b1df2fcd92248de0d0c6c5cced6084ac",
+  "candidate_sha256": "3db478d394694b379591c15438453342f0f24cb57312d14e72068e10bcea9078",
+  "gpu_probe": {
+    "job_id": 1796485993,
+    "scope": "clear-kernel probe with a partial final tile and guard sentinels",
+    "passed": true,
+    "max_diff": 0.0
+  },
+  "full_workload_correctness": null,
+  "measured_latency_ms": null,
+  "official_evaluation_id": null,
+  "action": "retain as in-progress native student decision"
+}

@@ -66,6 +66,7 @@ SSH_OPTS = ("-o", "BatchMode=yes", "-o", "ConnectTimeout=20",
 JOB_LOCK_ENV = "FK_JOB_LOCK_CMD"
 # How often the runner looks for the entry's begin line while the lock command waits.
 LOCK_POLL_S = 2.0
+SSH_QUEUE_TIMEOUT_S = 4 * 60 * 60
 # The entry as started under a lock: this shell prints the begin marker, then becomes the
 # entry. Printed here and not by the runner, so the marker says "the lock was acquired and the
 # entry is starting" -- a job still waiting for the lock has printed none.
@@ -215,7 +216,7 @@ class DirectRunner:
                 return _not_delivered(log_file, f"the GPU lock command could not be started "
                                                 f"({e!r}); the entry never ran")
             try:
-                rc = self._wait_local(proc, log_file, start)
+                rc = self._wait_for_entry(proc, log_file, start)
             except LockNotAcquired:
                 _kill_session(proc)
                 return _not_delivered(log_file, f"the GPU lock command {' '.join(lock)} did not "
@@ -247,8 +248,9 @@ class DirectRunner:
         log_file.flush()
         return STATUS_FAILED
 
-    def _wait_local(self, proc, log_file, start: int | None) -> int:
-        """The local entry's exit status. Raises ``subprocess.TimeoutExpired`` when the entry
+    def _wait_for_entry(self, proc, log_file, start: int | None,
+                    queue_timeout: float | None = None) -> int:
+        """The entry's exit status. Raises ``subprocess.TimeoutExpired`` when the entry
         passed its deadline, ``LockNotAcquired`` when a lock command in front of it did not
         start it within that same time.
 
@@ -258,7 +260,7 @@ class DirectRunner:
         """
         if start is None:
             return proc.wait(timeout=self.deadline_s)
-        limit = time.monotonic() + self.deadline_s
+        limit = time.monotonic() + (self.deadline_s if queue_timeout is None else queue_timeout)
         while not _began(log_file, start, BEGIN_MARKER):
             left = limit - time.monotonic()
             if left <= 0:
@@ -289,8 +291,7 @@ class DirectRunner:
         # a secret is read off stdin, never spelled on a command line `ps` shows
         parts += [f"{{ IFS= read -r {k} || true; }} && export {k}" for k in secrets]
         lock = shlex.quote(f"{self.cfg.exec_workdir.rstrip('/')}/.gpu{self.cfg.exec_gpu}.lock")
-        entry = " ".join(shlex.quote(a) for a in _entry_argv(self.cfg, mode))
-        parts.append(f"echo {BEGIN_MARKER}")
+        entry = " ".join(shlex.quote(a) for a in _locked_entry_argv(_entry_argv(self.cfg, mode)))
         parts.append(f"setsid --wait sh -c {shlex.quote(_SESSION_SCRIPT)} {lock} {entry}")
         return " && ".join(parts)
 
@@ -336,7 +337,11 @@ class DirectRunner:
                     except (BrokenPipeError, OSError):
                         pass
                 try:
-                    rc = proc.wait(timeout=self.deadline_s)
+                    rc = self._wait_for_entry(proc, log_file, start, queue_timeout=SSH_QUEUE_TIMEOUT_S)
+                except LockNotAcquired:
+                    self._stop_remote(log_file)
+                    _kill_group(proc)
+                    return _not_delivered(log_file, f"GPU lock wait exceeded {SSH_QUEUE_TIMEOUT_S}s")
                 except subprocess.TimeoutExpired:
                     self._stop_remote(log_file)
                     _kill_group(proc)

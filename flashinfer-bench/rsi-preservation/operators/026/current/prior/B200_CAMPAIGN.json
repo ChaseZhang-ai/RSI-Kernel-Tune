@@ -142,5 +142,11 @@
     "evaluation_stack_version": "v1.1",
     "fifth_place_score": 0.87141,
     "fifth_place_submission_id": 75190
+  },
+  "official_b200_top_ten": {
+    "date_cst": "2026-12-06",
+    "evaluation_stack_version": "v1.1",
+    "tenth_place_score": 0.857881,
+    "tenth_place_submission_id": 112276
   }
 }

@@ -1,0 +1,5 @@
+M=8828 grid=138 K_stride=5 beats=16 stages=4 lead=3
+M=8828 grid=4 K_stride=5 beats=16 stages=4 lead=3
+M=8828 shared=196852 operand_payload=196608 TMEM_payload=65536 spills=0
+probe contract failed: _store: missing ordered PTX operation tcgen05.wait
+PROBE FAIL max_diff=n/a

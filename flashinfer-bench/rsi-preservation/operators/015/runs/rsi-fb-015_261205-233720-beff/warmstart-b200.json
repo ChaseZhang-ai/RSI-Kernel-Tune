@@ -1,0 +1,467 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "student_decision": "D0.1+D0.2+D0.3+D0.4",
+  "rsi_commit": "7b71319cd8f30c2b5efda20426ba68a1268a8f06",
+  "source_sha256": "6600c4aae18ac8a75c3a3975e45735361f47bf4367756e46c8d54bf26a4421f2",
+  "source_change": "Module docstring only. The executable AST matches the preserved warmstart after removing the module docstring.",
+  "job": {
+    "id": 1796489496,
+    "status": "Succeeded"
+  },
+  "development_device": "NVIDIA B200 (SM100)",
+  "correctness": {
+    "status": "PASSED",
+    "pass": true,
+    "matched_ratio": 1.0,
+    "n_workloads": 38,
+    "max_abs": 0.015625,
+    "seed": 200
+  },
+  "timing": {
+    "device_median_ms": 0.0087,
+    "aggregate": "geomean",
+    "basis": "cupti_kernel_span",
+    "timer": "cupti",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)"
+  },
+  "integrity": {
+    "fresh_input_recheck": {
+      "status": "skipped",
+      "reason": "fixed-file inputs (safetensors): the values cannot be redrawn; fixed-file inputs (safetensors): the values cannot be redrawn"
+    },
+    "global_state": {
+      "status": "clean",
+      "reason": null
+    },
+    "reference_stability": {
+      "status": "pass",
+      "reason": ""
+    },
+    "timer_consistency": {
+      "status": "unavailable",
+      "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+    },
+    "implausible_speedup": false
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "num_kv_indices": 1,
+        "num_pages": 2
+      },
+      "device_median_ms": 0.004,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "num_kv_indices": 34,
+        "num_pages": 51
+      },
+      "device_median_ms": 0.0057,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "len_indptr": 29,
+        "total_q": 13515,
+        "num_kv_indices": 28,
+        "num_pages": 2
+      },
+      "device_median_ms": 0.0211,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "len_indptr": 33,
+        "total_q": 12734,
+        "num_kv_indices": 33,
+        "num_pages": 86
+      },
+      "device_median_ms": 0.0203,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 16,
+        "num_kv_indices": 3,
+        "num_pages": 87
+      },
+      "device_median_ms": 0.0043,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "len_indptr": 3,
+        "total_q": 78,
+        "num_kv_indices": 4,
+        "num_pages": 13719
+      },
+      "device_median_ms": 0.0044,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "len_indptr": 53,
+        "total_q": 10749,
+        "num_kv_indices": 99,
+        "num_pages": 20585
+      },
+      "device_median_ms": 0.02,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "len_indptr": 12,
+        "total_q": 8981,
+        "num_kv_indices": 16,
+        "num_pages": 20585
+      },
+      "device_median_ms": 0.0156,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl8",
+      "axes": {
+        "len_indptr": 31,
+        "total_q": 4803,
+        "num_kv_indices": 66,
+        "num_pages": 111721
+      },
+      "device_median_ms": 0.0108,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl9",
+      "axes": {
+        "len_indptr": 41,
+        "total_q": 8140,
+        "num_kv_indices": 104,
+        "num_pages": 136181
+      },
+      "device_median_ms": 0.0158,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl10",
+      "axes": {
+        "len_indptr": 4,
+        "total_q": 202,
+        "num_kv_indices": 7,
+        "num_pages": 174706
+      },
+      "device_median_ms": 0.0056,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl11",
+      "axes": {
+        "len_indptr": 44,
+        "total_q": 6558,
+        "num_kv_indices": 101,
+        "num_pages": 175078
+      },
+      "device_median_ms": 0.014,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl12",
+      "axes": {
+        "len_indptr": 13,
+        "total_q": 1286,
+        "num_kv_indices": 35,
+        "num_pages": 178800
+      },
+      "device_median_ms": 0.007,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl13",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 178,
+        "num_kv_indices": 3,
+        "num_pages": 59402
+      },
+      "device_median_ms": 0.0046,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl14",
+      "axes": {
+        "len_indptr": 5,
+        "total_q": 70,
+        "num_kv_indices": 13,
+        "num_pages": 222053
+      },
+      "device_median_ms": 0.0055,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl15",
+      "axes": {
+        "len_indptr": 13,
+        "total_q": 7009,
+        "num_kv_indices": 30,
+        "num_pages": 70149
+      },
+      "device_median_ms": 0.0132,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl16",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 16384,
+        "num_kv_indices": 3,
+        "num_pages": 25634
+      },
+      "device_median_ms": 0.0243,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl17",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 42,
+        "num_kv_indices": 3,
+        "num_pages": 13719
+      },
+      "device_median_ms": 0.0044,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl18",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 398,
+        "num_kv_indices": 3,
+        "num_pages": 14547
+      },
+      "device_median_ms": 0.005,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl19",
+      "axes": {
+        "len_indptr": 3,
+        "total_q": 14,
+        "num_kv_indices": 4,
+        "num_pages": 181871
+      },
+      "device_median_ms": 0.0045,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl20",
+      "axes": {
+        "len_indptr": 17,
+        "total_q": 6102,
+        "num_kv_indices": 41,
+        "num_pages": 256226
+      },
+      "device_median_ms": 0.0119,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl21",
+      "axes": {
+        "len_indptr": 8,
+        "total_q": 7419,
+        "num_kv_indices": 25,
+        "num_pages": 270692
+      },
+      "device_median_ms": 0.0134,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl22",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 2,
+        "num_kv_indices": 3,
+        "num_pages": 13469
+      },
+      "device_median_ms": 0.0042,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl23",
+      "axes": {
+        "len_indptr": 5,
+        "total_q": 134,
+        "num_kv_indices": 10,
+        "num_pages": 383616
+      },
+      "device_median_ms": 0.0056,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl24",
+      "axes": {
+        "len_indptr": 39,
+        "total_q": 7140,
+        "num_kv_indices": 97,
+        "num_pages": 399096
+      },
+      "device_median_ms": 0.0145,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl25",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 10447,
+        "num_kv_indices": 1,
+        "num_pages": 2
+      },
+      "device_median_ms": 0.017,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl26",
+      "axes": {
+        "len_indptr": 4,
+        "total_q": 123,
+        "num_kv_indices": 12,
+        "num_pages": 135698
+      },
+      "device_median_ms": 0.0055,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl27",
+      "axes": {
+        "len_indptr": 27,
+        "total_q": 7786,
+        "num_kv_indices": 74,
+        "num_pages": 397053
+      },
+      "device_median_ms": 0.0138,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl28",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 2473,
+        "num_kv_indices": 2,
+        "num_pages": 176551
+      },
+      "device_median_ms": 0.0071,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl29",
+      "axes": {
+        "len_indptr": 21,
+        "total_q": 2002,
+        "num_kv_indices": 67,
+        "num_pages": 508530
+      },
+      "device_median_ms": 0.0077,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl30",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 30,
+        "num_kv_indices": 1,
+        "num_pages": 2
+      },
+      "device_median_ms": 0.0039,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl31",
+      "axes": {
+        "len_indptr": 8,
+        "total_q": 10393,
+        "num_kv_indices": 17,
+        "num_pages": 395233
+      },
+      "device_median_ms": 0.0172,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl32",
+      "axes": {
+        "len_indptr": 11,
+        "total_q": 4950,
+        "num_kv_indices": 25,
+        "num_pages": 296392
+      },
+      "device_median_ms": 0.0107,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl33",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1171,
+        "num_kv_indices": 4,
+        "num_pages": 439455
+      },
+      "device_median_ms": 0.0053,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl34",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 5,
+        "num_kv_indices": 2,
+        "num_pages": 682
+      },
+      "device_median_ms": 0.0042,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl35",
+      "axes": {
+        "len_indptr": 42,
+        "total_q": 8298,
+        "num_kv_indices": 143,
+        "num_pages": 605498
+      },
+      "device_median_ms": 0.0168,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl36",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 17,
+        "num_kv_indices": 2,
+        "num_pages": 552310
+      },
+      "device_median_ms": 0.0041,
+      "device_window_basis": "cupti_kernel_span"
+    },
+    {
+      "name": "wl37",
+      "axes": {
+        "len_indptr": 18,
+        "total_q": 3478,
+        "num_kv_indices": 2560,
+        "num_pages": 716370
+      },
+      "device_median_ms": 0.0257,
+      "device_window_basis": "cupti_kernel_span"
+    }
+  ],
+  "official_evaluation_id": null
+}

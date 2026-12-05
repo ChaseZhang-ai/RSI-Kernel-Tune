@@ -1,0 +1,30 @@
+{
+  "native_stop": "budget",
+  "teacher_meta_steps": 2,
+  "candidate_sha": "91c4f84add5d0375b3a7fde6b8dfc2b737216a3d",
+  "repeat_median_ms": 0.0074,
+  "confirmation_samples": 3,
+  "correctness_monitor": {
+    "status": "ok",
+    "sha": "91c4f84add5d0375b3a7fde6b8dfc2b737216a3d",
+    "job": "1796487865",
+    "alarms": [],
+    "profiles": [
+      "base",
+      "seed1",
+      "zero_block",
+      "int_edges",
+      "amp",
+      "spikes",
+      "repeat",
+      "tiny",
+      "const_rows",
+      "seed2"
+    ],
+    "not_applicable": [
+      "int_edges"
+    ]
+  },
+  "official_seed_evaluation": 106581,
+  "new_candidate": false
+}

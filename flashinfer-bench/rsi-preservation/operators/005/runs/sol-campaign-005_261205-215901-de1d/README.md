@@ -37,3 +37,9 @@ Forge recorded D0.1 as `KEEP` and classified the result as the first numerically
 The independent teacher’s [foundation audit](milestone-audit.md) added D0.3 to measure issue and wait order and segment register budgets on the clustered and tiled routes. The [teacher ledger](teacher-decisions.json) records the accepted patch. The loop reached its budget after accepting the patch and entered final confirmation of the seed. D0.2 and D0.3 remain open.
 
 All three [confirmation replicates](seed-b200-confirmation.json) passed the 17-workload numerical gate. Their CUPTI geomeans were 7.3, 7.4, and 7.4 µs on one B200, with a median of 7.4 µs. Forge queued the separate correctness monitor afterward.
+
+## Completed round
+
+The [round outcome](round-outcome.json) records Forge’s budget stop and its separate correctness monitor. All nine applicable stress profiles passed, with zero alarms. The integer-edge profile was inapplicable. The approved seed is the confirmed source and matches the historical official submission byte for byte.
+
+After the supervisor returned `run`, Forge resumed the same lineage from the accepted audit with one live native process. The continuation disables the optional stall ledger whose report format was incompatible. The concrete proof paths and the full-group correctness and CUPTI timing gates are intact.

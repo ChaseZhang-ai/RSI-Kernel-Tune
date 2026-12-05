@@ -65,3 +65,7 @@ On the dedicated B200, [seed job 1796493849](seed-b200-gpu5.json) passed and tim
 The [D0.3 diagnostic](d0.3-segments.json) also passed on GPU 5 and recorded issue/wait and register evidence for the existing source. It did not change the candidate.
 
 Forge kept D0.3 and closed M0 after [job 1796494022](seed-b200-gpu5-repeat.json) passed and timed 17/17 on GPU 5 at 7.4 µs. The two same-device seed runs differ by 0.1 µs. The [probe patch](d0.3-gpu5-probe.patch) applied with `git apply --unidiff-zero` to the archived initial D0.3 probe reproduces the exact revised test used for the passing scoped diagnostic. Both evaluations exercised the original seed.
+
+## First optimization decision
+
+After M0 closed, the independent teacher authored [D1.1](milestone-m1.md). It holds the descriptor path fixed and sweeps compiler-managed staging at M=901. The teacher requires evidence that staging actually changed, register and spill limits, paired B200 timing, and the full 17-workload correctness gate. The separate student turn took over the decision on GPU 5.

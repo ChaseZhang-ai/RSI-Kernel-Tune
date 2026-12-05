@@ -24,5 +24,20 @@
     ],
     "patch_direction": "Complete D0.2\u2019s M0 topology contract for the clustered and tiled seed routes by pairing measured issue and wait order, including applicable latency-hiding relations, with each segment\u2019s coexisting fragments and non-accumulator register cap.",
     "outcome": "KEEP_PATCH"
+  },
+  {
+    "meta_step": 2,
+    "cause_class": "G1",
+    "deficient_locus": "D0.3\u2019s",
+    "patch_class": "additive",
+    "changed_entries": [
+      "\u00a72",
+      "M0-gate",
+      "D1.1",
+      "M1-gate",
+      "Worked Example"
+    ],
+    "patch_direction": "Add an M1 decision that sweeps the existing descriptor-tiled stage depth on `wl3` first, verifies the compiled staging change and spill behavior with scoped evidence, and judges the change by paired same-job device timing and full-group correctness.",
+    "outcome": "PENDING"
   }
 ]

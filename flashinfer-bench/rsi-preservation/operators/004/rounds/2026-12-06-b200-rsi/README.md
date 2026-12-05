@@ -21,3 +21,7 @@ The student committed the [integrated vector and split-K routes](d03-scaffold.py
 ## Student descriptor-copy probe
 
 The student's [descriptor-copy probe](descriptor_copy.py), workspace commit `939bf052de9b4a79b32a0fd4ce31d03a2efb97fe`, verified both TMA operand loads and zero-filled A tails at M=8828, 8832, 14915, 14976, and 16294. Forge job `1796489483` printed `PROBE PASS max_diff=0.0` on the locked B200. The probe also checked for paired TMA copy instructions in the generated PTX for both tile sizes. The source SHA-256 is `c28f1330f3c114db23389487a4d9b9201943fac6ece0bce482c7ce4b03670acd`. This probe measures descriptor-copy behavior independently of the accumulator and output epilogue.
+
+## First run checkpoint
+
+Forge reverted D0.3 after the failed group job. The student's next decision restored the complete one-launch graph, using the one-stage CTA-local FP32 split-K merge and a three-stage descriptor GEMM with masked FP16 output stores. The [restored scaffold](completed-scaffold.py) is workspace commit `0fd3a80c022a6731ba1df3e87f1b5273d72a6f01`, SHA-256 `7fb37f1a072346f3695a67dc67d3e00edac6ba7ad5419a64d6b4a0824df28312`. The run reached its budget after three recorded decisions, with zero `KEEP` decisions. The restored source reached `SCAFFOLD`, so its full-workload evaluation is still pending. The exact warmstart remains the validated baseline, and no candidate was staged for official evaluation.

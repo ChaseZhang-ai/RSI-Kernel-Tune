@@ -1,0 +1,37 @@
+[
+  {
+    "job_id": 1796485849,
+    "workloads_passed": 14,
+    "workloads_timed": 14,
+    "device_geomean_ms": 0.0047,
+    "local_sol_score": 0.6431
+  },
+  {
+    "job_id": 1796486588,
+    "workloads_passed": 14,
+    "workloads_timed": 14,
+    "device_geomean_ms": 0.0047,
+    "local_sol_score": 0.6435
+  },
+  {
+    "job_id": 1796487248,
+    "workloads_passed": 14,
+    "workloads_timed": 14,
+    "device_geomean_ms": 0.0047,
+    "local_sol_score": 0.6429
+  },
+  {
+    "job_id": 1796487575,
+    "workloads_passed": 14,
+    "workloads_timed": 14,
+    "device_geomean_ms": 0.0047,
+    "local_sol_score": 0.6426
+  },
+  {
+    "job_id": 1796488253,
+    "workloads_passed": 14,
+    "workloads_timed": 14,
+    "device_geomean_ms": 0.0047,
+    "local_sol_score": 0.6431
+  }
+]

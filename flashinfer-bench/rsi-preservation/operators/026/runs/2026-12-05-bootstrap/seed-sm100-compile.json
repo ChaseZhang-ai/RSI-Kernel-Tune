@@ -1,0 +1,55 @@
+{
+  "triton": "3.6.0",
+  "source_sha256": "af64ac654c0a531ce5c063159c40061e61f335edfdc5e6747c17f648bd21b27d",
+  "verification_scope": "offline compilation and PTX inspection",
+  "configurations": [
+    {
+      "kernel": "_small",
+      "span": 512,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 1024,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 1792,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 3584,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_medium",
+      "span": null,
+      "warps": 8,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 32,
+      "evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_large",
+      "span": null,
+      "warps": 4,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 16,
+      "evict_last_qualifiers": 0
+    }
+  ]
+}

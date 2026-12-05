@@ -1,0 +1,70 @@
+{
+  "job_id": "1796479640",
+  "gpu": "NVIDIA B200",
+  "workload": "wl0",
+  "M": 1,
+  "source_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "kernel": "gemv_direct<2>",
+  "blocks": 128,
+  "threads_per_block": 448,
+  "observed_launches": 8,
+  "scope": "NCU profile preflight on the warm start",
+  "metrics": {
+    "dram__bytes_read.sum": {
+      "unit": "byte",
+      "median": 3688832.0,
+      "min": 3688704.0,
+      "max": 3688960.0,
+      "samples": 8
+    },
+    "gpu__time_active.sum": {
+      "unit": "ns",
+      "median": 4128.0,
+      "min": 4096.0,
+      "max": 4224.0,
+      "samples": 8
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+      "unit": "sector",
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "samples": 8
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+      "unit": "sector",
+      "median": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "samples": 8
+    },
+    "launch__registers_per_thread": {
+      "unit": "register/thread",
+      "median": 34.0,
+      "min": 34.0,
+      "max": 34.0,
+      "samples": 8
+    },
+    "launch__shared_mem_per_block_static": {
+      "unit": "byte/block",
+      "median": 112.0,
+      "min": 112.0,
+      "max": 112.0,
+      "samples": 8
+    },
+    "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "median": 7.355,
+      "min": 7.23,
+      "max": 7.74,
+      "samples": 8
+    },
+    "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+      "unit": "inst",
+      "median": 13.879999999999999,
+      "min": 13.67,
+      "max": 14.8,
+      "samples": 8
+    }
+  }
+}

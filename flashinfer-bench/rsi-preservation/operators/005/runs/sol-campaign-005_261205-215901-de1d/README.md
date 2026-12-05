@@ -6,6 +6,8 @@ The SSH runner successfully acquired the shared GPU 0 lock and verified an NVIDI
 
 The original staged run, `sol-campaign-005_261205-214427-8ae2`, exposed two setup issues. Forge’s generated card lacked the existing `eval/ncu_probe.py`, and the loop governor rejected a zero-hour budget. The corrected card copies the repo’s probe and uses the archived one-hour, two-meta-round budget. The card’s correctness and timing paths use their original code.
 
+The [M=1 NCU profile](ncu-wl0.json) recorded eight launches of the seed’s `gemv_direct<2>`. Its median active interval was 4.128 µs in the profiler, with 34 registers per thread and zero local-memory sectors. This is a representative-workload NCU diagnostic.
+
 ## Checkpoint during the supervisor hold
 
 The separate Codex student session at iteration 0 reported `EXHAUSTED` because the milestone and decision ledger were empty. The kernel remained byte-identical to the warm start. The native driver entered teacher diagnostics and submitted its profiling jobs. The [optional stall report](ncu-compatibility.json) identifies the shared Nsight Compute format mismatch observed on job 1796479927.

@@ -34,7 +34,7 @@
     "job_id": 1796484428
   },
   "candidate_latency_ms": 0.4439,
-  "promotion": "held for matched seed comparison and native RSI acceptance",
+  "promotion": "held pending repeatable improvement and native RSI acceptance",
   "native_resume": {
     "gpu": "NVIDIA B200",
     "clock_lock_mhz": {
@@ -143,5 +143,12 @@
       "next_run_budget_hours": 3
     }
   },
-  "candidate_dev_sol": 0.932
+  "candidate_dev_sol": 0.932,
+  "matched_seed_job_id": 1796485079,
+  "comparison": "b200-seed-comparison.json",
+  "active_run_bootstrap": {
+    "run": "rsi-fb-020_261205-232258-6a6a",
+    "teacher_milestone": "native-milestone.md",
+    "milestone_schema": "passed"
+  }
 }

@@ -286,5 +286,11 @@
       "t_b_ms": 3.4968705,
       "t_sol_ms": 0.09782320786707359
     }
-  ]
+  ],
+  "additional_integrity_checks": {
+    "fresh_input_recheck": "skipped",
+    "global_state": "clean",
+    "reference_stability": "pass",
+    "timer_consistency": "unavailable"
+  }
 }

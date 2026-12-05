@@ -9,3 +9,5 @@ To reproduce, put the diagnostic at `notes/d01_seed_replay.py` in the native boa
 The standalone two-repeat control bench returned no aggregate because its second job `1796480131` reached the shared runner deadline after starting M=72. The first 4/4 result in the [focused control record](control-subset.md) remains valid. The stock compiler failure observed here does not diagnose the earlier official M=32 failure on fbtriton.
 
 The independent [top-five teacher handoff](top-five-teacher.md) sets bounded intermediate- and small-M experiments for the native student after D0.1. The existing hard gate for correctness and timing applies to each proposed source.
+
+The top-five snapshot was superseded by the [top-ten campaign target](top-ten.md) on December 6.

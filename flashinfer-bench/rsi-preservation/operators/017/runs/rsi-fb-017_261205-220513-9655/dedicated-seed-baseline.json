@@ -1,0 +1,427 @@
+{
+  "rsi_run": "rsi-fb-017_261205-220513-9655",
+  "submission_name": "017_gqa_ragged_prefill_causal_h32_kv8_d128",
+  "source_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+  "seed_official_submission_id": 107655,
+  "host": "nebius-b200-8",
+  "gpu_index": 3,
+  "hardware": "NVIDIA B200 (SM100)",
+  "protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "aggregate": "single",
+    "seed": 200
+  },
+  "timing_basis": "cupti_kernel_span",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "development_readbacks": [
+    {
+      "job_id": "1796493616",
+      "workloads_passed": 21,
+      "workloads_timed": 21,
+      "device_median_ms": 0.0097,
+      "bwd_median_ms": 0.0436,
+      "local_sol": 0.8969,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0032,
+          "local_sol": 0.9096,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9099,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8745,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0071,
+          "local_sol": 0.9705,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.713,
+          "local_sol": 0.8433,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.7012,
+          "local_sol": 0.8613,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0033,
+          "local_sol": 0.9094,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9087,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl8",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8731,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl9",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8727,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl10",
+          "device_median_ms": 0.0043,
+          "local_sol": 0.8859,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl11",
+          "device_median_ms": 0.0042,
+          "local_sol": 0.8861,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl12",
+          "device_median_ms": 0.0033,
+          "local_sol": 0.909,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl13",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9096,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl14",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8743,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl15",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8733,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl16",
+          "device_median_ms": 0.0293,
+          "local_sol": 0.9819,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl17",
+          "device_median_ms": 0.0052,
+          "local_sol": 0.948,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl18",
+          "device_median_ms": 0.0052,
+          "local_sol": 0.8939,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl19",
+          "device_median_ms": 0.7053,
+          "local_sol": 0.7541,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl20",
+          "device_median_ms": 0.0072,
+          "local_sol": 0.9865,
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "job_id": "1796493736",
+      "workloads_passed": 21,
+      "workloads_timed": 21,
+      "device_median_ms": 0.0097,
+      "bwd_median_ms": 0.044,
+      "local_sol": 0.897,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0032,
+          "local_sol": 0.91,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9087,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8745,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0072,
+          "local_sol": 0.9704,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.7132,
+          "local_sol": 0.8433,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.7013,
+          "local_sol": 0.8613,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0032,
+          "local_sol": 0.9096,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9094,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl8",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8739,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl9",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.873,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl10",
+          "device_median_ms": 0.0043,
+          "local_sol": 0.8859,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl11",
+          "device_median_ms": 0.0042,
+          "local_sol": 0.8869,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl12",
+          "device_median_ms": 0.0033,
+          "local_sol": 0.9088,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl13",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9094,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl14",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8739,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl15",
+          "device_median_ms": 0.0049,
+          "local_sol": 0.8724,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl16",
+          "device_median_ms": 0.0293,
+          "local_sol": 0.9819,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl17",
+          "device_median_ms": 0.0052,
+          "local_sol": 0.948,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl18",
+          "device_median_ms": 0.0052,
+          "local_sol": 0.8945,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl19",
+          "device_median_ms": 0.7055,
+          "local_sol": 0.754,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl20",
+          "device_median_ms": 0.0072,
+          "local_sol": 0.9864,
+          "status": "PASSED"
+        }
+      ]
+    },
+    {
+      "job_id": "1796493850",
+      "workloads_passed": 21,
+      "workloads_timed": 21,
+      "device_median_ms": 0.0097,
+      "bwd_median_ms": 0.0438,
+      "local_sol": 0.897,
+      "workloads": [
+        {
+          "name": "wl0",
+          "device_median_ms": 0.0032,
+          "local_sol": 0.91,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl1",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9096,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl2",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8745,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl3",
+          "device_median_ms": 0.0071,
+          "local_sol": 0.9705,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl4",
+          "device_median_ms": 0.7131,
+          "local_sol": 0.8433,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl5",
+          "device_median_ms": 0.7013,
+          "local_sol": 0.8613,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl6",
+          "device_median_ms": 0.0033,
+          "local_sol": 0.9092,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl7",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9092,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl8",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8735,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl9",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.873,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl10",
+          "device_median_ms": 0.0042,
+          "local_sol": 0.8862,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl11",
+          "device_median_ms": 0.0042,
+          "local_sol": 0.8867,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl12",
+          "device_median_ms": 0.0033,
+          "local_sol": 0.9092,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl13",
+          "device_median_ms": 0.0028,
+          "local_sol": 0.9094,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl14",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8737,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl15",
+          "device_median_ms": 0.0048,
+          "local_sol": 0.8735,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl16",
+          "device_median_ms": 0.0294,
+          "local_sol": 0.9818,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl17",
+          "device_median_ms": 0.0051,
+          "local_sol": 0.9482,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl18",
+          "device_median_ms": 0.0052,
+          "local_sol": 0.8939,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl19",
+          "device_median_ms": 0.7052,
+          "local_sol": 0.7541,
+          "status": "PASSED"
+        },
+        {
+          "name": "wl20",
+          "device_median_ms": 0.0072,
+          "local_sol": 0.9865,
+          "status": "PASSED"
+        }
+      ]
+    }
+  ]
+}

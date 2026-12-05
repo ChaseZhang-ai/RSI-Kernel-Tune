@@ -48,3 +48,5 @@ ssh nebius-b200 'source /home/solbench/solbench-rsi/env.sh; python3 -c "import i
 ```
 
 Compare each distinct candidate with the confirmed seed on the same 21-workload card, the same B200, locked 1500/3996 MHz clocks and cold CUPTI timing. The measured successful seed runs span 0.8971–0.8974 local SOL and 9.6–9.7 µs device geomean. Treat changes inside the observed spread as unresolved and retain the previous best on ties or regressions. Retest a promising result to establish a repeatable gain. Preserve the exact evaluated source and job IDs.
+
+On the assigned development B200 GPU 3, three native seed jobs passed and timed all 21 workloads with locked CUPTI timing. Each measured 9.7 µs geometric mean and 0.8969–0.8970 local SOL. Use these same-card measurements as the controlling baseline on this lease. [Dedicated GPU 3 seed evidence](../runs/rsi-fb-017_261205-220513-9655/dedicated-seed-baseline.json)

@@ -20,5 +20,14 @@
     "mode": "cmd:python3 notes/lever_pricing_run.py notes/levers.json --workload wl0"
   },
   "checkpointed_before_new_gpu_dispatch": true,
-  "resumption_condition": "Supervisor gate opens with the coordinator-confirmed GPU assignment."
+  "resumption_condition": "Supervisor gate opens with the coordinator-confirmed GPU assignment.",
+  "resumed_on_assignment": {
+    "host": "nebius-b200-8",
+    "gpu": 1,
+    "verified_ssh": true,
+    "startup_ncu_job": 1796493544,
+    "comparison_seed_job": 1796493602,
+    "shared_gpu_lock": "same remote workdir, index 1"
+  },
+  "old_job_disposition": "Canceled through native submit stop after stopping the controller and verifying the lock waiter. Forge records Failed because the runner received SIGTERM before execution."
 }

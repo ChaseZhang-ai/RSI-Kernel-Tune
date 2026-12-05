@@ -289,5 +289,6 @@
     }
   ],
   "native_verdict": "KEEP",
-  "campaign_best_action": "Preserve the verified seed as the full-group baseline; retain the scoped stage-depth gain as optimization evidence."
+  "campaign_best_action": "Preserve the verified seed as the full-group baseline; retain the scoped stage-depth gain as optimization evidence.",
+  "native_patch_outcome": "REVERT_PATCH"
 }

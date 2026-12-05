@@ -1,0 +1,44 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "preflight_jobs": [
+    {
+      "id": 1796485046,
+      "status": "Succeeded"
+    },
+    {
+      "id": 1796485521,
+      "status": "Succeeded"
+    },
+    {
+      "id": 1796485890,
+      "status": "Succeeded"
+    }
+  ],
+  "warmstart_profiling_jobs": [
+    {
+      "id": 1796486730,
+      "status": "Succeeded",
+      "ledger_available": false
+    },
+    {
+      "id": 1796487280,
+      "status": "Succeeded",
+      "ledger_available": false
+    }
+  ],
+  "first_student_turn": {
+    "role": "student",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "refusal_check": "clean",
+    "rc": 0,
+    "total_tokens": 283949,
+    "session_fingerprint": "c3ec209f3f2dd129fb48c06a9697acbef60c68dae9b1f847c1c7212c17ad4b1b",
+    "effort_configured": "medium",
+    "outcome": "EXHAUSTED (The supplied milestone.md is absent and status.jsonl is empty, so there is no authorized decision to implement. The workspace is unchanged.)"
+  },
+  "warmstart_sha256": "de8dde4acf322a94165b4528f6ee68c64782eaa6fbc59e96cfc46b05c3bb79d3",
+  "native_round_state": "Preliminary student stopped because the card supplied no initial milestone. Native meta diagnosis follows locked warmstart profiling.",
+  "candidate_evaluations_to_date": 0,
+  "official_evaluation_id": null
+}

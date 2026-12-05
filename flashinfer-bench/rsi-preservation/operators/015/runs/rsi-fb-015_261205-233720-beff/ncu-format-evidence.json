@@ -1,0 +1,10 @@
+{
+  "job_id": 1796486730,
+  "ncu_version": "2026.3.1.0",
+  "kernel": "_fused",
+  "profiled_launches": 8,
+  "ncu_report_suffix": ".ncu-repz",
+  "collector_expected_suffix": ".ncu-rep",
+  "collector_outcome": "STALL-FAIL reason=no-report; PMTL-FAIL reason=no-report",
+  "native_fallback": "diagnosing without stall ledger"
+}

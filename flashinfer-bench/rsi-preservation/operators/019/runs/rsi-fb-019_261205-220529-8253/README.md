@@ -20,3 +20,5 @@ The coordinator replayed the launch specializations against the same 38 official
 | `(32, 32, 4, 2)` | All captured specializations compiled | 75,776 for the wide route |
 
 Reproduce with the archived [`check_sm100.py`](../2026-12-05-bootstrap/check_sm100.py) and the official `workload.jsonl`. The same-width one-stage control isolates the pipeline option and restores code generation on the shared compiler. These controls have compiler evidence only. They require their own GPU correctness and timing.
+
+Job `1796484784` passed both split-handoff predicates on the shared B200 at 1500/3996 MHz using Triton 3.5.0. The maximum finite error versus the student probe's FP64 reference was `0.00095339163`, and its empty-partition sentinels matched. The native RSI driver recorded `2/2 PASS`. The same auxiliary probe under the CPU interpreter with BF16 dot decoding also passed, with maximum finite error `0.00091989352`. These are split-path mechanism checks. The full frozen card verdict and CUPTI timing for this draft remain pending.

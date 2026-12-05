@@ -12,3 +12,9 @@ The SSH job runner reached the shared NVIDIA B200 and used the shared GPU 0 lock
 | 1796479264 | Seed replay correctness and timing | The same missing import stopped input construction before the first correctness verdict. Neither the three known failures nor their controls produced a reading. |
 
 The coordinator was notified of the missing shared dependency. No change to the shared environment was made from this clone. This checkpoint contains no performance or correctness verdict, teacher milestone, student decision, or official submission.
+
+## Shared dependency recovery
+
+The reference baseline also failed in jobs 1796479381, 1796479627 and 1796479873 with the same missing import. After the coordinator installed `packaging` 26.4, a read-only check through the shared `env.sh` successfully imported `safetensors.torch`. The coordinator also verified the installed Python 3.12 headers. The operator's dependency issue was cleared.
+
+The supervisor allowed the six-workload replay retry, which queued its cold-start job 1796480409 through Forge. Native reference retry 1796480069 was already waiting on the same lock. The supervisor then held new work while these two jobs were in flight. There is still one native run, with no additional native run or official submission started.

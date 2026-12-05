@@ -1,0 +1,227 @@
+{
+  "rsi_run": "rsi-fb-016_261206-030217-b7f5",
+  "job_id": 1796497884,
+  "native_commit": "88053b44051ca9bcf2b839140aadf8f1b63b909c",
+  "harness_repository_commit": "c270552dd030d3d16b943687e49fcba204dbf715",
+  "harness_sha256": "e0dd03fce29e914396f9ff1342b8ff5928334e326ce224af55982b0242ded321",
+  "source_sha256": "95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55",
+  "timer_consistency": {
+    "status": "ok",
+    "events_ms": 0.0061,
+    "span_ms": 0.0031,
+    "wall_ms": 0.0251,
+    "event_overhead_ms": 0.0015,
+    "compared_events_ms": 0.0061
+  },
+  "local_sol": 0.9206,
+  "device_geomean_ms": 0.0084,
+  "workloads_passed": 15,
+  "workloads_timed": 15,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timing_protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "aggregate": "single",
+    "seed": 200
+  },
+  "device_window_basis": "cupti_kernel_span",
+  "runner": "native Forge SSH GPU 0",
+  "workloads": [
+    {
+      "name": "wl0",
+      "workload_uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.003,
+      "local_sol": 0.9287
+    },
+    {
+      "name": "wl1",
+      "workload_uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0027,
+      "local_sol": 0.9241
+    },
+    {
+      "name": "wl2",
+      "workload_uuid": "3ca7457e-e4b1-42a4-b6c7-c0b37c461054",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0043,
+      "local_sol": 0.9049
+    },
+    {
+      "name": "wl3",
+      "workload_uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+      "axes": {
+        "len_indptr": 4,
+        "total_q": 172,
+        "total_kv": 172
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0101,
+      "local_sol": 0.9589
+    },
+    {
+      "name": "wl4",
+      "workload_uuid": "007ddabb-3c8c-48a1-a693-c0618d32243c",
+      "axes": {
+        "len_indptr": 34,
+        "total_q": 16294,
+        "total_kv": 16294
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.6354,
+      "local_sol": 0.8939
+    },
+    {
+      "name": "wl5",
+      "workload_uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+      "axes": {
+        "len_indptr": 28,
+        "total_q": 12251,
+        "total_kv": 12251
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.4611,
+      "local_sol": 0.8929
+    },
+    {
+      "name": "wl6",
+      "workload_uuid": "bc3eb7f5-4695-4087-9683-146d3864843a",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.003,
+      "local_sol": 0.9308
+    },
+    {
+      "name": "wl7",
+      "workload_uuid": "3860876f-aa97-4b4c-8016-592689ef76ef",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0027,
+      "local_sol": 0.9245
+    },
+    {
+      "name": "wl8",
+      "workload_uuid": "1cf13773-8521-47d9-a8e6-5652c5b77d47",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0043,
+      "local_sol": 0.9047
+    },
+    {
+      "name": "wl9",
+      "workload_uuid": "3f33d63c-822e-410e-802e-615126af8cf5",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0043,
+      "local_sol": 0.9051
+    },
+    {
+      "name": "wl10",
+      "workload_uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.003,
+      "local_sol": 0.9306
+    },
+    {
+      "name": "wl11",
+      "workload_uuid": "121a7fdc-3a6a-4c84-8481-233af59214d6",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0027,
+      "local_sol": 0.9239
+    },
+    {
+      "name": "wl12",
+      "workload_uuid": "221384a1-1d62-48aa-b062-cc91b0f949fc",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0043,
+      "local_sol": 0.9023
+    },
+    {
+      "name": "wl13",
+      "workload_uuid": "9200effe-dc13-4348-a484-6fdaf015f175",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0043,
+      "local_sol": 0.9029
+    },
+    {
+      "name": "wl14",
+      "workload_uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+      "axes": {
+        "len_indptr": 16,
+        "total_q": 969,
+        "total_kv": 969
+      },
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "device_median_ms": 0.0311,
+      "local_sol": 0.9807
+    }
+  ],
+  "official_evaluation_id": null
+}

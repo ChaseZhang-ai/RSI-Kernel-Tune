@@ -1,0 +1,929 @@
+{
+  "local_job_id": 1796498505,
+  "device": "NVIDIA B200",
+  "triton": "3.5.0",
+  "source_sha256": "95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55",
+  "native_control_job": 1796497884,
+  "verdict": "PASS",
+  "student_decisions": [
+    {
+      "iter": 0,
+      "decision_id": "D0.1",
+      "change": "Preserved the initialized kernel.py byte-for-byte and verified its SHA-256 digest `95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55` against both archived repaired-harness full-card controls, jobs 1796497514 and 1796497680.",
+      "correctness": true,
+      "verdict": "KEEP",
+      "device_median_ms": 0.0084,
+      "sha": "88053b44051ca9bcf2b839140aadf8f1b63b909c",
+      "n_workloads": 15,
+      "reading_of": null
+    },
+    {
+      "iter": 1,
+      "decision_id": "D0.2",
+      "change": "Archived the byte-identical seed\u2019s operand and shared-memory exchange ledger in commit f049fca using B200 job 1796498505, including 14 synchronized launches, the empty-Q host return, and the descriptor route\u2019s N/A result on Triton 3.5.0.",
+      "correctness": true,
+      "verdict": "KEEP",
+      "device_median_ms": 0.0084,
+      "sha": "16243789b0ed36035859efdf823d3e39e0186db0",
+      "n_workloads": 15,
+      "reading_of": 0
+    }
+  ],
+  "routes": [
+    {
+      "case": "one_key",
+      "nq": 1,
+      "nk": 1,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_one_key",
+      "grid": [
+        32
+      ],
+      "num_warps": 1,
+      "shared": 0,
+      "cubin": "64fa62f237688a454033bf757708a600d5947ec88376cf49cd2a3f8e3972b604",
+      "native_atoms": {}
+    },
+    {
+      "case": "tiny",
+      "nq": 6,
+      "nk": 6,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "num_warps": 1,
+      "shared": 0,
+      "cubin": "26034912be951c3b39bfe7240abe71debe312ea489a22d262ade043bef368b64",
+      "native_atoms": {}
+    },
+    {
+      "case": "short16",
+      "nq": 16,
+      "nk": 16,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_single_sequence",
+      "grid": [
+        1,
+        32
+      ],
+      "num_warps": 4,
+      "shared": 8192,
+      "cubin": "ba51a1f110465bd551a8e9aa3234877ea4cba04a966d75e05ec21e4f4b080e9e",
+      "native_atoms": {
+        "STS.128": [
+          6,
+          "0x360",
+          "0x580"
+        ],
+        "LDSM.16.M88.4": [
+          13,
+          "0x4e0",
+          "0xdf0"
+        ],
+        "HMMA.16816.F32.BF16": [
+          12,
+          "0x5b0",
+          "0xea0"
+        ],
+        "STS": [
+          6,
+          "0x980",
+          "0xc30"
+        ],
+        "LDS": [
+          6,
+          "0x9d0",
+          "0xcf0"
+        ],
+        "STSM.16.M88.2": [
+          1,
+          "0xdc0",
+          "0xdc0"
+        ],
+        "LDSM.16.MT88.4": [
+          2,
+          "0xe00",
+          "0xe10"
+        ],
+        "STSM.16.M88.4": [
+          2,
+          "0x1510",
+          "0x1690"
+        ],
+        "LDS.128": [
+          2,
+          "0x15c0",
+          "0x1720"
+        ]
+      }
+    },
+    {
+      "case": "short32",
+      "nq": 32,
+      "nk": 32,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_single_sequence",
+      "grid": [
+        2,
+        32
+      ],
+      "num_warps": 4,
+      "shared": 12288,
+      "cubin": "dcb177c00e7f930c6ab0af603769a8f53f2acf0ae1a20a89323ffad3981c8643",
+      "native_atoms": {
+        "STS.128": [
+          10,
+          "0x3a0",
+          "0x5f0"
+        ],
+        "LDSM.16.M88.4": [
+          14,
+          "0x550",
+          "0xeb0"
+        ],
+        "HMMA.16816.F32.BF16": [
+          16,
+          "0x650",
+          "0x1140"
+        ],
+        "STS": [
+          6,
+          "0xa00",
+          "0xcd0"
+        ],
+        "LDS": [
+          6,
+          "0xa50",
+          "0xd50"
+        ],
+        "STSM.16.M88.2": [
+          1,
+          "0xdf0",
+          "0xdf0"
+        ],
+        "LDSM.16.MT88.4": [
+          4,
+          "0xe90",
+          "0xf10"
+        ],
+        "STSM.16.M88.4": [
+          2,
+          "0x15e0",
+          "0x17b0"
+        ],
+        "LDS.128": [
+          2,
+          "0x16c0",
+          "0x1840"
+        ]
+      }
+    },
+    {
+      "case": "short16_32_64",
+      "nq": 34,
+      "nk": 34,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "num_warps": 4,
+      "shared": 20480,
+      "cubin": "939e49981e104bc8174c8372302c839aac94aa741f1c6e2b636007b543634b50",
+      "native_atoms": {
+        "STS.128": [
+          34,
+          "0x4c0",
+          "0x38a0"
+        ],
+        "LDSM.16.M88.4": [
+          47,
+          "0x590",
+          "0x4600"
+        ],
+        "HMMA.16816.F32.BF16": [
+          60,
+          "0x6a0",
+          "0x48d0"
+        ],
+        "STS": [
+          18,
+          "0x9c0",
+          "0x4320"
+        ],
+        "LDS": [
+          18,
+          "0xa10",
+          "0x4350"
+        ],
+        "STSM.16.M88.2": [
+          2,
+          "0xdc0",
+          "0x26c0"
+        ],
+        "LDSM.16.MT88.4": [
+          14,
+          "0xe90",
+          "0x45c0"
+        ],
+        "STSM.16.M88.4": [
+          7,
+          "0x13b0",
+          "0x4e70"
+        ],
+        "LDS.128": [
+          6,
+          "0x1530",
+          "0x4ef0"
+        ]
+      }
+    },
+    {
+      "case": "short32_64",
+      "nq": 34,
+      "nk": 48,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "num_warps": 4,
+      "shared": 20480,
+      "cubin": "bcd03e806448f9029bc50986cc2f3374f064a4a920886ef3d31da639ac604c01",
+      "native_atoms": {
+        "STS.128": [
+          28,
+          "0x4d0",
+          "0x2080"
+        ],
+        "LDSM.16.M88.4": [
+          34,
+          "0x5f0",
+          "0x2de0"
+        ],
+        "HMMA.16816.F32.BF16": [
+          48,
+          "0x700",
+          "0x2fe0"
+        ],
+        "STS": [
+          12,
+          "0xa50",
+          "0x2a00"
+        ],
+        "LDS": [
+          12,
+          "0xaa0",
+          "0x2a90"
+        ],
+        "STSM.16.M88.2": [
+          1,
+          "0xe80",
+          "0xe80"
+        ],
+        "LDSM.16.MT88.4": [
+          12,
+          "0xed0",
+          "0x2da0"
+        ],
+        "STSM.16.M88.4": [
+          5,
+          "0x14d0",
+          "0x35c0"
+        ],
+        "LDS.128": [
+          4,
+          "0x1700",
+          "0x3690"
+        ]
+      }
+    },
+    {
+      "case": "short64",
+      "nq": 16,
+      "nk": 64,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_single_sequence",
+      "grid": [
+        1,
+        32
+      ],
+      "num_warps": 4,
+      "shared": 20480,
+      "cubin": "d2eb76fb0fcac4ad519a70beb84b4949324e2e38a6914a444e10becc2a474710",
+      "native_atoms": {
+        "STS.128": [
+          18,
+          "0x4c0",
+          "0x780"
+        ],
+        "LDSM.16.M88.4": [
+          20,
+          "0x530",
+          "0x14c0"
+        ],
+        "HMMA.16816.F32.BF16": [
+          32,
+          "0x7e0",
+          "0x16d0"
+        ],
+        "STS": [
+          6,
+          "0xcd0",
+          "0x1090"
+        ],
+        "LDS": [
+          6,
+          "0xd20",
+          "0x1130"
+        ],
+        "STSM.16.M88.4": [
+          3,
+          "0x11e0",
+          "0x1ca0"
+        ],
+        "LDSM.16.MT88.4": [
+          8,
+          "0x1240",
+          "0x1440"
+        ],
+        "LDS.128": [
+          2,
+          "0x1c60",
+          "0x1d20"
+        ]
+      }
+    },
+    {
+      "case": "packed_hmma_b1",
+      "nq": 65,
+      "nk": 65,
+      "batch": 1,
+      "offset_stride": 1,
+      "symbol": "_packed",
+      "grid": [
+        33,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 22528,
+      "cubin": "0c187f64b9071bc73eaff5020225a9604541580bc852aeb46f860041932f98e5",
+      "native_atoms": {
+        "STS.128": [
+          18,
+          "0x470",
+          "0x1110"
+        ],
+        "LDSM.16.M88.4": [
+          20,
+          "0xe00",
+          "0x1ca0"
+        ],
+        "HMMA.16816.F32.BF16": [
+          32,
+          "0x1160",
+          "0x1dc0"
+        ],
+        "STS": [
+          6,
+          "0x1600",
+          "0x19b0"
+        ],
+        "LDS": [
+          6,
+          "0x1640",
+          "0x1a00"
+        ],
+        "STSM.16.M88.4": [
+          3,
+          "0x1a80",
+          "0x2aa0"
+        ],
+        "LDSM.16.MT88.4": [
+          8,
+          "0x1af0",
+          "0x1c80"
+        ],
+        "LDS.128": [
+          2,
+          "0x29e0",
+          "0x2b70"
+        ]
+      }
+    },
+    {
+      "case": "packed_hmma",
+      "nq": 172,
+      "nk": 172,
+      "batch": 3,
+      "offset_stride": 1,
+      "symbol": "_packed",
+      "grid": [
+        87,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 22528,
+      "cubin": "0b8cdd1c910823a6dd53264a13e86cbda70c335dbaa4e260de4746c5cd685c9a",
+      "native_atoms": {
+        "STS.128": [
+          18,
+          "0x750",
+          "0x13b0"
+        ],
+        "LDSM.16.M88.4": [
+          20,
+          "0x10a0",
+          "0x2030"
+        ],
+        "HMMA.16816.F32.BF16": [
+          32,
+          "0x1400",
+          "0x20e0"
+        ],
+        "STS": [
+          6,
+          "0x18d0",
+          "0x1ea0"
+        ],
+        "LDS": [
+          6,
+          "0x1950",
+          "0x1ed0"
+        ],
+        "STSM.16.M88.4": [
+          3,
+          "0x1ef0",
+          "0x2e70"
+        ],
+        "LDSM.16.MT88.4": [
+          8,
+          "0x1f40",
+          "0x2010"
+        ],
+        "LDS.128": [
+          2,
+          "0x2cd0",
+          "0x2f20"
+        ]
+      }
+    },
+    {
+      "case": "mid_card",
+      "nq": 969,
+      "nk": 969,
+      "batch": 15,
+      "offset_stride": 1,
+      "symbol": "_packed",
+      "grid": [
+        134,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 115712,
+      "cubin": "3767b57f30390e674e4224032af68b6f0445521545f2b1f09b294a461ce13ca4",
+      "native_atoms": {
+        "LDS.U8": [
+          1,
+          "0x90",
+          "0x90"
+        ],
+        "STS": [
+          2,
+          "0x2b0",
+          "0x2f0"
+        ],
+        "LDS": [
+          56,
+          "0x3f0",
+          "0x12eb0"
+        ],
+        "STS.U8": [
+          1,
+          "0x4e0",
+          "0x4e0"
+        ],
+        "STS.128": [
+          16,
+          "0x1240",
+          "0x129e0"
+        ],
+        "STTM.16dp32bit_t0_t15.x64": [
+          5,
+          "0x1420",
+          "0xf140"
+        ],
+        "STTM.16dp32bit_t16_t31.x64": [
+          5,
+          "0x1430",
+          "0xf150"
+        ],
+        "LDGSTS.E.BYPASS.128": [
+          144,
+          "0x1b70",
+          "0x105d0"
+        ],
+        "UTCHMMA": [
+          64,
+          "0x29a0",
+          "0xfb40"
+        ],
+        "LDTM.16dp32bit_t0_t15.x32": [
+          4,
+          "0x2ee0",
+          "0xdb60"
+        ],
+        "LDTM.16dp32bit_t16_t31.x32": [
+          4,
+          "0x2ef0",
+          "0xdb70"
+        ],
+        "STTM.16dp32bit_t0_t15.x16": [
+          4,
+          "0x37b0",
+          "0xec90"
+        ],
+        "STTM.16dp32bit_t16_t31.x16": [
+          4,
+          "0x37c0",
+          "0xeca0"
+        ],
+        "LDTM.16dp32bit_t0_t15.x64": [
+          5,
+          "0x3810",
+          "0x10fb0"
+        ],
+        "LDTM.16dp32bit_t16_t31.x64": [
+          5,
+          "0x3820",
+          "0x10fc0"
+        ],
+        "LDSM.16.M88.4": [
+          8,
+          "0x12460",
+          "0x12b50"
+        ],
+        "STSM.16.M88": [
+          1,
+          "0x12d50",
+          "0x12d50"
+        ],
+        "LDSM.16.M88": [
+          1,
+          "0x12d70",
+          "0x12d70"
+        ]
+      }
+    },
+    {
+      "case": "large_card",
+      "nq": 16294,
+      "nk": 16294,
+      "batch": 33,
+      "offset_stride": 1,
+      "symbol": "_packed",
+      "grid": [
+        1049,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 98336,
+      "cubin": "4ca4ed49f89c7a2fc0f8ef4a025510dd5381eee0871db22b368caab5d5038c9d",
+      "native_atoms": {
+        "LDS.U8": [
+          1,
+          "0xb0",
+          "0xb0"
+        ],
+        "STS": [
+          11,
+          "0x2d0",
+          "0xb00"
+        ],
+        "LDS": [
+          59,
+          "0x420",
+          "0x183b0"
+        ],
+        "STS.U8": [
+          1,
+          "0x510",
+          "0x510"
+        ],
+        "STTM.x128": [
+          5,
+          "0x2420",
+          "0x12630"
+        ],
+        "STS.128": [
+          32,
+          "0x2450",
+          "0x17a20"
+        ],
+        "LDGSTS.E.BYPASS.128": [
+          112,
+          "0x28b0",
+          "0x138d0"
+        ],
+        "UTCHMMA": [
+          64,
+          "0x3300",
+          "0x13200"
+        ],
+        "LDTM.x64": [
+          4,
+          "0x3610",
+          "0xfb70"
+        ],
+        "STTM.x32": [
+          4,
+          "0x4680",
+          "0x11d30"
+        ],
+        "LDTM.x128": [
+          5,
+          "0x46c0",
+          "0x14750"
+        ],
+        "LDSM.16.M88.4": [
+          16,
+          "0x16e20",
+          "0x17d80"
+        ]
+      }
+    },
+    {
+      "case": "large_card_b27",
+      "nq": 12251,
+      "nk": 12251,
+      "batch": 27,
+      "offset_stride": 1,
+      "symbol": "_packed",
+      "grid": [
+        791,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 98336,
+      "cubin": "e7f2574a4018c7739997c9b9e3195baf96bb8a6625b92523e701bbe412e880bb",
+      "native_atoms": {
+        "LDS.U8": [
+          1,
+          "0xb0",
+          "0xb0"
+        ],
+        "STS": [
+          2,
+          "0x2d0",
+          "0x310"
+        ],
+        "LDS": [
+          50,
+          "0x410",
+          "0x18030"
+        ],
+        "STS.U8": [
+          1,
+          "0x500",
+          "0x500"
+        ],
+        "STS.128": [
+          32,
+          "0x20a0",
+          "0x176a0"
+        ],
+        "STTM.x128": [
+          5,
+          "0x2120",
+          "0x122b0"
+        ],
+        "LDGSTS.E.BYPASS.128": [
+          112,
+          "0x2540",
+          "0x13550"
+        ],
+        "UTCHMMA": [
+          64,
+          "0x2f90",
+          "0x12e80"
+        ],
+        "LDTM.x64": [
+          4,
+          "0x32a0",
+          "0xf7f0"
+        ],
+        "STTM.x32": [
+          4,
+          "0x4310",
+          "0x119b0"
+        ],
+        "LDTM.x128": [
+          5,
+          "0x4350",
+          "0x143d0"
+        ],
+        "LDSM.16.M88.4": [
+          16,
+          "0x16aa0",
+          "0x17a00"
+        ]
+      }
+    },
+    {
+      "case": "packed_mid",
+      "nq": 969,
+      "nk": 969,
+      "batch": 15,
+      "offset_stride": 2,
+      "symbol": "_packed",
+      "grid": [
+        134,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 115712,
+      "cubin": "26a91986248a448c0e6dc4c1e24a77ec1405cd8841e4edb64fdc3852f141897a",
+      "native_atoms": {
+        "LDS.U8": [
+          1,
+          "0x90",
+          "0x90"
+        ],
+        "STS": [
+          2,
+          "0x2b0",
+          "0x2f0"
+        ],
+        "LDS": [
+          56,
+          "0x400",
+          "0x12ed0"
+        ],
+        "STS.U8": [
+          1,
+          "0x4f0",
+          "0x4f0"
+        ],
+        "STS.128": [
+          16,
+          "0x1260",
+          "0x12a00"
+        ],
+        "STTM.16dp32bit_t0_t15.x64": [
+          5,
+          "0x1440",
+          "0xf160"
+        ],
+        "STTM.16dp32bit_t16_t31.x64": [
+          5,
+          "0x1450",
+          "0xf170"
+        ],
+        "LDGSTS.E.BYPASS.128": [
+          144,
+          "0x1b90",
+          "0x105f0"
+        ],
+        "UTCHMMA": [
+          64,
+          "0x29c0",
+          "0xfb60"
+        ],
+        "LDTM.16dp32bit_t0_t15.x32": [
+          4,
+          "0x2f00",
+          "0xdb80"
+        ],
+        "LDTM.16dp32bit_t16_t31.x32": [
+          4,
+          "0x2f10",
+          "0xdb90"
+        ],
+        "STTM.16dp32bit_t0_t15.x16": [
+          4,
+          "0x37d0",
+          "0xecb0"
+        ],
+        "STTM.16dp32bit_t16_t31.x16": [
+          4,
+          "0x37e0",
+          "0xecc0"
+        ],
+        "LDTM.16dp32bit_t0_t15.x64": [
+          5,
+          "0x3830",
+          "0x10fd0"
+        ],
+        "LDTM.16dp32bit_t16_t31.x64": [
+          5,
+          "0x3840",
+          "0x10fe0"
+        ],
+        "LDSM.16.M88.4": [
+          8,
+          "0x12480",
+          "0x12b70"
+        ],
+        "STSM.16.M88": [
+          1,
+          "0x12d70",
+          "0x12d70"
+        ],
+        "LDSM.16.M88": [
+          1,
+          "0x12d90",
+          "0x12d90"
+        ]
+      }
+    },
+    {
+      "case": "packed_large",
+      "nq": 16294,
+      "nk": 16294,
+      "batch": 33,
+      "offset_stride": 2,
+      "symbol": "_packed",
+      "grid": [
+        1049,
+        4
+      ],
+      "num_warps": 4,
+      "shared": 98336,
+      "cubin": "f1b6b2f9b91592e5bd7b6deac8b2f78d1f6d3915673d7ca4c8a504fb3ff866ff",
+      "native_atoms": {
+        "LDS.U8": [
+          1,
+          "0xb0",
+          "0xb0"
+        ],
+        "STS": [
+          11,
+          "0x2d0",
+          "0xb10"
+        ],
+        "LDS": [
+          59,
+          "0x430",
+          "0x183c0"
+        ],
+        "STS.U8": [
+          1,
+          "0x520",
+          "0x520"
+        ],
+        "STTM.x128": [
+          5,
+          "0x2430",
+          "0x12640"
+        ],
+        "STS.128": [
+          32,
+          "0x2460",
+          "0x17a30"
+        ],
+        "LDGSTS.E.BYPASS.128": [
+          112,
+          "0x28d0",
+          "0x138e0"
+        ],
+        "UTCHMMA": [
+          64,
+          "0x3310",
+          "0x13210"
+        ],
+        "LDTM.x64": [
+          4,
+          "0x3620",
+          "0xfb80"
+        ],
+        "STTM.x32": [
+          4,
+          "0x4690",
+          "0x11d40"
+        ],
+        "LDTM.x128": [
+          5,
+          "0x46d0",
+          "0x14760"
+        ],
+        "LDSM.16.M88.4": [
+          16,
+          "0x16e30",
+          "0x17d90"
+        ]
+      }
+    }
+  ]
+}

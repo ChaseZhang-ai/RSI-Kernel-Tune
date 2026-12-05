@@ -79,9 +79,9 @@ def test_the_timer_rule_accepts_the_shape_of_a_real_measurement() -> None:
     assert timers.verdict(0.0205, 0.0200, 0.030)[0] == "ok"
 
 
-def test_the_timer_rule_catches_work_that_escaped_the_window() -> None:
+def test_the_timer_rule_flags_inconsistent_timing_windows() -> None:
     status, why = timers.verdict(0.10, 0.01, 0.11)
-    assert status == "suspicious" and "escaped" in why
+    assert status == "suspicious" and "outside the profiled activities" in why
     status, why = timers.verdict(0.01, 0.10, 0.11)      # events saw less than CUPTI
     assert status == "suspicious" and "did not see" in why
     status, why = timers.verdict(0.10, 0.10, 0.01)      # wall below the span

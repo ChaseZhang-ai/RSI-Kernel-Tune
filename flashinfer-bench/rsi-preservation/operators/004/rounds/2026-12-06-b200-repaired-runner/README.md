@@ -1,0 +1,18 @@
+# Operator 004 after the evaluator hold
+
+The supervisor reopened optimization and assigned `nebius-b200-8` GPU 4. Forge run `rsi-fb-004_261206-030205-b2e3` is a fresh snapshot with the unchanged exact warmstart and 25-workload card. It uses watchdog and profiler repair `487026c` and timer calibration `e4628a7`. The [previous run](../2026-12-06-b200-rsi/README.md) remains stopped with its evidence intact. The current task uses separate Codex teacher and student sessions at `gpt-6.2-sol` medium effort.
+
+The live B200 v1.1 tenth-place entry remained submission `42406` at **0.712437 SOL** and 4.307 µs when rechecked after the hold. The prior best local reading is **0.6551 SOL** and 5.5 µs with 25 passing and timed workloads. A locally qualifying source must also pass the coordinator's exact-file evaluator replay before the dispatcher can score it. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200)
+
+Forge job `1796497332` completed the standard Nsight Compute smoke on GPU 4. This confirms that the profiler runs under the repaired delivery. The smoke did not exercise the optional performance-monitoring sections that failed before the hold.
+
+A local PyTorch 2.9 CPU run found that the integrity snapshot test still expected the earlier wording for an oversized CUDA-event window. The repaired timer still reported the expected `suspicious` verdict. The test now checks the calibrated diagnostic wording plus the existing verdict. Targeted validation passed 99 tests with one skip.
+
+```bash
+uv run --no-project --with pytest --with 'torch==2.9.0+cpu' \
+  --index https://download.pytorch.org/whl/cpu -- python -m pytest -q \
+  tests/test_direct_delivery.py tests/test_integrity_recheck.py \
+  tests/test_integrity_snapshot.py tests/test_leaderboard_runtime.py
+```
+
+The earlier depth trials reduced shared allocation at the existing CTA counts and regressed the affected workloads. Triton's published Blackwell experiments identify tile assignment, partial-wave imbalance and software pipeline depth as interacting effects. The vendor guide lists the SM100 register and shared-memory caps needed to screen a candidate geometry. These are research references. Their example geomeans and resource assumptions are not operator 004 measurements. [Triton persistent kernel tutorial](https://triton-lang.org/main/getting-started/tutorials/gluon/persistence.html) · [NVIDIA Blackwell tuning guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html#occupancy)

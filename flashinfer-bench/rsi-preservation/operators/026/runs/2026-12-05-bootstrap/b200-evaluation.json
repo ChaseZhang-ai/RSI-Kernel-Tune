@@ -1,0 +1,82 @@
+{
+  "rsi_run": "rsi-fb-026_261206-013218-0170",
+  "local_job_id": "1796491938",
+  "local_evaluation_commit": "021c2bf58890379959858d582e0baa20ba038b5a",
+  "sha256": "6f9b466a4cd8d758bdb8eb63c3f978a2072b680cc1823b526ac30668723f85d6",
+  "local_sol": 0.8038,
+  "workloads_passed": 8,
+  "workloads_timed": 8,
+  "correctness": true,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timer": "cupti_kernel_span",
+  "device_median_ms": 0.007,
+  "verdict": "PASSED",
+  "failures": [],
+  "job_status": "Succeeded",
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "batch_size": 7
+      },
+      "device_median_ms": 0.003,
+      "local_sol": 0.8329
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "batch_size": 1
+      },
+      "device_median_ms": 0.003,
+      "local_sol": 0.8356
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "batch_size": 32
+      },
+      "device_median_ms": 0.003,
+      "local_sol": 0.8192
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "batch_size": 18
+      },
+      "device_median_ms": 0.0029,
+      "local_sol": 0.824
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "batch_size": 539
+      },
+      "device_median_ms": 0.0062,
+      "local_sol": 0.7379
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "batch_size": 14521
+      },
+      "device_median_ms": 0.0657,
+      "local_sol": 0.7887
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "batch_size": 11949
+      },
+      "device_median_ms": 0.0551,
+      "local_sol": 0.7827
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "batch_size": 64
+      },
+      "device_median_ms": 0.0033,
+      "local_sol": 0.8093
+    }
+  ]
+}

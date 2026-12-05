@@ -25,3 +25,5 @@ The [D0.2 launch probe](d02-launch-count.py) captured exactly one device kernel 
 The [D0.3 capture](d03-seed-capture.py) collected SASS and NCU counters for [nine scopes](seed-profile-scopes.json) in job 1796498434. This includes clustered variants, both persistent TMA workloads, the descriptor-tiled workload, and the strided fallback. The counters describe the launched specialization as a whole. The student still has to map the register live sets and waits by segment.
 
 The student completed the [D0.3 seed ledger](d03-seed-ledger.md) with issue order, wait dependencies, and register live sets for the nine scopes. Forge accepted D0.3 and M0-gate using the original 17-workload result for the byte-identical source. The [decision record](student-decisions.json) identifies those reused readings.
+
+At D1.1, the supervisor temporarily marked GPU 5 unavailable. The controller stopped at the [lease checkpoint](gpu-lease-checkpoint.json) with the [seed wait probe](d11-wait-profile.py) in progress.

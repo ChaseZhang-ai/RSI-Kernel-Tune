@@ -1,6 +1,6 @@
 # Operator 004 RSI bootstrap
 
-`004_gemm_n128_k2048`, SOL kernel 213, B200 evaluation stack v1.1. Framework checkout `bef6779a571ac1d7210a86d2d32e6d9999e8a068`. Native run `rsi-fb-004_261205-214258-5c93` was created on December 5, 2026 with independent Codex teacher and student roles, both `gpt-6.2-sol` at medium effort. Their shipped launcher probes returned `ready` in distinct sessions. The optimization turns await GPU access.
+`004_gemm_n128_k2048`, SOL kernel 213, B200 evaluation stack v1.1. Framework checkout `bef6779a571ac1d7210a86d2d32e6d9999e8a068`. Native run `rsi-fb-004_261205-214853-2946` was created on December 5, 2026 with independent Codex teacher and student roles, both `gpt-6.2-sol` at medium effort. It snapshots the public evidence manifest for both roles and supersedes the initial card-only run `rsi-fb-004_261205-214258-5c93`. Their shipped launcher probes returned `ready` in distinct sessions. The optimization turns await GPU access.
 
 ## Input and judge
 
@@ -54,4 +54,4 @@ sed -n '/^## Evidence for both RSI roles$/,/^## GPU-free checks$/{ /^## GPU-free
   "$op/rounds/2026-12-05-bootstrap/README.md" >> tasks/rsi-fb-004/prior.md
 ```
 
-Direct SSH to the assigned B200 timed out. Once the shared route is verified, use SSH delivery on device 0 with the common `REMOTE_WORKDIR=/home/solbench/solbench-rsi` so all jobs participate in the same framework lock. Start the created run with `forge run`; its first remote step probes NCU. Official account access and quota information await the shared dispatcher. This bootstrap produced no new candidate, promotion, or official submission ID.
+Direct SSH to the assigned B200 timed out. Once the shared route is verified, use SSH delivery on device 0 with the common `REMOTE_WORKDIR=/home/solbench/solbench-rsi` so all jobs participate in the same framework lock. Start the created run with `forge run`. Its first remote step probes NCU. The shared dispatcher stages a candidate by source hash and requires its commit and RSI run ID. Official account access and quota information are pending. This bootstrap produced no new candidate, promotion, or official submission ID.

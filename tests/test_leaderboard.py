@@ -202,7 +202,7 @@ def test_forge_new_leaderboard_writes_a_complete_card(base: Path, fib_root: Path
     problem = json.loads((card / lb.PROBLEM_FILE).read_text())
     assert problem["suite"] == "flashinfer-bench" and problem["dps"] is True
     assert problem["definition"]["name"] == "rmsnorm_h8"
-    for rel in ("eval/leaderboard.py", "eval/timing.py", "eval/bench.py", "eval/ncu_run.py",
+    for rel in ("eval/leaderboard.py", "eval/timing.py", "eval/bench.py", "eval/ncu_run.py", "eval/ncu_probe.py",
                 "gpu_entry.sh", "kernel.py", "loop.toml.example",
                 "eval/leaderboard/baseline/main.py"):
         assert (card / rel).is_file(), rel

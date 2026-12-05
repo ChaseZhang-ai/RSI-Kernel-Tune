@@ -1,0 +1,69 @@
+{
+  "job": 1796482247,
+  "hardware": "NVIDIA B200 (SM100)",
+  "source_sha256": "2da948b553f63006009e383e4338e6092f64640ca9486845f37a94a5dfe36a54",
+  "timing_basis": "cupti_kernel_span",
+  "status": "runner_deadline",
+  "runner_deadline_s": 1980,
+  "expected": 25,
+  "timed": 6,
+  "geomean_ms": null,
+  "official_evaluation_id": null,
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "M": 6
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.003
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "M": 1
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.0029
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "M": 34
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.0035
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "M": 17
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.0036
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "M": 952
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.009
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "M": 16
+      },
+      "status": "PASSED",
+      "rounded_latency_ms": 0.0036
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "M": 172
+      },
+      "status": "PASSED"
+    }
+  ]
+}

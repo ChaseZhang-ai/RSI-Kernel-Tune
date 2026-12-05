@@ -23,3 +23,7 @@ The source-aware recovery job 1796480010 successfully profiled `_rmsnorm` after 
 The source-aware run then stopped with `no_ref_baseline`. The leaderboard card declares the official architecture reference `T_b`, and its source-distillation path also requires a separate library timing reference. The existing teacher-authored M0 milestone is the continuation point with the leaderboard's original timing and correctness configuration.
 
 At the queue checkpoint, job 1796480161 had been waiting on the shared lock for more than 11 minutes. The same lock holder appeared across repeated checks, and 38 jobs were observed waiting behind the lock. A sanitized infrastructure issue was filed with the campaign coordinator. The prepared continuation retains the correct shared environment with the installed Python headers and the repository's optional NCU probe.
+
+## Gate reopened
+
+At 23:11 China Standard Time the coordinator had cleared the stale-holder issue and the operator gate returned `run` with zero live GPU jobs. The original job 1796480161 was terminal. Its frozen payload predated the NCU probe restore and again reported the missing file before the job deadline. The same native run resumed from the validated M0 milestone using the shared `env.sh` and GPU 0 lock. Replacement startup job 1796483465 carries the shipped NCU probe restored in run-tree commit `8fe2fd4`. The exact seed still matches evaluation #106855.

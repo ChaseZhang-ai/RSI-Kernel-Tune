@@ -1,0 +1,19 @@
+{
+  "job_id": "1796479815",
+  "kernel_id": 217,
+  "rsi_commit": "fda2f9fe8c420ce3950a6222f0bbeb0759987bab",
+  "sha256": "873c932e36e32fc8a8431a0cd940b8ca8c9e18793665536d86c912c292e39e97",
+  "device": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "experiment": "student M0 launch, grid, and split-partial smoke",
+  "status": "host_jit_build_failed",
+  "build_diagnostic": "__triton_launcher.c:7:10: fatal error: Python.h: No such file or directory",
+  "include_directory": "/usr/include/python3.12",
+  "reported_workloads": 0,
+  "correctness": null,
+  "timing_ms": null,
+  "official_evaluation_id": null
+}

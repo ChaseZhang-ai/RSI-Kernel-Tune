@@ -6,6 +6,8 @@
 - The [student smoke probe](notes/m0_smoke.py) checks launch completion, CUPTI grid geometry and cancellation across FP32 split partials. Forge submitted it under the shared GPU lock as job `1796479815`.
 - Full card coverage yielded 14 distinct launch specializations. All 14 passed [offline SM100 code generation](compile-sm100-triton35.json) on stock Triton 3.5.0. The static export integrity check returned zero findings. The candidate remains experimental pending native B200 correctness and timing.
 
+[The locked GPU smoke job](b200-smoke-result.json) failed before a workload verdict. GCC could not find the Python 3.12 header while compiling Triton's generated launcher. The same dependency independently failed in the earlier preflight on the seed.
+
 From the repository root, with the official workload JSONL available:
 
 ```sh

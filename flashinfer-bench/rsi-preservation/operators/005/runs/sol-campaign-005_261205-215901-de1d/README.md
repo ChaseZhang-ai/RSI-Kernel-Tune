@@ -59,3 +59,7 @@ Rank ten is **0.716581 SOL** on the [ranked B200 v1.1 snapshot](top-ten-cutoff.j
 ## Dedicated GPU migration
 
 The Forge controller checkpointed D0.3 while old-host job 1796492664 waited for its shared lock. Forge stopped that queued job. The supervisor then activated the assigned B200 at GPU index 5, and the same native lineage resumed. The rewritten delivery metadata selected `nebius-b200-8` GPU 5. Its first NCU preflight, job 1796493578, succeeded with the board’s clocks locked. The [migration record](gpu-migration.json) and the [D0.3 probe](d0.3-segment-probe.py) identify the exact tree and interrupted test.
+
+On the dedicated B200, [seed job 1796493849](seed-b200-gpu5.json) passed and timed 17/17 at 7.3 µs CUPTI geomean. Its local SOL estimate was 0.6764. The auxiliary timer consistency subcheck reported a Python argument mismatch. The standard board-style CUPTI window produced all 17 timings. This seed measurement establishes a same-device comparison for later candidates.
+
+The [D0.3 diagnostic](d0.3-segments.json) also passed on GPU 5 and recorded issue/wait and register evidence for the existing source. It did not change the candidate.

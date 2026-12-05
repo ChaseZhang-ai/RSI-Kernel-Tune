@@ -1,0 +1,19 @@
+{
+  "job_id": "1796493860",
+  "status": "PROBE PASS",
+  "device": "NVIDIA B200",
+  "gpu_index": 5,
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "scope": "seed SASS, register resource and spill probe",
+  "segments": [
+    "wl7 route=mma_8_16_7_8_swap sha256=1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c regs=62 spill_ld=0 spill_st=0 operand_feed_and_warp_mma=56@0370 partial_deposit_and_rendezvous=7@0820 exchange_local_reduce_and_send=34@09d0 exchange_receive_and_owner_reduce=31@0e30 writeback=5@1010",
+    "wl4 route=mma_16_8_7_8_normal sha256=1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c regs=64 spill_ld=0 spill_st=0 operand_feed_and_warp_mma=54@05a0 partial_deposit_and_rendezvous=4@0890 exchange_local_reduce_and_send=33@0a40 exchange_receive_and_owner_reduce=31@0ea0 writeback=5@1080",
+    "wl1 route=mma_16_16_7_8_normal sha256=1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c regs=84 spill_ld=0 spill_st=0 operand_feed_and_warp_mma=75@0690 partial_deposit_and_rendezvous=7@0a60 exchange_local_reduce_and_send=34@0c20 exchange_receive_and_owner_reduce=31@1080 writeback=5@1260",
+    "wl10 route=mma_32_16_7_8_normal sha256=1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c regs=117 spill_ld=0 spill_st=0 operand_feed_and_warp_mma=107@06f0 partial_deposit_and_rendezvous=26@11d0 exchange_local_reduce_and_send=42@1430 exchange_receive_and_owner_reduce=39@1810 writeback=7@1b80",
+    "wl2 route=mma_32_32_8_7_normal sha256=1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c regs=128 spill_ld=0 spill_st=0 operand_feed_and_warp_mma=93@0f40 partial_deposit_and_rendezvous=10@19d0 exchange_local_reduce_and_send=36@1b10 exchange_receive_and_owner_reduce=41@1fa0 writeback=13@21c0",
+    "wl3 route=descriptor_store sha256=2154f769164645a6724c9032e7c39135285a176bbfde6f9cd98575ff2939d473 regs=40 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=23@1460 steady_reduction=25@1f70 drain_and_writeback=34@2690",
+    "wl8 route=persistent sha256=6cc07796f60fc86ff92c68391de5af577afcdad012b229c7d65e587a0c402333 regs=226 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=111@02f0 steady_reduction=16@18a0 drain_and_writeback=198@31f0",
+    "wl9 route=persistent sha256=e113cb488f2f18ba5e43cf2298854192ff4f6a0ff0bff7fb0bf797672484f25e regs=226 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=111@02f0 steady_reduction=16@18a0 drain_and_writeback=198@31f0",
+    "wl7_strided_unaligned route=strided sha256=04f840ede3183fe7e0a72016bf44ac517983badce2d5fb02ddb1471ac2b4a186 regs=128 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=121@0e90 steady_reduction=121@0e90 drain_and_writeback=20@17a0"
+  ]
+}

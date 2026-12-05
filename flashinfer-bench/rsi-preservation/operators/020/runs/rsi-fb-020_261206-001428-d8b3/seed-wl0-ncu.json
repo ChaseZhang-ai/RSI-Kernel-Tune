@@ -1,0 +1,102 @@
+{
+  "job_id": 1796485401,
+  "workload": "wl0",
+  "seq_len": 7,
+  "gpu": "B200",
+  "clocks_mhz": [
+    1500,
+    3996
+  ],
+  "source": "exact archived seed, official submission 106686",
+  "source_sha256": "74989d7b871da2f56140eefa81153d42f9c1f3ee01f9316dfca995ebcc244231",
+  "scope": "NCU replay diagnostic of the representative workload; per-phase median of three complete launch sequences",
+  "projection_share_of_profiled_time": 0.861257,
+  "projection_dram_read_bytes": 308547840.0,
+  "model_dense_fp8_weight_bytes_for_seven_experts": 308281344,
+  "launches": [
+    {
+      "phase": "clear",
+      "kernel": "_clear",
+      "grid": "(25, 1, 1)",
+      "time_ns": 2912.0,
+      "dram_bytes_read": 2816.0,
+      "dram_pct": 0.01,
+      "tensor_pct": 0.0,
+      "stall_long_scoreboard": 0.0,
+      "dynamic_shared_bytes": 0.0,
+      "registers_per_thread": 16.0
+    },
+    {
+      "phase": "route",
+      "kernel": "_route",
+      "grid": "(7, 1, 1)",
+      "time_ns": 6464.0,
+      "dram_bytes_read": 23296.0,
+      "dram_pct": 0.05,
+      "tensor_pct": 0.0,
+      "stall_long_scoreboard": 1.73,
+      "dynamic_shared_bytes": 2048.0,
+      "registers_per_thread": 40.0
+    },
+    {
+      "phase": "plan",
+      "kernel": "_plan",
+      "grid": "(32, 1, 1)",
+      "time_ns": 3584.0,
+      "dram_bytes_read": 3328.0,
+      "dram_pct": 0.01,
+      "tensor_pct": 0.0,
+      "stall_long_scoreboard": 18.41,
+      "dynamic_shared_bytes": 0.0,
+      "registers_per_thread": 16.0
+    },
+    {
+      "phase": "gate/up projection",
+      "kernel": "_gemm",
+      "grid": "(1152, 1, 1)",
+      "time_ns": 91680.0,
+      "dram_bytes_read": 205633536.0,
+      "dram_pct": 29.69,
+      "tensor_pct": 1.61,
+      "stall_long_scoreboard": 9.36,
+      "dynamic_shared_bytes": 18440.0,
+      "registers_per_thread": 128.0
+    },
+    {
+      "phase": "SwiGLU",
+      "kernel": "_swiglu",
+      "grid": "(14, 16, 1)",
+      "time_ns": 5728.0,
+      "dram_bytes_read": 124160.0,
+      "dram_pct": 0.28,
+      "tensor_pct": 0.0,
+      "stall_long_scoreboard": 8.75,
+      "dynamic_shared_bytes": 16.0,
+      "registers_per_thread": 37.0
+    },
+    {
+      "phase": "down projection",
+      "kernel": "_gemm",
+      "grid": "(2016, 1, 1)",
+      "time_ns": 45184.0,
+      "dram_bytes_read": 102914304.0,
+      "dram_pct": 30.55,
+      "tensor_pct": 4.97,
+      "stall_long_scoreboard": 7.52,
+      "dynamic_shared_bytes": 22536.0,
+      "registers_per_thread": 128.0
+    },
+    {
+      "phase": "finish",
+      "kernel": "_finish",
+      "grid": "(25, 1, 1)",
+      "time_ns": 3360.0,
+      "dram_bytes_read": 204032.0,
+      "dram_pct": 0.81,
+      "tensor_pct": 0.0,
+      "stall_long_scoreboard": 24.6,
+      "dynamic_shared_bytes": 0.0,
+      "registers_per_thread": 24.0
+    }
+  ]
+}

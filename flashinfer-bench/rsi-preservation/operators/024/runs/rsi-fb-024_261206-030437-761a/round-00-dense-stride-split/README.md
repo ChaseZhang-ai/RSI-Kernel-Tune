@@ -7,3 +7,5 @@ Locked B200 GPU 2 job `1796498451` passed and timed **7/7** at **0.6887 local SO
 The independent milestone used board baseline parity as the driver's stop. That would stop a seed-level result before optimization. After the student submitted this candidate, the coordinator restored the frozen task's **4.4 µs** timing threshold and the campaign's top-ten admission objective in the run-local milestone. The independent experiment choices and recorded evidence were preserved. [Exact run-local correction](coordinator-target-correction.patch)
 
 Replay through the repaired card's locked full-group `all` job on SM100 at verified 1500/3996 MHz clocks. Require cold-L2 CUPTI timing and numeric correctness for all seven workloads. Use the [student's row contract probe](../m0-row-contract-probe.py) to exercise independent strided storage and check destination canaries.
+
+The independent row contract probe also passed on this exact changed kernel in locked GPU 2 job `1796498541`, with `max_diff=0.0` and intact strided destination canaries. [Exact candidate probe evidence](b200-gpu2-stride-probe-job-1796498541.json)

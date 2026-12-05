@@ -757,5 +757,31 @@
       "refusal_check": "clean",
       "effort": "medium"
     }
-  ]
+  ],
+  "correctness_monitor": {
+    "status": "ok",
+    "sha": "b766388ed2a7d383a37a827025998d2221d1ad74",
+    "job": "1796491256",
+    "alarms": [],
+    "run_profiles": [
+      "base",
+      "seed1",
+      "zero_block",
+      "amp",
+      "spikes",
+      "repeat",
+      "tiny",
+      "const_rows",
+      "seed2"
+    ],
+    "not_applicable": [
+      "int_edges"
+    ]
+  },
+  "native_stop": "budget",
+  "d01_scope_upper_bound": {
+    "affected_workloads": 21,
+    "local_mean_sol_if_affected_workloads_all_score_one": 0.9614531914893617,
+    "unchanged_assumption": "All workloads outside the long-route change retain the measured baseline score."
+  }
 }

@@ -1,0 +1,156 @@
+{
+  "decision_id": "M1-gate",
+  "iter": 4,
+  "verdict": "KEEP",
+  "change": "Submit the existing two-stage `_packed` kernel for the M1 gate with a passing B200 smoke certificate, a 15/15 frozen-card correctness pass, and a paired CUPTI speedup of 1.474553\u00d7 on wl4 and wl5 (95% CI [1.473881, 1.475236]); supplemental ragged correctness remains unverified.",
+  "reading_of": 3,
+  "correctness": true,
+  "n_workloads": 15,
+  "device_median_ms": 0.0085,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "55e56736e869464d4ff1db64cdca4f2ab393922a",
+  "base_sha": "e85a74fc5fbaab104bc9ab08f3a6aafda8a86260",
+  "local_job_id": 1796494741,
+  "previous_probe_job_id": 1796494664,
+  "previous_probe_error": "The deployed snapshot lacked Git metadata. The retry identified exact kernel.py bytes by SHA256.",
+  "source_sha256": "ccc682421c001ef3180e2a9c5ac3f7654eba9088e80dd4770a09cea2e14b746e",
+  "frozen_smoke_launches": 15,
+  "supplemental_ragged_correctness": "unverified",
+  "numerically_checked_workloads_d1_1": 15,
+  "paired_speedup": 1.474553,
+  "paired_ci_95": [
+    1.473881,
+    1.475236
+  ],
+  "paired_readings": [
+    {
+      "workload": "wl4",
+      "pair": 1,
+      "first": "control",
+      "control_ms": 0.957006,
+      "trial_ms": 0.639952,
+      "speedup": 1.495435
+    },
+    {
+      "workload": "wl4",
+      "pair": 2,
+      "first": "trial",
+      "control_ms": 0.956783,
+      "trial_ms": 0.639838,
+      "speedup": 1.495352
+    },
+    {
+      "workload": "wl4",
+      "pair": 3,
+      "first": "control",
+      "control_ms": 0.957966,
+      "trial_ms": 0.640303,
+      "speedup": 1.496112
+    },
+    {
+      "workload": "wl4",
+      "pair": 4,
+      "first": "trial",
+      "control_ms": 0.955487,
+      "trial_ms": 0.640047,
+      "speedup": 1.492838
+    },
+    {
+      "workload": "wl4",
+      "pair": 5,
+      "first": "control",
+      "control_ms": 0.955183,
+      "trial_ms": 0.640159,
+      "speedup": 1.492103
+    },
+    {
+      "workload": "wl4",
+      "pair": 6,
+      "first": "trial",
+      "control_ms": 0.955583,
+      "trial_ms": 0.640383,
+      "speedup": 1.492205
+    },
+    {
+      "workload": "wl4",
+      "pair": 7,
+      "first": "control",
+      "control_ms": 0.955264,
+      "trial_ms": 0.638575,
+      "speedup": 1.495929
+    },
+    {
+      "workload": "wl4",
+      "pair": 8,
+      "first": "trial",
+      "control_ms": 0.956223,
+      "trial_ms": 0.638606,
+      "speedup": 1.49736
+    },
+    {
+      "workload": "wl5",
+      "pair": 1,
+      "first": "control",
+      "control_ms": 0.675808,
+      "trial_ms": 0.464511,
+      "speedup": 1.454879
+    },
+    {
+      "workload": "wl5",
+      "pair": 2,
+      "first": "trial",
+      "control_ms": 0.675647,
+      "trial_ms": 0.464751,
+      "speedup": 1.453783
+    },
+    {
+      "workload": "wl5",
+      "pair": 3,
+      "first": "control",
+      "control_ms": 0.675455,
+      "trial_ms": 0.464623,
+      "speedup": 1.45377
+    },
+    {
+      "workload": "wl5",
+      "pair": 4,
+      "first": "trial",
+      "control_ms": 0.675983,
+      "trial_ms": 0.464576,
+      "speedup": 1.455055
+    },
+    {
+      "workload": "wl5",
+      "pair": 5,
+      "first": "control",
+      "control_ms": 0.675919,
+      "trial_ms": 0.46424,
+      "speedup": 1.45597
+    },
+    {
+      "workload": "wl5",
+      "pair": 6,
+      "first": "trial",
+      "control_ms": 0.676255,
+      "trial_ms": 0.46464,
+      "speedup": 1.455439
+    },
+    {
+      "workload": "wl5",
+      "pair": 7,
+      "first": "control",
+      "control_ms": 0.676,
+      "trial_ms": 0.464768,
+      "speedup": 1.454491
+    },
+    {
+      "workload": "wl5",
+      "pair": 8,
+      "first": "trial",
+      "control_ms": 0.675423,
+      "trial_ms": 0.464431,
+      "speedup": 1.454301
+    }
+  ],
+  "official_evaluation_id": null
+}

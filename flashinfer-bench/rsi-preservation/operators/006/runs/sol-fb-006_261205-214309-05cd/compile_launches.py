@@ -10,18 +10,6 @@ from triton.compiler import ASTSource
 from triton.experimental.gluon._runtime import GluonASTSource
 from triton.runtime.jit import mangle_type
 
-# The host dispatch only uses torch to query SM count. Supply that fact and
-# metadata-only FP16 tensors to exercise dispatch without loading a CUDA driver.
-sys.modules["torch"] = SimpleNamespace(
-    cuda=SimpleNamespace(
-        get_device_properties=lambda device: SimpleNamespace(multi_processor_count=148)
-    )
-)
-path = Path(sys.argv[1])
-spec = importlib.util.spec_from_file_location("seed_kernel", path)
-seed = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(seed)
-
 
 class Tensor:
     dtype = "float16"
@@ -40,6 +28,18 @@ class Tensor:
     def data_ptr(self):
         return 0x10000
 
+
+# Supply metadata and the B200 SM count without loading PyTorch or CUDA.
+sys.modules["torch"] = SimpleNamespace(
+    Tensor=Tensor,
+    cuda=SimpleNamespace(
+        get_device_properties=lambda device: SimpleNamespace(multi_processor_count=148)
+    ),
+)
+path = Path(sys.argv[1])
+spec = importlib.util.spec_from_file_location("seed_kernel", path)
+seed = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(seed)
 
 compiled = {}
 

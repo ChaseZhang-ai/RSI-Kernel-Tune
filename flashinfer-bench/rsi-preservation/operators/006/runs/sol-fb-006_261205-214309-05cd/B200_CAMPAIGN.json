@@ -243,6 +243,7 @@
   ],
   "public_b200_leader_latency_ms": 0.017692,
   "public_b200_leader_source": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/215/B200",
-  "public_b200_leader_submission_id": 77722,
-  "public_b200_snapshot": "2026-12-05T13:39:53.653695+00:00"
+  "public_b200_leader_submission_id": 77728,
+  "public_b200_snapshot": "2026-12-05T13:39:53.653695+00:00",
+  "public_b200_leader_collection_submission_id": 77722
 }

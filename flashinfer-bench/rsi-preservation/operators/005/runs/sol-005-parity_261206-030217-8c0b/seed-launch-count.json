@@ -1,0 +1,332 @@
+{
+  "job_id": 1796498205,
+  "status": "Succeeded",
+  "native_student_commit": "bece6fa11c35d1d33d504eba924943d25b486eb2",
+  "total_captured_device_kernels": 144,
+  "workloads": [
+    {
+      "workload": "wl0",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z11gemv_directILi2EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl1",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi16ELi16ELi7ELi8ELb0ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl2",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi32ELi8ELi7ELb0ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl3",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_tma_gemm"
+      ]
+    },
+    {
+      "workload": "wl4",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi16ELi8ELi7ELi8ELb0ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl5",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi16ELi8ELi7ELi8ELb0ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl6",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi16ELi8ELi7ELi8ELb0ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl7",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi8ELi16ELi7ELi8ELb1ELb0EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl8",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_tma_gemm"
+      ]
+    },
+    {
+      "workload": "wl9",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_tma_gemm"
+      ]
+    },
+    {
+      "workload": "wl10",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl11",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl12",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl13",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl14",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl15",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl16",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti"
+      ]
+    },
+    {
+      "workload": "wl7_strided_unaligned",
+      "calls": 8,
+      "device_kernels": 8,
+      "per_call": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "symbols": [
+        "_strided_gemm"
+      ]
+    }
+  ]
+}

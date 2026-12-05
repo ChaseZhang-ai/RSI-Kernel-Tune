@@ -10,5 +10,18 @@
     "device_window_basis": "cupti_kernel_span",
     "n_workloads": 17,
     "change": "Verified the checked-in kernel SHA-256 against the milestone and recorded launch-only PROBE PASS max_diff=n/a from job 1796482814 after the positional run(A, B, C) call synchronized for wl0\u2013wl16 and wl7_strided_unaligned."
+  },
+  {
+    "iter": 1,
+    "decision_id": "D0.2",
+    "change": "Certified the unchanged seed\u2019s fused FP32 reduction and direct FP16 writeback with a passing CUPTI probe that matched exactly one device kernel to each of 144 warmed calls across wl0\u2013wl16 and wl7_strided_unaligned.",
+    "correctness": true,
+    "verdict": "KEEP",
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "sha": "bece6fa11c35d1d33d504eba924943d25b486eb2",
+    "base_sha": "ee8f87afa9c5c1d9697aaf04b6f1ccf764f5b038",
+    "n_workloads": 17,
+    "reading_of": 0
   }
 ]

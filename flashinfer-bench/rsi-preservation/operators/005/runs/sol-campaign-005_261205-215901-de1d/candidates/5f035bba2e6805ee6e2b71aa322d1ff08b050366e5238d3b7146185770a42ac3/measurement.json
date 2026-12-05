@@ -290,5 +290,105 @@
   ],
   "native_verdict": "KEEP",
   "campaign_best_action": "Preserve the verified seed as the full-group baseline; retain the scoped stage-depth gain as optimization evidence.",
-  "native_patch_outcome": "REVERT_PATCH"
+  "native_patch_outcome": "REVERT_PATCH",
+  "end_of_run_confirmation_jobs": [
+    {
+      "job_id": "1796495384",
+      "passed": 17,
+      "timed": 17,
+      "device_geomean_ms": 0.0073,
+      "local_sol": 0.6782
+    },
+    {
+      "job_id": "1796495486",
+      "passed": 17,
+      "timed": 17,
+      "device_geomean_ms": 0.0073,
+      "local_sol": 0.678
+    },
+    {
+      "job_id": "1796495585",
+      "passed": 17,
+      "timed": 17,
+      "device_geomean_ms": 0.0073,
+      "local_sol": 0.6782
+    }
+  ],
+  "detached_monitor": {
+    "job_id": "1796495687",
+    "runner_status": "Succeeded",
+    "profiles": [
+      {
+        "profile": "base",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 13.6
+      },
+      {
+        "profile": "seed1",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.2
+      },
+      {
+        "profile": "zero_block",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 13.9
+      },
+      {
+        "profile": "int_edges",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.4
+      },
+      {
+        "profile": "amp",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.7
+      },
+      {
+        "profile": "spikes",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 13.2
+      },
+      {
+        "profile": "repeat",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 10.3
+      },
+      {
+        "profile": "tiny",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.7
+      },
+      {
+        "profile": "const_rows",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.3
+      },
+      {
+        "profile": "seed2",
+        "card_pass": true,
+        "rc": 0,
+        "timed_out": false,
+        "seconds": 12.4
+      }
+    ],
+    "driver_review": "Pending while the Forge coordinator is held"
+  }
 }

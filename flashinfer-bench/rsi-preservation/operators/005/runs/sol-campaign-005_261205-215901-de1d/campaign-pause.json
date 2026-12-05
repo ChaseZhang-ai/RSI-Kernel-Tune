@@ -1,0 +1,16 @@
+{
+  "state": "campaign_hold",
+  "active_gpu_jobs_at_checkpoint": 0,
+  "rsi_run": "sol-campaign-005_261205-215901-de1d",
+  "gpu_assignment": {
+    "host": "nebius-b200-8",
+    "gpu": 5,
+    "retained": true
+  },
+  "most_recent_tested_candidate_sha256": "5f035bba2e6805ee6e2b71aa322d1ff08b050366e5238d3b7146185770a42ac3",
+  "candidate_native_commit": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+  "native_patch_outcome": "REVERT_PATCH",
+  "qualification_cutoff": 0.716581,
+  "official_stage": "No source staged",
+  "last_detached_job": "1796495687"
+}

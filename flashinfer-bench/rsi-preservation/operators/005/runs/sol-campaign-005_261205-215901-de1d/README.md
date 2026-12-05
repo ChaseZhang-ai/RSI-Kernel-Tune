@@ -81,3 +81,7 @@ After the student closed M1, the native teacher transaction returned `REVERT_PAT
 After the rollback, the teacher [opened a clustered-path experiment](milestone-m1-cluster.md). It asks the student to scope wait PCs to the exact compiled seed and move independent work ahead of a measured wait only when dependency and resource checks allow it. Paired timing and the full-group numerical gate determine acceptance.
 
 The clustered patch reused the completed D1.1 and M1-gate labels from the reverted staging sweep. The student reported exhaustion at the seed checkpoint and the driver marked the new patch `HOLD_PATCH`. The [decision checkpoint](cluster-decision-checkpoint.json) records the conflict. There is no clustered candidate or new performance measurement from this patch.
+
+## Campaign hold
+
+Forge held the local controller for the campaign-wide pause and let the in-flight correctness monitor finish. Three end-of-round timing replicates on the exact five-stage source each passed and timed all 17 workloads at 7.3 µs. The detached correctness-monitor job 1796495687 finished successfully, with passing card results in all ten invocations. The driver’s final monitor review is pending on the held controller. The native patch remains reverted, and the candidate remains below the dispatch cutoff. The [checkpoint](campaign-pause.json) records zero active GPU jobs and the retained assignment.

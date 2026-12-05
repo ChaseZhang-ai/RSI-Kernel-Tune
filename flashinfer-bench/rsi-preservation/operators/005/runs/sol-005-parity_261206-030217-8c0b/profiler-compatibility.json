@@ -1,0 +1,21 @@
+{
+  "host": "nebius-b200-8",
+  "gpu": 5,
+  "report_suffix": ".ncu-repz",
+  "seed_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "jobs": [
+    {
+      "job_id": 1796497700,
+      "scope": "Forge default profile workload",
+      "status": "Succeeded",
+      "role_exposure": "roles=1 samples=705 resolved=100.0 tensor=0.0"
+    },
+    {
+      "job_id": 1796497766,
+      "scope": "workload 8",
+      "status": "Succeeded",
+      "role_exposure": "roles=3 samples=2308 resolved=98.1 tensor=46.1",
+      "orchestration_dossier": "regions=17 loops=14 nbar_ids=1 mbar_objs=9 resolved=8 edges=4 itc_candidates=0"
+    }
+  ]
+}

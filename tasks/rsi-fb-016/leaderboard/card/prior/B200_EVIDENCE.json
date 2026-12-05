@@ -682,20 +682,20 @@
     "score_to_match": 0.943486
   },
   "preferred_repeated_b200_seed": {
-    "source": "flashinfer-bench/rsi-preservation/operators/016/runs/rsi-fb-016_261205-220932-5a6a/decisions/D1.1/submission.py",
-    "sha256": "ccc682421c001ef3180e2a9c5ac3f7654eba9088e80dd4770a09cea2e14b746e",
+    "source": "flashinfer-bench/rsi-preservation/operators/016/runs/2026-12-06-short-causal-keywidth/submission.py",
+    "sha256": "95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55",
     "rsi_run": "rsi-fb-016_261205-220932-5a6a",
     "local_sol_readings": [
-      0.9198,
-      0.9198
+      0.9205,
+      0.9204
     ],
     "local_jobs": [
-      1796494388,
-      1796494487
+      1796494954,
+      1796495091
     ],
     "workloads_passed": 15,
     "workloads_timed": 15,
-    "device_geomean_ms": 0.0085,
+    "device_geomean_ms": 0.0084,
     "official_evaluation_id": null
   },
   "descriptor_b200_control": {
@@ -713,6 +713,23 @@
     "workloads_passed": 15,
     "workloads_timed": 15,
     "device_geomean_ms": 0.0086,
+    "official_evaluation_id": null
+  },
+  "packed_stage_b200_control": {
+    "source": "flashinfer-bench/rsi-preservation/operators/016/runs/rsi-fb-016_261205-220932-5a6a/decisions/D1.1/submission.py",
+    "sha256": "ccc682421c001ef3180e2a9c5ac3f7654eba9088e80dd4770a09cea2e14b746e",
+    "rsi_run": "rsi-fb-016_261205-220932-5a6a",
+    "local_sol_readings": [
+      0.9198,
+      0.9198
+    ],
+    "local_jobs": [
+      1796494388,
+      1796494487
+    ],
+    "workloads_passed": 15,
+    "workloads_timed": 15,
+    "device_geomean_ms": 0.0085,
     "official_evaluation_id": null
   }
 }

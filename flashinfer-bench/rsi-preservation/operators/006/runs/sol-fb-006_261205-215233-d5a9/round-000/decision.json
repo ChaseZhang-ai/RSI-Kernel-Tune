@@ -4,7 +4,7 @@
   "decision_id": "D0.1",
   "rsi_commit": "c6bc9ab1f9295e47206477d74016192aef32c9cc",
   "sha256": "91abc8b87dc031952fa41df06a119f759fe0a93d023d2f5f11f95fc79ba03556",
-  "change": "Add legacy Gluon warp specialization and explicit TMEM layouts while retaining the modern API path.",
+  "change": "Adds the legacy Gluon warp-specialization signature and explicit tensor-memory layouts exercised by the M=11006 launch-only memcheck, using D0.1 because the milestone file is absent.",
   "role": "student",
   "model_requested": "gpt-6.2-sol",
   "effort": "medium",
@@ -28,6 +28,15 @@
   },
   "development_job_id": 1796482177,
   "expected_workloads": 29,
-  "development_job_state": "pending",
-  "official_submission_id": null
+  "development_job_state": "no_evaluator_output",
+  "official_submission_id": null,
+  "development_job_outcome": "ssh_deadline_1980s_before_gpu_entry",
+  "rsi_verdict": "REVERT",
+  "numeric_result": null,
+  "timing_result": null,
+  "retry_job_id": 1796491933,
+  "retry_state": "pending",
+  "top_five_cutoff": 0.619785,
+  "cutoff_as_of": "2026-12-06",
+  "source_job_log_sanitized": true
 }

@@ -17,3 +17,9 @@ The unmodified seed fails offline SM100 lowering with the development image's Tr
 A coordinator-only compiler probe uses the legacy API with a common runtime argument tuple, FP32 unpacked TMEM, explicit register layouts, and flattened legacy role bodies. The API pattern is also used in the repository's open operator 011 submission. The probe compiled all nine SM100 configurations with Triton 3.5.0, Triton 3.6.0, and fbtriton 3.7.1. It is separate from the student workspace and has no GPU correctness or timing evidence. The public submission and the shared software environment were untouched.
 
 To reproduce offline, materialize the [diagnostic patch](diagnostics/legacy-compiler-probe.patch) against `current/kernel.py` into a temporary file and invoke the [metadata-only compile probe](../sol-fb-006_261205-214309-05cd/compile_launches.py) on that file and the official workload JSONL. The [compiler results](diagnostics/compatibility-compile.json) include the launch configurations, shared allocation, and TMEM columns.
+
+## D0.1 full-workload gate
+
+Forge recorded a REVERT for exact RSI commit `c6bc9ab1f9295e47206477d74016192aef32c9cc` because job 1796482177 exceeded its 1,980-second SSH deadline before the card printed `gpu_entry.sh`. The runner reported an absent evaluator JSON block. Numerical correctness and timing were unmeasured. The parent native run exhausted its wall budget before a teacher turn. The exact same branch and bytes were queued for a fresh locked all-workload test as job 1796491933.
+
+On 2026-12-06 the ranked B200 v1.1 score at fifth place was 0.619785. The candidate gate requires all 29 workloads to pass and time and the local SOL estimate to meet the live cutoff. [NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/215/B200)

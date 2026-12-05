@@ -1,0 +1,78 @@
+{
+  "rsi_run": "rsi-fb-026_261205-214959-8077",
+  "local_job_id": "1796482161",
+  "commit": "e7fbb09b9b78548a00e47c34820979d8207fadbc",
+  "sha256": "af64ac654c0a531ce5c063159c40061e61f335edfdc5e6747c17f648bd21b27d",
+  "local_sol": 0.7974,
+  "workloads_passed": 8,
+  "workloads_timed": 8,
+  "device_median_ms": 0.007,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timer": "cupti_kernel_span",
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "batch_size": 7
+      },
+      "device_median_ms": 0.0029,
+      "local_sol": 0.8346
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "batch_size": 1
+      },
+      "device_median_ms": 0.003,
+      "local_sol": 0.836
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "batch_size": 32
+      },
+      "device_median_ms": 0.003,
+      "local_sol": 0.8201
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "batch_size": 18
+      },
+      "device_median_ms": 0.0029,
+      "local_sol": 0.8231
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "batch_size": 539
+      },
+      "device_median_ms": 0.0062,
+      "local_sol": 0.7387
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "batch_size": 14521
+      },
+      "device_median_ms": 0.0674,
+      "local_sol": 0.7628
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "batch_size": 11949
+      },
+      "device_median_ms": 0.0568,
+      "local_sol": 0.7545
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "batch_size": 64
+      },
+      "device_median_ms": 0.0033,
+      "local_sol": 0.8093
+    }
+  ]
+}

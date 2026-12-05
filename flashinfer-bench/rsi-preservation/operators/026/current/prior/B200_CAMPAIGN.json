@@ -136,5 +136,11 @@
       "failed_workloads": [],
       "source_sha256": "af64ac654c0a531ce5c063159c40061e61f335edfdc5e6747c17f648bd21b27d"
     }
-  ]
+  ],
+  "official_b200_top_five": {
+    "date_cst": "2026-12-06",
+    "evaluation_stack_version": "v1.1",
+    "fifth_place_score": 0.87141,
+    "fifth_place_submission_id": 75190
+  }
 }

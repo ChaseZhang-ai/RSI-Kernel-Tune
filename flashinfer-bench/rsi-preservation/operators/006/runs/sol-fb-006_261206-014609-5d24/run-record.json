@@ -1,0 +1,18 @@
+{
+  "rsi_run": "sol-fb-006_261206-014609-5d24",
+  "task_snapshot_sha256": "9754ff9eb7be729cf7c9f7718a68b25ce8684d25ee1691653123635e2f44953d",
+  "framework_commit": "531bce59e1c1e2f175dcb15b467d522f3cbd4329",
+  "seed_commit": "c6bc9ab1f9295e47206477d74016192aef32c9cc",
+  "seed_sha256": "91abc8b87dc031952fa41df06a119f759fe0a93d023d2f5f11f95fc79ba03556",
+  "seed_local_job_id": 1796491933,
+  "seed_local_sol": 0.4809,
+  "target_rank": 10,
+  "top_ten_cutoff": 0.602027,
+  "cutoff_as_of": "2026-12-06",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "teacher_guidance": "teacher-guidance.md",
+  "run_budget_hours": 3,
+  "student_decision": null,
+  "official_evaluation_id": null
+}

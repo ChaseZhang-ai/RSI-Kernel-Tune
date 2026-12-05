@@ -1,0 +1,28 @@
+[
+  {
+    "iter": 1,
+    "decision_id": "D0.3+D0.4",
+    "change": "Consolidated the three 32-byte base-alignment checks for D0.3 into one host-side test and retained the GPU-verified even and guarded odd tiles with D0.4\u2019s two register-resident FP32x2 accumulation chains and BF16 writeback, sharing a two-row, eight-warp, single-stage launch. The synchronized smoke passed all seven graded shapes, including the fresh-pointer singleton motivated by #106672\u2019s runtime error. [CLOSES: M0-gate]",
+    "correctness": true,
+    "verdict": "KEEP",
+    "device_median_ms": 0.0052,
+    "device_window_basis": "cupti_kernel_span",
+    "sha": "34d2b158cf48ee18c3686164516506a7e47785cc",
+    "base_sha": "7dc4ae2f1f252e91d68d5c5041c09a481010d12f",
+    "reading_of": null,
+    "n_workloads": 7
+  },
+  {
+    "iter": 2,
+    "decision_id": "M0-gate",
+    "change": "M0-gate closed by the driver on the delivery of iter 1 (D0.3+D0.4, [CLOSES: M0-gate]): same tree 34d2b158cf, reading of iter 1 \u2014 no separate gate turn or eval",
+    "correctness": true,
+    "verdict": "KEEP",
+    "device_median_ms": 0.0052,
+    "device_window_basis": "cupti_kernel_span",
+    "sha": "34d2b158cf48ee18c3686164516506a7e47785cc",
+    "base_sha": "34d2b158cf48ee18c3686164516506a7e47785cc",
+    "reading_of": 1,
+    "n_workloads": 7
+  }
+]

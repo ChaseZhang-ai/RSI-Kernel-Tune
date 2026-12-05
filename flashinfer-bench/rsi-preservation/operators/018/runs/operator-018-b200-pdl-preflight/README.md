@@ -6,6 +6,8 @@ The [candidate](candidate.py) defaults to the same-stream path. Its PDL route re
 
 The candidate passed the board file validator and the exact destination-passing signature check. Using all 47 workload definitions and `fbtriton==3.7.1` with its internal version `3.7.0+fb.beta`, both serial and opt-in modes compiled all 14 SM100 specializations. The 12 opt-in split specializations emitted the expected signal and wait instructions. The two single-launch specializations and all serial specializations emitted no dependency-control instructions. Local dispatch checks also covered default-off, missing-API and non-CUDA cases. This compilation did not execute a CUDA launch or establish runtime ordering. [Compiler record](pdl-sm100.json)
 
+Stock Triton 3.5.0, the Nebius B200 environment version, also compiled all 14 SM100 specializations in each mode and emitted the expected dependency controls. [Triton 3.5.0 compiler record](pdl-triton350-sm100.json)
+
 ```bash
 run=flashinfer-bench/rsi-preservation/operators/018/runs/operator-018-b200-pdl-preflight
 python "$run/verify_pdl.py" "$run/candidate.py" \

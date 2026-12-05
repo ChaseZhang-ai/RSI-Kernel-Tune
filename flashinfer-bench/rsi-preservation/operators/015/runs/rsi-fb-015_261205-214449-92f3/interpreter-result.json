@@ -1,0 +1,18 @@
+[
+  {
+    "workload": "wl0",
+    "uuid": "fc772d69-9b89-4dd5-b125-76b9cc673c85",
+    "status": "PASSED",
+    "pass": true,
+    "max_abs": 9.5367431640625e-07,
+    "matched_ratio": 1.0
+  },
+  {
+    "workload": "wl1",
+    "uuid": "25f2945c-c282-47a9-ac12-bbc702a218f4",
+    "status": "PASSED",
+    "pass": true,
+    "max_abs": 0.0078125,
+    "matched_ratio": 1.0
+  }
+]

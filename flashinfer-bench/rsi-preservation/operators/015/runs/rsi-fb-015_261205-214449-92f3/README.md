@@ -21,7 +21,7 @@ The DPS entry writes a BF16 attention output and FP32 base-2 log-sum-exp. The fr
 
 The repository's generic compile checker found no static rule violations and returned unknown for the Triton functions using placeholder signatures. The concrete reproducer captures the preserved kernel's launch signatures using meta tensors and the target B200 SM count, then cross-compiles the selected variants with Triton 3.6.0. It produced SM100 cubins for 28 specializations across all 38 workloads with at most 32 KiB shared memory. This covers local code generation. Actual launches, grader toolchain compatibility, numerical correctness, and performance still need B200 execution.
 
-To rebuild from the repository root with the shared dataset and public kernel record already present:
+Rebuild from the repository root once the shared dataset and public kernel record are available.
 
 ```bash
 campaign=/home/zcz/solBench/.campaign
@@ -40,4 +40,20 @@ env -u FK_TARGET_SMS python "$record/sm100_specializations.py" "$op/current/kern
   tasks/rsi-fb-015/leaderboard/card/eval/leaderboard/problem.json
 ```
 
-Both roles receive the sanctioned warmstart and public priors through the card. The native loop supplies teacher guidance to the student through the milestone and keeps the evaluator outside student edits. Two direct SSH checks timed out before authentication. The intended framework GPU lock is keyed by the shared remote work directory and GPU 0. Official evaluations await the shared dispatcher and authenticated service capacity. No new candidate or official evaluation ID exists for this bootstrap.
+Both roles receive the sanctioned warmstart and public priors through the card. The native loop supplies teacher guidance to the student through the milestone and keeps the evaluator outside student edits. Direct SSH checks timed out before authentication. The intended framework GPU lock is keyed by the shared remote work directory and GPU 0. Official evaluations await the shared dispatcher and authenticated service capacity. No new candidate or official evaluation ID exists for this bootstrap.
+
+## Follow-up diagnostics
+
+All 176 selected repository tests passed across leaderboard generation, the leaderboard runtime, submission validation and policy, and campaign planning and execution. The local CPU environment needed NumPy for safetensors serialization. Integrity lint emitted one informational finding for the warmstart's `FK_TARGET_SMS` read, which falls back to the queried device SM count. It emitted no findings for published v2.
+
+An interpreted check ran the card's ten correctness rounds for `wl0` and `wl1`. The stock Triton 3.6.0 NumPy interpreter mishandled `wl1` BF16 dots. With NumPy 2.3.5 and a test-process shim that decodes BF16 dot operands to FP32 before multiplication, `wl0` and `wl1` each matched 100% of tested elements. Their maximum absolute errors were `9.5367431640625e-07` and `0.0078125`, respectively. The shim only affects CPU interpretation. The official `wl1` runtime error still needs a synchronized SM100 launch to diagnose.
+
+```bash
+TRITON_INTERPRET=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
+  python "$record/interpreter_check.py" "$op/current/kernel.py" \
+  tasks/rsi-fb-015/leaderboard/card/eval/leaderboard/problem.json
+```
+
+The strongest same-device archived comparison on GB300 measured published v2 at 8.208 µs versus 12.357 µs for the earlier direct-launch baseline, each with all 38 workloads passing. The fused empty-prefix path and the bounded split-KV grid produced the largest documented wins for the long empty-prefix and long-KV cases, respectively. The isolated-query repair attempts shifted failures to other workloads in official grading. Replaying the seed's one failure and the latest trial's three failures on SM100 is the next way to distinguish launch, arithmetic, and timing failures. [Archived GB300 evidence](../../../../../../reports/flashinfer-bench-results/015_gqa_paged_prefill_causal_h32_kv8_d128_ps1/README.md)
+
+The local kernel library has AKO4X's MIT-licensed paged GQA decode source at `ce030ebd855dffb7ba6bdaef7ba7504a92cb9393`, which provides an adjacent split-KV merge and launch-topology reference. Hyra's Apache-2.0 ragged GQA prefill at `b24e7f5543f08069fe190e98c5c05b62ca28a074` provides causal tiling context for a contiguous input layout. The SM100 hardware knowledge base documents indexed TMA gather and Triton descriptor setup costs, which give a way to price a separate long-KV experiment after covering the failing workloads. [AKO4X metadata](../../../../../../kernel_library/kernels/ako4x-gqa-paged-decode-h32-kv8-d128-ps1-triton_flash_decode_split_stages4/meta.json) · [Hyra metadata](../../../../../../kernel_library/kernels/hyra-016_gqa_ragged_prefill_causal_h32_kv4_d128/meta.json) · [Triton TMA notes](../../../../../../hw_kb/triton/sm100/blackwell_tma_and_warp_specialize.md) · [Indexed TMA gather notes](../../../../../../hw_kb/cuda/sm100/tma_gather4_indexed_rows.md)

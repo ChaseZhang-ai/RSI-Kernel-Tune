@@ -1,0 +1,90 @@
+{
+  "jobs": [
+    {
+      "id": "1796480146",
+      "outcome": "deadline expired before entry started",
+      "runner_deadline_s": 1980
+    },
+    {
+      "id": "1796482249",
+      "outcome": "deadline expired before entry started",
+      "runner_deadline_s": 1980
+    },
+    {
+      "id": "1796484406",
+      "gpu": "NVIDIA B200",
+      "launch_smoke_completed_m": [
+        256,
+        248,
+        240,
+        232,
+        224,
+        216,
+        208,
+        200,
+        192,
+        184,
+        176,
+        168,
+        160,
+        152,
+        144,
+        136,
+        128,
+        120,
+        112,
+        104,
+        96,
+        88,
+        80,
+        72,
+        64,
+        56,
+        48,
+        40,
+        32,
+        24,
+        16,
+        8,
+        4,
+        2,
+        1,
+        7,
+        35,
+        972,
+        70,
+        2053,
+        8192,
+        2379,
+        15
+      ],
+      "clock_mhz": {
+        "sm": 1500,
+        "memory": 3996
+      },
+      "split_partial_values": [
+        2048.5,
+        -2047.75
+      ],
+      "split_destination_value": 0.75,
+      "profiler_activity": {
+        "2053": "missing",
+        "70": "two kernels",
+        "1": "one kernel"
+      },
+      "full_numeric_verdict": null,
+      "full_card_timing": null,
+      "official_evaluation_id": null
+    }
+  ],
+  "source_sha256": "873c932e36e32fc8a8431a0cd940b8ca8c9e18793665536d86c912c292e39e97",
+  "ranking": {
+    "stack": "v1.1",
+    "gpu": "B200",
+    "rank": 5,
+    "submission_id": 112255,
+    "sol_score": 0.692971,
+    "checked_on": "2026-12-06",
+    "source": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/217/B200"
+  }
+}

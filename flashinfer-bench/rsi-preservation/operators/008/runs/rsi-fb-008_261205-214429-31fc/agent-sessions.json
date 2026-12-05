@@ -30,5 +30,29 @@
     "session_id": "01a24688-14fb-7dc3-84e6-25730fbce713",
     "refusal_check": "clean",
     "rc": 0
+  },
+  {
+    "role": "student",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a2468d-f55f-7360-9aa8-4abb78d3175b",
+    "refusal_check": "clean",
+    "rc": 0
+  },
+  {
+    "role": "student",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a246ae-8fee-7281-91da-333d12b255cc",
+    "refusal_check": "clean",
+    "rc": 0
+  },
+  {
+    "role": "student",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a246ce-1b3d-7e52-ba39-44f465abec11",
+    "refusal_check": "clean",
+    "rc": 0
   }
 ]

@@ -1,0 +1,17 @@
+4 2 16 False False 23904
+4 2 16 False True 19968
+4 2 16 True False 22792
+4 2 16 True True 19576
+8 4 16 False False 23904
+8 4 16 False True 19968
+8 4 16 True False 22792
+8 4 16 True True 19576
+32 2 8 False False 64128
+32 2 8 False True 44040
+32 2 8 True False 57528
+32 2 8 True True 41040
+16 4 8 False False 24032
+16 4 8 False True 18848
+16 4 8 True False 24560
+16 4 8 True True 17968
+Triton 3.6.0, SM100, 16 variants compiled

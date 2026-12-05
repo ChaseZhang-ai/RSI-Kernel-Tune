@@ -2,7 +2,6 @@
 FK_JOB_BEGIN
 === gpu_entry.sh (017_gqa_ragged_prefill_causal_h32_kv8_d128, sol-execbench) ===
   task:      cmd
-  hostname:  computeinstance-i00xj0tgpw74cqf50v
   date:      2026-12-05 19:02:44
   GPU:       NVIDIA B200, 1500 MHz, 3996 MHz, 1965 MHz
   clocks:    locked sm=1500 mem=3996 (read 1500,3996)

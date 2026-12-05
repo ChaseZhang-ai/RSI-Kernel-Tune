@@ -9,7 +9,8 @@
       "warps": 16,
       "ptx_target": "sm_100a",
       "shared_bytes": 64,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     },
     {
       "kernel": "_small",
@@ -17,7 +18,8 @@
       "warps": 16,
       "ptx_target": "sm_100a",
       "shared_bytes": 64,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     },
     {
       "kernel": "_small",
@@ -25,7 +27,8 @@
       "warps": 16,
       "ptx_target": "sm_100a",
       "shared_bytes": 64,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     },
     {
       "kernel": "_small",
@@ -33,7 +36,8 @@
       "warps": 16,
       "ptx_target": "sm_100a",
       "shared_bytes": 64,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     },
     {
       "kernel": "_medium",
@@ -41,7 +45,8 @@
       "warps": 8,
       "ptx_target": "sm_100a",
       "shared_bytes": 32,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     },
     {
       "kernel": "_large",
@@ -49,7 +54,8 @@
       "warps": 4,
       "ptx_target": "sm_100a",
       "shared_bytes": 16,
-      "evict_last_qualifiers": 0
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
     }
   ]
 }

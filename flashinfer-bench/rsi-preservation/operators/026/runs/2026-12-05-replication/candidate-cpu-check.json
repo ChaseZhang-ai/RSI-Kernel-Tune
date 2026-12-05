@@ -1,0 +1,60 @@
+{
+  "verification_scope": "synthetic Triton CPU interpreter",
+  "seed": 200,
+  "results": [
+    {
+      "batch_size": 1,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 2,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 7,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 8,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 18,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 19,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 32,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 33,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 64,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "verification_scope": "synthetic Triton CPU interpreter",
+  "seed": 200,
+  "results": [
+    {
+      "batch_size": 1,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 7,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 539,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    },
+    {
+      "batch_size": 1024,
+      "seed_match_fraction": 1.0,
+      "candidate_match_fraction": 1.0,
+      "bitwise_equal": true
+    }
+  ]
+}

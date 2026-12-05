@@ -25,13 +25,15 @@ SPECIALIZATIONS = (
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", type=Path)
+    parser.add_argument("--extra-small-span", type=int, action="append", default=[])
     args = parser.parse_args()
 
     spec = importlib.util.spec_from_file_location("operator_026", args.source)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     configurations = []
-    for name, span, warps in SPECIALIZATIONS:
+    extra = tuple(("_small", span, 16) for span in args.extra_small_span)
+    for name, span, warps in (*SPECIALIZATIONS, *extra):
         signature = dict.fromkeys(("X", "W", "Y"), "*bf16")
         constants = {}
         if span is not None:
@@ -51,7 +53,8 @@ def main():
             "warps": warps,
             "ptx_target": target,
             "shared_bytes": binary.metadata.shared,
-            "evict_last_qualifiers": ptx.count("evict_last"),
+            "l1_evict_last_qualifiers": ptx.count("L1::evict_last"),
+            "l2_evict_last_qualifiers": ptx.count("L2::evict_last"),
         })
     print(json.dumps({
         "triton": triton.__version__,

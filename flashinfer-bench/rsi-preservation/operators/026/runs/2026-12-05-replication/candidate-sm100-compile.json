@@ -1,0 +1,70 @@
+{
+  "triton": "3.6.0",
+  "source_sha256": "f59e5513d2636261151c5c218f10f52dc5a64685f22b2cf0abd0cfd4def5b024",
+  "verification_scope": "offline compilation and PTX inspection",
+  "configurations": [
+    {
+      "kernel": "_small",
+      "span": 512,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 1024,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 1792,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 3584,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_medium",
+      "span": null,
+      "warps": 8,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 32,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_large",
+      "span": null,
+      "warps": 4,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 16,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    },
+    {
+      "kernel": "_small",
+      "span": 896,
+      "warps": 16,
+      "ptx_target": "sm_100a",
+      "shared_bytes": 64,
+      "l1_evict_last_qualifiers": 0,
+      "l2_evict_last_qualifiers": 0
+    }
+  ]
+}

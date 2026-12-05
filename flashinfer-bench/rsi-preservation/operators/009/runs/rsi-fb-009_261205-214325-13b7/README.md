@@ -22,6 +22,7 @@ The gap from the verified seed to the ranked leader is 0.147470 SOL. The three r
 - The default SOL gate requires at least 99% of elements within `0.01 + 0.01 * abs(reference)`, with finite values, correct tensor type, shape and dtype, and a guard against an all-zero output with a nonzero reference.
 - M values are 1, 2, 4, 5, 6, 8, 16, 17, 25, 32, 34, 63, 64, 93, 128, 172, 289, 492, 952, 8828, 11006, 12251, 12853, 14915, and 16294.
 - Submission lint emitted zero findings. Triton 3.6.0 compiled all 12 explicit launch configurations for `sm_100a`, including three Gluon persistent configurations and the strided pointer fallback. The archived compile script uses generic integer strides and unannotated pointers. It does not exercise evaluator address shifts, runtime descriptors, numeric correctness, CUPTI or latency.
+- The focused framework suite passed 290 tests across agent backends and visibility, board validation and policy, leaderboard runtime, Triton, warmstart, and export lint. One test was skipped because the workspace has no `_reference/` trees.
 - The native task sets both development and graded architectures to SM100. Two independent launcher smoke sessions using `gpt-6.2-sol` at medium effort returned `OK`, one per role. The trailer recorded the requested model and left the served model field empty. No teacher guidance or student decision was generated.
 
 From the repository root with Python 3.12, PyTorch 2.10.0+cpu and Triton 3.6.0 installed, reproduce the compile-only check with the repository on `PYTHONPATH`.

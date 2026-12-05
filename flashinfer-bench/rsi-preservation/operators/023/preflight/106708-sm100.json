@@ -1,0 +1,88 @@
+{
+  "submission_id": 106708,
+  "source_sha256": "c2cd962e0c20a31f0cf669b726d3cd83c17970b0a812df1f7ee31ef583631f1e",
+  "arch": "sm100",
+  "triton": "3.9.0",
+  "variants": [
+    {
+      "tile": "strided",
+      "kernel": "_strided_row",
+      "batch_sizes": [],
+      "warps": 4,
+      "stages": 1,
+      "constexprs": {
+        "COLS": 2048
+      },
+      "registers_per_thread": 44,
+      "shared_bytes": 16,
+      "cubin_bytes": 35168
+    },
+    {
+      "tile": "split",
+      "kernel": "_split_row",
+      "batch_sizes": [
+        1,
+        7,
+        18,
+        64
+      ],
+      "warps": 4,
+      "stages": 1,
+      "constexprs": {
+        "COLS": 1024
+      },
+      "registers_per_thread": 31,
+      "shared_bytes": 16,
+      "cubin_bytes": 19072
+    },
+    {
+      "tile": "single",
+      "kernel": "_aligned_rows",
+      "batch_sizes": [
+        32
+      ],
+      "warps": 8,
+      "stages": 1,
+      "constexprs": {
+        "ROWS": 1,
+        "COLS": 2048
+      },
+      "registers_per_thread": 25,
+      "shared_bytes": 32,
+      "cubin_bytes": 17176
+    },
+    {
+      "tile": "pair",
+      "kernel": "_aligned_rows",
+      "batch_sizes": [
+        539
+      ],
+      "warps": 16,
+      "stages": 1,
+      "constexprs": {
+        "ROWS": 2,
+        "COLS": 2048
+      },
+      "registers_per_thread": 27,
+      "shared_bytes": 64,
+      "cubin_bytes": 17784
+    },
+    {
+      "tile": "packed",
+      "kernel": "_exact_rows",
+      "batch_sizes": [
+        11949,
+        14521
+      ],
+      "warps": 2,
+      "stages": 1,
+      "constexprs": {
+        "ROWS": 2,
+        "COLS": 512
+      },
+      "registers_per_thread": 72,
+      "shared_bytes": 16,
+      "cubin_bytes": 35240
+    }
+  ]
+}

@@ -7,3 +7,5 @@ The first launch-trace attempt failed because the first Kineto session exported 
 The independent [teacher follow-up](milestone.md) adds D0.2 to certify the scalar live-set contract before the M0 gate. The measured run ended on its time budget before evaluating the new decision.
 
 The B200 v1.1 fifth-place cutoff on 2026-12-06 was **0.750804 SOL** and excludes the synthetic SOL Bound. The confirmation median is 0.108104 below the cutoff, and the source is an existing official candidate. This round did not qualify for staging. [Live B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/231/B200)
+
+Using the median confirmation job's rounded per-workload scores (1796489684), even replacing both bulk scores with 1.0 would raise the mean only to 0.6859 if the six smaller scores held fixed. Holding batch 539 and both bulk scores fixed, a common device span near 1.503 µs for batches 1–64 would reach the cutoff in the card's score formula. Allowing the batch-539 span to improve alongside those five moves the common span to about 1.705 µs with the two bulk scores held fixed. These are score sensitivities, not measured latencies.

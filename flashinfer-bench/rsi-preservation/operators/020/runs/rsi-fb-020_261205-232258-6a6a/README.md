@@ -7,3 +7,5 @@ The student's D0.1 decision consolidates expert counts, row offsets, tile offset
 Run the probe within the native card using `python3 notes/d01_clear.py` through its locked `cmd` entry. The probe source imports the staged kernel from the card root.
 
 The separate, fully verified bounded down-projection candidate remains the warm start prepared for the next native run. [Alternating B200 comparison](../rsi-fb-020_261205-214335-f18e/b200-abba-confirmation.json)
+
+The student submitted a D0.1 scaffold to full-evaluation job `1796487165`. Its source differs from the successful clear-probe revision and does not yet implement the complete routing and projection pipeline. The driver was checkpointed with its in-flight record intact. The detached evaluation stays queued while the next teacher-led run starts from the complete confirmed warm start. [Submitted scaffold](d01-submitted-scaffold.py)

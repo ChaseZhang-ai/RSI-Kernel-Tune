@@ -16,5 +16,12 @@
   "full_workload_correctness": null,
   "measured_latency_ms": null,
   "official_evaluation_id": null,
-  "action": "retain as in-progress native student decision"
+  "action": "retain as in-progress native student decision",
+  "checkpoint": {
+    "submitted_scaffold_sha256": "60c82c8643b6436013db29088f03c531ef8900e5759d3487d257a3bc948c1c58",
+    "inflight_full_eval_job_id": 1796487165,
+    "driver": "checkpointed, detached evaluation retained",
+    "reason": "switch next native run to the complete, repeatedly validated warm start",
+    "recoverable_via_native_runner": true
+  }
 }

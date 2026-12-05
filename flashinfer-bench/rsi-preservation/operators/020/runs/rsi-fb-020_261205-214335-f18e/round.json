@@ -29,5 +29,24 @@
   "candidate_official_evaluation_id": null,
   "candidate_correctness_result": null,
   "candidate_latency_ms": null,
-  "promotion": "held for B200 verification"
+  "promotion": "held for B200 verification",
+  "native_resume": {
+    "gpu": "NVIDIA B200",
+    "clock_lock_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "ncu_probe": {
+      "job_id": 1796479073,
+      "exit_code": 2,
+      "error": "eval/ncu_probe.py was absent from the generated card"
+    },
+    "candidate_bench": {
+      "run": "benchx_261205-215825-13cf",
+      "cold_start_job_id": 1796479106,
+      "cold_start_exit_code": 1,
+      "cold_start_error": "safetensors.torch: ModuleNotFoundError: No module named 'packaging'",
+      "correctness": "pending"
+    }
+  }
 }

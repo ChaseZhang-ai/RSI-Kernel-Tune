@@ -52,4 +52,4 @@ The initial direct SSH route timed out. After the shared B200 route was verified
 
 The candidate also compiled all 24 launch specializations offline for SM100 with Triton 3.5.0, the version on the development B200. [Triton 3.5 compiler record](candidate-sm100-triton-3.5.json)
 
-The full-workload candidate check was queued separately as `benchx_261205-215825-13cf` with the same remote lock. The dispatcher credentials were pending at this checkpoint.
+The full-workload candidate check was queued separately as `benchx_261205-215825-13cf` with the same remote lock. Its cold-start job `1796479106` failed while loading the trace input. `safetensors.torch` imports `packaging.version` and raised `ModuleNotFoundError: No module named 'packaging'`. A read-only import check with the same remote environment reproduced it with safetensors 0.7.0. NumPy, PyTorch, Triton, and CUPTI were present. The shared environment was left for the coordinator to repair. The dispatcher credentials were pending at this checkpoint.

@@ -1,0 +1,16 @@
+# Operator 011, native RSI decision D0.1
+
+The independent teacher diagnosed the missing M0 milestone and authored the
+[replacement milestone](milestone.md). A separate student session submitted
+a single-launch tiled Triton GEMM with complete K reduction per CTA, FP32
+accumulation, and destination-passing FP16 stores.
+[Student source](kernel.py) · [Round provenance and GPU job IDs](round.json)
+
+Triton 3.5.0 emitted SM100 cubins for all 43 dispatches. The maximum
+reported shared allocation was 49,168 bytes per CTA.
+[Compile-only results](compile-sm100.json)
+
+The exact 107615 seed's locked Nebius recheck stopped in the first
+workload because GCC could not find the Python 3.12 development headers
+while compiling Triton's launcher. D0.1 is pending the locked runtime
+evaluation. Official submission 107615 remains the confirmed seed.

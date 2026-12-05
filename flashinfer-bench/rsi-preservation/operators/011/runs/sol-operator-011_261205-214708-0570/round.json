@@ -1,0 +1,42 @@
+{
+  "run": "sol-operator-011_261205-214708-0570",
+  "teacher": {
+    "backend": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "phase": "M0 diagnosis and milestone patch",
+    "decision": {
+      "cause_class": "G1",
+      "deficient_locus": "M0",
+      "changed_entries": [
+        "D0.1"
+      ],
+      "patch_direction": "Restore the initial milestone with a verifiable M0 foundation decision and explicit smoke and correctness gate criteria so the student can record its first evaluation."
+    }
+  },
+  "student": {
+    "backend": "codex",
+    "model": "gpt-6.2-sol",
+    "effort": "medium",
+    "decision_id": "D0.1",
+    "rsi_commit": "bcacf60cfdb0693287f46533ab75a3bf4e8c988e",
+    "source_sha256": "1f7f3a8315b1ca03333e7327529af7ab861ae7fc3b0a06bed74c721a8685370a"
+  },
+  "seed": {
+    "official_evaluation_id": 107615,
+    "full_sol": 0.405368,
+    "covered": 43
+  },
+  "seed_nebius_recheck": {
+    "job": 1796479480,
+    "status": "environment_failure",
+    "workload": "wl0",
+    "launcher": "__triton_launcher.c",
+    "error": "fatal error: Python.h: No such file or directory"
+  },
+  "candidate_nebius_evaluation": {
+    "job": 1796479676,
+    "status": "queued",
+    "official_evaluation_id": null
+  }
+}

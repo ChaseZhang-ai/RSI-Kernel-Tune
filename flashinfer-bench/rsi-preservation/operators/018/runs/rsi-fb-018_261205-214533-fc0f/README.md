@@ -11,3 +11,5 @@ The native student committed D01 before the newly authored teacher milestone bec
 The recorded initial attempt did not advance a candidate to the official dispatcher. The archived official warm start is submission 107617 with 47/47 coverage and 0.942347 SOL.
 
 The unchanged warm start passed a locked B200 smoke probe for synthetic cases matching all 47 workload shapes. The probe synchronized each launch and did not check numerical agreement or record latency. M0 full-card job `1796480347` is the separate official-protocol local evaluation. [Smoke source](notes/m0_warm_start_smoke.py) · [Smoke evidence](warm-start-smoke.json)
+
+M0 job `1796480347` eventually acquired the GPU lock. It passed correctness on five workloads and timed four with CUPTI. The outer SSH deadline includes lock wait and expired before the card could issue its full result. There is no aggregate or promotion evidence from that delivery. [Partial result](partial-M0.json)

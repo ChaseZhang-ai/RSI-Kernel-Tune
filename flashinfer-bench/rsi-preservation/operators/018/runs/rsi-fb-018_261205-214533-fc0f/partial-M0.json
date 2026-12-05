@@ -1,0 +1,34 @@
+{
+  "job": 1796480347,
+  "source_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+  "planned_workloads": 47,
+  "status": "partial_due_to_ssh_deadline",
+  "workloads_observed_correct": [
+    "wl0",
+    "wl1",
+    "wl2",
+    "wl3",
+    "wl4"
+  ],
+  "workloads_observed_timed": [
+    {
+      "workload": "wl0",
+      "latency_ms_rounded": 0.0062
+    },
+    {
+      "workload": "wl1",
+      "latency_ms_rounded": 0.0143
+    },
+    {
+      "workload": "wl2",
+      "latency_ms_rounded": 0.0127
+    },
+    {
+      "workload": "wl3",
+      "latency_ms_rounded": 0.013
+    }
+  ],
+  "timing_basis": "cupti_kernel_span",
+  "ssh_deadline_seconds_including_lock_wait": 1980,
+  "completed_workload_gate": false
+}

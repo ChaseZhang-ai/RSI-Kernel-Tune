@@ -29,3 +29,5 @@ The student completed the [D0.3 seed ledger](d03-seed-ledger.md) with issue orde
 At D1.1, the supervisor temporarily marked GPU 5 unavailable. The controller stopped at the [lease checkpoint](gpu-lease-checkpoint.json) with the [seed wait probe](d11-wait-profile.py) in progress.
 
 The detached D1.1 seed probe failed when its parser mapped the demangled NCU symbol `gemm_cluster` to multiple template variants for workload 2. The failure occurred before a candidate kernel edit. The next native student turn can correct the probe using unambiguous specialization evidence.
+
+GPU 5 later recovered. While the temporary incident record marked the operator blocked, the supervisor reassigned the card after the in-flight job drained. The incident now leaves the operator eligible for a new assignment. The controller remains checkpointed.

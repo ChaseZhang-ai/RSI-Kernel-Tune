@@ -10,5 +10,9 @@
   "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
   "job_status": "Failed",
   "failure": "RuntimeError: wl2: NCU symbol gemm_cluster maps to multiple variants",
-  "source_changed": false
+  "source_changed": false,
+  "final_gate": "pause",
+  "final_gate_reason": "Waiting for a dedicated GPU assignment",
+  "former_gpu_reassigned": true,
+  "issue_blocks_assignment": false
 }

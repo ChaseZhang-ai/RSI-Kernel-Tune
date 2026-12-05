@@ -27,3 +27,13 @@ export RSI_KERNEL_TUNE_OPERATORS_DIR="$PWD/.artifacts/rsi-fb-015_261206-030508-3
 ```
 
 The baseline archive for teacher distillation was imported with the native `baseline --from-json` command using the aggregate readings from this job. The initial profiler check was scoped to its launch target. It supplied no whole-suite NCU counters.
+
+## Modeled gap to rank 10
+
+The repaired seed's largest per-workload score deficits are `wl16`, `wl25`, `wl2`, `wl31`, `wl28`, and `wl7`. Replacing those six timings with their published (T_SOL) values while holding the other 32 fixed gives a modeled mean of 0.988103. A uniform 30% reduction in measured latency gives 0.986618. A uniform reduction of about 40.4% reaches 0.988595 in this calculation. This uses the per-workload baseline and SOL timing coefficients with the archived CUPTI readings. The scenarios characterize the size and spread of the score gap.
+
+## Native teacher distillation
+
+Forge accepted the independently authored milestone with no validation violations. The initial teacher attempt was interrupted by a brief supervisor GPU hold with zero GPU jobs in flight. The assigned B200 was verified again before restarting the same run, and the second attempt finalized the guidance. The student session then began using the accepted milestone.
+
+The milestone references the board's frozen baseline geomean of 0.546704 ms in its target field and mentions first place. The run has an explicit native latency limit in its frozen task config to keep Forge sampling beyond parity. The campaign endpoint for this operator is the live top-ten cutoff on mean SOL, with a full evaluator replay required before central submission. [Teacher milestone](teacher-milestone-v1.md) · [Native teacher decision](teacher-decision-v1.jsonl)

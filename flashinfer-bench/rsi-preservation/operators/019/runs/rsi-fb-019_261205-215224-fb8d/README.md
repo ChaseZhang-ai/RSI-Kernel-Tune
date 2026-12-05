@@ -29,3 +29,5 @@ After the campaign owner installed `packaging` 26.4 and the matching Python 3.12
 | Student 60920e0 | 1796480045 | `_attention` | 12.496 µs | 214 | 83,968 | 0.720% |
 
 The first student kernel increased `wl0` NCU active time by 30.6% and reduced shared memory use. Test whether the fused path's register pressure and extra key iteration account for the regression before extending it to short workloads. The directed full card run for the exact `60920e0` commit was requeued as job `1796480637` after the old profiling jobs drained and the campaign gate opened.
+
+Four auxiliary CPU interpreter cases passed both outputs after adding BF16 bit decoding to the interpreter's NumPy dot function. They exercised positive, negative and zero scales, an empty request, fully masked queries, and changed indptr and page values at unchanged addresses. The candidate source and frozen reference stayed byte-identical. Reproduce with Torch, upstream Triton 3.5.0, NumPy 2.2.6 and `TRITON_INTERPRET=1`, passing `kernel-60920e0.py` and the generated card's `eval/leaderboard/problem.json` to the diagnostic script. [CPU diagnostic](check_cpu_diagnostic.py)

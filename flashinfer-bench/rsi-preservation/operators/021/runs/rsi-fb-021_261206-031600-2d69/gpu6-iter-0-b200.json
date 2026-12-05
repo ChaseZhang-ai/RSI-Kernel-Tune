@@ -1,0 +1,116 @@
+{
+  "rsi_run": "rsi-fb-021_261206-031600-2d69",
+  "job_id": 1796499038,
+  "host": "nebius-b200-8",
+  "gpu": "NVIDIA B200",
+  "gpu_index": 6,
+  "workspace_commit": "218fa2a6f5de2f3f61ef69e855518ae2c6948645",
+  "source_sha256": "73daf8f40741fb3da23f8a10808f14e4fb29e8a6f6e4a24d9f5fcc8e59b72001",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "timing_basis": "cupti_kernel_span",
+  "correctness_status": "PASSED",
+  "workloads_passed": 14,
+  "workloads_timed": 14,
+  "device_geomean_ms": 0.0045,
+  "local_sol_score": 0.6628,
+  "integrity_advisory": {
+    "implausible_speedup": false,
+    "timer_consistency": {
+      "status": "ok",
+      "events_ms": 0.0071,
+      "event_overhead_ms": 0.003,
+      "compared_events_ms": 0.0041,
+      "span_ms": 0.0026,
+      "wall_ms": 0.0252
+    }
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "batch_size": 192,
+      "device_median_ms": 0.0025,
+      "local_sol_score": 0.6142
+    },
+    {
+      "name": "wl1",
+      "batch_size": 24,
+      "device_median_ms": 0.0024,
+      "local_sol_score": 0.6292
+    },
+    {
+      "name": "wl2",
+      "batch_size": 32,
+      "device_median_ms": 0.0023,
+      "local_sol_score": 0.6321
+    },
+    {
+      "name": "wl3",
+      "batch_size": 4,
+      "device_median_ms": 0.0023,
+      "local_sol_score": 0.6347
+    },
+    {
+      "name": "wl4",
+      "batch_size": 1088,
+      "device_median_ms": 0.0027,
+      "local_sol_score": 0.6196
+    },
+    {
+      "name": "wl5",
+      "batch_size": 136,
+      "device_median_ms": 0.0025,
+      "local_sol_score": 0.6232
+    },
+    {
+      "name": "wl6",
+      "batch_size": 2528,
+      "device_median_ms": 0.0029,
+      "local_sol_score": 0.708
+    },
+    {
+      "name": "wl7",
+      "batch_size": 316,
+      "device_median_ms": 0.0026,
+      "local_sol_score": 0.6006
+    },
+    {
+      "name": "wl8",
+      "batch_size": 520128,
+      "device_median_ms": 0.0415,
+      "local_sol_score": 0.904
+    },
+    {
+      "name": "wl9",
+      "batch_size": 65016,
+      "device_median_ms": 0.0116,
+      "local_sol_score": 0.7442
+    },
+    {
+      "name": "wl10",
+      "batch_size": 396256,
+      "device_median_ms": 0.0326,
+      "local_sol_score": 0.5069
+    },
+    {
+      "name": "wl11",
+      "batch_size": 49532,
+      "device_median_ms": 0.0086,
+      "local_sol_score": 0.805
+    },
+    {
+      "name": "wl12",
+      "batch_size": 2048,
+      "device_median_ms": 0.0029,
+      "local_sol_score": 0.6552
+    },
+    {
+      "name": "wl13",
+      "batch_size": 256,
+      "device_median_ms": 0.0025,
+      "local_sol_score": 0.6024
+    }
+  ]
+}

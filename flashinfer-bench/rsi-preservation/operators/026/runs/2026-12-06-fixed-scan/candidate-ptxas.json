@@ -1,0 +1,62 @@
+[
+  {
+    "triton": "3.5.0",
+    "sha256": "7a507cf29619d78f326667bcfa2a229f9fd0c674e1cc641fe37ccb77f709c350",
+    "target": "sm_100a",
+    "maxnreg": null,
+    "used_registers_per_thread": 24,
+    "stack_frame_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "shared_bytes": 64,
+    "span": 512,
+    "barriers": 2,
+    "global_load_instructions": 9,
+    "global_store_instructions": 1
+  },
+  {
+    "triton": "3.5.0",
+    "sha256": "7a507cf29619d78f326667bcfa2a229f9fd0c674e1cc641fe37ccb77f709c350",
+    "target": "sm_100a",
+    "maxnreg": null,
+    "used_registers_per_thread": 24,
+    "stack_frame_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "shared_bytes": 64,
+    "span": 1024,
+    "barriers": 2,
+    "global_load_instructions": 9,
+    "global_store_instructions": 1
+  },
+  {
+    "triton": "3.5.0",
+    "sha256": "7a507cf29619d78f326667bcfa2a229f9fd0c674e1cc641fe37ccb77f709c350",
+    "target": "sm_100a",
+    "maxnreg": null,
+    "used_registers_per_thread": 24,
+    "stack_frame_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "shared_bytes": 64,
+    "span": 1792,
+    "barriers": 2,
+    "global_load_instructions": 9,
+    "global_store_instructions": 1
+  },
+  {
+    "triton": "3.5.0",
+    "sha256": "7a507cf29619d78f326667bcfa2a229f9fd0c674e1cc641fe37ccb77f709c350",
+    "target": "sm_100a",
+    "maxnreg": null,
+    "used_registers_per_thread": 27,
+    "stack_frame_bytes": 0,
+    "spill_store_bytes": 0,
+    "spill_load_bytes": 0,
+    "shared_bytes": 64,
+    "span": 3584,
+    "barriers": 2,
+    "global_load_instructions": 9,
+    "global_store_instructions": 1
+  }
+]

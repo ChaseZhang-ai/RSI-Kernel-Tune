@@ -1,4 +1,4 @@
-"""Report offline SM100a register and spill counts for a Triton RMSNorm large path."""
+"""Report offline SM100a register and spill counts for Triton RMSNorm."""
 
 import argparse
 from contextlib import redirect_stdout
@@ -14,17 +14,20 @@ from triton.backends.compiler import GPUTarget
 from triton.compiler import ASTSource
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('source', type=Path)
-    parser.add_argument('--maxnreg', type=int)
-    args = parser.parse_args()
-    spec = importlib.util.spec_from_file_location('rmsnorm_026', args.source)
-    module = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(module)
-    code = ASTSource(module._large, dict.fromkeys(('X', 'W', 'Y'), '*bf16'),
+def compile_kernel(module, digest, maxnreg, span=None):
+    signature = dict.fromkeys(('X', 'W', 'Y'), '*bf16')
+    constants = {}
+    if span is None:
+        kernel = module._large
+        warps = 4
+    else:
+        kernel = module._small
+        warps = 16
+        signature['SPAN'] = 'constexpr'
+        constants['SPAN'] = span
+    code = ASTSource(kernel, signature, constants,
                      attrs={(i,): [['tt.divisibility', 16]] for i in range(3)})
-    options = {'num_warps': 4, 'maxnreg': args.maxnreg}
+    options = {'num_warps': warps, 'maxnreg': maxnreg}
     output = StringIO()
     with redirect_stdout(output):
         kernel = triton.compile(code, target=GPUTarget('cuda', 100, 32), options=options)
@@ -36,19 +39,41 @@ def main():
     frame, stores, loads = map(int, scratch.groups())
     ptx = kernel.asm['ptx']
     assert '.target sm_100a' in ptx and kernel.asm['cubin']
-    if args.maxnreg is not None:
-        assert re.search(rf'\.maxnreg\s+{args.maxnreg}\b', ptx)
-    print(json.dumps({
+    if maxnreg is not None:
+        assert re.search(rf'\.maxnreg\s+{maxnreg}\b', ptx)
+    result = {
         'triton': triton.__version__,
-        'sha256': sha256(args.source.read_bytes()).hexdigest(),
+        'sha256': digest,
         'target': 'sm_100a',
-        'maxnreg': args.maxnreg,
+        'maxnreg': maxnreg,
         'used_registers_per_thread': int(registers.group(1)),
         'stack_frame_bytes': frame,
         'spill_store_bytes': stores,
         'spill_load_bytes': loads,
         'shared_bytes': kernel.metadata.shared,
-    }, indent=2))
+    }
+    if span is not None:
+        result.update(span=span, barriers=len(re.findall(r'\bbar\.sync\b', ptx)),
+                      global_load_instructions=ptx.count('ld.global'),
+                      global_store_instructions=ptx.count('st.global'))
+    return result
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('source', type=Path)
+    parser.add_argument('--maxnreg', type=int)
+    parser.add_argument('--small-span', action='append', type=int, default=[])
+    args = parser.parse_args()
+    spec = importlib.util.spec_from_file_location('rmsnorm_026', args.source)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    digest = sha256(args.source.read_bytes()).hexdigest()
+    if args.small_span:
+        result = [compile_kernel(module, digest, args.maxnreg, span) for span in args.small_span]
+    else:
+        result = compile_kernel(module, digest, args.maxnreg)
+    print(json.dumps(result, indent=2))
 
 
 if __name__ == '__main__':

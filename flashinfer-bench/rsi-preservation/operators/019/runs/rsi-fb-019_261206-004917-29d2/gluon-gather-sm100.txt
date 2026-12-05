@@ -1,0 +1,8 @@
+3.5.0 64x64: static gather4 sites 4, shared bytes 8200
+3.5.0 64x128: static gather4 sites 8, shared bytes 16392
+3.5.0 64x256: static gather4 sites 16, shared bytes 32776
+3.5.0 64x512: static gather4 sites 32, shared bytes 65544
+3.7.0+fb.beta 64x64: static gather4 sites 4, shared bytes 8200
+3.7.0+fb.beta 64x128: static gather4 sites 8, shared bytes 16392
+3.7.0+fb.beta 64x256: static gather4 sites 16, shared bytes 32776
+3.7.0+fb.beta 64x512: static gather4 sites 32, shared bytes 65544

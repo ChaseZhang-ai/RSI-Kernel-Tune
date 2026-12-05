@@ -1,6 +1,8 @@
-# Operator 012 top-five campaign
+# Operator 012 B200 campaign
 
 On 2026-12-06, the fifth ranked entry for SOL-ExecBench kernel 221 on B200 v1.1 was submission 64499 at 0.955307 SOL. The published aggregate latency was 10.061 µs. The synthetic SOL Bound is excluded. [NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/221/B200)
+
+The campaign later moved to top ten. [Current endpoint](top-ten.md)
 
 ## Scoped retained-seed replay
 

@@ -1,0 +1,7 @@
+# Operator 012 top-ten endpoint
+
+On 2026-12-06, the tenth ranked entry for NVIDIA kernel 221 on B200 v1.1 was submission 61796 at **0.953248 SOL**, with all 48 workloads timed and a published aggregate latency of 10.222 µs. The synthetic SOL Bound is excluded. This replaces the previous top-five target of 0.955307. [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/221/B200)
+
+Compare each independently developed RSI candidate against the strongest measured seed over all 48 frozen workloads. Use the same B200, locked 1500/3996 MHz SM/memory clocks, cold-L2 CUPTI protocol, and input and evaluator contract. Repeat comparisons in matched runs and keep the measured incumbent when the gain is within sample variation or the candidate regresses. Record the historical 106717 seed, each challenger and every accepted replacement by exact source SHA-256 and job ID. The published tenth-place latency is context. Qualification uses the full-card local SOL and the live ranked cutoff.
+
+The retained seed's six-workload replay is scoped. As of this checkpoint there is no completed full-workload result for a distinct RSI candidate. The native run has completed its NCU preflight and queued job 1796492439 to measure the full retained seed through the unchanged evaluator. A qualifying distinct candidate must be pushed before its exact bytes and evidence are staged for the central dispatcher. An accepted official submission holds this operator's GPU work while scoring runs.

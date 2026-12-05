@@ -463,5 +463,38 @@
       "device_window_basis": "cupti_kernel_span"
     }
   ],
-  "official_evaluation_id": null
+  "official_evaluation_id": null,
+  "native_student_verdict": "KEEP",
+  "native_student_change": "Documented the B200 smoke-tested destination ownership, fused short and grouped attention paths, and FP32 split-merge layout in kernel.py, retaining the shared four-warp CTA budget and path-specific tile sizes.",
+  "representative_ncu": {
+    "job_id": 1796490451,
+    "workload": "wl0",
+    "metrics": {
+      "time_ns": 4672,
+      "regs_per_thread": 32,
+      "spill_ld_sectors": 0,
+      "spill_st_sectors": 0,
+      "bankconf_st": 0,
+      "bankconf_ld": 0,
+      "tensor_pct": 0,
+      "warp_active_pct": 0.94,
+      "stall_long_sb": 11.37,
+      "stall_mio": 1.06,
+      "stall_barrier": 0.12,
+      "dram_pct": 0.05,
+      "dram_bytes_read": 18816,
+      "dram_bytes_write": 0,
+      "smem_static": 0,
+      "smem_dynamic": 512,
+      "block_size": 128,
+      "block_size_dims": "128x1x1",
+      "grid_size": 66,
+      "grid_size_dims": "66x1x1",
+      "dominant_launches": 8,
+      "kernel_count": 1,
+      "total_launches": 8,
+      "total_time_ns": 37376.0,
+      "dominant_time_pct": 100.0
+    }
+  }
 }

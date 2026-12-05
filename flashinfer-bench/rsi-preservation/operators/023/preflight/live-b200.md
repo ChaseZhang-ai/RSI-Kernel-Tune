@@ -67,3 +67,9 @@ workload or final verdict. That attempt cannot support an updated baseline.
 The stale queue issue was cleared after the job ended. The supervisor opened
 operator 023, and fresh seed replay 1796491894 was queued with the common
 remote environment and the repaired shared Python headers.
+
+The unchanged seed passed and timed 8/8 workloads in shared-environment job
+1796491894. It recorded 0.8356 local SOL and a 4.2 µs geometric-mean
+CUPTI span at the board clock lock. The supervisor then opened the
+native RSI run. The seed falls below today's 0.885284 cutoff.
+[Sanitized per-workload evidence](b200-seed-1796491894.json).

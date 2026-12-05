@@ -1,0 +1,83 @@
+{
+  "rsi_run": "rsi-fb-023_261205-214553-e263",
+  "local_job_id": 1796491894,
+  "device": "NVIDIA B200",
+  "source_sha256": "4d294ae5cded66441711e9a517b2e9e897819d61af2933a264f691b725c55639",
+  "workloads_passed": 8,
+  "workloads_timed": 8,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "device_geomean_ms": 0.0042,
+  "timer_basis": "cupti_kernel_span",
+  "local_sol": 0.8356,
+  "cutoff": {
+    "rank": 5,
+    "submission_id": 112045,
+    "sol": 0.885284
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "batch_size": 7,
+      "uuid": "a31ba22f-b640-4013-a369-daff2137fbe5",
+      "local_sol": 0.8104,
+      "device_median_ms": 0.0026,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl1",
+      "batch_size": 1,
+      "uuid": "88f9970d-0b80-4ccf-9b9a-7790fd916b48",
+      "local_sol": 0.803,
+      "device_median_ms": 0.0027,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl2",
+      "batch_size": 32,
+      "uuid": "40f74bf7-a557-494c-b93d-8d863e6319f2",
+      "local_sol": 0.8136,
+      "device_median_ms": 0.0026,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl3",
+      "batch_size": 18,
+      "uuid": "6661b4a5-3293-462c-9690-b1314d5adae6",
+      "local_sol": 0.8133,
+      "device_median_ms": 0.0026,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl4",
+      "batch_size": 539,
+      "uuid": "487a514f-e33b-4247-a42a-4abe569fec45",
+      "local_sol": 0.8515,
+      "device_median_ms": 0.0031,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl5",
+      "batch_size": 14521,
+      "uuid": "1a428793-51ec-4eba-9d7c-9b7032d059eb",
+      "local_sol": 0.895,
+      "device_median_ms": 0.0176,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl6",
+      "batch_size": 11949,
+      "uuid": "a4b033fd-c564-4bef-b4bd-b6c78174270a",
+      "local_sol": 0.8822,
+      "device_median_ms": 0.0154,
+      "status": "PASSED"
+    },
+    {
+      "name": "wl7",
+      "batch_size": 64,
+      "uuid": "c2c0808b-f368-434a-bbd7-09c79cec998b",
+      "local_sol": 0.8159,
+      "device_median_ms": 0.0026,
+      "status": "PASSED"
+    }
+  ]
+}

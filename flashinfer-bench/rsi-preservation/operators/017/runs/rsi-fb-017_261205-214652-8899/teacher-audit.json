@@ -1,0 +1,17 @@
+{
+  "meta_step": 1,
+  "cause_class": "G1",
+  "deficient_locus": "D0.3",
+  "patch_class": "additive",
+  "changed_entries": [
+    "\u00a72",
+    "D0.4",
+    "M0-gate"
+  ],
+  "patch_direction": "Resolve the QK-to-PV operand path in M0 with measured fragment-mapping evidence, including the write and read instruction families if shared memory is used, and mark reference reconciliation unresolved while the reference SASS is unavailable.",
+  "outcome": "KEEP_PATCH",
+  "patch_landed": true,
+  "milestone_violations": [],
+  "best_before": 0.0097,
+  "best_after": 0.0097
+}

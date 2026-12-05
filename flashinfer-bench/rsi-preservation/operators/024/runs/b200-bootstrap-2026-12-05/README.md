@@ -26,6 +26,8 @@ The independent NVIDIA dataset extraction and the campaign's copy produced ident
 | 12383 | `68e79061-ffd0-4733-958a-3415321da93b` | 31.84 | 13.6 |
 | 64 | `74280ca1-cb97-433d-b8a9-c2aec2ae560c` | 5.0565 | 0.5 |
 
+The [reference review](reference-review.md) maps exact sources to archived official results and records the aligned SM100 resource inspection and candidate measurement priorities.
+
 ## Offline checks and launch status
 
 The relevant leaderboard, upload validator, target compile, agent backend, role exposure, and locking suites passed 194 tests. Native export produced a B200 Triton solution with the expected destination-passing entry and byte-identical seed source. The CPU definition self-check passed all 10 rounds on each of the seven workloads. The native target check found zero static blockers. Its inferred Triton signatures left code generation inconclusive. [compile_baseline.py](compile_baseline.py) compiled all six seed specializations with BF16 pointer signatures on Triton 3.9.0 targeting SM100. The replay reproduced the [compile record](sm100-compile.json). GPU launch, correctness, timing, and official scoring remain pending.

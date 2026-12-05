@@ -1,0 +1,21 @@
+{
+  "id": "261205-214528-6560",
+  "updated": "2026-12-05T22:59:42+0800",
+  "snapshot_sha256": "c46ac5633421aed62c02dc8b448e5223666db790addf1dc11f9ad7796ba0ab02",
+  "rsi_kernel_tune_commit": "bef6779a571ac1d7210a86d2d32e6d9999e8a068",
+  "status": "stopped",
+  "loop_rc": 0,
+  "stop": "budget",
+  "target_met": false,
+  "model_requested": "gpt-6.2-sol",
+  "reasoning_effort": "medium",
+  "turns_by_role": {
+    "teacher": 2,
+    "student": 10
+  },
+  "tested_b200_launch_commit": "54d750aa5fc8a71f36722c4f4d76270cb8dce936",
+  "final_checkpoint": "06d859dbc1c317753bfc677c0644d81cc3dfd2b9",
+  "final_checkpoint_source_sha256": "379110c2f39c966b1246599af45e595756fea71de7ee2394aa7a4decc6190e18",
+  "confirmed_native_correctness": false,
+  "official_evaluation_id": null
+}

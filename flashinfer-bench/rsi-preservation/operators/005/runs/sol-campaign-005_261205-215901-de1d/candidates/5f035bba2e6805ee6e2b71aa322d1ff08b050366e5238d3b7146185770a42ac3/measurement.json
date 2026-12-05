@@ -269,5 +269,25 @@
       ],
       "local_sol": 0.7552
     }
-  ]
+  ],
+  "confirmation_jobs": [
+    {
+      "job_id": "1796494901",
+      "passed": 17,
+      "timed": 17,
+      "device_geomean_ms": 0.0073,
+      "local_sol": 0.6783,
+      "wl3_device_median_ms": 0.0231
+    },
+    {
+      "job_id": "1796495036",
+      "passed": 17,
+      "timed": 17,
+      "device_geomean_ms": 0.0073,
+      "local_sol": 0.6782,
+      "wl3_device_median_ms": 0.023
+    }
+  ],
+  "native_verdict": "KEEP",
+  "campaign_best_action": "Preserve the verified seed as the full-group baseline; retain the scoped stage-depth gain as optimization evidence."
 }

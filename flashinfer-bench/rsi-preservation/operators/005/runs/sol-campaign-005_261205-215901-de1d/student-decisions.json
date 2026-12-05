@@ -50,5 +50,31 @@
     "device_window_basis": "cupti_kernel_span",
     "n_workloads": 17,
     "change": "M0-gate closed by the driver on the delivery of iter 2 (D0.3, [CLOSES: M0-gate]): same tree b55458e009, reading of iter 2 \u2014 no separate gate turn or eval"
+  },
+  {
+    "iter": 4,
+    "decision_id": "D1.1",
+    "sha": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+    "base_sha": "b55458e00903bc8985860dbee4f37c12159d9d43",
+    "verdict": "KEEP",
+    "correctness": true,
+    "reading_of": null,
+    "device_median_ms": 0.0073,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "Set `num_stages=5` for the initial descriptor-tiled GEMM in the shape-keyed launch table after the B200 probe measured a 2.320 \u00b5s median paired gain and zero spill-load and spill-store sectors at both depths. [CLOSES: M1-gate]"
+  },
+  {
+    "iter": 5,
+    "decision_id": "M1-gate",
+    "sha": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+    "base_sha": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+    "verdict": "KEEP",
+    "correctness": true,
+    "reading_of": 4,
+    "device_median_ms": 0.0073,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "M1-gate closed by the driver on the delivery of iter 4 (D1.1, [CLOSES: M1-gate]): same tree 1119a74f48, reading of iter 4 \u2014 no separate gate turn or eval"
   }
 ]

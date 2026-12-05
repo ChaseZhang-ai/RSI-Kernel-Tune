@@ -1,0 +1,5 @@
+Reject unguarded MT8 for added strided spills. Test guarded MT8 separately in one source. Run descriptor selection first. Admit only SM100 packed calls with total Q ≥4096, total KV >0, and all seven view pointers 16-byte aligned. Require exact element strides: Q/O `(4096,128,1)`, K/V `(512,128,1)`, LSE `(32,1)`, both indptrs `(1,)`. Packed guard misses use exact seed MT16.
+
+Keep 32 Q heads, four KV groups, D=128, one reversed-grid launch, 64-key steps, four warps, two stages, and split masking. Recompute tile ownership and prefix/end bounds for eight queries. Preserve bottom-right causality, unequal lengths, ragged tails, repeated offsets, empty/fully masked semantics, FP32 accumulation, BF16 probabilities, and direct BF16 O/FP32 base-2 LSE stores.
+
+Require two identical-source locked B200 full-card runs, each 15/15 passing and timed, CUPTI consistency `ok`, and **SOL >0.9208**. Verify both targets hit MT8 and beat their faster controls beyond row spread, with no repeatable fallback regression. Reserve the exact **0.9206/0.9204 SOL** seed.

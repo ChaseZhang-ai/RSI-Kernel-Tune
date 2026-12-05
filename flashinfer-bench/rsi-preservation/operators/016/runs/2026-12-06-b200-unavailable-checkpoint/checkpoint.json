@@ -1,0 +1,21 @@
+{
+  "rsi_run": "rsi-fb-016_261206-030217-b7f5",
+  "latest_tested_restored_seed_job": 1796499578,
+  "activated_gpu_id": "existing-0",
+  "gpu_assignment_index": 0,
+  "gate": "pause",
+  "reason": "Assigned GPU is unavailable",
+  "live_rsi_jobs": 0,
+  "last_profiler_job_id": 1796499675,
+  "profiler_missing_section": "PmSampling_WarpStates",
+  "profiler_retry_ssh_exit": 255,
+  "source_sha256": {
+    "guard": "7e5326433ff60f19c4cf0b55d8f25a0f7031644198526cad06696cce50815172",
+    "parent": "ccaecc7d91d08a845ccedda57b8e0a2c777d773f2e56be88c3b495b16337d0a2"
+  },
+  "candidate_state": {
+    "guard": "offline dispatch reports present; final compiler and nonfinite parity gates unresolved",
+    "parent": "unfinished source and probe scripts; offline, GPU and parity gates unresolved"
+  },
+  "official_evaluation_id": null
+}

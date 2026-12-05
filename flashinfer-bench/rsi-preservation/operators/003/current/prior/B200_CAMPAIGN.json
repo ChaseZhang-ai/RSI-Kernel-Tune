@@ -154,20 +154,20 @@
     "submission_id": 112290,
     "fast1": "8/8"
   },
-  "top_five_target": {
-    "target": "top five",
+  "top_ten_target": {
+    "target": "top ten",
     "cutoff": {
-      "rank": 5,
-      "sol_score": 0.743958,
-      "submission_id": 67105,
-      "checked_at": "2026-12-06T01:31:23+08:00",
+      "rank": 10,
+      "sol_score": 0.734967,
+      "submission_id": 38473,
+      "checked_at": "2026-12-06T01:43:14+08:00",
       "evaluation_stack": "v1.1",
       "gpu": "B200",
       "kernel_id": 212,
       "url": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200",
       "api": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/212/B200?evaluation_stack_version=v1.1"
     },
-    "top_five": [
+    "top_ten": [
       {
         "rank": 1,
         "submission_id": 112290,
@@ -212,6 +212,63 @@
         "latency_ms": 0.006502,
         "fast_1_count": 8,
         "fast_1_total": 8
+      },
+      {
+        "rank": 6,
+        "submission_id": 68687,
+        "username": "Amir M. Mir | SF Tensor",
+        "sol_score": 0.743787,
+        "latency_ms": 0.006507,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 7,
+        "submission_id": 75006,
+        "username": "GLM | ZWarp",
+        "sol_score": 0.743425,
+        "latency_ms": 0.006476,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 8,
+        "submission_id": 40757,
+        "username": "RIAC as well",
+        "sol_score": 0.74085,
+        "latency_ms": 0.006458,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 9,
+        "submission_id": 61267,
+        "username": "Infinigence AI",
+        "sol_score": 0.737606,
+        "latency_ms": 0.006624,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 10,
+        "submission_id": 38473,
+        "username": "Geometric",
+        "sol_score": 0.734967,
+        "latency_ms": 0.006254,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      }
+    ],
+    "rechecked_candidates": [
+      {
+        "rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+        "local_sol": 0.651,
+        "qualifies": false
+      },
+      {
+        "rsi_commit": "27a1aea4b16e7d956423bc06e201f8c4e5a2f252",
+        "local_sol": 0.6453,
+        "qualifies": false
       }
     ]
   }

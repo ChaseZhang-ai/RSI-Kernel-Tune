@@ -10,9 +10,9 @@ The control is the byte-identical source from B200 v1.1 submission [#106583](htt
 
 The first B200 seed pass should capture batch 32 and 18 explicitly before timing all eight workloads. The archive supports retesting launch compatibility and choosing a different optimization from the already-tried plain CTA launch. It leaves the runtime error's cause open. See the [trial history](prior/B200_CAMPAIGN.json) and [workload feedback](official-feedback.json).
 
-## Top-five campaign cutoff · 2026-12-06
+## Top-ten campaign cutoff · 2026-12-06
 
-The public B200 v1.1 fifth-ranked entry was **0.743958 SOL** by ForgeKernel, submission #67105. The ranked cutoff excludes the SOL Bound. The dispatcher requires a distinct exact source with export integrity clearance and 8/8 locally passed and timed workloads, and verifies the live cutoff again before official submission. A local SOL estimate does not establish a rank. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200)
+The tenth-ranked B200 v1.1 entry measured **0.734967 SOL**, by Geometric, submission #38473. The SOL Bound is excluded. The locally measured full-card candidates scored 0.6510 and 0.6453, so neither met the cutoff. The dispatcher takes distinct export-cleared candidates with all eight workloads passed and timed, and verifies the live cutoff again before official submission. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200)
 
 ## Frozen card
 

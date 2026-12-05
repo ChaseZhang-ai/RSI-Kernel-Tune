@@ -13,3 +13,7 @@ The independent student implemented [a vector GEMV mechanism probe](vector_tail.
 ## Student split-K probe
 
 The student's [CTA-local split-K probe](split_tail.py), workspace commit `f073e1375d95a4e6e12bdeac80c8eca744adc505`, tested M=34, 64, 93, 128, 289, and 952. Forge job `1796487394` passed both the exact-output and IR-lowering checks on B200. The compiler reported zero spills at all six presets, with 16–32 KiB shared memory and 40–94 registers per thread. The probe SHA-256 is `69a1c848a41bc602226c93ac0d06fad5d89ff696c36338b9fb7799398b94fde1`. The kernel still needs a complete standalone candidate and the 25-workload gate.
+
+## D0.3 integrated scaffold
+
+The student committed the [integrated vector and split-K routes](d03-scaffold.py) as `c8812c6bb937ea1192b5714c15684cfb5aab5ce5`. The standalone file hash is `78ef4943c8a5daffbfde5b942280a321dd3d3f5ef88bd17ba4b22cb6084b89cb`. Forge's [group job `1796487887`](d03-1796487887.json) passed and timed the first seven workloads, then reached the deliberate descriptor placeholder at M=16294. The candidate failed full-workload validation. On the timed prefix the warmstart was faster, including 3.5 vs 5.9 µs at M=34 and 9.0 vs 15.5 µs at M=952. The artifact records this scaffold decision and partial measurements. It was not promoted, staged, or officially submitted.

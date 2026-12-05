@@ -17,3 +17,7 @@ The student's [CTA-local split-K probe](split_tail.py), workspace commit `f073e1
 ## D0.3 integrated scaffold
 
 The student committed the [integrated vector and split-K routes](d03-scaffold.py) as `c8812c6bb937ea1192b5714c15684cfb5aab5ce5`. The standalone file hash is `78ef4943c8a5daffbfde5b942280a321dd3d3f5ef88bd17ba4b22cb6084b89cb`. Forge's [group job `1796487887`](d03-1796487887.json) passed and timed the first seven workloads, then reached the deliberate descriptor placeholder at M=16294. The candidate failed full-workload validation. On the timed prefix the warmstart was faster, including 3.5 vs 5.9 µs at M=34 and 9.0 vs 15.5 µs at M=952. The artifact records this scaffold decision and partial measurements. It was not promoted, staged, or officially submitted.
+
+## Student descriptor-copy probe
+
+The student's [descriptor-copy probe](descriptor_copy.py), workspace commit `939bf052de9b4a79b32a0fd4ce31d03a2efb97fe`, verified both TMA operand loads and zero-filled A tails at M=8828, 8832, 14915, 14976, and 16294. Forge job `1796489483` printed `PROBE PASS max_diff=0.0` on the locked B200. The probe also checked for paired TMA copy instructions in the generated PTX for both tile sizes. The source SHA-256 is `c28f1330f3c114db23389487a4d9b9201943fac6ece0bce482c7ce4b03670acd`. This probe measures descriptor-copy behavior independently of the accumulator and output epilogue.

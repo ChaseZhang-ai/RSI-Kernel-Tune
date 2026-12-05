@@ -39,5 +39,16 @@
     ],
     "patch_direction": "Add an M1 decision that sweeps the existing descriptor-tiled stage depth on `wl3` first, verifies the compiled staging change and spill behavior with scoped evidence, and judges the change by paired same-job device timing and full-group correctness.",
     "outcome": "REVERT_PATCH"
+  },
+  {
+    "meta_step": 3,
+    "cause_class": "G1",
+    "deficient_locus": "D0.3,",
+    "patch_class": "additive",
+    "changed_entries": [
+      "D1.1"
+    ],
+    "patch_direction": "Add a post-M0 decision that profiles the clustered specializations, moves independent work ahead of the largest verified wait within its existing segment, and gates the change on scoped SASS and NCU verification, paired device timing, and full-group correctness.",
+    "outcome": "PENDING"
   }
 ]

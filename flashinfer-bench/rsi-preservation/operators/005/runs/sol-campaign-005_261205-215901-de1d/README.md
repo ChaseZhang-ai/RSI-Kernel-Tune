@@ -77,3 +77,5 @@ The five-stage [candidate](candidates/5f035bba2e6805ee6e2b71aa322d1ff08b050366e5
 Both additional five-stage candidate confirmations used GPU 5 and passed and timed 17/17 at 7.3 µs. Forge kept D1.1 in its lineage and closed the first optimization gate. The confirmed full-group geomean still overlaps the exact seed range. The candidate and paired results remain available as evidence for the next teacher decisions.
 
 After the student closed M1, the native teacher transaction returned `REVERT_PATCH` for no measurable full-group gain. Forge restored the seed workspace and prior milestone. The exact five-stage source, its repeated full-group readings, and the reproducible positive result at M=901 remain archived for a later combined change.
+
+After the rollback, the teacher [opened a clustered-path experiment](milestone-m1-cluster.md). It asks the student to scope wait PCs to the exact compiled seed and move independent work ahead of a measured wait only when dependency and resource checks allow it. Paired timing and the full-group numerical gate determine acceptance.

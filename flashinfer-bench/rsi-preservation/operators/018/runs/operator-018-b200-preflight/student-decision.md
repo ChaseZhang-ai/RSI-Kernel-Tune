@@ -1,0 +1,6 @@
+**D01 — KEEP-for-test.** Changed the existing multi-batch long-context split size from 128 to 256 pages. The candidate changes one setting in `candidate.py`.
+
+- **Archive evidence.** `107617` is the 47/47 warm-start baseline. `107429` and `107813` make their batch-64 runtime failures priority retests. Their causes are unknown. `102901` shows performance headroom, but the archive does not attribute it to split size.
+- **Rationale and hazards.** Larger splits can reduce repeated query loads and partial-output traffic on long rows. They also double the maximum number of sequential 32-page tiles per producer from four to eight, which can reduce parallelism on ragged batches. Changing split boundaries also changes where partial outputs round to BF16 and how the merge groups them.
+- **Validation.** Python syntax and split-configuration checks passed. GPU compilation, runtime correctness, and latency remain unverified.
+- **Measured promotion.** On B200, require both baseline and candidate to pass 47/47 for output and base-2 LSE, and require a repeatable candidate latency gain on affected workloads in paired cold-L2 single-call CUPTI runs. Prioritize the archived failures and ragged rows around 128 and 256 pages, including empty rows and repeated or out-of-order page IDs.

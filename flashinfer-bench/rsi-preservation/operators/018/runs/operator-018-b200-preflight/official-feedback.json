@@ -1,0 +1,112 @@
+{
+  "kernel_id": 227,
+  "gpu": "B200",
+  "evaluation_stack_version": "v1.1",
+  "public_rank_one": {
+    "rank": 1,
+    "submission_id": 102901,
+    "username": "mlp_enjoyer",
+    "sol_score": 0.978089,
+    "sol_score_diff": null,
+    "latency_ms": 0.009543,
+    "fast_1_count": 47,
+    "fast_1_total": 47,
+    "avg_speedup": 41.5763,
+    "submitted_at": "2026-11-23T16:41:02.603957"
+  },
+  "recent_public_trials": [
+    {
+      "id": 112189,
+      "status": "COMPLETED",
+      "sol_score": 0.962173,
+      "is_correct": true,
+      "is_disqualified": false,
+      "fast_1_count": 47,
+      "submitted_at": "2026-12-05T09:26:12.104721"
+    },
+    {
+      "id": 111708,
+      "status": "COMPLETED",
+      "sol_score": 0.971686,
+      "is_correct": true,
+      "is_disqualified": false,
+      "fast_1_count": 47,
+      "submitted_at": "2026-12-03T22:26:45.172029"
+    },
+    {
+      "id": 111695,
+      "status": "COMPLETED",
+      "sol_score": 0.97182,
+      "is_correct": true,
+      "is_disqualified": false,
+      "fast_1_count": 47,
+      "submitted_at": "2026-12-03T20:29:51.337672"
+    }
+  ],
+  "removed_historical_result": {
+    "id": 108275,
+    "status": "COMPLETED",
+    "sol_score": 0.997249,
+    "is_correct": true,
+    "is_disqualified": true,
+    "fast_1_count": 47,
+    "submitted_at": "2026-11-28T15:13:30.007885"
+  },
+  "campaign_trials": [
+    {
+      "id": 107813,
+      "status": "COMPLETED",
+      "sol_score": 0.921197,
+      "timed": 46,
+      "expected": 47,
+      "failed_workloads": [
+        {
+          "uuid": "1c3743b9-d48e-453a-a023-9b52b1b73989",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107617,
+      "status": "COMPLETED",
+      "sol_score": 0.942347,
+      "timed": 47,
+      "expected": 47,
+      "failed_workloads": []
+    },
+    {
+      "id": 107550,
+      "status": "COMPLETED",
+      "sol_score": 0.940219,
+      "timed": 47,
+      "expected": 47,
+      "failed_workloads": []
+    },
+    {
+      "id": 107429,
+      "status": "COMPLETED",
+      "sol_score": 0.921771,
+      "timed": 46,
+      "expected": 47,
+      "failed_workloads": [
+        {
+          "uuid": "f4367b30-b3e2-4e11-8554-e10602245b1d",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    }
+  ],
+  "campaign_best_incomplete": {
+    "id": 107429,
+    "status": "COMPLETED",
+    "sol_score": 0.921771,
+    "timed": 46,
+    "expected": 47,
+    "failed_workloads": [
+      {
+        "uuid": "f4367b30-b3e2-4e11-8554-e10602245b1d",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  }
+}

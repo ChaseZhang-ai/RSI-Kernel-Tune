@@ -1,0 +1,22 @@
+[
+  {
+    "role": "teacher",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24670-ed4d-7993-bb93-ad800b13bfe5",
+    "rc": 0,
+    "refusal_check": "clean",
+    "effort": "medium"
+  },
+  {
+    "role": "student",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "model_used": null,
+    "session_id": "01a24671-b41c-7a13-98cc-49023ea5edcb",
+    "rc": 0,
+    "refusal_check": "clean",
+    "effort": "medium"
+  }
+]

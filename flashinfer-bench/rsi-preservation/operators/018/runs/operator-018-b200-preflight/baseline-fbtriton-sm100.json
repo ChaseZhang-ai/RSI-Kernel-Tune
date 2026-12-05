@@ -1,0 +1,205 @@
+{
+  "source_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+  "triton": "3.7.0+fb.beta",
+  "workloads": 47,
+  "compiled_specializations": [
+    {
+      "kernel": "_small",
+      "constants": {
+        "T": 8,
+        "N": 8
+      },
+      "options": {},
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 72848
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 0,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 198896
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 32,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 158336
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 8,
+        "D": 64,
+        "SINGLE_PASS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 22488
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 16,
+        "D": 64,
+        "SINGLE_PASS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 26488
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 32,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 33528
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 1,
+        "CHUNK": 64,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 170064
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 64,
+        "D": 64,
+        "SINGLE_PASS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 50544
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 32,
+        "D": 64,
+        "SINGLE_PASS": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 33528
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 64,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 171408
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 64,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 37384
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 16,
+        "CHUNK": 128,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 171408
+    },
+    {
+      "kernel": "_merge",
+      "constants": {
+        "CHUNK": 128,
+        "M": 8,
+        "D": 512,
+        "SINGLE_PASS": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 37384
+    },
+    {
+      "kernel": "_decode",
+      "constants": {
+        "B": 64,
+        "CHUNK": 128,
+        "N": 32
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 3
+      },
+      "ptx_target": ".target sm_100a",
+      "cubin_bytes": 176336
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "rsi_run": "rsi-fb-017_261205-214652-8899",
+  "rsi_commit": "adef694ca807b7d782d0afd38302d0fc8ea507b6",
+  "stop": "budget",
+  "timing_basis": "cupti_kernel_span",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "median_ms": 0.0097,
+  "node_count": 1,
+  "jobs": [
+    {
+      "id": "1796483635",
+      "passed": 21,
+      "timed": 21,
+      "device_median_ms": 0.0096,
+      "local_sol": 0.8974
+    },
+    {
+      "id": "1796484550",
+      "passed": 21,
+      "timed": 21,
+      "device_median_ms": 0.0097,
+      "local_sol": 0.8972
+    },
+    {
+      "id": "1796485171",
+      "passed": 21,
+      "timed": 21,
+      "device_median_ms": 0.0097,
+      "local_sol": 0.8973
+    }
+  ],
+  "correctness_monitor": {
+    "status": "ok",
+    "sha": "adef694ca807b7d782d0afd38302d0fc8ea507b6",
+    "job": "1796485721",
+    "alarms": []
+  }
+}

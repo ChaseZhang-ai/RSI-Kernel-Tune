@@ -1,0 +1,9 @@
+{
+  "decision_id": "D0.1",
+  "decision": "PROBE_REQUEST",
+  "student_commit": "094ff019ebd8b4d2f680228aba166f1f4b0800e5",
+  "forge_delivery_commit": "0c2428e971e1695690aa60d0fff4dcfd4c72d774",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "gpu_job": "1796482814",
+  "scope": "Launch-only smoke on 17 official workloads and one strided/unaligned case"
+}

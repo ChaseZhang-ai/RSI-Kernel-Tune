@@ -1,0 +1,41 @@
+diff --git a/kernel.py b/kernel.py
+index 0f3fe24..c775e2b 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -15 +15 @@ _ROW_CONFIGS = (
+-_STREAM_CONFIG = (2, 8)  # Rows per CTA and warps per CTA.
++_STREAM_CONFIG = (2, 8, 1)  # Rows, warps, and stages for the large-batch path.
+@@ -128,2 +128,3 @@ def _rms_stream(
+-    even = tl.full((ROWS, vectors), 0, tl.uint64)
+-    odd = tl.full((ROWS, vectors), 0, tl.uint64)
++    # Interleave the packed words across two independent FP32x2 chains.
++    even_words = tl.full((ROWS, vectors), 0, tl.uint64)
++    odd_words = tl.full((ROWS, vectors), 0, tl.uint64)
+@@ -131,2 +132,2 @@ def _rms_stream(
+-        even = _accumulate_squares(x[index], even)
+-        odd = _accumulate_squares(x[index + 1], odd)
++        even_words = _accumulate_squares(x[index], even_words)
++        odd_words = _accumulate_squares(x[index + 1], odd_words)
+@@ -142 +143 @@ def _rms_stream(
+-        args=[even, odd],
++        args=[even_words, odd_words],
+@@ -185,9 +186,10 @@ def run(hidden_states, weight, output):
+-    if contiguous and batch > _ROW_CONFIGS[-1][0] and all(
+-        tensor.data_ptr() % 32 == 0 for tensor in tensors
+-    ) and torch.cuda.get_device_capability(hidden_states.device)[0] >= 10:
+-        rows, warps = _STREAM_CONFIG
+-        _rms_stream[(triton.cdiv(batch, rows),)](
+-            *tensors, batch, ROWS=rows, HIDDEN=_HIDDEN, EVEN_TILE=batch % rows == 0,
+-            num_warps=warps, num_stages=1, enable_fp_fusion=False,
+-        )
+-        return
++    if contiguous and batch > _ROW_CONFIGS[-1][0]:
++        # Every row and vector offset preserves the bases' 32-byte alignment.
++        addresses = hidden_states.data_ptr() | weight.data_ptr() | output.data_ptr()
++        if addresses % 32 == 0 and torch.cuda.get_device_capability(hidden_states.device)[0] >= 10:
++            rows, warps, stages = _STREAM_CONFIG
++            _rms_stream[(triton.cdiv(batch, rows),)](
++                *tensors, batch, ROWS=rows, HIDDEN=_HIDDEN, EVEN_TILE=batch % rows == 0,
++                num_warps=warps, num_stages=stages, enable_fp_fusion=False,
++            )
++            return

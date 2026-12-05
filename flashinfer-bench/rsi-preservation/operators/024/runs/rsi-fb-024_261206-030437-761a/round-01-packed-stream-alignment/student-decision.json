@@ -1,0 +1,11 @@
+{
+  "iter": 1,
+  "decision_id": "D0.3+D0.4",
+  "change": "Finalized the aligned two-row packed stream with 32-byte vector loads and stores, a clamped odd-tail load and predicated store, and two FP32x2 square chains that feed the row reduction and retire before paired BF16 rounding, using eight warps, one stage, and a 25-word persistent epilogue budget. [CLOSES: M0-gate]",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "39cb226f3a0ff4f7dfead86b94efe1c08e7787bd",
+  "base_sha": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+  "full_job": "1796499258",
+  "ncu_job": "1796499312"
+}

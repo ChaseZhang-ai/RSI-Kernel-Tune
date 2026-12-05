@@ -1,0 +1,12 @@
+{
+  "rsi_run": "rsi-fb-024_261206-030437-761a",
+  "job": "1796499162",
+  "probe_native_commit": "7906b9811814251c148cf5ea97bf866733f4217e",
+  "gpu_index": 2,
+  "checks_passed": 8,
+  "checks_run": 8,
+  "compiled_specializations": [
+    "batch=16254 grid=(8127,) warps=8 regs=32 spills=0 opcodes=('ld.global.L1::no_allocate.v8.u32', 'ld.global.nc.L1::evict_last.v8.u32', 'st.global.L1::no_allocate.v8.u32', 'fma.rn.f32x2', 'add.rn.f32x2', 'mul.rn.f32x2', 'cvt.rn.bf16x2.f32')",
+    "batch=12383 grid=(6192,) warps=8 regs=32 spills=0 opcodes=('ld.global.L1::no_allocate.v8.u32', 'ld.global.nc.L1::evict_last.v8.u32', 'st.global.L1::no_allocate.v8.u32', 'fma.rn.f32x2', 'add.rn.f32x2', 'mul.rn.f32x2', 'cvt.rn.bf16x2.f32')"
+  ]
+}

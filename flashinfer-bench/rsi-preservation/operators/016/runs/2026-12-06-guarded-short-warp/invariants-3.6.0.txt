@@ -1,0 +1,5 @@
+PASS causal width for all 3,584 legal short length pairs: {16: 1944, 32: 3600, 64: 3416}
+PASS 9 finite cases and 1 NaN/Inf case across all 32 heads, with DPS padding checks
+PASS 45 canonical dispatch hits and 40 exact seed fallbacks
+PASS 14 inherited function bodies match the seed AST and seed run text is preserved
+LIMIT CPU emulation ignores lane layout and CUDA floating-point instruction behavior

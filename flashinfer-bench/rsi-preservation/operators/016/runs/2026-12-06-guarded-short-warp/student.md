@@ -1,0 +1,6 @@
+Implemented D1.1 in [kernel.py](submission.py#L537). The single-warp route admits equal-length, single-sequence calls with 9–48 tokens, canonical Q/K/V/O/LSE strides, and 16-byte alignment on all five pointers. Every guard miss uses the exact control launch. The three-query-tile limit keeps the 56×56 case on the control route after it spilled on both compilers.
+
+- **Compiler checks passed.** All 40 admitted lengths compiled on stock Triton 3.5.0 and 3.6.0 for SM100a with zero shared or local accesses and zero spills. The 16-, 32-, and 64-column paths showed register A operands for both HMMAs and a BF16 probability conversion feeding PV.
+- **CPU checks passed.** The dispatcher recorded 45 guard hits and 40 exact control fallbacks, including independent stride and alignment misses for each tensor and unequal lengths in both directions. CPU emulation also checked causal widths, both DPS outputs, and untouched padding.
+
+[Sanitized compiler evidence and reproduction instructions](evidence/admission.txt) record the forced strided spills as fallback evidence. Card metadata indicates five potential hits out of 15 rows. GPU correctness, NCU, timing, and the two full-card M1 runs remain unverified.

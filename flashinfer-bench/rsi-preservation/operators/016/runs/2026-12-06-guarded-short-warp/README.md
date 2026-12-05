@@ -1,0 +1,11 @@
+# Guarded warp-local short attention
+
+The teacher asked whether canonical layouts could safely use the prior one-warp Gluon prototype while strided and other inputs remained on the exact control. The student guarded the existing short single-sequence dispatch using equal query and KV lengths, at most three existing query tiles, canonical Q/K/V/O/LSE strides, and 16-byte pointer alignment. The guard uses only input metadata. The body retains one fused launch and the seed's causal widths. [Teacher milestone](../2026-12-06-repaired-evaluator/milestone.md) · [Student decision](student.md) · [Exact candidate](submission.py)
+
+All 40 enabled lengths compiled for SM100a on Triton 3.5.0 and 3.6.0 without shared-memory or local spill instructions. Both compiler reports record 148 registers for the canonical 34-token specialization. Wider topologies and arbitrary strides take the measured seed path. CPU emulation checked 45 guard hits, 40 exact fallbacks, width selection over 3,584 length pairs, and ten numerical or special-value cases. The ordinary B200 run is the first CUDA execution of this candidate. [Triton 3.5](lowering-3.5.0.json) · [Triton 3.6](lowering-3.6.0.json) · [Admission evidence](evidence/admission.txt)
+
+To rerun the offline checks, copy the exact candidate to a scratch directory as `kernel.py` and the exact control beside it as `baseline.py`. Run the supplied scripts under each stock Triton installation with CUDA devices hidden. The lowering script accepts an explicit `--cuobjdump` path. [Measured control source](../2026-12-06-short-causal-keywidth/submission.py)
+
+## Repaired-harness B200 outcome
+
+Forge job `1796498556` passed and timed all 15 workloads at **0.9007 local SOL** against **0.9206** on the exact repaired-harness control. Each targeted 34-token row regressed from about 4.3 µs to 7.3–7.4 µs at the reported precision. Reduced shared-memory traffic did not offset the other costs of the one-warp implementation. The B200 result leaves the measured seed in place. The teacher's 0.9260 experimental gate and the 0.943486 campaign cutoff were both missed. [Matched result](b200-result.json) · [Repaired control](../2026-12-06-repaired-evaluator/control-1796497514.json)

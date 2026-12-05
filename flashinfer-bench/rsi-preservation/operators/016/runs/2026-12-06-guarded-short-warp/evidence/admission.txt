@@ -1,0 +1,65 @@
+Operator 016 D1.1 offline admission
+
+Candidate kernel.py SHA-256
+de29095ea2d767f753946e2d5ae2e706868e146b69bb4aff73ac1d864aa2c65f
+Exact M0 baseline.py SHA-256
+95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55
+The one-warp Gluon bodies and Triton 3.5 compatibility wrapper come from
+the archived independent prototype supplied in this scratch directory,
+whose original kernel.py SHA-256 was
+b47bbfa09be3cbc47a92f2305a355048d75cf1798fd347464e777f08e70a47ba.
+
+The guard sits inside the seed's single-sequence short HMMA branch. It
+requires equal Q/KV lengths and at most three 16-row query tiles (9–48
+tokens), exact canonical Q/K/V/O/LSE strides, and independently 16-byte
+aligned effective pointers for all five tensors. An aligned storage offset
+can pass. The guard reads only call metadata. Every miss uses the original
+launch and the original argument list. The new route issues one launch
+with a 32-thread CTA and retains the original grid, causal width rule,
+scale, and destination-passing signature.
+
+Both stock compilers targeted SM100a for all 40 admitted lengths, with the
+canonical BF16 inputs/O and FP32 LSE signature and 16-byte pointer
+divisibility attributes. Each summary covers every length and the retained
+PTX, TTGIR, SASS, resource report and verbose ptxas log cover representatives
+of all widths. At 34×34, the three query tiles select widths 16, 32 and 64.
+In that disassembly, the width-16 QK HMMA at 0x0800 has register A R56;
+F2FP.BF16 at 0x1530 packs P into R4 and the PV HMMA at 0x15e0 takes R4
+as register A. TTGIR shows the FP32-to-BF16 softmax probability cast and
+its conversion to MMA dot operand 0 in each width branch.
+
+The summaries also label direct offline builds outside admission as
+forced_offline_seed_fallback. The four-query-tile 56×56 canonical build
+spills 8 bytes each of loads and stores on both compilers. Forced strided
+34×34 spills 32 bytes each on 3.5.0 and 24 bytes each on 3.6.0. The
+production dispatcher sends these layouts/topologies to the seed.
+
+The CPU probe uses the actual Python dispatcher with launch spies and
+the archived Gluon bodies with CPU tensor operations. It verifies 45
+guard hits, including independently aligned storage offsets, and 40
+exact fallbacks, including separately striding or misaligning each of
+Q/K/V/O/LSE, unequal lengths in both directions, and each four-tile
+length. It checks the width rule for 3,584 seed-short length pairs and
+both DPS results and destination padding in 9 finite CPU cases and one
+NaN/Inf case. The CPU dots use FP64 accumulation rounded once to FP32
+to avoid host GEMM/GEMV rounding differences preceding the BF16 cast.
+These tests cannot validate lane mapping or GPU rounding.
+
+The frozen card metadata has five possible hits out of 15 scored rows,
+all 34×34 single-sequence shapes with canonical aligned allocations
+expected from the harness. At the supplied +0.0011 mean SOL per eligible
+row estimate, five hits project +0.0055, or 0.9261 and 0.9259 from the two
+M0 scores respectively. Actual guard hits on GPU, numerical correctness,
+padding, per-row timing, NCU, and both full-card runs remain unmeasured.
+M1 retention is unresolved.
+
+Reproduction from the candidate directory with the installed stock wheels
+and /usr/local/cuda/bin/cuobjdump:
+
+  for v in 35 36; do
+    export CUDA_VISIBLE_DEVICES=""
+    export PYTHONPATH="$PWD/../triton$v"
+    export TRITON_CACHE_DIR="$PWD/.tool-cache/compile$v"
+    ../../../.venv/bin/python -B verify_invariants.py
+    ../../../.venv/bin/python -B verify_lowering.py
+  done

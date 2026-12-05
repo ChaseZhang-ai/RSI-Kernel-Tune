@@ -51,3 +51,19 @@ Job 1796480097 lost its SSH transport before producing a card verdict.
 Retry 1796480136 remained under Forge control after the shared fix. The native
 run returns to the shared environment after the seed recheck and consults the
 campaign supervisor before starting each independent Codex turn.
+
+## Top-five campaign update
+
+The live B200 v1.1 board on 2026-12-06 lists submission 112045 at rank five
+with 0.885284 SOL. The synthetic SOL Bound is excluded. The gap from preserved
+official submission 106230 (0.829062) is 0.056222. The worker compares a new
+full-workload local reading to the cutoff, and the dispatcher rechecks the
+live cutoff before using an official attempt.
+[Official B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/232/B200).
+
+Retry 1796480136 entered the locked GPU script after its queue wait, but Forge
+hit its overall 1980-second deadline before the evaluator reported any
+workload or final verdict. That attempt cannot support an updated baseline.
+The stale queue issue was cleared after the job ended. The supervisor opened
+operator 023, and fresh seed replay 1796491894 was queued with the common
+remote environment and the repaired shared Python headers.

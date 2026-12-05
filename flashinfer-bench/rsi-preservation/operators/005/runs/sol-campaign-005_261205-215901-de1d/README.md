@@ -51,3 +51,7 @@ The live B200 v1.1 ranked [snapshot](top-five-cutoff.json) gives a fifth-place c
 Student D0.2’s [Kineto probe](d0.2-kineto-probe.py) synchronized all workloads and observed one kernel on every case except the M=1 GEMV. Its count gate failed. The student switched to [direct CUPTI capture](d0.2-cupti-probe.py) on the same source hash and queued the retry. The [probe record](d0.2-probe.json) carries both exact delivery commits and job IDs.
 
 The direct CUPTI retry in job 1796491756 passed. It captured exactly one kernel for every official workload and the strided case, with zero unassigned activities. D0.2 changed only the probe and notes. Forge kept it using D0.1’s existing timing for the same source and advanced to D0.3.
+
+## Top-ten campaign checkpoint
+
+Rank ten is **0.716581 SOL** on the [ranked B200 v1.1 snapshot](top-ten-cutoff.json). The confirmed seed’s 0.6768 local estimate is 0.039781 below the cutoff. All measured full-group deliveries in the resumed native lineage still use the seed digest. The comparison reference remains the three seed confirmations on the same B200. Score changes within measurement noise preserve that reference.

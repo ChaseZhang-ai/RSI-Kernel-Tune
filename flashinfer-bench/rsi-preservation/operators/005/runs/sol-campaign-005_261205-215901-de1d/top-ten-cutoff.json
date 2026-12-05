@@ -1,0 +1,73 @@
+{
+  "checked_at": "2026-12-05T17:43:31.519212+00:00",
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/214/B200?evaluation_stack_version=v1.1",
+  "kernel_id": 214,
+  "gpu": "B200",
+  "evaluation_stack_version": "v1.1",
+  "ranked": [
+    {
+      "rank": 1,
+      "username": "Golden Bridge",
+      "sol_score": 0.738054,
+      "submission_id": 77722
+    },
+    {
+      "rank": 2,
+      "username": "GLM | ZWarp",
+      "sol_score": 0.736,
+      "submission_id": 100476
+    },
+    {
+      "rank": 3,
+      "username": "random_gpu",
+      "sol_score": 0.735124,
+      "submission_id": 103021
+    },
+    {
+      "rank": 4,
+      "username": "Xiao Long@ZTE",
+      "sol_score": 0.734831,
+      "submission_id": 108971
+    },
+    {
+      "rank": 5,
+      "username": "ForgeKernel",
+      "sol_score": 0.734492,
+      "submission_id": 76747
+    },
+    {
+      "rank": 6,
+      "username": "QiMeng-KernelAgent",
+      "sol_score": 0.733876,
+      "submission_id": 112027
+    },
+    {
+      "rank": 7,
+      "username": "Geometric",
+      "sol_score": 0.731368,
+      "submission_id": 74846
+    },
+    {
+      "rank": 8,
+      "username": "Infinigence AI",
+      "sol_score": 0.726145,
+      "submission_id": 61796
+    },
+    {
+      "rank": 9,
+      "username": "Donglin Zhuang",
+      "sol_score": 0.722691,
+      "submission_id": 65908
+    },
+    {
+      "rank": 10,
+      "username": "Amir M. Mir | SF Tensor",
+      "sol_score": 0.716581,
+      "submission_id": 62369
+    }
+  ],
+  "target_rank": 10,
+  "cutoff_sol": 0.716581,
+  "seed_local_sol": 0.6768,
+  "seed_to_cutoff_gap": 0.039781
+}

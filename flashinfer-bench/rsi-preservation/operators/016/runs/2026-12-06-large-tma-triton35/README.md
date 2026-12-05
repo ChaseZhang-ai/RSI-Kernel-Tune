@@ -1,0 +1,7 @@
+# Stock Triton 3.5 descriptor route
+
+The controlled 0.9118 SOL seed uses the packed route on stock Triton 3.5.0. Its two longest workloads took 953.6 and 671.9 µs. The teacher proposed restoring the existing TMA producer and TMEM operand pipeline on this compiler while preserving the packed fallback and the previously working path in Triton 3.6. [Measured baseline](../rsi-fb-016_261205-220932-5a6a/README.md) · [Teacher guidance](teacher.md)
+
+The independent student adapted the TMEM layout and warp-specialization interfaces. Stock 3.5 emitted 18/18 SM100 binaries, selecting the descriptor route for the two large contiguous cases and using the packed route on strided cases and the medium case. Stock 3.6 also compiled 18/18. Both 3.5 large descriptor binaries use 164,156 bytes of shared memory. Reproduce by passing `submission.py` and the frozen problem JSON to the existing specialization compiler probe under each Triton wheel. [Student decision](student.md) · [Compiler probe](../2026-12-05-b200-bootstrap/compile_specializations.py) · [Triton 3.5 results](compile-triton35.json) · [Triton 3.6 results](compile-triton36.json)
+
+Full-card B200 correctness and device timing are pending. The dispatcher threshold is the live tenth ranked B200 v1.1 entry, currently 0.943486 SOL. The controlled performance comparison uses the unchanged 15 workloads, clocks and CUPTI protocol of the D0.1 seed.

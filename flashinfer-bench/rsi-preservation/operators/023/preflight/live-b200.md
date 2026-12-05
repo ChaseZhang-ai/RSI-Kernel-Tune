@@ -73,3 +73,18 @@ The unchanged seed passed and timed 8/8 workloads in shared-environment job
 CUPTI span at the board clock lock. The supervisor then opened the
 native RSI run. The seed falls below today's 0.885284 cutoff.
 [Sanitized per-workload evidence](b200-seed-1796491894.json).
+
+## Top-ten campaign update
+
+The later 2026-12-06 cutoff check lists rank ten as submission 63515 at
+0.880019 SOL on B200 v1.1, excluding the synthetic SOL Bound. This supersedes
+the rank-five qualification target. The recovered seed's development reading
+of 0.8356 SOL is 0.044419 below the new cutoff and remains the strongest
+measured starting point under the current Nebius protocol.
+
+A candidate needs all eight workloads to pass and time. Compare each trial
+against the strongest measured seed under the same clock, workload and CUPTI
+protocol and confirm a gain against repeat noise. Keep the seed for noisy
+or regressing trials and archive what those runs establish. Stage qualifying
+distinct source through the central dispatcher.
+[Official B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/232/B200).

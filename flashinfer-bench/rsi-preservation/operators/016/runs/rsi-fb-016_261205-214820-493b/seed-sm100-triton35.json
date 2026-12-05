@@ -1,0 +1,228 @@
+{
+  "triton": "3.5.0",
+  "target": "sm100",
+  "results": [
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "0740213356d836859f72a4a9869ae0b95f3e6afe84fd4067b4b0c1a65ad7dcc5",
+      "shared_bytes": 0,
+      "cubin_bytes": 36552,
+      "workload": 0,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "005106b3b113625015ba44c74d89a77592ec7c2460fe30eb7452ad785a5a675f",
+      "shared_bytes": 0,
+      "cubin_bytes": 12504,
+      "workload": 1,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "c463a086e8ecdbc644e9470c31579734add6dedfd4169322ae7d65a670da2836",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52608,
+      "workload": 2,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        87,
+        4
+      ],
+      "status": "compiled",
+      "hash": "e59fe9f2ee548e089860729f218f8f33500fb69d8615ffeb08bc3c6857d1da25",
+      "shared_bytes": 22528,
+      "cubin_bytes": 68000,
+      "workload": 3,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        4196
+      ],
+      "status": "failed",
+      "error": "TypeError(\"TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'\")",
+      "workload": 4,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        1049,
+        4
+      ],
+      "status": "compiled",
+      "hash": "3bf220655219623b2ba1bb96126c53f5e1b8ccd5c31d4832ea5a99b35c60be3b",
+      "shared_bytes": 132096,
+      "cubin_bytes": 428520,
+      "workload": 4,
+      "layout": "strided_q"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        3164
+      ],
+      "status": "failed",
+      "error": "TypeError(\"TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'\")",
+      "workload": 5,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        791,
+        4
+      ],
+      "status": "compiled",
+      "hash": "9e3eb23178a991e15ee874dbd5c85004b3c5d957ceba7ea08026ce49a6ec2d50",
+      "shared_bytes": 132096,
+      "cubin_bytes": 425080,
+      "workload": 5,
+      "layout": "strided_q"
+    },
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "0740213356d836859f72a4a9869ae0b95f3e6afe84fd4067b4b0c1a65ad7dcc5",
+      "shared_bytes": 0,
+      "cubin_bytes": 36552,
+      "workload": 6,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "005106b3b113625015ba44c74d89a77592ec7c2460fe30eb7452ad785a5a675f",
+      "shared_bytes": 0,
+      "cubin_bytes": 12504,
+      "workload": 7,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "c463a086e8ecdbc644e9470c31579734add6dedfd4169322ae7d65a670da2836",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52608,
+      "workload": 8,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "c463a086e8ecdbc644e9470c31579734add6dedfd4169322ae7d65a670da2836",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52608,
+      "workload": 9,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_tiny",
+      "grid": [
+        6,
+        32
+      ],
+      "status": "compiled",
+      "hash": "0740213356d836859f72a4a9869ae0b95f3e6afe84fd4067b4b0c1a65ad7dcc5",
+      "shared_bytes": 0,
+      "cubin_bytes": 36552,
+      "workload": 10,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_one_key",
+      "grid": [
+        32
+      ],
+      "status": "compiled",
+      "hash": "005106b3b113625015ba44c74d89a77592ec7c2460fe30eb7452ad785a5a675f",
+      "shared_bytes": 0,
+      "cubin_bytes": 12504,
+      "workload": 11,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "c463a086e8ecdbc644e9470c31579734add6dedfd4169322ae7d65a670da2836",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52608,
+      "workload": 12,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_single_sequence",
+      "grid": [
+        3,
+        32
+      ],
+      "status": "compiled",
+      "hash": "c463a086e8ecdbc644e9470c31579734add6dedfd4169322ae7d65a670da2836",
+      "shared_bytes": 20480,
+      "cubin_bytes": 52608,
+      "workload": 13,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_gluon_long",
+      "grid": [
+        296
+      ],
+      "status": "failed",
+      "error": "TypeError(\"TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'\")",
+      "workload": 14,
+      "layout": "contiguous"
+    },
+    {
+      "kernel": "_packed",
+      "grid": [
+        134,
+        4
+      ],
+      "status": "compiled",
+      "hash": "49b2dcde415e7934ed808019ff35f7613e0a529cffecd7b664534380ff7970ed",
+      "shared_bytes": 115712,
+      "cubin_bytes": 314832,
+      "workload": 14,
+      "layout": "strided_q"
+    }
+  ]
+}

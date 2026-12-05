@@ -376,5 +376,21 @@
       "max_kv_length": 340,
       "equal_offsets": true
     }
-  ]
+  ],
+  "development_compiler_preflight": {
+    "target": "sm100",
+    "triton": "3.5.0",
+    "source_sha256": "f44f2ccd344665c47a7f03dd98a2189deef6350610bc79a1f8709d9c32c667d4",
+    "compiled_cases": 15,
+    "case_count": 18,
+    "failed_workload_indices": [
+      4,
+      5,
+      14
+    ],
+    "failed_layout": "contiguous",
+    "failed_route": "_gluon_long",
+    "error": "TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'",
+    "method": "Offline compiler using real dispatch shape and layout with meta tensors"
+  }
 }

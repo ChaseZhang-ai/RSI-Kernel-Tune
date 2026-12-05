@@ -1,0 +1,38 @@
+[direct] SSH B200 GPU 5 branch=forge-student-rsi-fb-017-i3probe mode=cmd:python3 notes/long_route_smoke.py
+FK_JOB_BEGIN
+=== gpu_entry.sh (017_gqa_ragged_prefill_causal_h32_kv8_d128, sol-execbench) ===
+  task:      cmd
+  date:      2026-12-05 19:35:54
+  GPU:       NVIDIA B200, 1500 MHz, 3996 MHz, 1965 MHz
+  clocks:    locked sm=1500 mem=3996 (read 1500,3996)
+  PyTorch:   2.9.0+cu130 CUDA=13.0
+  timer:     FK_LB_TIMER=auto  cupti-python: yes
+
+[gpu_entry.sh] timeout=1800s
+<remote-job-file> error: 'ttng.tmem_load' op result layout is not TMEM compatible
+                    values = fragment.load(layout)
+                                          ^
+<remote-job-file> note: potential TMEM layout: #ttg.linear<{register = [[0, 1], [8, 0], [0, 8], [0, 16], [0, 32], [16, 0]], lane = [[0, 2], [0, 4], [1, 0], [2, 0], [4, 0]], warp = [[32, 0], [64, 0]], block = []}>
+<remote-job-file> note: potential TMEM layout: #ttg.blocked<{sizePerThread = [1, 64], threadsPerWarp = [32, 1], warpsPerCTA = [4, 1], order = [0, 1]}>
+Traceback (most recent call last):
+  File "<remote-job-file>", line 251, in <module>
+    main()
+  File "<remote-job-file>", line 241, in main
+    _long[grid](
+  File "<remote-job-file>", line 419, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 733, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 861, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 300, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 40, in make_ir
+    module = ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+RuntimeError: error encountered during parsing
+[direct] gpu_entry cmd:python3 notes/long_route_smoke.py exited rc=1

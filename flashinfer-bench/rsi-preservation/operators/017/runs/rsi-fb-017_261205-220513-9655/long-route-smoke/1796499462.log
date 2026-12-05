@@ -1,0 +1,14 @@
+[direct] SSH B200 GPU 5 branch=forge-student-rsi-fb-017-i3probe mode=cmd:python3 notes/long_route_smoke.py
+FK_JOB_BEGIN
+=== gpu_entry.sh (017_gqa_ragged_prefill_causal_h32_kv8_d128, sol-execbench) ===
+  task:      cmd
+  date:      2026-12-05 19:37:58
+  GPU:       NVIDIA B200, 1500 MHz, 3996 MHz, 1965 MHz
+  clocks:    locked sm=1500 mem=3996 (read 1500,3996)
+  PyTorch:   2.9.0+cu130 CUDA=13.0
+  timer:     FK_LB_TIMER=auto  cupti-python: yes
+
+[gpu_entry.sh] timeout=1800s
+PROBE PASS max_diff=n/a
+
+[gpu_entry.sh] task=cmd finished

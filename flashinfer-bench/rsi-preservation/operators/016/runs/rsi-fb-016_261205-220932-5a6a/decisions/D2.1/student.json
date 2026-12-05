@@ -1,0 +1,15 @@
+{
+  "iter": 5,
+  "decision_id": "D2.1",
+  "change": "Added a uniform branch in `_tiny` that writes the first value and its scaled QK score directly when exactly one key is visible, bypassing softmax for that row.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "metric_before": 0.0085,
+  "device_median_ms": 0.0088,
+  "n_workloads": 15,
+  "sha": "982493ffb54bd03fc26bdf4158220f5d3caf6b3f",
+  "base_sha": "55e56736e869464d4ff1db64cdca4f2ab393922a",
+  "probe_job_id": 1796495321,
+  "full_job_id": 1796495497,
+  "coordinator_decision": "REJECT: three affected tiny cases regressed; retain the confirmed causal-width seed."
+}

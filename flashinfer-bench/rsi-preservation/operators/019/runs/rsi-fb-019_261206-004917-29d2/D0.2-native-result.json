@@ -1,0 +1,23 @@
+{
+  "iter": 1,
+  "decision_id": "D0.2",
+  "change": "Compute each CTA\u2019s first query token from the owning request\u2019s live indptr and padded tile prefix, with an offline compile check covering all 26 card launch specializations.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0466,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "aa7579acad1aabc18e62ff19d0d7836807022fb8",
+  "base_sha": "fdaa7caf5e3782d5e60c08ac121ae8d689bfeffa",
+  "n_workloads": 38,
+  "rsi_run": "rsi-fb-019_261206-004917-29d2",
+  "ncu_job_id": "1796494575",
+  "ncu_scope": "wl0 representative",
+  "ncu_summary": {
+    "time_ns": 10336,
+    "regs_per_thread": 158,
+    "smem_dynamic": 149504,
+    "spill_ld_sectors": 0,
+    "spill_st_sectors": 0,
+    "dominant_launches": 8
+  }
+}

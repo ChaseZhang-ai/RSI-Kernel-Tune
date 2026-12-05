@@ -1,0 +1,47 @@
+[direct] SSH B200 GPU 3 branch=forge-student-rsi-fb-017-i3probe mode=cmd:python3 notes/long_route_smoke.py
+FK_JOB_BEGIN
+=== gpu_entry.sh (017_gqa_ragged_prefill_causal_h32_kv8_d128, sol-execbench) ===
+  task:      cmd
+  date:      2026-12-05 19:29:39
+  GPU:       NVIDIA B200, 1500 MHz, 3996 MHz, 1965 MHz
+  clocks:    locked sm=1500 mem=3996 (read 1500,3996)
+  PyTorch:   2.9.0+cu130 CUDA=13.0
+  timer:     FK_LB_TIMER=auto  cupti-python: yes
+
+[gpu_entry.sh] timeout=1800s
+Traceback (most recent call last):
+  File "<remote-job-file>", line 230, in <module>
+    main()
+  File "<remote-job-file>", line 221, in main
+    _long[grid](
+  File "<remote-job-file>", line 419, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 733, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 861, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 300, in compile
+    module = src.make_ir(target, options, codegen_fns, module_map, context)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 40, in make_ir
+    module = ast_to_ttir(self.fn, self, context=context, options=options, codegen_fns=codegen_fns,
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+triton.compiler.errors.CompilationError: at 30:35:
+        ks = gl.load(KP + request)
+        ke = gl.load(KP + request + 1)
+        visible = gl.minimum(row0 + 32, qe) - qe + ke - ks
+        if visible > 0:
+            beats = gl.cdiv(visible, 128)
+            q_tile, k_ring, v_ring, q_ready, ready, released = _long_operand_tiles(
+                q_desc, k_desc, v_desc, SLOTS,
+            )
+            handoffs = gl.allocate_shared_memory(gl.int64, [4, 1], mbarrier.MBarrierLayout())
+            for index in gl.static_range(4):
+                mbarrier.init(handoffs.index(index), count=1)
+            layout: gl.constexpr = TensorMemoryLayout([128, 128], col_stride=1)
+                                   ^
+TypeError("TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'")
+[direct] gpu_entry cmd:python3 notes/long_route_smoke.py exited rc=1

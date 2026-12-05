@@ -9,4 +9,7 @@ The SSH job runner reached the shared NVIDIA B200 and used the shared GPU 0 lock
 | 1796479072 | Native NCU preflight | The board scaffold omitted `eval/ncu_probe.py`. NCU exited while trying to open the missing file. The loop continued in its timing-only mode. The next local task snapshot contains the stock probe from `src/rsi_kernel_tune/card_template/eval/ncu_probe.py`. |
 | 1796479096 | Seed replay cold-start job for `wl9,wl10,wl13,wl18,wl19,wl20` | `import safetensors.torch` failed while loading the first workload, with `ModuleNotFoundError: No module named 'packaging'`. No candidate kernel ran. |
 
+| 1796479144 | Native reference baseline, first attempt | The same missing `packaging` import stopped input construction before any baseline timing. |
+| 1796479264 | Seed replay correctness and timing | The same missing import stopped input construction before the first correctness verdict. Neither the three known failures nor their controls produced a reading. |
+
 The coordinator was notified of the missing shared dependency. No change to the shared environment was made from this clone. This checkpoint contains no performance or correctness verdict, teacher milestone, student decision, or official submission.

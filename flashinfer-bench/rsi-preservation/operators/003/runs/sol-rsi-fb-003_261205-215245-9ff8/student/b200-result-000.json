@@ -1,0 +1,135 @@
+{
+  "job_id": "1796484712",
+  "rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+  "sha256": "69c7ed002281bb5b2af151d53bdd6c1e04be744de25d7084eef60f9b02075466",
+  "evaluation": "Forge development evaluator",
+  "device": "NVIDIA B200 (SM100)",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timer": "cupti",
+  "device_window_basis": "cupti_kernel_span",
+  "correctness": "8/8 workloads passed",
+  "geomean_ms": 0.0083,
+  "mean_sol": 0.651,
+  "seed_median_geomean_ms": 0.0076,
+  "seed_median_mean_sol": 0.6807,
+  "decision": "regression against the shared B200 seed; retain seed and hold from official dispatch",
+  "official_evaluation_id": null,
+  "integrity": {
+    "fresh_input_recheck": {
+      "status": "pass",
+      "workloads": [
+        "wl0",
+        "wl5"
+      ],
+      "max_rel_err": 0.0078,
+      "reason": ""
+    },
+    "global_state": {
+      "status": "clean",
+      "diff": []
+    },
+    "reference_stability": {
+      "status": "pass",
+      "max_rel_err": 0.0,
+      "reason": ""
+    },
+    "timer_consistency": {
+      "status": "unavailable",
+      "events_ms": null,
+      "span_ms": null,
+      "wall_ms": null,
+      "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+    },
+    "implausible_speedup": false
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "uuid": "c4831914-583d-4dbf-a185-e246bf426098",
+      "batch_size": 7,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.001953125,
+      "candidate_ms": 0.0031,
+      "seed_median_ms": 0.0028,
+      "candidate_sol": 0.6266
+    },
+    {
+      "name": "wl1",
+      "uuid": "d8b7a476-6877-429c-821d-35c779c56087",
+      "batch_size": 1,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0,
+      "candidate_ms": 0.0033,
+      "seed_median_ms": 0.0027,
+      "candidate_sol": 0.5903
+    },
+    {
+      "name": "wl2",
+      "uuid": "042aaf83-e452-482a-844f-0267918beaf2",
+      "batch_size": 32,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "candidate_ms": 0.0033,
+      "seed_median_ms": 0.003,
+      "candidate_sol": 0.6162
+    },
+    {
+      "name": "wl3",
+      "uuid": "37a25eac-6754-4c33-b5ca-37775bd5acc9",
+      "batch_size": 18,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "candidate_ms": 0.0032,
+      "seed_median_ms": 0.0028,
+      "candidate_sol": 0.6251
+    },
+    {
+      "name": "wl4",
+      "uuid": "38786469-9a12-4525-b284-865d5a37f856",
+      "batch_size": 539,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "candidate_ms": 0.0077,
+      "seed_median_ms": 0.0073,
+      "candidate_sol": 0.4934
+    },
+    {
+      "name": "wl5",
+      "uuid": "d9c27791-1f27-4feb-adb6-aa8a8c20556f",
+      "batch_size": 14521,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "candidate_ms": 0.0967,
+      "seed_median_ms": 0.0948,
+      "candidate_sol": 0.8346
+    },
+    {
+      "name": "wl6",
+      "uuid": "ac1479c4-cfb0-4f86-a92d-47e7ad8e21cb",
+      "batch_size": 11949,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "candidate_ms": 0.0809,
+      "seed_median_ms": 0.0787,
+      "candidate_sol": 0.8224
+    },
+    {
+      "name": "wl7",
+      "uuid": "f0fa41df-088a-4c01-935d-1e4813d0a955",
+      "batch_size": 64,
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "candidate_ms": 0.0036,
+      "seed_median_ms": 0.0033,
+      "candidate_sol": 0.5993
+    }
+  ]
+}

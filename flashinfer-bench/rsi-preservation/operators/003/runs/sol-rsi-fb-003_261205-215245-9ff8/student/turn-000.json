@@ -12,6 +12,6 @@
   "rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
   "sha256": "69c7ed002281bb5b2af151d53bdd6c1e04be744de25d7084eef60f9b02075466",
   "full_card_job": "1796484712",
-  "status": "awaiting_gpu",
+  "status": "full_card_pass_regressed_against_seed",
   "change": "One fused Triton launch, replicated short-batch stripe CTAs, whole-row BF16 fallback for misalignment, FP32 intermediate arithmetic."
 }

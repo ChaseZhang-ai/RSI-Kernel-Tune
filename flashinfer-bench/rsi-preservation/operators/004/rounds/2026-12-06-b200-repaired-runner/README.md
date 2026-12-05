@@ -28,3 +28,5 @@ PYTHONPATH=src python3 -m rsi_kernel_tune.submit rsi-fb-004 submit \
 ```
 
 The independent teacher completed with exit 0 and a clean check. Forge accepted milestone v1 without violations, SHA-256 `1b9bc03524d536a8ba27a929b5f5a61bdd49a2118e6bce07fc38e5a3a4c0a64a`. It preserved the warmstart's short and middle paths and prioritized an isolated K-order trial on both large presets first. It calls for adjacent stage changes only when compiler resource checks and a GPU producer-lead probe justify them. Forge launched its separate student session. [Accepted M1 guidance](teacher-m1.md)
+
+The student ran [the launch smoke](m0_launch_smoke.py) from workspace commit `6e4d2e3801d2d0c281253ce8b6a3fd9bc87ca85b` (probe SHA-256 `fc6ad56db0f1e2cec24276e81d87c5ffdb94d724bd312dce6e21e2419b1898ac`). GPU 4 job `1796498398` completed with `PROBE PASS max_diff=n/a`. It synchronized all 25 card launches, four offset medium-M inputs, and two ragged large-M calls using a reduced grid to exercise output-slot reuse. This code verifies completion and launchability. The exact warmstart job above provides the numeric and timing evidence.

@@ -1,4 +1,4 @@
-"""Compile the archived 107558 launch specializations without launching a GPU kernel."""
+"""Compile archived MLA prefill specializations without launching a GPU kernel."""
 
 import argparse
 import importlib.util
@@ -9,6 +9,7 @@ from types import SimpleNamespace
 
 import triton
 from triton.backends.compiler import GPUTarget
+from triton.backends.nvidia.compiler import CUDAOptions
 from triton.compiler import ASTSource
 
 
@@ -34,7 +35,7 @@ class KernelLaunch:
     def __getitem__(self, grid):
         return self.record
 
-    def record(self, *args, num_warps, num_stages):
+    def record(self, *args, num_warps, num_stages=CUDAOptions().num_stages):
         arguments = inspect.signature(self.kernel.fn).bind(*args)
         arguments.apply_defaults()
         constant_names = {self.kernel.arg_names[i] for i in self.kernel.constexprs}
@@ -61,7 +62,7 @@ def main():
     parser.add_argument('kernel', type=Path)
     parser.add_argument('workloads', type=Path)
     args = parser.parse_args()
-    spec = importlib.util.spec_from_file_location('candidate_107558', args.kernel)
+    spec = importlib.util.spec_from_file_location('archived_mla_prefill', args.kernel)
     candidate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(candidate)
     candidate.os = SimpleNamespace(getenv=lambda _: None)

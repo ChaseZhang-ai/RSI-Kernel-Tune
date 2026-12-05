@@ -1,0 +1,25 @@
+{"kernel": "_prefill", "constants": {"BATCH": 1, "BS": 1, "BM": 16, "BN": 64, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 116736}
+{"kernel": "_prefill", "constants": {"BATCH": 1, "BS": 1, "BM": 16, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_prefill", "constants": {"BATCH": 4, "BS": 4, "BM": 16, "BN": 128, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 182272}
+{"kernel": "_prefill", "constants": {"BATCH": 1, "BS": 1, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_direct", "constants": {"BATCH": 1, "BS": 1, "BN": 8}, "warps": 4, "stages": 3, "shared_bytes": 8192}
+{"kernel": "_prefill", "constants": {"BATCH": 3, "BS": 4, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_direct", "constants": {"BATCH": 1, "BS": 1, "BN": 16}, "warps": 4, "stages": 3, "shared_bytes": 8192}
+{"kernel": "_prefill", "constants": {"BATCH": 2, "BS": 2, "BM": 16, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_prefill", "constants": {"BATCH": 56, "BS": 64, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 2, "BS": 2, "BM": 16, "BN": 64, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 116736}
+{"kernel": "_prefill", "constants": {"BATCH": 22, "BS": 32, "BM": 16, "BN": 32, "SPLIT": 32}, "warps": 4, "stages": 1, "shared_bytes": 83968}
+{"kernel": "_merge", "constants": {"BATCH": 22, "BS": 32, "SPLIT": 32}, "warps": 4, "stages": 3, "shared_bytes": 0}
+{"kernel": "_prefill", "constants": {"BATCH": 3, "BS": 4, "BM": 16, "BN": 128, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 182272}
+{"kernel": "_prefill", "constants": {"BATCH": 28, "BS": 32, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 5, "BS": 8, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 1, "BS": 1, "BM": 16, "BN": 128, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 182272}
+{"kernel": "_prefill", "constants": {"BATCH": 11, "BS": 16, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 6, "BS": 8, "BM": 16, "BN": 128, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 182272}
+{"kernel": "_prefill", "constants": {"BATCH": 4, "BS": 4, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 2, "BS": 2, "BM": 16, "BN": 128, "SPLIT": 1}, "warps": 4, "stages": 1, "shared_bytes": 182272}
+{"kernel": "_prefill", "constants": {"BATCH": 20, "BS": 32, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 18, "BS": 32, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 26, "BS": 32, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_prefill", "constants": {"BATCH": 2, "BS": 2, "BM": 32, "BN": 32, "SPLIT": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"workloads": 38, "specializations": 24, "arch": "sm100", "triton": "3.5.0", "failures": 0}

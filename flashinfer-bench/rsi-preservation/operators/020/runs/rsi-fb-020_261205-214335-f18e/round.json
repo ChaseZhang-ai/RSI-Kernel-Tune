@@ -1,0 +1,33 @@
+{
+  "native_rsi_run": "rsi-fb-020_261205-214335-f18e",
+  "native_rsi_stage": "NCU probe blocked by SSH timeout",
+  "agent_turn_scope": "Independent offline preflight using the native RSI backend",
+  "framework_commit": "bef6779a571ac1d7210a86d2d32e6d9999e8a068",
+  "preflight_parent_commit": "86d621949dc7841e7b77a13d2c65d43721570f8d",
+  "requested_effort": "medium",
+  "roles": [
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    }
+  ],
+  "baseline_official_evaluation_id": 106686,
+  "failed_archive_evaluation_id": 107841,
+  "candidate_sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
+  "candidate_official_evaluation_id": null,
+  "candidate_correctness_result": null,
+  "candidate_latency_ms": null,
+  "promotion": "held for B200 verification"
+}

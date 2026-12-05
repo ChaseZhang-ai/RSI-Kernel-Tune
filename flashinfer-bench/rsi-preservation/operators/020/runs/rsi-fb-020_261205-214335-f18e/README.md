@@ -27,9 +27,13 @@ The source dataset used `data/FlashInfer-Bench.parquet` with SHA-256 `89d1feacf0
 
 Run the target check against the `eval/leaderboard/problem.json` produced by `forge init --leaderboard sol-execbench --workload 0-18`, using the seed from `../../current/kernel.py`.
 
-## Teacher guidance
+## Independent preflight candidate
 
 An independent session using the shipped RSI Codex backend proposed bounding the down-projection grid for T>80. The handoff contains the invariants, falsification tests and full-coverage acceptance criterion. [Teacher guidance](teacher-guidance.md)
+
+The student implemented the decision in a separate Codex session. For T>80, eight CTAs per effective SM stride over each active row tile and its 56 column tiles. The per-tile math and DPS signature match the seed. The candidate passed upload validation and integrity lint returned an informational environment-read finding. All 24 SM100 launch specializations compiled with Triton 3.6.0. Its persistent down projection uses 57,608 bytes of compiler-reported shared memory. A CPU enumeration also verified exact-once coverage in 16 cases. The candidate is held for B200 verification. [Candidate](candidate.py) · [Student decision](student-decision.md) · [Compilation record](candidate-sm100.json)
+
+The board-validation, submission-policy, agent-backend, and integrity-lint test selection passed all 83 cases.
 
 ## GPU and official evaluation
 

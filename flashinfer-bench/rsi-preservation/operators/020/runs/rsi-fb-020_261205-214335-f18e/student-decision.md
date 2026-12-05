@@ -1,0 +1,5 @@
+Implemented the bounded down-projection grid in [candidate.py](candidate.py). For `T > 80`, the launch uses eight CTAs per effective SM and strides over the plan’s active row tiles × 56 output-column tiles on device. The direct and strided paths share the same masked tile computation. The `T <= 80` dispatch, other-stage launch arithmetic, pipeline depth, FP32 accumulation, and BF16 destination write are preserved.
+
+`py_compile` passed. CPU stand-ins passed 43 scheduler coverage cases and 44 host dispatch cases, including zero active tiles, partial final strides, repeated strides, and dispatch boundaries. Triton compilation and GPU execution remain unverified.
+
+Before accepting the change on B200, check `T=7` against the seed and reference, `T=81` with all-local and all-remote routing into a reused prefilled destination, `T=901` with mixed routing and partial tiles, and `T=11,948` with repeated strides and cutoff ties. Then require all 19 destination-passing workloads to pass and paired end-to-end timings to show a repeatable gain over seed `106686`.

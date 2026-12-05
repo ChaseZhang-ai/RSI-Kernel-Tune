@@ -35,12 +35,17 @@ def capture_launches(source, problem):
     workload_uuid = None
 
     def record_launch(fn, _grid):
-        def record(*arguments, **options):
+        def record(*arguments, **keywords):
+            launch_keywords = {name: value for name, value in keywords.items() if name in fn.arg_names}
+            options = {name: value for name, value in keywords.items() if name not in fn.arg_names}
+            bound = fn.signature.bind(*arguments, **launch_keywords)
+            bound.apply_defaults()
             signature = {}
             constants = {}
             attributes = {}
-            for param, arg in zip(fn.params, arguments, strict=True):
+            for param in fn.params:
                 name = param.name
+                arg = bound.arguments[name]
                 if param.is_constexpr:
                     signature[name] = 'constexpr'
                     constants[name] = arg

@@ -1,0 +1,10 @@
+{
+  "decision": "D0.1",
+  "native_commit": "08d5cff9f298d5dd7eaad31a0c50fe1484c81f9e",
+  "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+  "source_sha256": "f21be2479b207d02f46262624afc51df8db7e4398949a189fb655c0ca0b31b53",
+  "source_changed": false,
+  "decision_message": "D0.1: Certified the staged fused Triton RMSNorm seed (`f21be2479b2",
+  "dispatch_probe_job": "1796482107",
+  "full_card_job": "1796484085"
+}

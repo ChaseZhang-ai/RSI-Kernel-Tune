@@ -1,0 +1,7 @@
+# Single-sequence KV sharing, top-five experiment
+
+The independent teacher targeted the five short HMMA workloads after the measured D0.1 baseline reached 0.9118 local SOL. The two largest workloads could lift the aggregate only to roughly 0.9340 even at 1.0 SOL each, holding other workloads fixed. The measured fifth-place cutoff is 0.948583. [Baseline and cutoff](../rsi-fb-016_261205-220932-5a6a/README.md) · [Teacher guidance](teacher.md)
+
+The independent student packed two query tokens and the eight query heads that share one KV head into each short HMMA CTA. The affected 34-token workloads change from 96 to 68 CTAs each. The 16, 32 and 64 KV buckets retain runtime input lengths and strides. Smaller grids may trade off SM coverage against shared K/V loads. [Student decision](student.md) · [Exact source](submission.py)
+
+Stock Triton 3.5.0 emitted SM100 cubins for all 18 frozen shape-and-layout cases. Six synthetic contiguous and strided cases also emitted HMMA and used 8,192, 12,288 and 20,480 bytes of shared memory in the three buckets. Replay with `python probe_short_specializations.py submission.py` using stock Triton 3.5.0 for the latter check, and the earlier specialization script with the frozen card for the former. These checks establish compilation and instruction presence. B200 correctness and timing are pending. [Bucket probe](probe_short_specializations.py) · [Frozen-shape results](compile-frozen-shapes.json) · [Bucket results](compile-short-buckets.json)

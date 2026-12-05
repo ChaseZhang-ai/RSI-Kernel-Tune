@@ -393,5 +393,5 @@
       ]
     }
   },
-  "bytecode_equivalent_under_ast": true
+  "same_python_ast_ignoring_locations": true
 }

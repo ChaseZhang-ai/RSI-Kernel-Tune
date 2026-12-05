@@ -1,0 +1,54 @@
+{
+  "arch": "sm100",
+  "checks": [
+    {
+      "query_tokens": 23,
+      "kv_tokens": 9,
+      "bucket": 16,
+      "strided": false,
+      "hmma_sites": 12,
+      "shared_bytes": 8192
+    },
+    {
+      "query_tokens": 23,
+      "kv_tokens": 9,
+      "bucket": 16,
+      "strided": true,
+      "hmma_sites": 12,
+      "shared_bytes": 8192
+    },
+    {
+      "query_tokens": 21,
+      "kv_tokens": 17,
+      "bucket": 32,
+      "strided": false,
+      "hmma_sites": 16,
+      "shared_bytes": 12288
+    },
+    {
+      "query_tokens": 21,
+      "kv_tokens": 17,
+      "bucket": 32,
+      "strided": true,
+      "hmma_sites": 16,
+      "shared_bytes": 12288
+    },
+    {
+      "query_tokens": 35,
+      "kv_tokens": 57,
+      "bucket": 64,
+      "strided": false,
+      "hmma_sites": 32,
+      "shared_bytes": 20480
+    },
+    {
+      "query_tokens": 35,
+      "kv_tokens": 57,
+      "bucket": 64,
+      "strided": true,
+      "hmma_sites": 32,
+      "shared_bytes": 20480
+    }
+  ],
+  "source_sha256": "a0a62d4274b086f9645104289c8216114be4da3915f6c518860dbaa18c79d9e5"
+}

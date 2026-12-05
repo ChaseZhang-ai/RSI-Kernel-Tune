@@ -1,6 +1,6 @@
 # Operator 002 B200 bootstrap · 2026-12-05
 
-Native RSI run `sol-operator-002_261205-214323-cc66` was created from the preserved kernel and the official SOL-ExecBench FlashInfer-Bench dataset. The task uses gpt-6.2-sol at medium effort in both roles. Each role passed a separate launcher smoke test. Those tests supplied a fixed reply prompt and produced no optimization guidance or student decisions. The full loop is waiting for B200 SSH access.
+Native RSI run `sol-operator-002_261205-214323-cc66` was created from the preserved kernel and the official SOL-ExecBench FlashInfer-Bench dataset. The task uses gpt-6.2-sol at medium effort in both roles. Each role passed a separate launcher smoke test. Those tests supplied a fixed reply prompt and produced no optimization guidance or student decisions. The independent teacher then authored the [opening milestone](milestone.md). The full loop is waiting for B200 SSH access.
 
 ## Official evidence
 
@@ -48,3 +48,26 @@ uv run --no-project --python 3.12 --index https://download.pytorch.org/whl/cpu \
 ```
 
 These checks establish source syntax, submission shape and toolchain compilation. Runtime correctness and performance require the GPU.
+
+The repository's board validation, policy, agent-backend, agent-context, compile-check, campaign-plan, leaderboard-runtime and role-exposure suites finished with 161 passed and 4 skipped using Python 3.12, CPU PyTorch, NumPy, safetensors and the CUDA 13.3 toolkit.
+
+The two incomplete B200 trials' aligned paths also compiled offline using Triton 3.9.0 with `ASTSource` and `GPUTarget("cuda", 100, 32)`. The four pointer arguments were `*bf16`, with `tt.divisibility` set to the path's alignment below. Both used one pipeline stage.
+
+| Official trial | Batch | JIT entry | Compile-time arguments | Runtime scalar | Alignment | Warps | Cubin bytes |
+| --- | ---: | --- | --- | --- | ---: | ---: | ---: |
+| #107844 | 170 | `_dense_rows` | `width=4096, rows=1` | `batch: i32` | 16 | 4 | 32,936 |
+| #107464 | 7 | `quartile_rows` | `BLOCK=4096, PARTS=4` | None | 32 | 8 | 24,256 |
+
+The exact hashed sources are in [#107844](../../submissions/7513e8bf7b8ec5d5e42bd9da5c1214b60faac1523297a96ac6d8710d9cfa0e07/submission.py) and [#107464](../../submissions/d6336e412af374b2b1eb371622673f3f852432bfae92ffd05677d828b8cb79bc/submission.py). Compiling them with this toolkit leaves the official runtime failure stage unresolved.
+
+## Reference provenance
+
+- The checked-in [operator measurements](../../../../../../reports/flashinfer-bench-results/002_fused_add_rmsnorm_h4096/README.md) document a 14/14 GB300 run and the vector-width and row-grouping sweeps. The small-batch sliced layout and large-batch single-row layout were selected with those GB300 measurements. Their ranking on the development B200 remains to be measured.
+- The [Apache-2.0 direct Triton RMSNorm reference](../../../../../../kernel_library/kernels/sol-example-triton-rmsnorm/meta.json) is the pre-residual comparison in the local kernel library. The [SM100 BF16 register-liveness note](../../../../../../hw_kb/cuda/sm100/rmem_bf16_widen_transient.md) describes a mechanism that can be checked using per-kernel register and spill metadata. Its tested timing spread does not establish a speedup for this operator.
+- The preserved seed attributes output slicing and grouped CTAs to the public CompoundingKernel artifact. Current architecture limits were checked against NVIDIA's guide. No new external code was added. [CompoundingKernel operator archive](https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/tree/902d2bb9bf575e602877eee80227070e0cd2e325/kernels/FlashInfer/002_fused_add_rmsnorm_h4096) · [NVIDIA Blackwell tuning guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/)
+
+## Teacher handoff
+
+The shipped Codex backend ran a separate gpt-6.2-sol medium teacher turn and returned without a reported refusal or fallback. Its milestone passes both ordinary and authoring-mode validation. The teacher asks the student to remeasure the exact full-pass control on all 14 workloads and isolate the seed's runtime stages at batches 170 and 7. If fresh B200 data shows register pressure on the large-row path, the teacher proposes measuring the effect of a later weight load against the control.
+
+The native dry run validated the staged milestone, source and device window, declared B200 scoring baseline, separate agent commands, and existing phase-product admission. The teacher milestone is the only reused phase product supplied at launch. The student decision and current hardware results are pending. Commit `81af9a8` carries the original bootstrap record.

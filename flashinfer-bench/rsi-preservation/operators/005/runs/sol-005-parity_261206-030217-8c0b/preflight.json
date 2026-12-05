@@ -1,0 +1,27 @@
+{
+  "run": "sol-005-parity_261206-030217-8c0b",
+  "framework_commit": "beb541c0c5e649e0c34166f24d42d0b1d49618d4",
+  "gpu_index": 5,
+  "device": "NVIDIA B200",
+  "sm_mhz": 1500,
+  "mem_mhz": 3996,
+  "card_evaluator_sha256": "e0dd03fce29e914396f9ff1342b8ff5928334e326ce224af55982b0242ded321",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "preflight_jobs": [
+    {
+      "job_id": "1796497348",
+      "role": "NCU CUDA probe",
+      "status": "Succeeded"
+    },
+    {
+      "job_id": "1796497378",
+      "role": "job environment",
+      "status": "Succeeded"
+    },
+    {
+      "job_id": "1796497396",
+      "role": "NCU launch target",
+      "status": "Succeeded"
+    }
+  ]
+}

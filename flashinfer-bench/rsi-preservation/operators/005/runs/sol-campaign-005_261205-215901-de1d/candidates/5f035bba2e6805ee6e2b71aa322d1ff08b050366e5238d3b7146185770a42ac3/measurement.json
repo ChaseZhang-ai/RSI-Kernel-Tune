@@ -389,6 +389,14 @@
         "seconds": 12.4
       }
     ],
-    "driver_review": "Pending while the Forge coordinator is held"
+    "driver_review": {
+      "status": "ok",
+      "continuation": {
+        "status": "ok",
+        "sha": "1119a74f48ce481b33db708e8fe0bb40e051254e",
+        "job": "1796495687",
+        "alarms": []
+      }
+    }
   }
 }

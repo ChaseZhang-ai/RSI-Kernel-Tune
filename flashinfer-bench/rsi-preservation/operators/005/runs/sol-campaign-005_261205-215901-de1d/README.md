@@ -85,3 +85,5 @@ The clustered patch reused the completed D1.1 and M1-gate labels from the revert
 ## Campaign hold
 
 Forge held the local controller for the campaign-wide pause and let the in-flight correctness monitor finish. Three end-of-round timing replicates on the exact five-stage source each passed and timed all 17 workloads at 7.3 µs. The detached correctness-monitor job 1796495687 finished successfully, with passing card results in all ten invocations. The driver’s final monitor review is pending on the held controller. The native patch remains reverted, and the candidate remains below the dispatch cutoff. The [checkpoint](campaign-pause.json) records zero active GPU jobs and the retained assignment.
+
+After the hold cleared, Forge completed its monitor review for job 1796495687 with status `ok`. That run stopped at its meta budget. The new repaired-card run keeps this lineage’s evidence in this directory.

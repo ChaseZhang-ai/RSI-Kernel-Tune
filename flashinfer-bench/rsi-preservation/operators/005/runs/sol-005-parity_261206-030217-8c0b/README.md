@@ -1,0 +1,9 @@
+# Operator 005 on the repaired evaluator card
+
+The coordinator reopened the gate and the supervisor activated the assigned B200 on `nebius-b200-8`, GPU 5. Forge created a fresh run from the repaired repository branch. Its [preflight](preflight.json) records the repaired evaluator hash, exact seed hash and successful locked GPU checks. The [task](task.toml) retains separate medium-effort Codex teacher and student roles, the 17-workload official definition, and SM100 for both targets.
+
+The run starts from the byte-exact confirmed seed and the previously authored clustered-path milestone. A fresh decision ledger lets the student qualify that foundation with the repaired evaluator without conflating a new clustered candidate with the prior reverted staging sweep. The [earlier run](../sol-campaign-005_261205-215901-de1d/README.md) contains the archived decisions, direct CUPTI and NCU probes, and same-device seed timings. The older run's final monitor completed after the hold and its evidence remains attached to its exact source.
+
+For within-kernel diagnosis, Nsight Compute samples warp state at instruction addresses. Source and SASS context are needed to connect a sampled wait with its dependency. Use sampled waits to diagnose the mechanism and keep the separate CUPTI timing window for latency comparisons. [NVIDIA Nsight Compute Profiling Guide](https://docs.nvidia.com/nsight-compute/ProfilingGuide/)
+
+Admission to the central queue requires the live rank-ten cutoff and a full replay receipt for the exact standalone source. The replay uses the pinned evaluator image, GPU 5 and the shared native lock. The dispatcher owns scoring and its submission budget.

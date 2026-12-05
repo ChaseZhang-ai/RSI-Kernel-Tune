@@ -1,0 +1,39 @@
+diff --git a/kernel.py b/kernel.py
+index 8982fbd..0f3fe24 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -22,0 +23 @@ def _rms_rows(
++    CONTIGUOUS: tl.constexpr,
+@@ -27,0 +29,9 @@ def _rms_rows(
++    if CONTIGUOUS:
++        x_row = X + row * HIDDEN
++        y_row = Y + row * HIDDEN
++    else:
++        # Strided views can span more than 2**31 elements.
++        row = row.to(tl.int64)
++        lane_col = lane_col.to(tl.int64)
++        x_row = X + row * X_ROW
++        y_row = Y + row * Y_ROW
+@@ -29 +38,0 @@ def _rms_rows(
+-    x_row = X + row * X_ROW
+@@ -40 +49,2 @@ def _rms_rows(
+-    tl.store(Y + row * Y_ROW + col * Y_COL, ((x * inv) * weight).to(tl.bfloat16))
++    result = ((x * inv) * weight).to(tl.bfloat16, fp_downcast_rounding="rtne")
++    tl.store(y_row + col * Y_COL, result)
+@@ -191,0 +202,8 @@ def run(hidden_states, weight, output):
++    if contiguous:
++        # Singleton dimensions may report arbitrary strides in contiguous tensors.
++        x_row, y_row, x_col, w_col, y_col = 0, 0, 1, 1, 1
++    else:
++        x_row, x_col = hidden_states.stride()
++        y_row, y_col = output.stride()
++        w_col = weight.stride(0)
++
+@@ -193,4 +211,3 @@ def run(hidden_states, weight, output):
+-        *tensors, hidden_states.stride(0), output.stride(0),
+-        X_COL=hidden_states.stride(1), W_COL=weight.stride(0), Y_COL=output.stride(1),
+-        SHARDS=shards, HIDDEN=_HIDDEN, num_warps=warps, num_stages=1,
+-        enable_fp_fusion=False,
++        *tensors, x_row, y_row, X_COL=x_col, W_COL=w_col, Y_COL=y_col,
++        SHARDS=shards, HIDDEN=_HIDDEN, CONTIGUOUS=contiguous, num_warps=warps,
++        num_stages=1, enable_fp_fusion=False,

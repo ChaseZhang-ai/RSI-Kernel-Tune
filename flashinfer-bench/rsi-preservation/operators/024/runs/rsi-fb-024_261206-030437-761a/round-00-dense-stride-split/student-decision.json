@@ -1,0 +1,11 @@
+{
+  "iter": 0,
+  "decision_id": "D0.1+D0.2",
+  "change": "Fused FP32 RMS reduction and weighted scaling into one direct BF16 write, with each CTA retaining its owned shard while accumulating the full row in XOR order using the prescribed shard and warp table, constant contiguous strides, and 64-bit strided offsets.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+  "base_sha": "2843a216ef380c017aca77e7956932f8c3463aa4",
+  "full_job": "1796498451",
+  "ncu_job": "1796498502"
+}

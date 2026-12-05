@@ -302,5 +302,14 @@
     "not_applicable": [
       "int_edges"
     ]
+  },
+  "public_rank_ten": {
+    "checked_on": "2026-12-06",
+    "gpu": "B200",
+    "evaluation_stack": "v1.1",
+    "rank": 10,
+    "sol_score": 0.738022,
+    "submission_id": 67218,
+    "latency_ms": 0.002624
   }
 }

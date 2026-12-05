@@ -1,0 +1,5 @@
+M=1 stride=1 matched=1.0 max_abs=0.0 destination_guards=intact
+M=24 stride=1 matched=1.0 max_abs=0.0 destination_guards=intact
+M=32 stride=1 matched=1.0 max_abs=0.0 destination_guards=intact
+M=72 stride=1 matched=1.0 max_abs=0.0 destination_guards=intact
+M=35 stride=2 matched=1.0 max_abs=0.0 destination_guards=intact

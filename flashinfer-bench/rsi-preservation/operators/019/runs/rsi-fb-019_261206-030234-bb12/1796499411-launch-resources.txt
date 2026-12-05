@@ -1,0 +1,12 @@
+wl6/scalar grid=(5, 16) block_size=128 shared=8192 regs=56 spills=0
+wl8/scalar grid=(10, 16) block_size=128 shared=8192 regs=95 spills=0
+wl17/tiled grid=(15,) block_size=128 shared=83968 regs=198 spills=0
+wl0/tiled grid=(33,) block_size=256 shared=149504 regs=158 spills=0
+wl23/tiled grid=(96,) block_size=256 shared=215040 regs=228 spills=0
+wl3/tiled grid=(52,) block_size=256 shared=215040 regs=240 spills=0
+wl21/tiled grid=(100,) block_size=128 shared=75776 regs=255 spills=10
+wl35/tiled grid=(72,) block_size=128 shared=75776 regs=255 spills=20
+wl7/tiled grid=(299,) block_size=256 shared=221712 regs=255 spills=70
+wl25/tiled grid=(4096,) block_size=256 shared=221712 regs=255 spills=6
+wl16/tiled grid=(22, 32) block_size=128 shared=83968 regs=192 spills=0
+wl16/merge grid=(22, 16) block_size=128 shared=0 regs=40 spills=0

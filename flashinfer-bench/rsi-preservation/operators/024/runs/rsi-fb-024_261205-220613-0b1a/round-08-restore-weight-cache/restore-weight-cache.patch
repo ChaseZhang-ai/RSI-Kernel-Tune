@@ -1,0 +1,7 @@
+diff --git a/kernel.py b/kernel.py
+index ee66cbe..e1da265 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -125 +125 @@ def _rms_stream(
+-    weight = _load_16_bf16(W + col, "")
++    weight = _load_16_bf16(W + col, ".nc.L1::evict_last")

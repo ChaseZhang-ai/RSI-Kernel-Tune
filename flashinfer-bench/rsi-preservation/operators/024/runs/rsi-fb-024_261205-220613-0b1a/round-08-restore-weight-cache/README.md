@@ -1,0 +1,7 @@
+# Restore streaming weight retention
+
+The [student restored](student-decision.json) the noncoherent L1 retention policy for streaming weight loads after the coherent policy regressed the large batches. The [restoration patch](restore-weight-cache.patch) reverses the prior weight change. Native commit `4d0acaf2e3965ec971eabbbcd6eb674942e6a69e` has [source](submission.py) byte-identical to the streaming-store trial. D1.3 in the [independent teacher milestone](../round-04-34-row-warps/milestone.md) guided this replay and comparison.
+
+Locked B200 GPU 2 job `1796495401` passed and timed all seven workloads at **0.6897 local SOL** and **5.2 µs**. The nearby exact #106629 control job `1796495396` passed and timed 7/7 at **0.6881 local SOL** and **5.1 µs**. The two large workloads measured 25.3 and 20.4 µs for the trial versus 25.4 and 20.5 µs for the seed. This clears the loss seen with the coherent weight policy. The aggregate results overlap at the card's reporting precision and the local SOL difference remains small, so the seed stays in place. The best measured local score remains below the observed 0.786506 rank-10 cutoff. [Trial result](b200-gpu2-job-1796495401.json) · [Nearby same-device control](b200-gpu2-seed-job-1796495396.json)
+
+Replay the exact source and seed through the frozen card's locked full-group `all` job on B200 at verified 1500/3996 MHz clocks. Use the cold-L2 CUPTI device window and require correctness and timing for all seven workloads.

@@ -1,0 +1,11 @@
+{
+  "iter": 9,
+  "decision_id": "D1.3",
+  "change": "Restored noncoherent L1 retention for streaming weight loads, matching iteration 7\u2019s correctness-passing tree with 7/7 CUPTI device timings and a confirmed 0.0051 ms geomean (job 1796495083), approximately 0.00389 ms above the 0.0012134203 ms device target. [CLOSES: M1-gate]",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "4d0acaf2e3965ec971eabbbcd6eb674942e6a69e",
+  "base_sha": "a2c946948c77fd5ae1cba186a9289d632a337a2c",
+  "full_job": "1796495401",
+  "ncu_job": "1796495506"
+}

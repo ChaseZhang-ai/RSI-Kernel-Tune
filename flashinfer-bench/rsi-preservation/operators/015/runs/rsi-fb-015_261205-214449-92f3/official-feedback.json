@@ -1,0 +1,153 @@
+{
+  "operator": 15,
+  "public_b200_leader": 0.992423,
+  "best_full_b200_sol": null,
+  "hardware_policy": {
+    "development_target": "Shared Nebius NVIDIA B200, SM100, access pending",
+    "grading_target": "Official NVIDIA B200 SOL-ExecBench v1.1, SM100",
+    "public_contract": "One DPS run, all 38 timed workloads, numerical tolerance and locked clocks from the frozen card.",
+    "decision_evidence_requirement": "Use latest completed trial and best incomplete trial in each decision summary. Cite submission IDs, coverage, and the runtime failures or latency motivating the next test. Rank and promote from official full-coverage evidence."
+  },
+  "pending_or_in_flight_trials": [],
+  "best_incomplete_official_trial": {
+    "id": 106734,
+    "status": "COMPLETED",
+    "sol_score": 0.955312,
+    "timed": 37,
+    "expected": 38,
+    "failed_workloads": [
+      {
+        "uuid": "25f2945c-c282-47a9-ac12-bbc702a218f4",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "recent_official_b200_results": [
+    {
+      "id": 107942,
+      "status": "COMPLETED",
+      "sol_score": 0.903692,
+      "timed": 35,
+      "expected": 38,
+      "failed_workloads": [
+        {
+          "uuid": "75ab4c21-455f-42be-a081-e5d40d2894d4",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "16380f11-9757-43fe-8b3e-2f74620e2cef",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "7e6843d3-b230-43b4-923c-05b066fe0653",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107846,
+      "status": "COMPLETED",
+      "sol_score": 0.903064,
+      "timed": 35,
+      "expected": 38,
+      "failed_workloads": [
+        {
+          "uuid": "76331469-20ab-4e88-ad6a-6f165466df16",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "0f85513f-44b9-4f97-b8be-bef27590486c",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "cb6b20f1-092f-4377-814c-dbc02472242a",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107816,
+      "status": "COMPLETED",
+      "sol_score": 0.929725,
+      "timed": 36,
+      "expected": 38,
+      "failed_workloads": [
+        {
+          "uuid": "e24ab7f4-cee5-41a6-a346-0d3cf8389de1",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "3b672ff1-11ba-4d30-bd7e-303472aecf0b",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    },
+    {
+      "id": 107750,
+      "status": "COMPLETED",
+      "sol_score": 0.824712,
+      "timed": 32,
+      "expected": 38,
+      "failed_workloads": [
+        {
+          "uuid": "fc772d69-9b89-4dd5-b125-76b9cc673c85",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "b0d4771c-864f-476f-ab8d-c106277f90de",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "76331469-20ab-4e88-ad6a-6f165466df16",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "a48b24b5-9ff9-4ea6-ace7-8c7b6338d760",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "0f85513f-44b9-4f97-b8be-bef27590486c",
+          "status": "RUNTIME_ERROR"
+        },
+        {
+          "uuid": "81086b48-423a-4502-bd5d-070bef37404e",
+          "status": "RUNTIME_ERROR"
+        }
+      ]
+    }
+  ],
+  "public_b200_v1_1": {
+    "as_of_utc": "2026-12-05T13:39:57.882381+00:00",
+    "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/224/B200?evaluation_stack_version=v1.1",
+    "top_three": [
+      {
+        "rank": 1,
+        "submission_id": 77831,
+        "username": "LoongSage @ baidu-baige",
+        "sol_score": 0.992423,
+        "latency_ms": 0.003516,
+        "fast_1_count": 38,
+        "fast_1_total": 38
+      },
+      {
+        "rank": 2,
+        "submission_id": 82663,
+        "username": "Amir M. Mir | SF Tensor",
+        "sol_score": 0.992153,
+        "latency_ms": 0.003727,
+        "fast_1_count": 38,
+        "fast_1_total": 38
+      },
+      {
+        "rank": 3,
+        "submission_id": 68688,
+        "username": "Donglin Zhuang",
+        "sol_score": 0.991901,
+        "latency_ms": 0.003838,
+        "fast_1_count": 38,
+        "fast_1_total": 38
+      }
+    ]
+  },
+  "archived_feedback_scope": "Latest private result preserved in this checkout. Live private refresh requires the campaign dispatcher."
+}

@@ -1,0 +1,503 @@
+{
+  "triton": "3.6.0",
+  "compiled": {
+    "_fused": 26,
+    "_long": 1,
+    "_join": 1
+  },
+  "specializations": [
+    {
+      "ok": true,
+      "bytes": 31176,
+      "shared_bytes": 512,
+      "kernel": "_fused",
+      "workloads": [
+        "wl0",
+        "wl30"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 1,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 142064,
+      "shared_bytes": 22528,
+      "kernel": "_fused",
+      "workloads": [
+        "wl1"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 64,
+        "ZQ": 1,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 119408,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl2"
+      ],
+      "constants": {
+        "REQUESTS": 28,
+        "R": 32,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 119032,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl3"
+      ],
+      "constants": {
+        "REQUESTS": 32,
+        "R": 32,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 38456,
+      "shared_bytes": 64,
+      "kernel": "_fused",
+      "workloads": [
+        "wl4",
+        "wl13",
+        "wl17",
+        "wl18"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 4,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 41944,
+      "shared_bytes": 64,
+      "kernel": "_fused",
+      "workloads": [
+        "wl5",
+        "wl19"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 2,
+        "R": 2,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 4,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125248,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl6"
+      ],
+      "constants": {
+        "REQUESTS": 52,
+        "R": 64,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125256,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl7"
+      ],
+      "constants": {
+        "REQUESTS": 11,
+        "R": 16,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 119408,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl8"
+      ],
+      "constants": {
+        "REQUESTS": 30,
+        "R": 32,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125248,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl9"
+      ],
+      "constants": {
+        "REQUESTS": 40,
+        "R": 64,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 98832,
+      "shared_bytes": 13312,
+      "kernel": "_fused",
+      "workloads": [
+        "wl10",
+        "wl26"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 3,
+        "R": 4,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125248,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl11"
+      ],
+      "constants": {
+        "REQUESTS": 43,
+        "R": 64,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125256,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl12",
+        "wl15"
+      ],
+      "constants": {
+        "REQUESTS": 12,
+        "R": 16,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 97168,
+      "shared_bytes": 13312,
+      "kernel": "_fused",
+      "workloads": [
+        "wl14",
+        "wl23"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 4,
+        "R": 4,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 58648,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl16",
+        "wl33"
+      ],
+      "constants": {
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 4,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 127064,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl20"
+      ],
+      "constants": {
+        "REQUESTS": 16,
+        "R": 16,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 122776,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl21",
+        "wl31"
+      ],
+      "constants": {
+        "REQUESTS": 7,
+        "R": 8,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 38456,
+      "shared_bytes": 64,
+      "kernel": "_fused",
+      "workloads": [
+        "wl22"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 64,
+        "ZQ": 1,
+        "SHORT": 4,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125248,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl24"
+      ],
+      "constants": {
+        "REQUESTS": 38,
+        "R": 64,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 51744,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl25"
+      ],
+      "constants": {
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 1,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 119408,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl27"
+      ],
+      "constants": {
+        "REQUESTS": 26,
+        "R": 32,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 51888,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl28"
+      ],
+      "constants": {
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 2,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 119408,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl29"
+      ],
+      "constants": {
+        "REQUESTS": 20,
+        "R": 32,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125256,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl32"
+      ],
+      "constants": {
+        "REQUESTS": 10,
+        "R": 16,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 31432,
+      "shared_bytes": 32,
+      "kernel": "_fused",
+      "workloads": [
+        "wl34",
+        "wl36"
+      ],
+      "constants": {
+        "Desc": null,
+        "REQUESTS": 1,
+        "R": 1,
+        "N": 32,
+        "ZQ": 1,
+        "SHORT": 2,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 125248,
+      "shared_bytes": 32768,
+      "kernel": "_fused",
+      "workloads": [
+        "wl35"
+      ],
+      "constants": {
+        "REQUESTS": 41,
+        "R": 64,
+        "N": 32,
+        "ZQ": 4,
+        "SHORT": 0,
+        "HEADS": 1
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 242272,
+      "shared_bytes": 32768,
+      "kernel": "_long",
+      "workloads": [
+        "wl37"
+      ],
+      "constants": {
+        "REQUESTS": 17,
+        "R": 32,
+        "ZQ": 4,
+        "SPLIT": 128,
+        "CAP": 0,
+        "N": 64
+      }
+    },
+    {
+      "ok": true,
+      "bytes": 43992,
+      "shared_bytes": 0,
+      "kernel": "_join",
+      "workloads": [
+        "wl37"
+      ],
+      "constants": {
+        "REQUESTS": 17,
+        "SPLIT": 128,
+        "CAP": 0,
+        "PARTS": 32
+      }
+    }
+  ]
+}

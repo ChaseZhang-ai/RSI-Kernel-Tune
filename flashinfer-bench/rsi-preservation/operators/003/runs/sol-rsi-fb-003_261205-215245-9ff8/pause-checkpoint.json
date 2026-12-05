@@ -10,10 +10,18 @@
   "in_flight_probe": {
     "job_id": "1796493253",
     "rsi_probe_commit": "91adb596d70c21af95e71bd055a27f4eb91e7065",
-    "state": "allowed_to_finish"
+    "state": "cancelled_while_queued_native_stop",
+    "result": "no GPU execution"
   },
   "resume_conditions": [
     "coordinator assigns a dedicated healthy GPU",
     "campaign supervisor gate is open"
-  ]
+  ],
+  "dedicated_lease": {
+    "lease": "new-7",
+    "host": "nebius-b200-8",
+    "gpu": 7,
+    "activated_at": "2026-12-06T01:59:35+08:00",
+    "prior_job_drained": true
+  }
 }

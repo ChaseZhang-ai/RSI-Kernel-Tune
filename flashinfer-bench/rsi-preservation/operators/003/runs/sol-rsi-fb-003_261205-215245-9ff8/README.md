@@ -30,4 +30,6 @@ Locked B200 job `1796491603` passed and timed all eight D1.1 workloads at 0.6453
 
 Forge retained D1.1 in the experimental lineage and started iteration 3. The NCU follow-up `1796492165` profiled the unchanged narrow route at batch 7. The coordinator retained #106583 as the strongest validated seed. The D1.1 candidate fails the export gate and is below the current 0.734967 top-ten cutoff.
 
-The coordinator paused after iteration 3’s input-eviction probe was submitted. The detached job `1796493253` was allowed to finish without starting another teacher or student turn. Resume requires a dedicated healthy GPU assignment and an open supervisor gate. [Checkpoint](pause-checkpoint.json) · [Exact probe source](workspace/notes/input_eviction.py)
+The coordinator paused after iteration 3’s input-eviction probe was submitted. The detached job `1796493253` remained queued. After a dedicated GPU was assigned, the coordinator stopped that operator-only job through native Forge before it acquired the old lock. Resume requires a dedicated healthy GPU assignment and an open supervisor gate. [Checkpoint](pause-checkpoint.json) · [Exact probe source](workspace/notes/input_eviction.py)
+
+Lease `new-7` assigns `nebius-b200-8` GPU 7. The old controller was retired after the queued job drained. Native Forge now targets the GPU 7 lock on the new host. The strongest incumbent source is replayed there across the full frozen card so new candidates have a device-matched comparison.

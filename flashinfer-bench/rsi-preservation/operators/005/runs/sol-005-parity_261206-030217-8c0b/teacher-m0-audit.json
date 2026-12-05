@@ -1,0 +1,53 @@
+{
+  "agent_runs": [
+    {
+      "ts": "2026-12-05T19:04:58Z",
+      "backend": "codex",
+      "role": "student",
+      "model_requested": "gpt-6.2-sol",
+      "session_id": "01a24797-3dfd-7b43-bc17-f9092010de8c",
+      "rc": 0
+    },
+    {
+      "ts": "2026-12-05T19:06:14Z",
+      "backend": "codex",
+      "role": "student",
+      "model_requested": "gpt-6.2-sol",
+      "session_id": "01a24799-05a0-74a3-9b50-5b1ac7399f18",
+      "rc": 0
+    },
+    {
+      "ts": "2026-12-05T19:13:54Z",
+      "backend": "codex",
+      "role": "teacher",
+      "model_requested": "gpt-6.2-sol",
+      "session_id": "01a2479f-a32e-7230-809f-b231294be1b6",
+      "rc": 0
+    },
+    {
+      "ts": "2026-12-05T19:15:50Z",
+      "backend": "codex",
+      "role": "teacher",
+      "model_requested": "gpt-6.2-sol",
+      "session_id": "01a247a0-8f4b-7cd2-87f3-301305c4bdd9",
+      "rc": 0
+    }
+  ],
+  "meta_decisions_at_audit": [
+    {
+      "meta_step": 0,
+      "cause_class": "G1",
+      "deficient_locus": "D0.3",
+      "patch_class": "additive",
+      "changed_entries": [
+        "\u00a72",
+        "D2.1",
+        "M2-gate",
+        "Worked Example"
+      ],
+      "patch_direction": "Complete D0.3 before M0 closes by transcribing the checked-in seed\u2019s job-cited SASS evidence into a per-specialization contract that pairs each segment\u2019s issue order, wait targets, and work in flight with its coexisting fragments and measured peak non-accumulator register words per thread.",
+      "outcome": "PENDING",
+      "probe_rounds": 0
+    }
+  ]
+}

@@ -16,6 +16,12 @@
       "status": "Succeeded",
       "role_exposure": "roles=3 samples=2308 resolved=98.1 tensor=46.1",
       "orchestration_dossier": "regions=17 loops=14 nbar_ids=1 mbar_objs=9 resolved=8 edges=4 itc_candidates=0"
+    },
+    {
+      "job_id": 1796497865,
+      "scope": "workload 14",
+      "status": "Succeeded",
+      "role_exposure": "roles=2 samples=1363 resolved=100.0 tensor=5.7"
     }
   ]
 }

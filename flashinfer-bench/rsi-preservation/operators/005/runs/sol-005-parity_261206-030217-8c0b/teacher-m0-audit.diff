@@ -1,0 +1,35 @@
+diff --git a/milestone.md b/milestone.md
+index 48c6313..4b93d43 100644
+--- a/milestone.md
++++ b/milestone.md
+@@ -34,0 +35 @@ The window covers the first through last device kernel of one `run` call, with t
++| M2 | M1-gate → D2.1 → M2-gate | Verify the seed's per-specialization schedule and live-set ledger against the delivered kernel. |
+@@ -116,0 +118,18 @@ Apply the four-state ruling above. M1 has no later receiving gate. An unresolved
++### M2 — Verify the seed segment ledger
++
++#### D2.1 Verify paired schedule and register evidence by specialization [VERIFY: ncu-direct]
++
++- **Action** — Use the seed transcription ledger in Worked Example. For each compiled specialization, match the D0.3 segments to instruction ranges on each relevant control path and thread role, including loop-carried ranges and distinct tail paths. In the same row, record issue order, the object and completion condition of each wait, work that remains in flight and independent work during that interval, coexisting fragments, and the observed peak simultaneously live non-accumulator register words per thread. Keep path and role identity when matching the seed and delivered binaries.
++- **Purpose** — Make the evidence for the existing D0.3 gate auditable down to a segment. [ESTIMATE, seed topology] The candidate contract is the seed's measured dependency and overlap relations paired with that segment's measured live-set cap.
++- **Trigger condition** — While M0 is open, use the Worked Example ledger to complete the existing D0.3 probe before submitting `M0-gate`. D2.1 itself runs after `M1-gate`. Reuse job-backed rows for matching binaries and launch paths. Collect the missing readings for any uncovered specialization, segment, or changed binary before recording the verdict.
++- **Cost** — Evidence collection only. Count register words at the peak of non-accumulator liveness after excluding FP32 running accumulators and values held in shared or tensor memory. Use the compiled def/use and branch paths to account for operand fragments, address words, masks held in registers and temporaries. Record a peak instruction offset and word breakdown, and compare scoped NCU spill loads and stores against the same seed specialization. Reuse the official correctness and NCU records for an identical delivered binary and launch scope.
++- **Depends on** — ⇐ D0.3 and D1.1.
++
++### M2 Gate — submit as `M2-gate`
++
++- [ ] **Correctness** [VERIFY: correctness]. Cite the official full-group PASS under §5 for the delivered tree.
++- [ ] **Mechanism-verification line** [VERIFY: ncu-direct]. Require a cited probe PASS with a complete paired ledger for the delivered tree and NCU spill loads and stores at or below the corresponding scoped seed readings [ESTIMATE, parity with the seed's spill footprint]. The probe must establish the measured wait dependencies and overlap relations and check the matched non-accumulator peak against the seed cap in each row [ESTIMATE, D0.3 resource contract]. A missing reading leaves that comparison open.
++- [ ] **Record the baseline comparison.** Report the delivered tree's §0 device geometric mean and its ratio to board `T_b` [MEASURED, official evaluation and `arch_baseline.json`].
++
++Apply the four-state ruling above. M2 has no later receiving gate. Correctness and topology completion are rigid.
++
+@@ -176,0 +196,9 @@ binary throughout, with no relaxed version and no deferral.
++
++#### Seed transcription ledger for D0.3 and D2.1
++
++| Specialization, control path, thread role and segment | Seed issue order and wait target | Work in flight and independent work | Coexisting fragments and peak non-accumulator register words per thread | Evidence |
++|---|---|---|---|---|
++| `wl14`, clustered, warp MMA and partial deposit/rendezvous | The sampled instructions include register-fed warp MMA, shared partial deposits and a cluster wait. Resolve order and the releasing arrival from the complete path. | Open. Resolve which work executes between arrival and wait. | Open. Identify the live packed operands, running sums and addressing or synchronization state at the segment peaks. | [MEASURED, job 1796497865, stall and segment ledgers] Sampled instruction evidence only. |
++| `wl8`, persistent descriptor, operand supply and steady reduction | The dossier shows descriptor tile loads, a rotating barrier wait and tensor MMA. Match the wait to its releasing tile and phase on the executed path. | Open. Resolve which supply or address work overlaps the current reduction. | Open. Separate register-resident operand and control state from the accumulator and on-chip staging. | [MEASURED, job 1796497766, orchestration dossier] Partial schedule evidence. |
++
++Expand the partial rows and add the remaining segments and specializations from D0.3's coverage above. Tag completed rows `[MEASURED, job N]` with the seed hash, binary identity, launch scope and segment offsets. Use explicit “no wait” or “no overlap” where the compiled path establishes absence. Keep unknown fields open until a scoped seed probe resolves them, including the drain and writeback paths. The smoke verdict, sampled stall summaries and kernel-wide allocation totals leave the segment peak fields open. The finished ledger pairs each seed row with the matching candidate row and its job citation, or identifies the shared reading for identical binaries and launches.

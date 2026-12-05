@@ -13,3 +13,9 @@ Admission to the central queue requires the live rank-ten cutoff and a full repl
 The [student smoke](d01-smoke.py) passed before the numerical gate. On the repaired card, [job 1796497574](seed-b200.json) passed and timed 17/17 at 7.4 µs CUPTI geomean, with a local SOL estimate of 0.6766. The repaired advisory timer check returned `ok` on the assigned B200. The focused CPU delivery and leaderboard suite passed all 60 tests on rerun.
 
 The [profiling jobs](profiler-compatibility.json) consumed compressed NCU reports and produced stall and role-exposure ledgers on the assigned B200. The workload 8 profile resolved 98.1% of 2,308 stall samples and produced an orchestration dossier. These profiles are diagnostic evidence for the exact seed.
+
+For the clustered candidate, the Blackwell 2-CTA MMA guide shows how each CTA owns its part of the output tile and stages its share of the input operands. Verify partitioning at tile tails and track how pairing changes the number of independently scheduled tiles on this narrow-N operator. [NVIDIA CUTLASS tcgen05 MMA Programming Guide](https://docs.nvidia.com/cutlass/4.5.2/media/docs/pythonDSL/mma_docs/tcgen05_programming.html)
+
+## First teacher audit
+
+The independent [Codex teacher](teacher-m0-audit.json) asked the student to finish D0.3 by pairing the seed's issue order and waits with the live register fragments for each specialization. The native [milestone patch](teacher-m0-audit.diff) adds a transcription ledger with initial rows from the workload 8 and 14 NCU jobs. This is guidance for the next student decision and leaves the seed source at its original digest.

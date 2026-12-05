@@ -1,0 +1,221 @@
+{
+  "operator": 11,
+  "official_b200_kernel_id": 220,
+  "evaluation_stack_version": "v1.1",
+  "public_b200_fetched_at": "2026-12-05T13:39:55.666475+00:00",
+  "public_b200_leader": 0.699016,
+  "public_rank_1": {
+    "rank": 1,
+    "submission_id": 76745,
+    "sol_score": 0.699016,
+    "latency_ms": 0.052806,
+    "submitted_at": "2026-10-28T03:10:32.030065"
+  },
+  "latest_public_ranked_result": {
+    "rank": 12,
+    "submission_id": 112105,
+    "sol_score": 0.630491,
+    "latency_ms": 0.057628,
+    "submitted_at": "2026-12-05T04:00:06.741479"
+  },
+  "sol_reference": {
+    "sol_score": 1.0,
+    "latency_ms": 0.039562
+  },
+  "campaign_best_b200_sol": 0.405368,
+  "seed_submission_id": 107615,
+  "workload_definition_sha256": {
+    "definition.json": "06235159e6c2b4de342166a3d1fb73e6cf8dbd9843365d25a1c47f62e27cb1c0",
+    "workload.jsonl": "9c27eeab423aa169d4ebfd1ff887ce8089b5af0f5b9e8a57083e88b3916d2a18"
+  },
+  "previous_official_b200_evaluations": [
+    {
+      "id": 107868,
+      "status": "COMPLETED",
+      "timed": 43,
+      "expected": 43,
+      "full_sol": 0.391982,
+      "reported_sol": 0.391982,
+      "failed_workloads": [],
+      "source_sha256": "0bc1f21deaa41914d28a8bc5fcf43bd57b2875a694f15aa748d368be90c27e81",
+      "rsi_commit": "1bed74b639284e56c86a600e23659498976e1d7f",
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 3 (D1.2, [CLOSES: M1-gate]): same tree 1bed74b639, reading of iter 3 \u2014 no separate gate turn or eval"
+    },
+    {
+      "id": 107823,
+      "status": "COMPLETED",
+      "timed": 39,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.356364,
+      "failed_workloads": [
+        {
+          "uuid": "1342dfbf-6c83-478b-b221-fc6432fec7a3",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 72
+        },
+        {
+          "uuid": "bd3fe06b-2d0d-418b-9f5b-6bc0f6663295",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 2
+        },
+        {
+          "uuid": "2bf902f9-da1a-44de-b0e2-7941bef4b717",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 35
+        },
+        {
+          "uuid": "4c7c227f-3c0f-44eb-8e62-6f0fd507f276",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 70
+        }
+      ],
+      "source_sha256": "0dd979043a6fd25137b7555485431db167613959adfd2db5cb2713fab65b9503",
+      "rsi_commit": "1f13f3521c38c8feb0e00615ffa978540dddfae1",
+      "decision_id": "D0.7",
+      "change": "Extended the FP16 TMA GEMM on full-coverage B200 seed 107615 (SOL 0.405368) to nine workloads with 64 < M \u2264 128, using 224 CTAs, 128\u00d7128\u00d764 tiles, four warps, three stages, and FP32 accumulation, with B200 compile-only verification of 98,352 shared-memory bytes, 128 TMEM columns, and at most 142 registers per thread, p"
+    },
+    {
+      "id": 107742,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.37266,
+      "failed_workloads": [
+        {
+          "uuid": "787cce2f-8971-4c13-94a7-860e15cc5f3a",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 16
+        }
+      ],
+      "source_sha256": "52b49674c6a6feab43b16456d88540bed28393f7a34e1fbec54278a789012bd9",
+      "rsi_commit": "95aaba4b1cac710aef66f2ba72dc31be1ee095a2",
+      "decision_id": "D1.1",
+      "change": "Reduced the persistent paired TMA operand ring from six stages to four for wl0\u2013wl15 (`128 < M <= 256`) on B200 seed 107615 (SOL 0.405368, 43/43 workloads), with zero probe error at M=136 and M=256, verified ready/free handoffs, and a B200 compile footprint of 149,760 rounded shared-memory bytes per CTA and 256 TMEM col"
+    },
+    {
+      "id": 107615,
+      "status": "COMPLETED",
+      "timed": 43,
+      "expected": 43,
+      "full_sol": 0.405368,
+      "reported_sol": 0.405368,
+      "failed_workloads": [],
+      "source_sha256": "de19cd42c6a4fc66805bf17441f133f9887ebbb7d5481f53e3d7e95631ce8eb5",
+      "rsi_commit": "5b519a955a5ea35653f4eadd8f7c2b3e499b1b49",
+      "decision_id": "D0.6",
+      "change": "Routed exact M=64 through an unmasked pointer-load Triton GEMM with 64\u00d764\u00d764 tiles, four warps, four stages, and FP32 accumulation, with compile-only checks on B200 and GB300 reporting 65,552 bytes of dynamic shared memory per CTA, 64 TMEM columns, and 47 registers per thread."
+    },
+    {
+      "id": 107479,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.401863,
+      "failed_workloads": [
+        {
+          "uuid": "995bbfe6-34a2-423d-8539-daa8bfa84483",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 64
+        }
+      ],
+      "source_sha256": "c9ae17db39dfe13cb633d9eefd6ca18364883b4873afb1b38c1f427729dd36b7",
+      "rsi_commit": "29b14b40c819ef6306fab10c76dcce7ff2b9aab8",
+      "decision_id": "D0.5",
+      "change": "Added a dedicated `M=16` Triton GEMM with unmasked vector loads, FP32 warp MMA, a 16\u00d764\u00d7128 tile, four warps, and one stage, with compile-only verification on B200 and GB300 showing 12 KiB shared memory per CTA and 60 registers per thread."
+    },
+    {
+      "id": 107428,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.400126,
+      "failed_workloads": [
+        {
+          "uuid": "787cce2f-8971-4c13-94a7-860e15cc5f3a",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 16
+        }
+      ],
+      "source_sha256": "8d23eb4135418ec99c86fd3c5f31546651530c0a1e643c48fac1fac0ec3b9ebf",
+      "rsi_commit": "3be4aeff6a12140a71ba4efb358c618db63484cc",
+      "decision_id": "M0-gate",
+      "change": "Submitted the smoke-certified `kernel.py` (SHA-256 `8d23eb4135418ec99c86fd3c5f31546651530c0a1e643c48fac1fac0ec3b9ebf`) for the standalone M0 gate after all four launch paths compiled and synchronized across all 43 card workloads (`PROBE PASS max_diff=n/a`)."
+    },
+    {
+      "id": 107427,
+      "status": "COMPLETED",
+      "timed": 42,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.394628,
+      "failed_workloads": [
+        {
+          "uuid": "63685675-d12d-48c3-b9cb-3f9267730506",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 24
+        }
+      ],
+      "source_sha256": "545d1794319c23635206200ff6c756805f9e54934a1fa2a77a0f066a9a4bd9f1",
+      "rsi_commit": "1257918b88360c24da5ca56a99ca4067a540f32c",
+      "decision_id": "D0.1+D0.2+D0.3+D0.4",
+      "change": "Re-delivered the smoke-tested kernel.py with destination-passing FP16 write-out from a single FP32 reduction owner per tile, fixed row-count dispatch for GEMV and both direct MMA paths, and a persistent TMA operand ring with two TMEM accumulator slots and a sliced drain, using the milestone\u2019s tile, warp, and staging bu"
+    },
+    {
+      "id": 106703,
+      "status": "COMPLETED",
+      "timed": 38,
+      "expected": 43,
+      "full_sol": null,
+      "reported_sol": 0.373778,
+      "failed_workloads": [
+        {
+          "uuid": "3df3dc7e-f4e9-474c-9192-7b18755fc3b0",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 184
+        },
+        {
+          "uuid": "2f234a95-9ef4-4d59-a4ba-753a719da828",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 176
+        },
+        {
+          "uuid": "aff180b9-9ebd-453a-b56a-d3ec1fd28e3b",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 48
+        },
+        {
+          "uuid": "57cfab24-885a-474c-a1c8-25db5c9c482d",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 4
+        },
+        {
+          "uuid": "05c12114-0686-4973-a9f3-cb03db06d110",
+          "status": "RUNTIME_ERROR",
+          "detail": "",
+          "m": 2379
+        }
+      ],
+      "source_sha256": "db6bb9b384bc4a1237b2a77eb28e02d45093379687010576d3826dd3999cf6be",
+      "rsi_commit": "bf53ddf0e7b88e76910e18672361976232d27fcc",
+      "decision_id": null,
+      "change": null
+    }
+  ]
+}

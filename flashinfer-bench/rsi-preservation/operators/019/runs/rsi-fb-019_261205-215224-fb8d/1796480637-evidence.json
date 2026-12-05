@@ -1,0 +1,148 @@
+{
+  "job_id": 1796480637,
+  "commit": "60920e0373b4c93b0f444088caf2f44c69d79b01",
+  "sha256": "0ad706f676dc75fea8219ef0682c18e75b82fe45d4cbabceba038ecc3898aba3",
+  "verdict": "SSH lifetime timeout; local eval incomplete",
+  "deadline_seconds": 1980,
+  "workloads_expected": 38,
+  "correctness_passed": 26,
+  "timed": 25,
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "timer": "cupti_kernel_span",
+  "partial_card_score_mean": 0.94884,
+  "card_score_upper_bound_if_observed_times_hold": 0.9684000242555876,
+  "bound_method": "Add half the last printed score digit for measured workloads and use the card SOL formula at zero latency for each missing workload. This is a conditional bound on the local measurement.",
+  "workloads": {
+    "wl0": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0126,
+      "card_sol_score": 0.9741
+    },
+    "wl1": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0134,
+      "card_sol_score": 0.9701
+    },
+    "wl2": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0082,
+      "card_sol_score": 0.9831
+    },
+    "wl3": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0136,
+      "card_sol_score": 0.9926
+    },
+    "wl4": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0686,
+      "card_sol_score": 0.8898
+    },
+    "wl5": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0517,
+      "card_sol_score": 0.908
+    },
+    "wl6": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0074,
+      "card_sol_score": 0.9842
+    },
+    "wl7": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.3495,
+      "card_sol_score": 0.8862
+    },
+    "wl8": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0077,
+      "card_sol_score": 0.9835
+    },
+    "wl9": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0074,
+      "card_sol_score": 0.9841
+    },
+    "wl10": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0078,
+      "card_sol_score": 0.9836
+    },
+    "wl11": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0085,
+      "card_sol_score": 0.9908
+    },
+    "wl12": {
+      "correctness": "PASSED",
+      "device_median_ms": 2.8538,
+      "card_sol_score": 0.9327
+    },
+    "wl13": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0126,
+      "card_sol_score": 0.9739
+    },
+    "wl14": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0134,
+      "card_sol_score": 0.9844
+    },
+    "wl15": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.3205,
+      "card_sol_score": 0.8401
+    },
+    "wl16": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.9037,
+      "card_sol_score": 0.913
+    },
+    "wl17": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0082,
+      "card_sol_score": 0.9829
+    },
+    "wl18": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0133,
+      "card_sol_score": 0.9905
+    },
+    "wl19": {
+      "correctness": "PASSED",
+      "device_median_ms": 1.7904,
+      "card_sol_score": 0.8472
+    },
+    "wl20": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.1464,
+      "card_sol_score": 0.9893
+    },
+    "wl21": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0393,
+      "card_sol_score": 0.9254
+    },
+    "wl22": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0669,
+      "card_sol_score": 0.9727
+    },
+    "wl23": {
+      "correctness": "PASSED",
+      "device_median_ms": 0.0232,
+      "card_sol_score": 0.9532
+    },
+    "wl24": {
+      "correctness": "PASSED",
+      "device_median_ms": 1.6948,
+      "card_sol_score": 0.8856
+    },
+    "wl25": {
+      "correctness": "PASSED"
+    }
+  }
+}

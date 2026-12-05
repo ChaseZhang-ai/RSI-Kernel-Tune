@@ -1,0 +1,254 @@
+{
+  "rsi_run": "sol-rsi-fb-003_261205-215245-9ff8",
+  "candidate_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+  "device": "NVIDIA B200 (SM100)",
+  "evaluation": "Native scoped lever pricing",
+  "merged_verdict": "stripe_weight_after_fold add=-4.88% remove=+5.17% [harmful]; whole_row_lower_weight_before_fold add=+0.00% remove=+0.00% [null]; all=-4.91% coupling=-0.03%; merged over workloads wl0,wl1,wl5 (one job each; of 8)",
+  "scopes": [
+    {
+      "scope": "wl0",
+      "batch_size": 7,
+      "job_id": "1796487562",
+      "readings": [
+        {
+          "round": 0,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 0,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0034
+        },
+        {
+          "round": 0,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 0,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0034
+        },
+        {
+          "round": 0,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 0,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0034
+        },
+        {
+          "round": 1,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 1,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0034
+        },
+        {
+          "round": 1,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 1,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0034
+        },
+        {
+          "round": 1,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0031
+        },
+        {
+          "round": 1,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0034
+        }
+      ]
+    },
+    {
+      "scope": "wl1",
+      "batch_size": 1,
+      "job_id": "1796488189",
+      "readings": [
+        {
+          "round": 0,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 0,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0035
+        },
+        {
+          "round": 0,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 0,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0035
+        },
+        {
+          "round": 0,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 0,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0035
+        },
+        {
+          "round": 1,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 1,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0035
+        },
+        {
+          "round": 1,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 1,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0035
+        },
+        {
+          "round": 1,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0033
+        },
+        {
+          "round": 1,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0035
+        }
+      ]
+    },
+    {
+      "scope": "wl5",
+      "batch_size": 14521,
+      "job_id": "1796488783",
+      "readings": [
+        {
+          "round": 0,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0962
+        },
+        {
+          "round": 0,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0962
+        },
+        {
+          "round": 0,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 0,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 0,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 0,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 1,
+          "variant": "base",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 1,
+          "variant": "+stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0962
+        },
+        {
+          "round": 1,
+          "variant": "+whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 1,
+          "variant": "all",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 1,
+          "variant": "all-stripe_weight_after_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        },
+        {
+          "round": 1,
+          "variant": "all-whole_row_lower_weight_before_fold",
+          "passed": true,
+          "device_ms": 0.0963
+        }
+      ]
+    }
+  ],
+  "stall_tool_advisory": {
+    "jobs": [
+      "1796485730",
+      "1796486150",
+      "1796487176"
+    ],
+    "reason": "Nsight Compute 2026.3.1 wrote .ncu-repz while the native pricing tool expected .ncu-rep."
+  }
+}

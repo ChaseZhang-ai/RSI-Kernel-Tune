@@ -1,0 +1,22 @@
+{
+  "run": "rsi-fb-025_261205-214321-fdc4",
+  "job_id": "1796480031",
+  "job_type": "Nsight Compute launch profile",
+  "workspace_commit": "c1ab4bcb34c6172f20a4dedd5ada6772ea4be0aa",
+  "workload": "wl0",
+  "batch_size": 7,
+  "hardware": "B200",
+  "compute_capability": "10.0",
+  "grid": [
+    8,
+    7,
+    1
+  ],
+  "block": [
+    512,
+    1,
+    1
+  ],
+  "registers_per_thread": 28,
+  "result_scope": "Recorded launch geometry only. No numerical verdict or board timing."
+}

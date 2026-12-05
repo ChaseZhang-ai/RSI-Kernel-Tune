@@ -33,7 +33,11 @@ An independent session using the shipped RSI Codex backend proposed bounding the
 
 The student implemented the decision in a separate Codex session. For T>80, eight CTAs per effective SM stride over each active row tile and its 56 column tiles. The per-tile math and DPS signature match the seed. The candidate passed upload validation and integrity lint returned an informational environment-read finding. All 24 SM100 launch specializations compiled with Triton 3.6.0. Its persistent down projection uses 57,608 bytes of compiler-reported shared memory. A CPU enumeration also verified exact-once coverage in 16 cases. The candidate is held for B200 verification. [Candidate](candidate.py) · [Student decision](student-decision.md) · [Compilation record](candidate-sm100.json)
 
-The board-validation, submission-policy, agent-backend, and integrity-lint test selection passed all 83 cases.
+Archived submission 107613 used a device-strided grid for both projections, four CTAs per effective SM, and only at T≥2048. It passed all 19 workloads and scored 0.931619, below the seed's 0.932883. The new candidate tests the down projection alone at eight CTAs per effective SM and includes T=901. The archived aggregate leaves the individual effects unresolved. Use 106686 as the paired baseline and 107613 as a scheduling control. [Archived 107613 source](../../submissions/e3cb7dd1b59b133b10e3b8267b66bf4ce0ceb2a4fe79b8a4c61b3d744cc0f68a/submission.py)
+
+The collection source uses the MIT-licensed AKO4X indirect routing and block-scale promotion reference. The GB300 evidence compares native FP8 sparse dispatch and compact long-workload FP16 lowering under the same FP8 weight and FP32 scale ABI. Use this history to choose mechanisms and B200 comparisons. [Collection source](../../checkout/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/submission.py) · [AKO4X provenance](../../../../../../kernel_library/kernels/ako4x-moe-fp8-block-scale-fused_routing_v2/meta.json) · [GB300 report](../../../../../../reports/flashinfer-bench-results/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/README.md)
+
+The board-validation, submission-policy, agent-backend, and integrity-lint test selection passed all 83 cases. The broader suite exposed a calibration fixture that reads the local GPU name and fails on the GPU-free host. The failure reproduced in isolation.
 
 ## GPU and official evaluation
 

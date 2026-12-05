@@ -1,0 +1,169 @@
+{
+  "job_id": "1796494022",
+  "rsi_commit": "b55458e00903bc8985860dbee4f37c12159d9d43",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "device": "NVIDIA B200",
+  "gpu_index": 5,
+  "timing": "cupti_kernel_span",
+  "sm_mhz": 1500,
+  "mem_mhz": 3996,
+  "passed": 17,
+  "timed": 17,
+  "device_geomean_ms": 0.0074,
+  "local_sol": 0.6761,
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "M": 1
+      },
+      "uuid": "b01eaa0e-4579-4d3a-a2d5-4c32360db254",
+      "device_median_ms": 0.0037,
+      "local_sol": 0.7734
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "M": 32
+      },
+      "uuid": "5f8e8baf-eee5-4d68-b72b-685d15714e0a",
+      "device_median_ms": 0.0045,
+      "local_sol": 0.7335
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "M": 80
+      },
+      "uuid": "bb5b51a5-34df-4a8c-9f07-2d3eb3d07627",
+      "device_median_ms": 0.0063,
+      "local_sol": 0.6899
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "M": 901
+      },
+      "uuid": "d09b28b7-50a8-4382-a383-7aaf36de1087",
+      "device_median_ms": 0.0255,
+      "local_sol": 0.402
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "M": 16
+      },
+      "uuid": "0aacc5e7-fb31-4557-bec0-ca650771c1ec",
+      "device_median_ms": 0.0041,
+      "local_sol": 0.7505
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "M": 15
+      },
+      "uuid": "8c643a08-3789-4433-b00c-89485a14e9fa",
+      "device_median_ms": 0.0041,
+      "local_sol": 0.7492
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "M": 14
+      },
+      "uuid": "3c3312fb-b5c2-41f0-b455-9d03ef097fdc",
+      "device_median_ms": 0.0041,
+      "local_sol": 0.7487
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "M": 4
+      },
+      "uuid": "836551f9-5866-4fca-b5f7-881bc393ea80",
+      "device_median_ms": 0.0039,
+      "local_sol": 0.7628
+    },
+    {
+      "name": "wl8",
+      "axes": {
+        "M": 14104
+      },
+      "uuid": "f87422e1-d9b3-4834-aa82-75b9396e5409",
+      "device_median_ms": 0.0752,
+      "local_sol": 0.3278
+    },
+    {
+      "name": "wl9",
+      "axes": {
+        "M": 11948
+      },
+      "uuid": "a780b495-c3ed-48d1-a72a-63b76f299049",
+      "device_median_ms": 0.0724,
+      "local_sol": 0.3274
+    },
+    {
+      "name": "wl10",
+      "axes": {
+        "M": 63
+      },
+      "uuid": "bd636e46-962e-4d64-a94c-aff7aad9a33a",
+      "device_median_ms": 0.0055,
+      "local_sol": 0.749
+    },
+    {
+      "name": "wl11",
+      "axes": {
+        "M": 58
+      },
+      "uuid": "fd007100-5d85-4edd-80b4-29e969e9716d",
+      "device_median_ms": 0.0055,
+      "local_sol": 0.7497
+    },
+    {
+      "name": "wl12",
+      "axes": {
+        "M": 57
+      },
+      "uuid": "55830eec-d040-494d-ab8d-cd8ccbb75973",
+      "device_median_ms": 0.0055,
+      "local_sol": 0.7499
+    },
+    {
+      "name": "wl13",
+      "axes": {
+        "M": 56
+      },
+      "uuid": "4582d127-a98f-47f9-9003-b6dfdc82bd99",
+      "device_median_ms": 0.0054,
+      "local_sol": 0.7409
+    },
+    {
+      "name": "wl14",
+      "axes": {
+        "M": 55
+      },
+      "uuid": "00dcf020-d394-49fe-bec8-6071a4043eec",
+      "device_median_ms": 0.0054,
+      "local_sol": 0.7551
+    },
+    {
+      "name": "wl15",
+      "axes": {
+        "M": 54
+      },
+      "uuid": "84f0b901-a934-4f54-9ae0-23fb641d5083",
+      "device_median_ms": 0.0054,
+      "local_sol": 0.7287
+    },
+    {
+      "name": "wl16",
+      "axes": {
+        "M": 53
+      },
+      "uuid": "4ea43e93-2ac1-4c57-a3f1-699a4764808f",
+      "device_median_ms": 0.0054,
+      "local_sol": 0.7556
+    }
+  ]
+}

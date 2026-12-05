@@ -24,5 +24,31 @@
     "device_window_basis": "cupti_kernel_span",
     "n_workloads": 17,
     "change": "The warmed CUPTI trace measured exactly one device kernel per call on wl0\u2013wl16 and the strided, unaligned wl7 case, certifying the checked-in FP32 reduction and direct FP16 writeback within each launch."
+  },
+  {
+    "iter": 2,
+    "decision_id": "D0.3",
+    "sha": "b55458e00903bc8985860dbee4f37c12159d9d43",
+    "base_sha": "affc1d66571346a2416a02baa6ebb65e8aa31294",
+    "verdict": "KEEP",
+    "correctness": true,
+    "reading_of": null,
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "[MEASURED, B200 job 1796493860] The scoped SASS and NCU probe returned `PROBE PASS max_diff=n/a` for the identical seed and gate binaries, recording issue and wait order and matching peak non-accumulator register use by segment across all nine required cases, with zero spill load and store sectors. [CLOSES: M0-gate]"
+  },
+  {
+    "iter": 3,
+    "decision_id": "M0-gate",
+    "sha": "b55458e00903bc8985860dbee4f37c12159d9d43",
+    "base_sha": "b55458e00903bc8985860dbee4f37c12159d9d43",
+    "verdict": "KEEP",
+    "correctness": true,
+    "reading_of": 2,
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 17,
+    "change": "M0-gate closed by the driver on the delivery of iter 2 (D0.3, [CLOSES: M0-gate]): same tree b55458e009, reading of iter 2 \u2014 no separate gate turn or eval"
   }
 ]

@@ -63,3 +63,5 @@ The Forge controller checkpointed D0.3 while old-host job 1796492664 waited for 
 On the dedicated B200, [seed job 1796493849](seed-b200-gpu5.json) passed and timed 17/17 at 7.3 µs CUPTI geomean. Its local SOL estimate was 0.6764. The auxiliary timer consistency subcheck reported a Python argument mismatch. The standard board-style CUPTI window produced all 17 timings. This seed measurement establishes a same-device comparison for later candidates.
 
 The [D0.3 diagnostic](d0.3-segments.json) also passed on GPU 5 and recorded issue/wait and register evidence for the existing source. It did not change the candidate.
+
+Forge kept D0.3 and closed M0 after [job 1796494022](seed-b200-gpu5-repeat.json) passed and timed 17/17 on GPU 5 at 7.4 µs. The two same-device seed runs differ by 0.1 µs. The [probe patch](d0.3-gpu5-probe.patch) applied with `git apply --unidiff-zero` to the archived initial D0.3 probe reproduces the exact revised test used for the passing scoped diagnostic. Both evaluations exercised the original seed.

@@ -1,0 +1,63 @@
+diff --git a/notes/m0_segment_probe.py b/notes/m0_segment_probe.py
+index 3f23895..6d6f281 100644
+--- a/notes/m0_segment_probe.py
++++ b/notes/m0_segment_probe.py
+@@ -26,0 +27 @@ METRICS = (
++NCU_TIMEOUT_SECONDS = 240
+@@ -57,0 +59,4 @@ def capture(directory):
++    print(f"capture_device={device} capability={torch.cuda.get_device_capability()} "
++          f"triton={kernel.triton.__version__} nvrtc={kernel._checked(kernel.nvrtc.nvrtcVersion())} "
++          f"driver_job={os.environ.get('SLURM_JOB_ID', os.environ.get('JOB_ID', 'see-driver-log'))}",
++          flush=True)
+@@ -126,0 +132 @@ def capture(directory):
++            print(f"warmup workload={case} M={m}", flush=True)
+@@ -136,3 +141,0 @@ def capture(directory):
+-    print(f"capture_device={device} capability={torch.cuda.get_device_capability()} "
+-          f"driver_job={os.environ.get('SLURM_JOB_ID', os.environ.get('JOB_ID', 'see-driver-log'))}",
+-          flush=True)
+@@ -309,0 +313,14 @@ def explain_segment(name, pairs, sections):
++    # Record the handoff and supply sites in order. Dense epilogue instructions
++    # are summarized between sites and sampled with encodings below.
++    ordered = []
++    intervening_ops = []
++    for _, ins in pairs:
++        if kind(ins) and ins.family not in {"LDS", "STS", "STG", "STSM", "FADD", "FADD2", "F2FP"}:
++            if intervening_ops:
++                ordered.append("+" + str(len(intervening_ops)) + "[" +
++                               ",".join(dict.fromkeys(intervening_ops)) + "]")
++                intervening_ops.clear()
++            ordered.append(f"{ins.pc:x}:{ins.pred.strip()}{ins.family}")
++        elif ins.family != "NOP":
++            intervening_ops.append(ins.family)
++    print("  static_issue_order " + " ".join(ordered))
+@@ -380 +397,3 @@ def read_ncu(path):
+-    start = next(i for i, line in enumerate(lines) if line.startswith('"ID","'))
++    start = next((i for i, line in enumerate(lines) if line.startswith('"ID","')), None)
++    if start is None:
++        raise ValueError(f"NCU returned no launch CSV: {lines[-8:]}")
+@@ -383,2 +401,0 @@ def read_ncu(path):
+-        if row.get("Metric Name") in METRICS:
+-            raise ValueError("expected NCU raw CSV with one row per launch")
+@@ -387,2 +403,0 @@ def read_ncu(path):
+-        def number(metric):
+-            return int(float(row[metric].replace(",", "")))
+@@ -390,2 +405,12 @@ def read_ncu(path):
+-        rows[index] = (row["Kernel Name"], tuple(number(metric) for metric in METRICS))
+-    return [rows[index] for index in sorted(rows)]
++        name, readings = rows.setdefault(index, (row["Kernel Name"], {}))
++        if name != row["Kernel Name"]:
++            raise ValueError(f"NCU launch {index} has inconsistent kernel names")
++        if "Metric Name" in row:
++            if row["Metric Name"] in METRICS:
++                readings[row["Metric Name"]] = row["Metric Value"]
++        else:
++            readings.update({metric: row[metric] for metric in METRICS})
++    return [
++        (name, tuple(int(float(readings[metric].replace(",", ""))) for metric in METRICS))
++        for name, readings in (rows[index] for index in sorted(rows))
++    ]
+@@ -463 +488,3 @@ def main():
+-        result = subprocess.run(command, cwd=ROOT, env=env, check=False)
++        print("starting scoped NCU capture", flush=True)
++        result = subprocess.run(command, cwd=ROOT, env=env, check=False,
++                                timeout=NCU_TIMEOUT_SECONDS)

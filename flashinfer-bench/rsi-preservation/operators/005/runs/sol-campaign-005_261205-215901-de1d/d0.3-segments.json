@@ -15,5 +15,7 @@
     "wl8 route=persistent sha256=6cc07796f60fc86ff92c68391de5af577afcdad012b229c7d65e587a0c402333 regs=226 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=111@02f0 steady_reduction=16@18a0 drain_and_writeback=198@31f0",
     "wl9 route=persistent sha256=e113cb488f2f18ba5e43cf2298854192ff4f6a0ff0bff7fb0bf797672484f25e regs=226 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=111@02f0 steady_reduction=16@18a0 drain_and_writeback=198@31f0",
     "wl7_strided_unaligned route=strided sha256=04f840ede3183fe7e0a72016bf44ac517983badce2d5fb02ddb1471ac2b4a186 regs=128 spill_ld=0 spill_st=0 prologue_and_first_tile_ready=121@0e90 steady_reduction=121@0e90 drain_and_writeback=20@17a0"
-  ]
+  ],
+  "probe_commit": "16470c0b1940247a60ac880df12e2e006344e085",
+  "patch_base": "affc1d66571346a2416a02baa6ebb65e8aa31294"
 }

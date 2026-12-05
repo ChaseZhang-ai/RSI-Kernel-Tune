@@ -1,0 +1,31 @@
+{
+  "kernel_id": 219,
+  "source_sha256": "a891e687e61ed84a46b7bb0f5f6d96278ad5dad800c8dc78143d487b7103740b",
+  "seed_rsi_commit": "919797ec1a212c144432b331c6b303513809093d",
+  "harness_commit": "a73ce21756857b9699ec6ca1f43713d45ee76750",
+  "device": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clock_lock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "pytorch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "job_ids": {
+    "cold_start": "1796479229",
+    "eval": "1796479475"
+  },
+  "cold_start_failure": "GCC building Triton cuda_utils.c: fatal error: Python.h: No such file or directory",
+  "correct": false,
+  "timed": 0,
+  "expected": 43,
+  "first_failed_workload": {
+    "name": "wl0",
+    "axes": {
+      "M": 256
+    },
+    "error": "workload wl0 {\"M\": 256}: round 0: CompilationError: at 18:27:\n    load_ready = gl.allocate_shared_memory(gl.int64, [STAGES, 1], mbarrier.MBarrierLayout())\n    acc_free = gl.allocate_shared_memory(gl.int64, [ACC_STAGES, 1], mbarrier.MBarrierLayout())\n    acc_ready = gl.allocate_shared_memory(gl.int64, [ACC_STAGES, 1], mbarrier.MBarrierLayout())\n    for i in gl.static_range(STAGES):\n        mbarrier.init(load_free.index(i), count=1)\n        mbarrier.init(load_ready.index(i), count=1)\n    for i in gl.static_range(ACC_STAGES):\n        mbarrier.init(acc_free.index(i), count=1)\n        mbarrier.init(acc_ready.index(i), count=1)\n    mm: gl.constexpr = TN if SWAP else TM\n    nn: gl.constexpr = TM if SWAP else TN\n    layout: gl.constexpr = TensorMemoryLayout([mm, nn], col_stride=1)\n                           ^\nTypeError(\"TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'\") (42 later workload(s) not run)"
+  },
+  "triton_3_5_tmem_signature": "TensorMemoryLayout(block, unpacked, cta_split_num=None)",
+  "official_submission_id": null
+}

@@ -1,0 +1,166 @@
+{
+  "rsi_run": "sol-operator-014_261206-030218-24e7",
+  "local_job_id": "1796499119",
+  "source_sha256": "2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715",
+  "timing_basis": "cupti_kernel_span",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "workloads_passed": 30,
+  "workloads_timed": 30,
+  "local_sol": 0.9685,
+  "device_geomean_ms": 0.0117,
+  "workloads": [
+    {
+      "name": "wl0",
+      "latency_ms": 0.0061,
+      "local_sol": 0.9644
+    },
+    {
+      "name": "wl1",
+      "latency_ms": 0.0194,
+      "local_sol": 0.9043
+    },
+    {
+      "name": "wl2",
+      "latency_ms": 0.0038,
+      "local_sol": 0.9789
+    },
+    {
+      "name": "wl3",
+      "latency_ms": 0.0043,
+      "local_sol": 0.9855
+    },
+    {
+      "name": "wl4",
+      "latency_ms": 0.024,
+      "local_sol": 0.9866
+    },
+    {
+      "name": "wl5",
+      "latency_ms": 0.0159,
+      "local_sol": 0.9943
+    },
+    {
+      "name": "wl6",
+      "latency_ms": 0.0212,
+      "local_sol": 0.9958
+    },
+    {
+      "name": "wl7",
+      "latency_ms": 0.0163,
+      "local_sol": 0.9969
+    },
+    {
+      "name": "wl8",
+      "latency_ms": 0.0038,
+      "local_sol": 0.9785
+    },
+    {
+      "name": "wl9",
+      "latency_ms": 0.0244,
+      "local_sol": 0.9929
+    },
+    {
+      "name": "wl10",
+      "latency_ms": 0.024,
+      "local_sol": 0.9308
+    },
+    {
+      "name": "wl11",
+      "latency_ms": 2.9588,
+      "local_sol": 0.6029
+    },
+    {
+      "name": "wl12",
+      "latency_ms": 0.0038,
+      "local_sol": 0.9788
+    },
+    {
+      "name": "wl13",
+      "latency_ms": 0.0245,
+      "local_sol": 0.9925
+    },
+    {
+      "name": "wl14",
+      "latency_ms": 0.0041,
+      "local_sol": 0.9773
+    },
+    {
+      "name": "wl15",
+      "latency_ms": 0.0046,
+      "local_sol": 0.9748
+    },
+    {
+      "name": "wl16",
+      "latency_ms": 0.0123,
+      "local_sol": 0.993
+    },
+    {
+      "name": "wl17",
+      "latency_ms": 0.0038,
+      "local_sol": 0.9785
+    },
+    {
+      "name": "wl18",
+      "latency_ms": 0.0185,
+      "local_sol": 0.9965
+    },
+    {
+      "name": "wl19",
+      "latency_ms": 0.0053,
+      "local_sol": 0.9895
+    },
+    {
+      "name": "wl20",
+      "latency_ms": 0.01,
+      "local_sol": 0.9964
+    },
+    {
+      "name": "wl21",
+      "latency_ms": 0.0177,
+      "local_sol": 0.9963
+    },
+    {
+      "name": "wl22",
+      "latency_ms": 0.0172,
+      "local_sol": 0.9831
+    },
+    {
+      "name": "wl23",
+      "latency_ms": 0.0238,
+      "local_sol": 0.9904
+    },
+    {
+      "name": "wl24",
+      "latency_ms": 0.0042,
+      "local_sol": 0.973
+    },
+    {
+      "name": "wl25",
+      "latency_ms": 0.0052,
+      "local_sol": 0.972
+    },
+    {
+      "name": "wl26",
+      "latency_ms": 0.023,
+      "local_sol": 0.9962
+    },
+    {
+      "name": "wl27",
+      "latency_ms": 0.003,
+      "local_sol": 0.9803
+    },
+    {
+      "name": "wl28",
+      "latency_ms": 0.0209,
+      "local_sol": 0.9965
+    },
+    {
+      "name": "wl29",
+      "latency_ms": 0.0038,
+      "local_sol": 0.9789
+    }
+  ]
+}

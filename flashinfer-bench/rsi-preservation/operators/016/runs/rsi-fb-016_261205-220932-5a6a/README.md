@@ -16,3 +16,5 @@ The campaign moved to top ten after these measurements. The December 6 B200 v1.1
 ## Native packed-stage trial
 
 D1.1 reduced the largest packed bucket's compiler staging from three to two. Job `1796494388` passed and timed all 15 workloads at **0.9198 local SOL**. Under the same B200 CUPTI protocol, the two largest workloads took 635.8 and 461.4 µs, compared with 696.4 and 488.3 µs for the byte-identical TMA repeat. This is the strongest individual reading so far, with repeatability pending. The confirmed TMA source remains the preferred development seed until that comparison repeats. [Exact native source](decisions/D1.1/submission.py) · [Student decision](decisions/D1.1/student.md) · [Controlled result](decisions/D1.1/b200-result.json)
+
+The same D1.1 bytes repeated at **0.9198 local SOL** in job `1796494487`, with 15/15 passing and timed. The long medians repeated at 635.9 and 461.5 µs. The D1.1 source is now the preferred repeated development seed. It remains below the live top-ten cutoff. [Repeat](decisions/D1.1/b200-repeat.json)

@@ -2,7 +2,7 @@
 
 Forge run `sol-fb-006_261205-215233-d5a9` started on the shared B200 (compute capability 10.0), with the common remote work directory and GPU 0 lock. Job 1796479090 completed the framework's GPU environment preflight. The driver retained the frozen 29-workload harness, with the board's correctness, CUPTI timing, and integrity checks. Hardware counter profiling is disabled for this run based on Forge's NCU probe.
 
-The first independent student turn used the native Codex backend with requested model `gpt-6.2-sol` and medium effort. It issued a memcheck diagnostic for archived result #106684's failing workload, M=11006, through Forge job 1796479318. At this checkpoint the GPU result was pending. The diagnostic is a launch and memory-safety check. The full-workload gate decides candidate correctness.
+The first independent student turn used the native Codex backend with requested model `gpt-6.2-sol` and medium effort. It issued a memcheck diagnostic for archived result #106684's failing workload, M=11006, through Forge job 1796479318. The [student-authored memcheck probe](diagnostics/seed_m11006_memcheck.py) ran under the shared lock with GPU clocks verified at 1500 MHz SM and 3996 MHz memory. It returned `PROBE NO VERDICT`. Triton 3.5.0's `CudaUtils` failed to build `cuda_utils.c` with GCC before the warm-start kernel launched. A read-only compiler check confirmed `fatal error: Python.h: No such file or directory` for the runtime's `/usr/include/python3.12` include path. Both driver libraries, `libcuda.so` and `libcuda.so.1`, were present. The memcheck zero-error count covers a process that did not launch this kernel. GPU correctness, timing, and official evaluation remain pending.
 
 ## Compiler compatibility diagnostic
 

@@ -16,3 +16,13 @@ uv run --no-project --with pytest --with 'torch==2.9.0+cpu' \
 ```
 
 The earlier depth trials reduced shared allocation at the existing CTA counts and regressed the affected workloads. Triton's published Blackwell experiments identify tile assignment, partial-wave imbalance and software pipeline depth as interacting effects. The vendor guide lists the SM100 register and shared-memory caps needed to screen a candidate geometry. These are research references. Their example geomeans and resource assumptions are not operator 004 measurements. [Triton persistent kernel tutorial](https://triton-lang.org/main/getting-started/tutorials/gluon/persistence.html) · [NVIDIA Blackwell tuning guide](https://docs.nvidia.com/cuda/blackwell-tuning-guide/index.html#occupancy)
+
+[Exact warmstart job `1796497754`](warmstart-1796497754.json) passed and timed **25/25** on GPU 4 at **5.5 µs** and **0.6548 local SOL**, compared with **5.5 µs** and **0.6551** before the repair on the same GPU. It used the original [warmstart source](../../current/kernel.py), the repaired card SHA-256 `e0dd03fce29e914396f9ff1342b8ff5928334e326ce224af55982b0242ded321`, 1500/3996 MHz clocks, and CUPTI spans. Fresh-input correctness and reference stability passed, global state was clean, and the advisory calibrated timer check reported `ok`. Its raw CUDA-event window was 7.1 µs, its calibrated window was 4.0 µs, and the matching CUPTI span was 2.9 µs. These advisory figures refer to the integrity probe, while the full-card device result uses CUPTI timings across all 25 workloads.
+
+Reproduction from the initialized repaired Forge run, with the current supervisor gate open and GPU 4 active.
+
+```bash
+PYTHONPATH=src python3 -m rsi_kernel_tune.submit rsi-fb-004 submit \
+  --base-dir .artifacts/rsi-fb-004_261206-030205-b2e3 \
+  --branch campaign-baseline-rsi-fb-004-repaired --mode all
+```

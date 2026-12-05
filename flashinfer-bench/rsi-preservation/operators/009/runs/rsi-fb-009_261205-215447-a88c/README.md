@@ -13,3 +13,12 @@ The native runner reached the Nebius NVIDIA B200, compute capability 10.0, throu
 The created leaderboard card also lacked an explicit source oracle. The first native student turn returned `EXHAUSTED` because no teacher milestone existed and left the seed unchanged. The native teacher subsequently diagnosed the stalled initial phase and wrote the archived seed-certification milestone. The local card for run `rsi-fb-009_261205-220324-74ff` now points the teacher at the existing source and includes the unmodified repository NCU probe. Both Codex roles request `gpt-6.2-sol` at medium effort. The card still gates all 25 workloads with the original judge and timing path.
 
 The exact seed remains SHA-256 `5114cf13bae2cb134b23b96ad7f9c86b54c218033fedf608f41d3917a71ebdbe`. This startup record carries no new candidate, measured score, or official evaluation ID.
+
+## Seed recheck after launcher recovery
+
+An operator-private copy of Ubuntu's matching `libpython3.12-dev` package resolved GCC's missing include. The package was retrieved from Ubuntu Snapshot, verified against the host APT index SHA-256 and unpacked without installing it. An operator-private wrapper sourced the campaign's shared env.sh and supplied the include path. The shared GPU lock, clocks and evaluation files were retained. The campaign coordinator also installed the matching headers in the shared environment for later jobs.
+
+- Probe **1796479776** reported a 1.633 s cold start.
+- Full-card job **1796479989** passed and timed **25/25**, including M=6, 63 and 14,915. The measured CUPTI kernel-span geometric mean was **24.824 µs**. The local score estimate was **0.3952**. This was a single development repeat. [Workload results](b200-seed.json)
+- Job **1796479807** in the corrected run `rsi-fb-009_261205-221007-903c` returned real NCU metrics with the restored probe. The task uses the verbatim warmstart, so the framework's built-in rule for disabling oracle-derived generic KB tokens applies. Static KB lint and agent visibility checks remain enabled.
+- The original coordinator was checkpointed after the supervisor requested queue drain. Its detached student probe **1796480006** was left intact. The corrected run retains the independent teacher–student sequence under the supervisor gate.

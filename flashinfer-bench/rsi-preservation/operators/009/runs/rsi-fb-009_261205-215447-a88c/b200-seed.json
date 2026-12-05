@@ -1,0 +1,343 @@
+{
+  "operator": 9,
+  "kernel_id": 218,
+  "source_sha256": "5114cf13bae2cb134b23b96ad7f9c86b54c218033fedf608f41d3917a71ebdbe",
+  "benchx_commit": "7907a6ea02a2e6f867c4162df8b142d917a6ed34",
+  "gpu": "Nebius NVIDIA B200",
+  "purpose": "development seed baseline",
+  "evaluation_job": "1796479989",
+  "cold_start_job": "1796479776",
+  "cold_start_s": 1.633,
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "reading_basis": "cupti_kernel_span",
+  "correct": true,
+  "device_geomean_us": 24.82402298567797,
+  "local_mean_sol_estimate": 0.3952,
+  "workloads": [
+    {
+      "uuid": "b0a78c88-11ee-4f4e-a818-184c13c6f2e5",
+      "name": "wl0",
+      "axes": {
+        "M": 6
+      },
+      "t_ms": 0.0099,
+      "t_b": 0.008736,
+      "t_sol": 0.0031,
+      "s": 0.4525,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "107f3ae3-6c78-43c6-acd3-5e080208f536",
+      "name": "wl1",
+      "axes": {
+        "M": 1
+      },
+      "t_ms": 0.0074,
+      "t_b": 0.008768,
+      "t_sol": 0.0031,
+      "s": 0.5677,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+      "name": "wl2",
+      "axes": {
+        "M": 34
+      },
+      "t_ms": 0.0128,
+      "t_b": 0.009216,
+      "t_sol": 0.0032,
+      "s": 0.3845,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+      "name": "wl3",
+      "axes": {
+        "M": 17
+      },
+      "t_ms": 0.0111,
+      "t_b": 0.0094559999999999,
+      "t_sol": 0.0032,
+      "s": 0.4421,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "e23cf1f3-9437-4a46-8fce-f4e286db5178",
+      "name": "wl4",
+      "axes": {
+        "M": 952
+      },
+      "t_ms": 0.0318,
+      "t_b": 0.021328,
+      "t_sol": 0.0114,
+      "s": 0.3273,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+      "name": "wl5",
+      "axes": {
+        "M": 16
+      },
+      "t_ms": 0.0098,
+      "t_b": 0.0093125,
+      "t_sol": 0.0032,
+      "s": 0.482,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+      "name": "wl6",
+      "axes": {
+        "M": 172
+      },
+      "t_ms": 0.0161,
+      "t_b": 0.0115045,
+      "t_sol": 0.0034,
+      "s": 0.3899,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+      "name": "wl7",
+      "axes": {
+        "M": 16294
+      },
+      "t_ms": 0.2493,
+      "t_b": 0.223088,
+      "t_sol": 0.1891,
+      "s": 0.361,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+      "name": "wl8",
+      "axes": {
+        "M": 12251
+      },
+      "t_ms": 0.2146,
+      "t_b": 0.1712004999999999,
+      "t_sol": 0.1422,
+      "s": 0.286,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+      "name": "wl9",
+      "axes": {
+        "M": 64
+      },
+      "t_ms": 0.0126,
+      "t_b": 0.009056,
+      "t_sol": 0.0032,
+      "s": 0.3828,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+      "name": "wl10",
+      "axes": {
+        "M": 63
+      },
+      "t_ms": 0.0127,
+      "t_b": 0.0089284999999999,
+      "t_sol": 0.0032,
+      "s": 0.3755,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+      "name": "wl11",
+      "axes": {
+        "M": 2
+      },
+      "t_ms": 0.0108,
+      "t_b": 0.008672,
+      "t_sol": 0.0031,
+      "s": 0.4198,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+      "name": "wl12",
+      "axes": {
+        "M": 93
+      },
+      "t_ms": 0.0143,
+      "t_b": 0.010272,
+      "t_sol": 0.0033,
+      "s": 0.3872,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+      "name": "wl13",
+      "axes": {
+        "M": 4
+      },
+      "t_ms": 0.0099,
+      "t_b": 0.008736,
+      "t_sol": 0.0031,
+      "s": 0.4531,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "34442751-7a39-4c04-b644-51d59670281b",
+      "name": "wl14",
+      "axes": {
+        "M": 289
+      },
+      "t_ms": 0.0163,
+      "t_b": 0.013024,
+      "t_sol": 0.0037,
+      "s": 0.4252,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "c024ea6f-609d-43fd-b2f3-373a23f6377a",
+      "name": "wl15",
+      "axes": {
+        "M": 5
+      },
+      "t_ms": 0.0098,
+      "t_b": 0.00872,
+      "t_sol": 0.0031,
+      "s": 0.4544,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "36e150b3-eda5-44b1-b967-c76f2874b300",
+      "name": "wl16",
+      "axes": {
+        "M": 25
+      },
+      "t_ms": 0.0111,
+      "t_b": 0.009504,
+      "t_sol": 0.0032,
+      "s": 0.4439,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "ad06a472-befb-404d-8989-d1aac9cfea8f",
+      "name": "wl17",
+      "axes": {
+        "M": 8
+      },
+      "t_ms": 0.01,
+      "t_b": 0.008672,
+      "t_sol": 0.0031,
+      "s": 0.4468,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "289bfc8a-6705-40fc-a686-863d3e8366e9",
+      "name": "wl18",
+      "axes": {
+        "M": 492
+      },
+      "t_ms": 0.0218,
+      "t_b": 0.014144,
+      "t_sol": 0.0061,
+      "s": 0.3383,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "bc2ff685-f855-40e2-9890-991117e88b29",
+      "name": "wl19",
+      "axes": {
+        "M": 14915
+      },
+      "t_ms": 0.235,
+      "t_b": 0.2075525,
+      "t_sol": 0.1731,
+      "s": 0.3577,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+      "name": "wl20",
+      "axes": {
+        "M": 32
+      },
+      "t_ms": 0.0111,
+      "t_b": 0.009664,
+      "t_sol": 0.0032,
+      "s": 0.4514,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "7e8ab916-0ca2-4efa-a460-1704a3c2a0dd",
+      "name": "wl21",
+      "axes": {
+        "M": 12853
+      },
+      "t_ms": 0.2415,
+      "t_b": 0.182256,
+      "t_sol": 0.1492,
+      "s": 0.2636,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "e2492f59-04ad-46ad-a9c1-6d3afefcc5db",
+      "name": "wl22",
+      "axes": {
+        "M": 11006
+      },
+      "t_ms": 0.2015,
+      "t_b": 0.156096,
+      "t_sol": 0.1278,
+      "s": 0.2775,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+      "name": "wl23",
+      "axes": {
+        "M": 8828
+      },
+      "t_ms": 0.1552,
+      "t_b": 0.130576,
+      "t_sol": 0.1026,
+      "s": 0.3472,
+      "correct": true,
+      "error": ""
+    },
+    {
+      "uuid": "21b49277-3af2-4580-bbe0-1fdf52f8a427",
+      "name": "wl24",
+      "axes": {
+        "M": 128
+      },
+      "t_ms": 0.0143,
+      "t_b": 0.0095839999999999,
+      "t_sol": 0.0033,
+      "s": 0.3632,
+      "correct": true,
+      "error": ""
+    }
+  ]
+}

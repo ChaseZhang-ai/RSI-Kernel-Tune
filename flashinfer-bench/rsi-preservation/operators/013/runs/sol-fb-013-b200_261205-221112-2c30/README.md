@@ -13,3 +13,9 @@ At the campaign supervisor's drain hold, I checkpointed the local drivers and le
 | 1796480232 | Standalone seed cold-start probe with the job-local Python dependency. |
 
 The resumed native controller checks the supervisor gate before starting and at the boundaries before teacher distillation, a teacher meta step, or a new student iteration. It leaves each in-flight phase intact. No optimized source or official evaluation was staged at this checkpoint.
+
+## Top-five campaign endpoint
+
+On 2026-12-06 the fifth-ranked B200 v1.1 entry was GLM | ZWarp at **0.935353 SOL**. The native run retains its device-latency guidance. Qualification for the central dispatcher uses the live fifth-place score and all 48 passing and timed workloads. [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200)
+
+Job **1796480062** completed its detached environment check, and Forge adopted it on resume. Job **1796482634** completed the native NCU profiling preflight on the seed. The standalone cold-start probe **1796480232** made its first successful seed call in 1.529 seconds under the B200 clock lock. These diagnostics carry neither the full numeric verdict nor the aggregate SOL estimate.

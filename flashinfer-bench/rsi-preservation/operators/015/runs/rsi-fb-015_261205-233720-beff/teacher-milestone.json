@@ -1,0 +1,67 @@
+{
+  "driver_decision": {
+    "meta_step": 0,
+    "cause_class": "G1",
+    "deficient_locus": "M0",
+    "patch_class": "additive",
+    "changed_entries": [
+      "D0.1",
+      "D0.2",
+      "D0.3",
+      "D0.4"
+    ],
+    "patch_direction": "Supply the missing per-operator milestone with an executable M0 decision graph and a smoke-and-correctness gate for the first runnable build.",
+    "patch_landed": true,
+    "milestone_violations": [],
+    "outcome": "PENDING"
+  },
+  "native_roles": [
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "rc": 0,
+      "refusal_check": "clean",
+      "session_fingerprint": "c3ec209f3f2dd129fb48c06a9697acbef60c68dae9b1f847c1c7212c17ad4b1b",
+      "effort_configured": "medium"
+    },
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "rc": 0,
+      "refusal_check": "clean",
+      "session_fingerprint": "86d3fb2cd06ab401589d403825d532000cc2b2b1bd38a2c5d03e38ac5e3a33d0",
+      "effort_configured": "medium"
+    },
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "rc": 0,
+      "refusal_check": "clean",
+      "session_fingerprint": "fd6ca4754f5c3da13a1ac91cf30886ab974d26c8cefb766c909381ba1a71595e",
+      "effort_configured": "medium"
+    },
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "rc": 0,
+      "refusal_check": "clean",
+      "session_fingerprint": "fa9da00efe6d571437f7a50b9eca71f91a8a8df2ba0dd8a0b3861bed8448bbb1",
+      "effort_configured": "medium"
+    }
+  ],
+  "accepted_milestone_sha256": "ba0a44d69e60a2c92f5fbe50729c8ab0874db0ac707cd7789f4e46ba1fa6423f",
+  "historical_reproduction_evaluations": [
+    106734,
+    107942
+  ],
+  "supplemental_ncu_jobs": [
+    1796486730,
+    1796487280,
+    1796487610
+  ],
+  "new_evaluation_id": null
+}

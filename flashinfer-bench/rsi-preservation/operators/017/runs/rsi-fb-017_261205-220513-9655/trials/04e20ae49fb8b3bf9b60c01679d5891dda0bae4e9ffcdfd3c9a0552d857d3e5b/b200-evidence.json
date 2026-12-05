@@ -1,0 +1,424 @@
+{
+  "correctness": {
+    "pass": false,
+    "status": "RUNTIME_ERROR",
+    "max_abs": 0.015625,
+    "max_rel": 0.2593994140625,
+    "matched_ratio": 1.0,
+    "n_workloads": 21,
+    "workloads": [
+      {
+        "name": "wl0",
+        "status": "PASSED",
+        "max_abs": 0.001953125,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl1",
+        "status": "PASSED",
+        "max_abs": 4.76837158203125e-07,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl2",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl3",
+        "status": "PASSED",
+        "max_abs": 0.015625,
+        "matched_ratio": 1.0
+      },
+      {
+        "name": "wl4",
+        "status": "RUNTIME_ERROR",
+        "max_abs": 0.0,
+        "matched_ratio": 1.0
+      }
+    ],
+    "tolerance": {
+      "max_atol": 0.01,
+      "max_rtol": 0.01,
+      "required_matched_ratio": 0.99,
+      "max_error_cap": null,
+      "allow_negative_inf": true
+    },
+    "seed": 200,
+    "error": "workload wl4 {\"len_indptr\": 26, \"total_q\": 13557, \"total_kv\": 13557}: round 0: CompilationError: at 65:12:\n                mbarrier.invalidate(handoffs.index(i))\n            mbarrier.invalidate(q_ready)\n            for slot in gl.static_range(SLOTS):\n                mbarrier.invalidate(ready.index(slot))\n                mbarrier.invalidate(released.index(slot))\n        else:\n            layout: gl.constexpr = gl.BlockedLayout([1, 8], [4, 8], [4, 1], [1, 0])\n            row = gl.arange(0, 128, layout=gl.SliceLayout(1, layout))\n            channel = gl.arange(0, 128, layout=gl.SliceLayout(0, layout))\n            out = gl.full((128, 128), 0, gl.bfloat16, layout)\n            out = gl.where(key_count > 0, float(\"nan\"), out)\n            _long_write(O, L, out, -float(\"inf\"), row0 + row // 4, row % 4, channel, qe, group)\n            ^ (16 later workload(s) not run)",
+    "max_diff": 0.015625,
+    "checks": [
+      {
+        "workload": "wl0",
+        "round": 0,
+        "output": 0,
+        "max_abs": 1.1920928955078125e-07,
+        "max_rel": 1.1920928955078125e-05,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 0,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 6.05359673500061e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 1,
+        "output": 0,
+        "max_abs": 0.000244140625,
+        "max_rel": 0.004291845485568047,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 1,
+        "output": 1,
+        "max_abs": 9.5367431640625e-07,
+        "max_rel": 8.056877618400904e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 2,
+        "output": 0,
+        "max_abs": 3.0517578125e-05,
+        "max_rel": 0.0030517578125,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 2,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 4.9965647122007795e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 3,
+        "output": 0,
+        "max_abs": 3.0517578125e-05,
+        "max_rel": 0.0030517578125,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 3,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 4.158598130743485e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 4,
+        "output": 0,
+        "max_abs": 1.52587890625e-05,
+        "max_rel": 0.00152587890625,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 4,
+        "output": 1,
+        "max_abs": 9.5367431640625e-07,
+        "max_rel": 1.2747709661198314e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 5,
+        "output": 0,
+        "max_abs": 0.0001220703125,
+        "max_rel": 0.004385964944958687,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 5,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 1.897404558803828e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 6,
+        "output": 0,
+        "max_abs": 2.9802322387695312e-08,
+        "max_rel": 2.9802322387695312e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 6,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.272683107345074e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 7,
+        "output": 0,
+        "max_abs": 6.103515625e-05,
+        "max_rel": 0.004608294926583767,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 7,
+        "output": 1,
+        "max_abs": 7.152557373046875e-07,
+        "max_rel": 9.672216947365087e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 8,
+        "output": 0,
+        "max_abs": 0.001953125,
+        "max_rel": 0.0058139534667134285,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 8,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.84819031751249e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 9,
+        "output": 0,
+        "max_abs": 0.001953125,
+        "max_rel": 0.00699300691485405,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl0",
+        "round": 9,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.0072792469582055e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 0,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 0,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.7146674053947208e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 1,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 1,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 2.7653602501231944e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 2,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 2,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.7270107264266699e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 3,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 3,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 6.427051175705856e-07,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 4,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 4,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.2754774161294335e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 5,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 5,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 1.2030063771817368e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 6,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 6,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 2.5092222131206654e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 7,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 7,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 3.6864848880213685e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 8,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 8,
+        "output": 1,
+        "max_abs": 2.384185791015625e-07,
+        "max_rel": 1.3871898545403383e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 9,
+        "output": 0,
+        "max_abs": 0.0,
+        "max_rel": 0.0,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      },
+      {
+        "workload": "wl1",
+        "round": 9,
+        "output": 1,
+        "max_abs": 4.76837158203125e-07,
+        "max_rel": 5.2371001402207185e-06,
+        "matched_ratio": 1.0,
+        "exceeds": false
+      }
+    ]
+  },
+  "performance": null,
+  "job": {
+    "id": "1796498721",
+    "device": "B200 GPU 3",
+    "candidate_sha256": "04e20ae49fb8b3bf9b60c01679d5891dda0bae4e9ffcdfd3c9a0552d857d3e5b",
+    "workspace_commit": "9e92f4ac189f6d819fdd36389e557e28392196a7",
+    "timer_template_commit": "c581bbb",
+    "runner_commit": "05333ee",
+    "control_job_id": "1796497441"
+  }
+}

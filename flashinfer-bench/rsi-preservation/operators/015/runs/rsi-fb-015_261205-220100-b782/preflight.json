@@ -1,0 +1,19 @@
+{
+  "run": "rsi-fb-015_261205-220100-b782",
+  "device": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clock_mhz": {"sm": 1500, "memory": 3996},
+  "pytorch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "jobs": [
+    {"id": 1796479266, "purpose": "NCU counter probe", "result": "Three gpu__time_active.sum samples from real CUDA kernels"},
+    {"id": 1796479495, "purpose": "Tool imports", "result": "JOB-ENV-OK"},
+    {"id": 1796479738, "purpose": "Operator NCU preflight", "result": "ModuleNotFoundError: No module named 'packaging'", "source": "safetensors.torch imports packaging.version.Version"}
+  ],
+  "loop_rc": 13,
+  "teacher_turns": 0,
+  "student_turns": 0,
+  "candidate_evaluations": 0,
+  "next_run": "rsi-fb-015_261205-221342-49c6",
+  "recovery": "Add packaging 26.4 and its license metadata under eval/ in the local board task. The B200 job interpreter imported safetensors.torch using the uploaded card-local package. Forge keeps the card dependency in its own job tree."
+}

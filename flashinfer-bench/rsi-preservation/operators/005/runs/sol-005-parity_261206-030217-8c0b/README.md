@@ -23,3 +23,5 @@ The independent [Codex teacher](teacher-m0-audit.json) asked the student to fini
 The [D0.2 launch probe](d02-launch-count.py) captured exactly one device kernel per call across the 17 official workloads and a strided and unaligned case. [Job 1796498205](seed-launch-count.json) recorded 144 launches across 144 calls. Forge reused the D0.1 timing because D0.2 only added notes.
 
 The [D0.3 capture](d03-seed-capture.py) collected SASS and NCU counters for [nine scopes](seed-profile-scopes.json) in job 1796498434. This includes clustered variants, both persistent TMA workloads, the descriptor-tiled workload, and the strided fallback. The counters describe the launched specialization as a whole. The student still has to map the register live sets and waits by segment.
+
+The student completed the [D0.3 seed ledger](d03-seed-ledger.md) with issue order, wait dependencies, and register live sets for the nine scopes. Forge accepted D0.3 and M0-gate using the original 17-workload result for the byte-identical source. The [decision record](student-decisions.json) identifies those reused readings.

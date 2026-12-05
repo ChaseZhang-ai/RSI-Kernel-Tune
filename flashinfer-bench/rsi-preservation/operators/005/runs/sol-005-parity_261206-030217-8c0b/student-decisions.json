@@ -23,5 +23,31 @@
     "base_sha": "ee8f87afa9c5c1d9697aaf04b6f1ccf764f5b038",
     "n_workloads": 17,
     "reading_of": 0
+  },
+  {
+    "iter": 2,
+    "decision_id": "D0.3",
+    "change": "Recorded the paired instruction schedule, wait dependencies, and segment register peaks for all nine scoped launches from B200 job 1796498434, which reported `PROBE PASS max_diff=n/a` and zero local load and store sectors for the identical seed and M0 candidate binaries.",
+    "correctness": true,
+    "verdict": "KEEP",
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "sha": "1cbc7b3c21c0771ac686ed62f9b5f5d9c89e2b56",
+    "base_sha": "bece6fa11c35d1d33d504eba924943d25b486eb2",
+    "n_workloads": 17,
+    "reading_of": 0
+  },
+  {
+    "iter": 3,
+    "decision_id": "M0-gate",
+    "change": "Submitted the checked-in seed for M0 qualification with launch-only PASS on wl0\u2013wl16 and the strided unaligned case [MEASURED, job 1796482814], one device kernel per warmed call across all 144 CUPTI captures [MEASURED, D0.2], matching instruction schedules and segment register peaks with zero local load and store sectors across nine scoped launches [MEASURED, job 1796498434], and 17/17 official correctness with a 0.0074 ms device geometric mean at approximately 49.5% of board T_b [MEASURED, iteration 0].",
+    "correctness": true,
+    "verdict": "KEEP",
+    "device_median_ms": 0.0074,
+    "device_window_basis": "cupti_kernel_span",
+    "sha": "785c26d3616112399d0efefdf3713e59df37e4b2",
+    "base_sha": "1cbc7b3c21c0771ac686ed62f9b5f5d9c89e2b56",
+    "n_workloads": 17,
+    "reading_of": 0
   }
 ]

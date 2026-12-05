@@ -6,6 +6,8 @@ The first independent student turn used the native Codex backend with requested 
 
 The second independent student turn submitted job 1796479723 from probe commit `1dee0876e1b437a42b9ae33fab72ad3343884f9d`. Its [probe-only retry](diagnostics/seed_m11006_memcheck_retry.py) supplied CPython 3.12 headers inside a temporary directory and passed the GCC driver-helper build. The real B200 job reproduced the `col_stride` TypeError during kernel compilation and returned `PROBE NO VERDICT`. Both attempts stopped before the target kernel launched.
 
+The campaign owner installed matching Python 3.12 development headers. A read-only GCC preprocessor check then succeeded, and sourcing the configured shared environment resolved `packaging`, `safetensors`, and Triton 3.5.0 from the shared virtual environment. Forge kept the active run and its queued third probe (job 1796480097, probe commit `b50b2a7ddce148ac199665a99c1fa57469e0b792`) on the same GPU lock.
+
 ## Compiler compatibility diagnostic
 
 The unmodified seed fails offline SM100 lowering with the development image's Triton 3.5.0 at `TensorMemoryLayout([TM, TN], col_stride=1)` with `TypeError: TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'`. Substituting the old constructor exposes a second mismatch. Gluon 3.5 requires the six-argument warp specialization call and explicit tensor-memory load layouts. A scratch adapter using extra nested device functions also failed at LLVM lowering with an unexpected `ttg.num-warps` attribute.

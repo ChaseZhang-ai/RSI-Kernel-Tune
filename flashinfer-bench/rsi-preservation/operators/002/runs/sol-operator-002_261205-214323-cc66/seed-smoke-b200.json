@@ -1,0 +1,112 @@
+{
+  "rsi_run": "sol-operator-002_261205-214323-cc66",
+  "job_id": "1796482266",
+  "workspace_probe_commit": "60abb6f7fed440d04fb62ce21a3098cddd38f44b",
+  "seed_sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837",
+  "probe_verdict": "PASS",
+  "hardware": "NVIDIA B200 SM100",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "versions": {
+    "python": "3.12",
+    "torch": "2.9.0+cu130",
+    "triton": "3.5.0"
+  },
+  "launch_geometry": [
+    {
+      "batch": 7,
+      "kernel": "quartile_rows",
+      "grid_x": 28,
+      "block_x": 256
+    },
+    {
+      "batch": 1,
+      "kernel": "quartile_rows",
+      "grid_x": 4,
+      "block_x": 256
+    },
+    {
+      "batch": 34,
+      "kernel": "half_rows",
+      "grid_x": 68,
+      "block_x": 256
+    },
+    {
+      "batch": 170,
+      "kernel": "half_rows",
+      "grid_x": 340,
+      "block_x": 256
+    },
+    {
+      "batch": 14418,
+      "kernel": "streaming_rows",
+      "grid_x": 14418,
+      "block_x": 128
+    },
+    {
+      "batch": 11832,
+      "kernel": "streaming_rows",
+      "grid_x": 11832,
+      "block_x": 128
+    },
+    {
+      "batch": 64,
+      "kernel": "half_rows",
+      "grid_x": 128,
+      "block_x": 256
+    },
+    {
+      "batch": 16,
+      "kernel": "quartile_rows",
+      "grid_x": 64,
+      "block_x": 256
+    },
+    {
+      "batch": 10827,
+      "kernel": "streaming_rows",
+      "grid_x": 10827,
+      "block_x": 128
+    },
+    {
+      "batch": 8804,
+      "kernel": "streaming_rows",
+      "grid_x": 8804,
+      "block_x": 128
+    },
+    {
+      "batch": 63,
+      "kernel": "half_rows",
+      "grid_x": 126,
+      "block_x": 256
+    },
+    {
+      "batch": 79,
+      "kernel": "half_rows",
+      "grid_x": 158,
+      "block_x": 256
+    },
+    {
+      "batch": 14509,
+      "kernel": "streaming_rows",
+      "grid_x": 14509,
+      "block_x": 128
+    },
+    {
+      "batch": 15,
+      "kernel": "quartile_rows",
+      "grid_x": 60,
+      "block_x": 256
+    },
+    {
+      "batch": "strided",
+      "kernel": "_strided_row",
+      "grid_x": 2,
+      "block_x": 128
+    }
+  ],
+  "empty_batch_kernel_count": 0,
+  "correctness_verdict": null,
+  "local_sol": null
+}

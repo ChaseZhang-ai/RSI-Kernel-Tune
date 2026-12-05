@@ -1,0 +1,39 @@
+{
+  "kernel_id": 211,
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "checked_at": "2026-12-06T01:32:30+08:00",
+  "fifth_place_sol": 0.899282,
+  "ranked_entries": [
+    {
+      "rank": 1,
+      "username": "Xiao Long@ZTE",
+      "submission_id": 108191,
+      "sol_score": 0.907405
+    },
+    {
+      "rank": 2,
+      "username": "mlp_enjoyer",
+      "submission_id": 100883,
+      "sol_score": 0.905048
+    },
+    {
+      "rank": 3,
+      "username": "Xiao Long1 @ZTE",
+      "submission_id": 100713,
+      "sol_score": 0.903538
+    },
+    {
+      "rank": 4,
+      "username": "QiMeng-KernelAgent",
+      "submission_id": 110685,
+      "sol_score": 0.901343
+    },
+    {
+      "rank": 5,
+      "username": "RIAC as well",
+      "submission_id": 41315,
+      "sol_score": 0.899282
+    }
+  ]
+}

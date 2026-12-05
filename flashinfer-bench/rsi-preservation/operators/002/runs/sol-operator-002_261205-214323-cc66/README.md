@@ -21,3 +21,11 @@ The student retried without kernel changes. On job `1796479869`, workspace commi
 The remote process waited on the shared GPU lock from about 22:16:22 to 22:49:19 China Standard Time. A read-only observation during the wait counted 39 processes waiting on the shared lock and one holder. After acquiring the lock, the job read back 1500 MHz SM and 3996 MHz memory clocks and printed the selected headers and seed hash. Forge then stopped it at its 1,980-second SSH deadline, leaving no smoke verdict. This attempt did not reach full-card correctness or timing.
 
 The SSH direct runner starts its wait timeout before the remote `flock` acquires the shared GPU. The supervisor issue records the queue deadline as the remaining blocker. No official submission was staged.
+
+## December 6 retry and top-five cutoff
+
+Forge job `1796482266` passed the student's [launch smoke](workspace/notes/seed_smoke_pass.py) at workspace commit `60abb6f`. It traced one kernel per nonempty call across 14 dense batch-size fixtures and one strided fixture, plus zero launches for empty input. Triton used the installed Python 3.12 headers. The B200 reported the required 1500 MHz SM and 3996 MHz memory clocks. [Sanitized launch evidence](seed-smoke-b200.json)
+
+The numerical full-card gate still awaits its own Forge result. The smoke tests launches and synchronization and does not establish local or official SOL. The prior smoke-delay supervisor issue was cleared after the successful retry.
+
+The [December 6 cutoff snapshot](top-five-2026-12-06.json) puts ranked fifth at **0.899282 SOL**, submission #41315. A distinct all-correct, all-timed candidate that reaches that score locally qualifies for the central dispatcher to recheck against the live board. [NVIDIA B200 v1.1 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/211/B200)

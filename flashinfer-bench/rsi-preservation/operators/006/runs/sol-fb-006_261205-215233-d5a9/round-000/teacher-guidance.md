@@ -1,0 +1,14 @@
+# RSI teacher memo · Operator 006 · B200 v1.1
+
+Use exact D0.1 retry **1796491933** as the baseline. Job 1796482177 produced no evaluator JSON after waiting for the shared lock, so D0.1 has no B200 correctness or timing verdict. The legacy-API memcheck covered one probe-only launch at `M=11006`. The nine configurations compiled in Triton 3.5.0, 3.6.0, and fbtriton 3.7.1. Coverage and score come from the exact card.
+
+**If D0.1 passes and times all 29**, retain it. Stop if local SOL is **≥0.619785**. Below the cutoff, use the card’s per-workload SOL to rank headroom across `M=1–32`, `34–192`, `289–969`, and `8828–16294`. Spend one B200 allocation on one change against unchanged D0.1.
+
+- **First test for a small-grid deficit.** For `32 < M ≤ 192`, compare the current `64×64×128` TMA path with a single-launch `32×16×128` tile, four intra-CTA K partitions, eight warps, and one FP32 reduction before the FP16 store. Probe `M=34,63,64,93,128,172`, with `M=32,289` as dispatch controls. At `M=34–64` this tests 256 CTAs against the current 32–64. The cold-L2 comparison will show whether the extra parallelism pays for repeated weight reads.
+- **If the large-M bucket has more headroom**, test only epilogue width `32→64` on the grouped persistent `128×256×64` path. This cuts store slices from eight to four per tile. Pair `M=8828,11006,15813,16294`. Check compiled usage against **227 KiB shared/CTA, 228 KiB shared/SM, and 512 TMEM columns/SM**, and cap persistent workers at **148** or the lower device/framework limit.
+
+Use three interleaved cold-L2, fresh-address CUPTI pairs. Advance a variant with **≥5% lower geomean latency** on its probe set, **≤3% regression** on each control, and a positive measured change in the mean card SOL. Spend the remaining allocation on the winner’s full card.
+
+**If D0.1 fails**, first reproduce the exact failing row and identify whether compilation, launch, numerics, or timing failed. A missing evaluator result leaves the baseline unresolved. For a repeatable `M=11006` runtime failure, compare `M=11008` as an aligned control with the same six-tile final group. Then test only the 32-column row-masked vector writeback from archived #107629, which timed `M=11006` and missed `M=1`. If `M=1` itself fails, test the eight 512-element FP32 GEMV chunks from #107747 independently, with `M=2,4` as controls. Those successes came from separate sources. Keep broad rewrites deprioritized: independent CTAs, prefix/tail splitting, descriptor-free fallback, broad compiler pipelining, and shifted tails all left gaps in the archived B200 card.
+
+Every selected source must clear the unchanged `run(A,B,C)` card on all **29** workloads, with ten seeded rounds, finite-output and all-zero checks, `|error| ≤ 0.01 + 0.01 × |reference|` on at least **99%** of elements, and all **29** valid timings. Local SOL **≥0.619785** is the acceptance gate.

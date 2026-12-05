@@ -38,5 +38,13 @@
   "retry_state": "pending",
   "top_five_cutoff": 0.619785,
   "cutoff_as_of": "2026-12-06",
-  "source_job_log_sanitized": true
+  "source_job_log_sanitized": true,
+  "teacher": {
+    "role": "teacher",
+    "backend": "codex",
+    "model_requested": "gpt-6.2-sol",
+    "effort": "medium",
+    "guidance": "teacher-guidance.md",
+    "timing": "generated while exact retry was pending"
+  }
 }

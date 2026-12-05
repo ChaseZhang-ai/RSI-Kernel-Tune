@@ -1,6 +1,6 @@
 {
   "operator": 3,
-  "public_b200_leader": 0.753472,
+  "public_b200_leader": 0.753535,
   "best_full_b200_sol": 0.678822,
   "hardware_policy": {
     "local_test_device": "Shared Nebius NVIDIA B200, compute capability 10.0 (connection pending at bootstrap)",
@@ -81,16 +81,16 @@
   ],
   "previous_snapshot_public_b200_leader": 0.912799,
   "public_b200_leader_snapshot": {
-    "checked_on": "2026-12-05",
+    "checked_on": "2026-12-06",
+    "fetched_at": "2026-12-06T01:31:23+08:00",
     "url": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200",
+    "api": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/212/B200?evaluation_stack_version=v1.1",
     "evaluation_stack": "v1.1",
     "rank": 1,
-    "user": "laozhou",
-    "latency_ms": 0.006282,
-    "fast1": "8/8",
-    "submission_id": 112212,
-    "api": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/212/B200?evaluation_stack_version=v1.1",
-    "fetched_at": "2026-12-05T13:39:51.634660+00:00"
+    "user": "QiMeng-KernelAgent",
+    "latency_ms": 0.006286,
+    "submission_id": 112290,
+    "fast1": "8/8"
   },
   "public_api_recheck": {
     "checked_on": "2026-12-05",
@@ -128,6 +128,67 @@
         "fast_1_total": 7,
         "evaluation_stack_version": "v1.1",
         "is_disqualified": false
+      }
+    ]
+  },
+  "top_five_target": {
+    "target": "top five",
+    "cutoff": {
+      "rank": 5,
+      "sol_score": 0.743958,
+      "submission_id": 67105,
+      "checked_at": "2026-12-06T01:31:23+08:00",
+      "evaluation_stack": "v1.1",
+      "gpu": "B200",
+      "kernel_id": 212,
+      "url": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200",
+      "api": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/212/B200?evaluation_stack_version=v1.1"
+    },
+    "top_five": [
+      {
+        "rank": 1,
+        "submission_id": 112290,
+        "username": "QiMeng-KernelAgent",
+        "sol_score": 0.753535,
+        "latency_ms": 0.006286,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 2,
+        "submission_id": 112212,
+        "username": "laozhou",
+        "sol_score": 0.753472,
+        "latency_ms": 0.006282,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 3,
+        "submission_id": 78344,
+        "username": "Golden Bridge",
+        "sol_score": 0.747516,
+        "latency_ms": 0.006333,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 4,
+        "submission_id": 89732,
+        "username": "ERNIE Evolve",
+        "sol_score": 0.744034,
+        "latency_ms": 0.006431,
+        "fast_1_count": 8,
+        "fast_1_total": 8
+      },
+      {
+        "rank": 5,
+        "submission_id": 67105,
+        "username": "ForgeKernel",
+        "sol_score": 0.743958,
+        "latency_ms": 0.006502,
+        "fast_1_count": 8,
+        "fast_1_total": 8
       }
     ]
   }

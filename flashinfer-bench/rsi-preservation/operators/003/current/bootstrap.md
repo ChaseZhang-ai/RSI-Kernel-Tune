@@ -10,6 +10,10 @@ The control is the byte-identical source from B200 v1.1 submission [#106583](htt
 
 The first B200 seed pass should capture batch 32 and 18 explicitly before timing all eight workloads. The archive supports retesting launch compatibility and choosing a different optimization from the already-tried plain CTA launch. It leaves the runtime error's cause open. See the [trial history](prior/B200_CAMPAIGN.json) and [workload feedback](official-feedback.json).
 
+## Top-five campaign cutoff · 2026-12-06
+
+The public B200 v1.1 fifth-ranked entry was **0.743958 SOL** by ForgeKernel, submission #67105. The ranked cutoff excludes the SOL Bound. The dispatcher requires a distinct exact source with export integrity clearance and 8/8 locally passed and timed workloads, and verifies the live cutoff again before official submission. A local SOL estimate does not establish a rank. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200)
+
 ## Frozen card
 
 The DPS entry is `run(hidden_states, residual, weight, output)`. The output is BF16 and the fused add, RMS reduction over 7168 columns, and normalization use FP32 before the final cast. Epsilon is 1e-6. Inputs and weights are BF16. The official dataset supplies all inputs for batches 7, 1, 32, 18, 539, 14521, 11949, and 64. Every workload has the default SOL gate of 0.01 absolute and relative tolerances with at least 99% element matches. The card also applies the board's finite-output, shape, dtype, and integrity gates and takes 50 timed cold-L2 trials with shifted addresses after 10 warmups. The board clock lock is SM 1500 MHz and memory 3996 MHz. [Dataset](https://huggingface.co/datasets/nvidia/SOL-ExecBench)

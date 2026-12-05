@@ -1,0 +1,10 @@
+{
+  "observed_at": 1796499803.538865,
+  "gpu_health_checked_at": 1796499764.5615056,
+  "assigned_gpu": 5,
+  "assigned_host_gpu_count": 0,
+  "last_native_job_id": "1796499644",
+  "last_native_job_state": "Succeeded",
+  "live_native_jobs": 0,
+  "controller_checkpointed": true
+}

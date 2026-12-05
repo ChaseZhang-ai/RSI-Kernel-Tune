@@ -1,0 +1,24 @@
+{
+  "run": "rsi-fb-015_261205-233720-beff",
+  "checkpointed_at_utc": "2026-12-05T17:56:42.668880+00:00",
+  "supervisor_gate": "pause",
+  "reason": "Waiting for a dedicated GPU assignment",
+  "action": "Interrupted the local Forge controller after it had recorded the in-flight GPU job. Left that job running through the shared lock. Keep the marker for native adoption on restart.",
+  "latest_native_keep": "7b71319cd8f30c2b5efda20426ba68a1268a8f06",
+  "warmstart_local_sol": 0.981,
+  "warmstart_full_workloads": 38,
+  "staging_cutoff": 0.988595,
+  "staged_candidate": null,
+  "paired_levers": [
+    "short_early_v",
+    "grouped_early_v",
+    "long_hold_offsets"
+  ],
+  "in_flight": {
+    "job": "1796493248",
+    "branch": "forge-student-rsi-fb-015-leverprice",
+    "mode": "cmd:python3 notes/lever_pricing_run.py notes/levers.json --workload wl0"
+  },
+  "checkpointed_before_new_gpu_dispatch": true,
+  "resumption_condition": "Supervisor gate opens with the coordinator-confirmed GPU assignment."
+}

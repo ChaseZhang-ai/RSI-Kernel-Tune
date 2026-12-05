@@ -1,0 +1,15 @@
+{
+  "iter": 3,
+  "decision_id": "D1.1",
+  "change": "Set the singleton RMSNorm launch to four warps at the existing (1, 4) grid and verified four warps and 16 bytes of shared memory in the B200 offline compile metadata.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0052,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "5895df4ded2904e644728ece7da8d1cf4ed759a1",
+  "base_sha": "34d2b158cf48ee18c3686164516506a7e47785cc",
+  "n_workloads": 7,
+  "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+  "full_card_job": "1796493946",
+  "ncu_job": "1796494015"
+}

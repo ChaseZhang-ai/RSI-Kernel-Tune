@@ -1,0 +1,12 @@
+diff --git a/kernel.py b/kernel.py
+index 0eaafdd..479b3ec 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -8,6 +8,7 @@ import triton.language as tl
+ _HIDDEN = 2048
+ # Maximum batch for each regime, with its number of output shards and warps.
+ _ROW_CONFIGS = (
++    (1, 4, 4),
+     (6, 4, 8),
+     (34, 4, 4),
+     (79, 2, 4),

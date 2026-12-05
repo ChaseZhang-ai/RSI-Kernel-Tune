@@ -1,0 +1,46 @@
+{
+  "rsi_run": "rsi-fb-004_261206-011847-d0b4",
+  "gpu": 4,
+  "jobs": [
+    {
+      "job_id": "1796494060",
+      "target": "standard NCU",
+      "evidence": [
+        "[gpu_entry.sh] task=ncu finished"
+      ]
+    },
+    {
+      "job_id": "1796494099",
+      "target": "aggregate stall diagnostics",
+      "evidence": [
+        "==ERROR== Option '--section PmSampling_WarpStates' did not match any section.",
+        "==ERROR== Use --list-sections to see the list of available sections.",
+        "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)",
+        "PMTL-FAIL reason=no-report (same collection)",
+        "[gpu_entry.sh] task=cmd finished"
+      ]
+    },
+    {
+      "job_id": "1796494168",
+      "target": "wl1 stall diagnostics",
+      "evidence": [
+        "==ERROR== Option '--section PmSampling_WarpStates' did not match any section.",
+        "==ERROR== Use --list-sections to see the list of available sections.",
+        "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)",
+        "PMTL-FAIL reason=no-report (same collection)",
+        "[gpu_entry.sh] task=cmd finished"
+      ]
+    },
+    {
+      "job_id": "1796494264",
+      "target": "wl7 stall diagnostics",
+      "evidence": [
+        "==ERROR== Option '--section PmSampling_WarpStates' did not match any section.",
+        "==ERROR== Use --list-sections to see the list of available sections.",
+        "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)",
+        "PMTL-FAIL reason=no-report (same collection)",
+        "[gpu_entry.sh] task=cmd finished"
+      ]
+    }
+  ]
+}

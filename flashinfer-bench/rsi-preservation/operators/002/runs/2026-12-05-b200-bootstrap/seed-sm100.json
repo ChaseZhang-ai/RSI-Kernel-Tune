@@ -1,0 +1,24 @@
+{
+  "arch": "sm100",
+  "sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837",
+  "native": {
+    "nvrtc": [
+      13,
+      3
+    ],
+    "cubin_bytes": 22712,
+    "kernels": [
+      "quartile_rows",
+      "half_rows",
+      "streaming_rows"
+    ]
+  },
+  "fallback": {
+    "triton": "3.9.0",
+    "cubin_bytes_by_layout": {
+      "strided": 48568,
+      "transposed": 49744,
+      "unaligned_contiguous": 48016
+    }
+  }
+}

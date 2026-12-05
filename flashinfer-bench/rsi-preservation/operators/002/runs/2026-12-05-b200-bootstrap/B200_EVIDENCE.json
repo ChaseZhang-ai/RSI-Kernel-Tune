@@ -1,0 +1,52 @@
+{
+  "kernel_id": 211,
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "public_snapshot_at": "2026-12-05T13:39:51.633410+00:00",
+  "public_leader": {
+    "submission_id": 108191,
+    "username": "Xiao Long@ZTE",
+    "sol_score": 0.907405,
+    "latency_ms": 0.006819
+  },
+  "best_archived_full_pass": {
+    "id": 106240,
+    "verified_sol": 0.840895,
+    "timed": 14,
+    "expected": 14,
+    "sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837"
+  },
+  "latest_archived_trial": {
+    "id": 107844,
+    "status": "COMPLETED",
+    "sol_score": 0.732161,
+    "timed": 13,
+    "expected": 14,
+    "failed_workloads": [
+      {
+        "uuid": "788c4d95-4e75-49c4-bf79-a00594161842",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "best_archived_incomplete_trial": {
+    "id": 107464,
+    "status": "COMPLETED",
+    "sol_score": 0.739104,
+    "timed": 13,
+    "expected": 14,
+    "failed_workloads": [
+      {
+        "uuid": "9f5150a0-744c-4699-a970-f15b0ea14a38",
+        "status": "RUNTIME_ERROR"
+      }
+    ]
+  },
+  "campaign": [
+    "The authorized development GPU and official scoring architecture are B200 SM100.",
+    "Use full-card correctness and repeat measurements through the native RSI loop. Keep the seed as the full-coverage comparison.",
+    "The latest archived trial had RUNTIME_ERROR for batch 170 and the highest scoring incomplete trial had RUNTIME_ERROR for batch 7. Their failure detail is empty. Establish full-card coverage before performance promotion.",
+    "Use the workload-level score and latency data for prioritization and carry forward the official submission IDs in teacher guidance and student decisions.",
+    "The coordinator handles official evaluation and promotion. Use the native role-specific workspace and evidence boundaries."
+  ]
+}

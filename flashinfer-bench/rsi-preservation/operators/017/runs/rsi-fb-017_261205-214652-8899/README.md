@@ -12,3 +12,5 @@ The first student pass found a missing milestone and made no kernel change. The 
 | `1796479620` | Exact-seed `all` retry queued with the system package path in a job-local override. The shared virtualenv was untouched. |
 
 These initial job results establish harness reachability and input-loading failures. Source correctness and performance require the subsequent B200 readings. There was no new official evaluation at this point.
+
+Job `1796479620` resolved the import, then failed to build Triton's launcher because `Python.h` was missing. The coordinator initially scoped compatible CPython 3.12.3 headers to operator 017's jobs. Forge job `1796479940` then passed 21/21 and produced a complete 9.7 µs CUPTI seed reading at the two locked frequencies. [Development B200 result](../../continuation/b200-seed-1796479940.json)

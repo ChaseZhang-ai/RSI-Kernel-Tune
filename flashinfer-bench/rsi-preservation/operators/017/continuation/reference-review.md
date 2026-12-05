@@ -28,3 +28,9 @@ The GB300 tuning screen supplies a concrete lead for the long workloads. The 128
 - The hardware KB documents [matrix exchange via LDSM/STSM](../../../../../hw_kb/cuda/sm100/smem_exchange_face_matrix_atoms_ldsm_mt_stsm_sw128.md) and [TMA/UMMA pipeline stage count](../../../../../hw_kb/cutedsl/sm100/pipeline_tma_umma_stage_count.md). Use these to attribute a measured bottleneck. An instruction or layout observation alone does not establish a speedup on 017.
 
 This is a coordinator evidence record. The native teacher can use it to prioritize hypotheses. Give the student the teacher's guidance and the framework-authorized card and priors. No source was incorporated into a candidate during this review.
+
+## Development B200 replay
+
+Job `1796479940` ran the byte-identical #107655 seed on the development B200. It passed both destinations on 21/21 workloads, including all five 35-token peers, and timed all 21 with CUPTI at the locked board clocks. The full-group geometric mean was 9.7 µs and the native card calculated a local SOL proxy of 0.8971. No new official result exists for this replay. [Per-workload measurements](b200-seed-1796479940.json)
+
+The largest measured per-workload score deficit is the 12,571-token `wl19` (702.8 µs, local SOL 0.7549), followed by the other two long cases. Raising just those three local scores to 1 would add about 0.0257 to the mean, whereas the local proxy is 0.0483 below the known official leader. Long-sequence tiling and short-route latency both warrant measured work. The five 35-token instances currently cost 4.8–4.9 µs each, and the 18-token pair costs 4.3 µs each. Keep the complete replay envelope when teaching new dispatch or tile changes.

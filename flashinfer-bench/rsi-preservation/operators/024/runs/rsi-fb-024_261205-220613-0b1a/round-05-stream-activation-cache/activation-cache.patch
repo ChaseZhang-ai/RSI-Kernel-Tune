@@ -1,0 +1,7 @@
+diff --git a/kernel.py b/kernel.py
+index 14635ea..f08c71f 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -124 +124 @@ def _rms_stream(
+-    x = _load_16_bf16(X + load_row[:, None] * HIDDEN + col[None, :], ".L1::no_allocate")
++    x = _load_16_bf16(X + load_row[:, None] * HIDDEN + col[None, :], "")

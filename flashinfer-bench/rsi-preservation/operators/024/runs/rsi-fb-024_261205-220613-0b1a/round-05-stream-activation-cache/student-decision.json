@@ -1,0 +1,11 @@
+{
+  "iter": 6,
+  "decision_id": "D1.2",
+  "change": "Switched streaming activation loads to the default cache policy and verified in offline B200 PTX that both tile specializations retain 32-byte loads and stores and that the odd-tail store remains predicated.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "3de0a82b6a0411d8ab0af2d2c1437c2add4b0fae",
+  "base_sha": "912438052876895d6c9e333362033dcf1e81e9b9",
+  "full_job": "1796494822",
+  "ncu_job": "1796494876"
+}

@@ -1,0 +1,15 @@
+{
+  "rsi_run": "rsi-fb-008_261205-214429-31fc",
+  "checkpoint": "local driver paused pending dedicated GPU",
+  "preserved_job_id": "1796492431",
+  "past_verified_official_seed_id": 107453,
+  "new_gpu_submissions_allowed": false,
+  "campaign_target_rank": 10,
+  "observed_rank_10_sol": 0.667724,
+  "official_candidate_staged": false,
+  "seed_replays_started": 0,
+  "resume_conditions": [
+    "Coordinator assigns and verifies a dedicated GPU",
+    "Supervisor gate permits the work"
+  ]
+}

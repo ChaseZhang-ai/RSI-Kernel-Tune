@@ -1,0 +1,28 @@
+[
+  {
+    "meta_step": 0,
+    "cause_class": "G1",
+    "deficient_locus": "M0",
+    "patch_class": "additive",
+    "changed_entries": [
+      "D0.1",
+      "D0.2"
+    ],
+    "patch_direction": "Restore the milestone with a runnable M0 decision DAG that gives iteration 0 an explicit first action and a verifiable closing gate.",
+    "outcome": "PENDING"
+  },
+  {
+    "meta_step": 1,
+    "cause_class": "G1",
+    "deficient_locus": "D0.2",
+    "patch_class": "additive",
+    "changed_entries": [
+      "\u00a72",
+      "D0.3",
+      "M0-gate",
+      "Worked Example"
+    ],
+    "patch_direction": "Complete D0.2\u2019s M0 topology contract for the clustered and tiled seed routes by pairing measured issue and wait order, including applicable latency-hiding relations, with each segment\u2019s coexisting fragments and non-accumulator register cap.",
+    "outcome": "KEEP_PATCH"
+  }
+]

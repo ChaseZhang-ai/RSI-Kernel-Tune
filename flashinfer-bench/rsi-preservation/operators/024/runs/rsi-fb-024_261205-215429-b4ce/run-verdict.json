@@ -1,0 +1,24 @@
+{
+  "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+  "stop": "budget",
+  "loop_rc": 0,
+  "native_commit": "08d5cff9f298d5dd7eaad31a0c50fe1484c81f9e",
+  "correctness_monitor_job": "1796487333",
+  "correctness_monitor": "ok",
+  "passed_profiles": [
+    "base",
+    "seed1",
+    "zero_block",
+    "amp",
+    "spikes",
+    "repeat",
+    "tiny",
+    "const_rows",
+    "seed2"
+  ],
+  "not_applicable_profiles": [
+    "int_edges"
+  ],
+  "official_submission_id_for_retained_source": 106629,
+  "new_official_submission": null
+}

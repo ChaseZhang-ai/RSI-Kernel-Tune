@@ -1,0 +1,157 @@
+--- a/flashinfer-bench/rsi-preservation/operators/006/current/kernel.py
++++ b/flashinfer-bench/rsi-preservation/operators/006/current/kernel.py
+@@ -21,0 +22 @@
++_LEGACY_TMEM_LAYOUT = gl.constexpr("unpacked" in TensorMemoryLayout.__annotations__)
+@@ -52 +53 @@
+-def _coordinates(tile, tiles_m, TILES_N: gl.constexpr, GROUP: gl.constexpr):
++def _coordinates(tile, tiles_m, TILES_N: gl.constexpr, GROUP):
+@@ -64 +65 @@
+-                STAGES: gl.constexpr, GROUP: gl.constexpr):
++                STAGES: gl.constexpr, GROUP):
+@@ -87 +88 @@
+-                    STAGES: gl.constexpr, GROUP: gl.constexpr, ACC_STAGES: gl.constexpr):
++                    STAGES: gl.constexpr, GROUP, ACC_STAGES: gl.constexpr):
+@@ -113 +114 @@
+-    if _EXPLICIT_TMEM_LAYOUT:
++    if _EXPLICIT_TMEM_LAYOUT or _LEGACY_TMEM_LAYOUT:
+@@ -122 +123 @@
+-                 GROUP: gl.constexpr, ACC_STAGES: gl.constexpr,
++                 GROUP, ACC_STAGES: gl.constexpr,
+@@ -155,0 +157,113 @@
++
++@gluon.jit
++def _legacy_read(config, GROUP):
++    a, b, c, a_ring, b_ring, load_free, load_ready, acc, acc_free, acc_ready = config
++    TM: gl.constexpr = a.block_type.shape[0]
++    TN: gl.constexpr = b.block_type.shape[0]
++    TK: gl.constexpr = a.block_type.shape[1]
++    STAGES: gl.constexpr = a_ring.shape[0]
++    ACC_STAGES: gl.constexpr = acc.shape[0]
++    EPILOGUE: gl.constexpr = c.block_type.shape[1]
++    tiles_n: gl.constexpr = 2048 // TN
++    tiles_m = gl.cdiv(a.shape[0], TM)
++    total = tiles_m * tiles_n
++    step = 0
++    for tile in range(gl.program_id(0), total, gl.num_programs(0)):
++        group_begin = tile // (GROUP * tiles_n) * GROUP
++        group_size = gl.minimum(tiles_m - group_begin, GROUP)
++        within = tile % (GROUP * tiles_n)
++        row, col = group_begin + within % group_size, within // group_size
++        row *= TM
++        col *= TN
++        for k in range(4096 // TK):
++            index = step % STAGES
++            phase = step // STAGES & 1
++            mbarrier.wait(load_free.index(index), phase ^ 1)
++            ready = load_ready.index(index)
++            mbarrier.expect(ready, (TM + TN) * TK * 2)
++            tma.async_copy_global_to_shared(a, [row, k * TK], ready, a_ring.index(index))
++            tma.async_copy_global_to_shared(b, [col, k * TK], ready, b_ring.index(index))
++            step += 1
++
++
++@gluon.jit
++def _legacy_mma(config, GROUP):
++    a, b, c, a_ring, b_ring, load_free, load_ready, acc, acc_free, acc_ready = config
++    TM: gl.constexpr = a.block_type.shape[0]
++    TN: gl.constexpr = b.block_type.shape[0]
++    TK: gl.constexpr = a.block_type.shape[1]
++    STAGES: gl.constexpr = a_ring.shape[0]
++    ACC_STAGES: gl.constexpr = acc.shape[0]
++    EPILOGUE: gl.constexpr = c.block_type.shape[1]
++    m = a.shape[0]
++    tiles_n: gl.constexpr = 2048 // TN
++    tiles_m = gl.cdiv(m, TM)
++    total = tiles_m * tiles_n
++    step = 0
++    wave = 0
++    for tile in range(gl.program_id(0), total, gl.num_programs(0)):
++        acc_index = wave % ACC_STAGES
++        acc_phase = wave // ACC_STAGES & 1
++        mbarrier.wait(acc_free.index(acc_index), acc_phase ^ 1)
++        out = acc.index(acc_index)
++        for k in range(4096 // TK):
++            index = step % STAGES
++            phase = step // STAGES & 1
++            mbarrier.wait(load_ready.index(index), phase)
++            operand_a = a_ring.index(index)
++            operand_b = b_ring.index(index)
++            tcgen05_mma(operand_a, operand_b.permute((1, 0)), out, use_acc=k != 0)
++            tcgen05_commit(load_free.index(index))
++            step += 1
++        tcgen05_commit(acc_ready.index(acc_index))
++        wave += 1
++
++
++@gluon.jit
++def _legacy_write(config, GROUP):
++    a, b, c, a_ring, b_ring, load_free, load_ready, acc, acc_free, acc_ready = config
++    TM: gl.constexpr = a.block_type.shape[0]
++    TN: gl.constexpr = b.block_type.shape[0]
++    TK: gl.constexpr = a.block_type.shape[1]
++    STAGES: gl.constexpr = a_ring.shape[0]
++    ACC_STAGES: gl.constexpr = acc.shape[0]
++    EPILOGUE: gl.constexpr = c.block_type.shape[1]
++    if TM == 64:
++        REGISTER_LAYOUT: gl.constexpr = gl.BlockedLayout([1, EPILOGUE // 2], [16, 2], [4, 1], [0, 1])
++    else:
++        REGISTER_LAYOUT: gl.constexpr = gl.BlockedLayout([1, 1], [32, 1], [4, 1], [0, 1])
++    tiles_n: gl.constexpr = 2048 // TN
++    tiles_m = gl.cdiv(c.shape[0], TM)
++    total = tiles_m * tiles_n
++    temp = gl.allocate_shared_memory(gl.float16, [TM, EPILOGUE], c.layout)
++    wave = 0
++    for tile in range(gl.program_id(0), total, gl.num_programs(0)):
++        group_begin = tile // (GROUP * tiles_n) * GROUP
++        group_size = gl.minimum(tiles_m - group_begin, GROUP)
++        within = tile % (GROUP * tiles_n)
++        row, col = group_begin + within % group_size, within // group_size
++        row *= TM
++        col *= TN
++        acc_index = wave % ACC_STAGES
++        acc_phase = wave // ACC_STAGES & 1
++        mbarrier.wait(acc_ready.index(acc_index), acc_phase)
++        output = acc.index(acc_index)
++        if EPILOGUE == TN:
++            values = output.load(REGISTER_LAYOUT).to(gl.float16)
++            tma.store_wait(pendings=0)
++            temp.store(values)
++            mbarrier.arrive(acc_free.index(acc_index), count=1)
++            fence_async_shared()
++            tma.async_copy_shared_to_global(c, [row, col], temp)
++        else:
++            for part in gl.static_range(TN // EPILOGUE):
++                values = output.slice(part * EPILOGUE, EPILOGUE).load(REGISTER_LAYOUT).to(gl.float16)
++                tma.store_wait(pendings=0)
++                temp.store(values)
++                fence_async_shared()
++                tma.async_copy_shared_to_global(c, [row, col + part * EPILOGUE], temp)
++            mbarrier.arrive(acc_free.index(acc_index), count=1)
++        wave += 1
++    tma.store_wait(pendings=0)
++
++
+@@ -171 +285,4 @@
+-    layout: gl.constexpr = TensorMemoryLayout([TM, TN], col_stride=1)
++    if _LEGACY_TMEM_LAYOUT:
++        layout: gl.constexpr = TensorMemoryLayout([TM, TN], unpacked=True)
++    else:
++        layout: gl.constexpr = TensorMemoryLayout([TM, TN], col_stride=1)
+@@ -173,6 +290,11 @@
+-    gl.warp_specialize([
+-        (_write_tiles, (c, acc, acc_free, acc_ready, TM, TN, GROUP, ACC_STAGES, EPILOGUE, REGISTER_LAYOUT)),
+-        (_read_tiles, (a, b, a_ring, b_ring, load_free, load_ready, TM, TN, TK, STAGES, GROUP)),
+-        (_multiply_tiles, (a.shape[0], a_ring, b_ring, load_free, load_ready,
+-                           acc, acc_free, acc_ready, TM, TN, TK, STAGES, GROUP, ACC_STAGES)),
+-    ], [1, 1], [24, 32])
++    if _LEGACY_TMEM_LAYOUT:
++        config = ((a, b, c, a_ring, b_ring, load_free, load_ready, acc, acc_free, acc_ready),
++                  gl.to_tensor(GROUP))
++        gl.warp_specialize(config, _legacy_write, config, [_legacy_read, _legacy_mma], [1, 1], [24, 32])
++    else:
++        gl.warp_specialize([
++            (_write_tiles, (c, acc, acc_free, acc_ready, TM, TN, GROUP, ACC_STAGES, EPILOGUE, REGISTER_LAYOUT)),
++            (_read_tiles, (a, b, a_ring, b_ring, load_free, load_ready, TM, TN, TK, STAGES, GROUP)),
++            (_multiply_tiles, (a.shape[0], a_ring, b_ring, load_free, load_ready,
++                               acc, acc_free, acc_ready, TM, TN, TK, STAGES, GROUP, ACC_STAGES)),
++        ], [1, 1], [24, 32])

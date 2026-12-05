@@ -1,0 +1,347 @@
+{
+  "triton 3.5.0": [
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "16",
+        "WEIGHTS_FIRST": "True"
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 32768,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_gemv",
+      "constexprs": {
+        "BN": "4"
+      },
+      "num_warps": 8,
+      "shared_bytes": 128,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "64",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "5",
+        "GROUP": "1",
+        "ACC_STAGES": "1",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 172156,
+      "tmem_columns": 64
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "128",
+        "TK": "64",
+        "STAGES": "6",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "128",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 229508,
+      "tmem_columns": 256
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "256",
+        "TK": "64",
+        "STAGES": "4",
+        "GROUP": "8",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "32",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 204900,
+      "tmem_columns": 512
+    },
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "32",
+        "WEIGHTS_FIRST": "False"
+      },
+      "num_warps": 8,
+      "num_stages": 3,
+      "shared_bytes": 81920,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_vector_gemm",
+      "constexprs": {
+        "BN": "2",
+        "ROWS": "2"
+      },
+      "num_warps": 4,
+      "shared_bytes": 32,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "4",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 213092,
+      "tmem_columns": 128
+    },
+    {
+      "kernel": "_strided_gemm",
+      "constexprs": {},
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 6144,
+      "tmem_columns": 0
+    }
+  ],
+  "triton 3.6.0": [
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "16",
+        "WEIGHTS_FIRST": "True"
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 32768,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_gemv",
+      "constexprs": {
+        "BN": "4"
+      },
+      "num_warps": 8,
+      "shared_bytes": 128,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "64",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "5",
+        "GROUP": "1",
+        "ACC_STAGES": "1",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "DistributedLinearLayout(reg_bases=[[0, 1], [0, 2], [0, 4], [0, 8], [0, 16]], lane_bases=[[1, 0], [2, 0], [4, 0], [8, 0], [0, 32]], warp_bases=[[16, 0], [32, 0]], block_bases=[], shape=[64, 64])"
+      },
+      "num_warps": 4,
+      "shared_bytes": 172156,
+      "tmem_columns": 64
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "128",
+        "TK": "64",
+        "STAGES": "6",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "128",
+        "REGISTER_LAYOUT": "DistributedLinearLayout(reg_bases=[[0, 1], [0, 2], [0, 4], [0, 8], [0, 16], [0, 32], [0, 64]], lane_bases=[[1, 0], [2, 0], [4, 0], [8, 0], [16, 0]], warp_bases=[[32, 0], [64, 0]], block_bases=[], shape=[128, 128])"
+      },
+      "num_warps": 4,
+      "shared_bytes": 229508,
+      "tmem_columns": 256
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "256",
+        "TK": "64",
+        "STAGES": "4",
+        "GROUP": "8",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "32",
+        "REGISTER_LAYOUT": "DistributedLinearLayout(reg_bases=[[0, 1], [0, 2], [0, 4], [0, 8], [0, 16]], lane_bases=[[1, 0], [2, 0], [4, 0], [8, 0], [16, 0]], warp_bases=[[32, 0], [64, 0]], block_bases=[], shape=[128, 32])"
+      },
+      "num_warps": 4,
+      "shared_bytes": 204900,
+      "tmem_columns": 512
+    },
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "32",
+        "WEIGHTS_FIRST": "False"
+      },
+      "num_warps": 8,
+      "num_stages": 3,
+      "shared_bytes": 81920,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_vector_gemm",
+      "constexprs": {
+        "BN": "2",
+        "ROWS": "2"
+      },
+      "num_warps": 4,
+      "shared_bytes": 32,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "4",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "DistributedLinearLayout(reg_bases=[[0, 1], [0, 2], [0, 4], [0, 8], [0, 16], [0, 32]], lane_bases=[[1, 0], [2, 0], [4, 0], [8, 0], [16, 0]], warp_bases=[[32, 0], [64, 0]], block_bases=[], shape=[128, 64])"
+      },
+      "num_warps": 4,
+      "shared_bytes": 213092,
+      "tmem_columns": 128
+    },
+    {
+      "kernel": "_strided_gemm",
+      "constexprs": {},
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 6144,
+      "tmem_columns": 0
+    }
+  ],
+  "fbtriton 3.7.1": [
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "16",
+        "WEIGHTS_FIRST": "True"
+      },
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 32768,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_gemv",
+      "constexprs": {
+        "BN": "4"
+      },
+      "num_warps": 8,
+      "shared_bytes": 128,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "64",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "5",
+        "GROUP": "1",
+        "ACC_STAGES": "1",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 172300,
+      "tmem_columns": 64
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "128",
+        "TK": "64",
+        "STAGES": "6",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "128",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 229652,
+      "tmem_columns": 256
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "256",
+        "TK": "64",
+        "STAGES": "4",
+        "GROUP": "8",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "32",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 205044,
+      "tmem_columns": 512
+    },
+    {
+      "kernel": "_small_gemm",
+      "constexprs": {
+        "BM": "32",
+        "WEIGHTS_FIRST": "False"
+      },
+      "num_warps": 8,
+      "num_stages": 3,
+      "shared_bytes": 98304,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_vector_gemm",
+      "constexprs": {
+        "BN": "2",
+        "ROWS": "2"
+      },
+      "num_warps": 4,
+      "shared_bytes": 32,
+      "tmem_columns": 0
+    },
+    {
+      "kernel": "_matmul",
+      "constexprs": {
+        "TM": "128",
+        "TN": "64",
+        "TK": "128",
+        "STAGES": "4",
+        "GROUP": "1",
+        "ACC_STAGES": "2",
+        "EPILOGUE": "64",
+        "REGISTER_LAYOUT": "None"
+      },
+      "num_warps": 4,
+      "shared_bytes": 213236,
+      "tmem_columns": 128
+    },
+    {
+      "kernel": "_strided_gemm",
+      "constexprs": {},
+      "num_warps": 4,
+      "num_stages": 3,
+      "shared_bytes": 12288,
+      "tmem_columns": 0
+    }
+  ]
+}

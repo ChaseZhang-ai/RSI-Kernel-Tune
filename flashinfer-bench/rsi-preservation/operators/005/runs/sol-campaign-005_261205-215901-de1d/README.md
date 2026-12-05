@@ -43,3 +43,9 @@ All three [confirmation replicates](seed-b200-confirmation.json) passed the 17-w
 The [round outcome](round-outcome.json) records Forge’s budget stop and its separate correctness monitor. All nine applicable stress profiles passed, with zero alarms. The integer-edge profile was inapplicable. The approved seed is the confirmed source and matches the historical official submission byte for byte.
 
 After the supervisor returned `run`, Forge resumed the same lineage from the accepted audit with one live native process. The continuation disables the optional stall ledger whose report format was incompatible. The concrete proof paths and the full-group correctness and CUPTI timing gates are intact.
+
+## Top-five campaign checkpoint
+
+The live B200 v1.1 ranked [snapshot](top-five-cutoff.json) gives a fifth-place cutoff of **0.734492 SOL**. The measured seed estimate is 0.6768, a local gap of 0.057692. Eligibility requires numerical correctness and time for every workload on distinct source. The dispatcher rechecks rank five before an official upload.
+
+Student D0.2’s [Kineto probe](d0.2-kineto-probe.py) synchronized all workloads and observed one kernel on every case except the M=1 GEMV. Its count gate failed. The student switched to [direct CUPTI capture](d0.2-cupti-probe.py) on the same source hash and queued the retry. The [probe record](d0.2-probe.json) carries both exact delivery commits and job IDs.

@@ -1,0 +1,36 @@
+{
+  "decision": "D0.2",
+  "student_commit": "73e50f3f77aac9b0b4a743a70e3b8870ac64343d",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "kineto": {
+    "job": "1796490793",
+    "delivery_commit": "70978ae278036386ecdc9719732f294da7b60214",
+    "verdict": "PROBE FAIL",
+    "counts": {
+      "wl0": 0,
+      "wl1": 1,
+      "wl2": 1,
+      "wl3": 1,
+      "wl4": 1,
+      "wl5": 1,
+      "wl6": 1,
+      "wl7": 1,
+      "wl8": 1,
+      "wl9": 1,
+      "wl10": 1,
+      "wl11": 1,
+      "wl12": 1,
+      "wl13": 1,
+      "wl14": 1,
+      "wl15": 1,
+      "wl16": 1,
+      "wl7_strided_unaligned": 1
+    },
+    "finding": "All launches synchronized. The Kineto capture missed the native M=1 GEMV activity."
+  },
+  "cupti_retry": {
+    "job": "1796491756",
+    "delivery_commit": "1f19b3cf90ce0795f9a21da37aabbc0b1c1f65db",
+    "scope": "direct CUPTI activity capture"
+  }
+}

@@ -115,7 +115,8 @@
         "max_abs": 0.001953125,
         "device_median_ms": 0.0031,
         "local_sol": 0.6266,
-        "previous_candidate_ms": 0.0031
+        "previous_candidate_ms": 0.0031,
+        "seed_median_ms": 0.0028
       },
       {
         "name": "wl1",
@@ -126,7 +127,8 @@
         "max_abs": 0.0,
         "device_median_ms": 0.0033,
         "local_sol": 0.589,
-        "previous_candidate_ms": 0.0033
+        "previous_candidate_ms": 0.0033,
+        "seed_median_ms": 0.0027
       },
       {
         "name": "wl2",
@@ -137,7 +139,8 @@
         "max_abs": 0.015625,
         "device_median_ms": 0.0033,
         "local_sol": 0.6176,
-        "previous_candidate_ms": 0.0033
+        "previous_candidate_ms": 0.0033,
+        "seed_median_ms": 0.003
       },
       {
         "name": "wl3",
@@ -148,7 +151,8 @@
         "max_abs": 0.015625,
         "device_median_ms": 0.0032,
         "local_sol": 0.6285,
-        "previous_candidate_ms": 0.0032
+        "previous_candidate_ms": 0.0032,
+        "seed_median_ms": 0.0028
       },
       {
         "name": "wl4",
@@ -159,7 +163,8 @@
         "max_abs": 0.03125,
         "device_median_ms": 0.0079,
         "local_sol": 0.4803,
-        "previous_candidate_ms": 0.0077
+        "previous_candidate_ms": 0.0077,
+        "seed_median_ms": 0.0073
       },
       {
         "name": "wl5",
@@ -170,7 +175,8 @@
         "max_abs": 0.03125,
         "device_median_ms": 0.0986,
         "local_sol": 0.8166,
-        "previous_candidate_ms": 0.0967
+        "previous_candidate_ms": 0.0967,
+        "seed_median_ms": 0.0948
       },
       {
         "name": "wl6",
@@ -181,7 +187,8 @@
         "max_abs": 0.03125,
         "device_median_ms": 0.0827,
         "local_sol": 0.8034,
-        "previous_candidate_ms": 0.0809
+        "previous_candidate_ms": 0.0809,
+        "seed_median_ms": 0.0787
       },
       {
         "name": "wl7",
@@ -192,8 +199,19 @@
         "max_abs": 0.015625,
         "device_median_ms": 0.0036,
         "local_sol": 0.6007,
-        "previous_candidate_ms": 0.0036
+        "previous_candidate_ms": 0.0036,
+        "seed_median_ms": 0.0033
       }
-    ]
+    ],
+    "strongest_seed": {
+      "sha256": "a6a50bb01f67fd25e6bd51fa5fb4e3a8b8dee8a356d3f64551db90bc76f12be0",
+      "control_job_ids": [
+        "1796479100",
+        "1796479304",
+        "1796479569"
+      ],
+      "median_local_sol": 0.6807,
+      "median_device_geomean_ms": 0.0076
+    }
   }
 }

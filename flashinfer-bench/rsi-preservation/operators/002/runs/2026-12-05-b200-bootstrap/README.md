@@ -27,7 +27,7 @@ PYTHONPATH=src python3 -m rsi_kernel_tune init sol-operator-002 \
 cp "$run_record/task.toml" tasks/sol-operator-002/task.toml
 ```
 
-The two evidence inputs are the shared warmstart prior. The coordinator retains the older teacher artifacts outside the new student workspace. The native launcher assigns the teacher-only paths and renders the student prompt. Once the B200 route is verified, use SSH delivery on GPU 0 and the shared remote work directory so the framework takes the common remote lock. Set the route in the local environment before `forge run`.
+The two evidence inputs are the shared warmstart prior. The coordinator retains the older teacher artifacts outside the new student workspace. The native launcher assigns the teacher-only paths and renders the student prompt. Once the B200 route is verified, use SSH delivery on GPU 0 and the shared remote work directory so the framework takes the common remote lock. Set the route in the local environment before launching the run.
 
 Direct SSH returned a port-22 connection timeout. Official evaluation requires the campaign dispatcher and its account capacity checks. The published standalone policy permits five concurrent submissions and stages reveal delays after the first five of each UTC day. No new candidate was run, submitted, or promoted.
 
@@ -71,3 +71,16 @@ The exact hashed sources are in [#107844](../../submissions/7513e8bf7b8ec5d5e42b
 The shipped Codex backend ran a separate gpt-6.2-sol medium teacher turn and returned without a reported refusal or fallback. Its milestone passes both ordinary and authoring-mode validation. The teacher asks the student to remeasure the exact full-pass control on all 14 workloads and isolate the seed's runtime stages at batches 170 and 7. If fresh B200 data shows register pressure on the large-row path, the teacher proposes measuring the effect of a later weight load against the control.
 
 The native dry run validated the staged milestone, source and device window, declared B200 scoring baseline, separate agent commands, and existing phase-product admission. The teacher milestone is the only reused phase product supplied at launch. The student decision and current hardware results are pending. Commit `81af9a8` carries the original bootstrap record.
+
+For the staged first launch, pass the existing teacher milestone through the native driver's explicit resume path. This admits the milestone without importing a prior trajectory. Run this from the repository root with the verified SSH route configured in the local environment and the repository's Triton dependencies installed.
+
+```bash
+PYTHONPATH=src python - <<'PYTHON'
+from rsi_kernel_tune import launch, runs
+
+run = runs.open_run(".artifacts/sol-operator-002_261205-214323-cc66")
+raise SystemExit(launch.drive(run, launch.load_machine(), resuming=True))
+PYTHON
+```
+
+Further restarts of a started run use the usual `forge run <run-dir>` command.

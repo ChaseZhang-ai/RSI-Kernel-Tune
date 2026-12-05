@@ -1,0 +1,540 @@
+[
+  {
+    "kernel": "_decode",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "Partial": "*bf16",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "H": "constexpr",
+      "N": "constexpr",
+      "SPLITS": "constexpr",
+      "MIN_CHUNK": "constexpr",
+      "SINGLE_TILE": "constexpr",
+      "ORDER": "constexpr"
+    },
+    "constants": {
+      "H": 2,
+      "N": 128,
+      "SPLITS": 1,
+      "MIN_CHUNK": 1,
+      "SINGLE_TILE": true,
+      "ORDER": 1
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "enable_fp_fusion": true
+    },
+    "workloads": [
+      "wl0",
+      "wl2",
+      "wl14"
+    ],
+    "shared_bytes": 36864,
+    "cubin_bytes": 188312
+  },
+  {
+    "kernel": "_decode",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "Partial": "*bf16",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "H": "constexpr",
+      "N": "constexpr",
+      "SPLITS": "constexpr",
+      "MIN_CHUNK": "constexpr",
+      "SINGLE_TILE": "constexpr",
+      "ORDER": "constexpr"
+    },
+    "constants": {
+      "H": 2,
+      "N": 64,
+      "SPLITS": 1,
+      "MIN_CHUNK": 1,
+      "SINGLE_TILE": true,
+      "ORDER": 1
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "enable_fp_fusion": true
+    },
+    "workloads": [
+      "wl1",
+      "wl4",
+      "wl7",
+      "wl9",
+      "wl10",
+      "wl13",
+      "wl15"
+    ],
+    "shared_bytes": 20480,
+    "cubin_bytes": 132928
+  },
+  {
+    "kernel": "_small",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "scale": "fp32",
+      "N": "constexpr"
+    },
+    "constants": {
+      "N": 2
+    },
+    "options": {
+      "num_warps": 1,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl3"
+    ],
+    "shared_bytes": 0,
+    "cubin_bytes": 24968
+  },
+  {
+    "kernel": "_decode",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "H": "constexpr",
+      "N": "constexpr",
+      "SPLITS": "constexpr",
+      "MIN_CHUNK": "constexpr",
+      "SINGLE_TILE": "constexpr",
+      "ORDER": "constexpr"
+    },
+    "constants": {
+      "H": 2,
+      "N": 64,
+      "SPLITS": 8,
+      "MIN_CHUNK": 64,
+      "SINGLE_TILE": false,
+      "ORDER": 1
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 2,
+      "enable_fp_fusion": true
+    },
+    "workloads": [
+      "wl5",
+      "wl8"
+    ],
+    "shared_bytes": 22528,
+    "cubin_bytes": 136696
+  },
+  {
+    "kernel": "_merge",
+    "signature": {
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "SPLITS": "constexpr",
+      "G": "constexpr"
+    },
+    "constants": {
+      "SPLITS": 8,
+      "G": 2
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl5",
+      "wl8"
+    ],
+    "shared_bytes": 0,
+    "cubin_bytes": 31608
+  },
+  {
+    "kernel": "_decode",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "H": "constexpr",
+      "N": "constexpr",
+      "SPLITS": "constexpr",
+      "MIN_CHUNK": "constexpr",
+      "SINGLE_TILE": "constexpr",
+      "ORDER": "constexpr"
+    },
+    "constants": {
+      "H": 4,
+      "N": 64,
+      "SPLITS": 12,
+      "MIN_CHUNK": 32,
+      "SINGLE_TILE": false,
+      "ORDER": 1
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 2,
+      "enable_fp_fusion": true
+    },
+    "workloads": [
+      "wl6"
+    ],
+    "shared_bytes": 22528,
+    "cubin_bytes": 136544
+  },
+  {
+    "kernel": "_merge",
+    "signature": {
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "SPLITS": "constexpr",
+      "G": "constexpr"
+    },
+    "constants": {
+      "SPLITS": 12,
+      "G": 2
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl6"
+    ],
+    "shared_bytes": 0,
+    "cubin_bytes": 49472
+  },
+  {
+    "kernel": "_decode",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "Partial": "*bf16",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "H": "constexpr",
+      "N": "constexpr",
+      "SPLITS": "constexpr",
+      "MIN_CHUNK": "constexpr",
+      "SINGLE_TILE": "constexpr",
+      "ORDER": "constexpr"
+    },
+    "constants": {
+      "H": 2,
+      "N": 16,
+      "SPLITS": 1,
+      "MIN_CHUNK": 1,
+      "SINGLE_TILE": true,
+      "ORDER": 1
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 1,
+      "enable_fp_fusion": true
+    },
+    "workloads": [
+      "wl11",
+      "wl12"
+    ],
+    "shared_bytes": 8192,
+    "cubin_bytes": 62656
+  },
+  {
+    "kernel": "_chunked",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "BATCH": "constexpr",
+      "CHUNK": "constexpr",
+      "N": "constexpr"
+    },
+    "constants": {
+      "BATCH": 16,
+      "CHUNK": 64,
+      "N": 64
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 1
+    },
+    "workloads": [
+      "wl16",
+      "wl17",
+      "wl18",
+      "wl19",
+      "wl21",
+      "wl22",
+      "wl23",
+      "wl25",
+      "wl26",
+      "wl27",
+      "wl28",
+      "wl29",
+      "wl30",
+      "wl31"
+    ],
+    "shared_bytes": 20480,
+    "cubin_bytes": 122040
+  },
+  {
+    "kernel": "_chunked_merge",
+    "signature": {
+      "Indptr": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "CHUNK": "constexpr",
+      "G": "constexpr",
+      "STRIDE": "constexpr"
+    },
+    "constants": {
+      "CHUNK": 64,
+      "G": 4,
+      "STRIDE": 16
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl16",
+      "wl17",
+      "wl18",
+      "wl19",
+      "wl21",
+      "wl22",
+      "wl23",
+      "wl25",
+      "wl26",
+      "wl27",
+      "wl28",
+      "wl29",
+      "wl30",
+      "wl31"
+    ],
+    "shared_bytes": 256,
+    "cubin_bytes": 75760
+  },
+  {
+    "kernel": "_chunked",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "BATCH": "constexpr",
+      "CHUNK": "constexpr",
+      "N": "constexpr"
+    },
+    "constants": {
+      "BATCH": 16,
+      "CHUNK": 128,
+      "N": 32
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 2
+    },
+    "workloads": [
+      "wl20"
+    ],
+    "shared_bytes": 13312,
+    "cubin_bytes": 124232
+  },
+  {
+    "kernel": "_chunked_merge",
+    "signature": {
+      "Indptr": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "CHUNK": "constexpr",
+      "G": "constexpr",
+      "STRIDE": "constexpr"
+    },
+    "constants": {
+      "CHUNK": 128,
+      "G": 4,
+      "STRIDE": 16
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl20"
+    ],
+    "shared_bytes": 256,
+    "cubin_bytes": 75760
+  },
+  {
+    "kernel": "_chunked",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "BATCH": "constexpr",
+      "CHUNK": "constexpr",
+      "N": "constexpr"
+    },
+    "constants": {
+      "BATCH": 16,
+      "CHUNK": 256,
+      "N": 64
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "workloads": [
+      "wl24"
+    ],
+    "shared_bytes": 22528,
+    "cubin_bytes": 121672
+  },
+  {
+    "kernel": "_chunked_merge",
+    "signature": {
+      "Indptr": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "Out": "*bf16",
+      "Lse": "*fp32",
+      "CHUNK": "constexpr",
+      "G": "constexpr",
+      "STRIDE": "constexpr"
+    },
+    "constants": {
+      "CHUNK": 256,
+      "G": 4,
+      "STRIDE": 16
+    },
+    "options": {
+      "num_warps": 2,
+      "num_stages": 3
+    },
+    "workloads": [
+      "wl24",
+      "wl32",
+      "wl33",
+      "wl34",
+      "wl35",
+      "wl36",
+      "wl37",
+      "wl38",
+      "wl39",
+      "wl40",
+      "wl41",
+      "wl42",
+      "wl43",
+      "wl44",
+      "wl45",
+      "wl46",
+      "wl47"
+    ],
+    "shared_bytes": 256,
+    "cubin_bytes": 75760
+  },
+  {
+    "kernel": "_chunked",
+    "signature": {
+      "Q": "*bf16",
+      "K": "*bf16",
+      "V": "*bf16",
+      "Indptr": "*i32",
+      "Indices": "*i32",
+      "Partial": "*fp32",
+      "PartialLse": "*fp32",
+      "scale": "fp32",
+      "BATCH": "constexpr",
+      "CHUNK": "constexpr",
+      "N": "constexpr"
+    },
+    "constants": {
+      "BATCH": 64,
+      "CHUNK": 256,
+      "N": 64
+    },
+    "options": {
+      "num_warps": 4,
+      "num_stages": 2
+    },
+    "workloads": [
+      "wl32",
+      "wl33",
+      "wl34",
+      "wl35",
+      "wl36",
+      "wl37",
+      "wl38",
+      "wl39",
+      "wl40",
+      "wl41",
+      "wl42",
+      "wl43",
+      "wl44",
+      "wl45",
+      "wl46",
+      "wl47"
+    ],
+    "shared_bytes": 22528,
+    "cubin_bytes": 122040
+  }
+]

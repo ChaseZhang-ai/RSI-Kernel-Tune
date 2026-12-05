@@ -1,0 +1,33 @@
+{
+  "rsi_run": "sol-fb-006_261205-215233-d5a9",
+  "iteration": 0,
+  "decision_id": "D0.1",
+  "rsi_commit": "c6bc9ab1f9295e47206477d74016192aef32c9cc",
+  "sha256": "91abc8b87dc031952fa41df06a119f759fe0a93d023d2f5f11f95fc79ba03556",
+  "change": "Add legacy Gluon warp specialization and explicit TMEM layouts while retaining the modern API path.",
+  "role": "student",
+  "model_requested": "gpt-6.2-sol",
+  "effort": "medium",
+  "static_submission_validation": "pass",
+  "sm100_offline_compile": {
+    "triton==3.5.0": {
+      "configurations": 9,
+      "max_shared_bytes": 229508,
+      "max_tmem_columns": 512
+    },
+    "triton==3.6.0": {
+      "configurations": 9,
+      "max_shared_bytes": 229508,
+      "max_tmem_columns": 512
+    },
+    "fbtriton==3.7.1": {
+      "configurations": 9,
+      "max_shared_bytes": 229652,
+      "max_tmem_columns": 512
+    }
+  },
+  "development_job_id": 1796482177,
+  "expected_workloads": 29,
+  "development_job_state": "pending",
+  "official_submission_id": null
+}

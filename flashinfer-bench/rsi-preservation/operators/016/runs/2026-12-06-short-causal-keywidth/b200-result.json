@@ -1,0 +1,277 @@
+{
+  "rsi_run": "rsi-fb-016_261205-220932-5a6a",
+  "native_commit": "46724be1d6fef65d4aa2b1b9755310480f93101b",
+  "local_job_id": 1796494954,
+  "source_sha256": "95c7a7a14bd1c4f931cac037d1e8443544bb48459df20d0b9ed590b9dfde4c55",
+  "workloads_passed": 15,
+  "workloads_timed": 15,
+  "device_geomean_ms": 0.0084,
+  "local_sol": 0.9205,
+  "control_local_sol": 0.9198,
+  "control_job_id": 1796494487,
+  "delta_sol": 0.0007,
+  "timing_protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "aggregate": "single",
+    "seed": 200
+  },
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "correctness_tolerance": {
+    "max_atol": 0.01,
+    "max_rtol": 0.01,
+    "required_matched_ratio": 0.99,
+    "max_error_cap": null,
+    "allow_negative_inf": true
+  },
+  "timer_consistency": {
+    "status": "unavailable",
+    "events_ms": null,
+    "span_ms": null,
+    "wall_ms": null,
+    "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.003,
+      "candidate_local_sol": 0.9282,
+      "control_ms": 0.003,
+      "control_local_sol": 0.9285
+    },
+    {
+      "name": "wl1",
+      "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0027,
+      "candidate_local_sol": 0.9239,
+      "control_ms": 0.0027,
+      "control_local_sol": 0.9245
+    },
+    {
+      "name": "wl2",
+      "uuid": "3ca7457e-e4b1-42a4-b6c7-c0b37c461054",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0043,
+      "candidate_local_sol": 0.9051,
+      "control_ms": 0.0044,
+      "control_local_sol": 0.9033
+    },
+    {
+      "name": "wl3",
+      "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+      "axes": {
+        "len_indptr": 4,
+        "total_q": 172,
+        "total_kv": 172
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0101,
+      "candidate_local_sol": 0.959,
+      "control_ms": 0.0101,
+      "control_local_sol": 0.9588
+    },
+    {
+      "name": "wl4",
+      "uuid": "007ddabb-3c8c-48a1-a693-c0618d32243c",
+      "axes": {
+        "len_indptr": 34,
+        "total_q": 16294,
+        "total_kv": 16294
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.6358,
+      "candidate_local_sol": 0.8938,
+      "control_ms": 0.6359,
+      "control_local_sol": 0.8938
+    },
+    {
+      "name": "wl5",
+      "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+      "axes": {
+        "len_indptr": 28,
+        "total_q": 12251,
+        "total_kv": 12251
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.4611,
+      "candidate_local_sol": 0.8929,
+      "control_ms": 0.4615,
+      "control_local_sol": 0.8928
+    },
+    {
+      "name": "wl6",
+      "uuid": "bc3eb7f5-4695-4087-9683-146d3864843a",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0031,
+      "candidate_local_sol": 0.9303,
+      "control_ms": 0.003,
+      "control_local_sol": 0.9308
+    },
+    {
+      "name": "wl7",
+      "uuid": "3860876f-aa97-4b4c-8016-592689ef76ef",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0027,
+      "candidate_local_sol": 0.9241,
+      "control_ms": 0.0027,
+      "control_local_sol": 0.9241
+    },
+    {
+      "name": "wl8",
+      "uuid": "1cf13773-8521-47d9-a8e6-5652c5b77d47",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0043,
+      "candidate_local_sol": 0.9049,
+      "control_ms": 0.0044,
+      "control_local_sol": 0.9024
+    },
+    {
+      "name": "wl9",
+      "uuid": "3f33d63c-822e-410e-802e-615126af8cf5",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0043,
+      "candidate_local_sol": 0.9049,
+      "control_ms": 0.0044,
+      "control_local_sol": 0.9028
+    },
+    {
+      "name": "wl10",
+      "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 6,
+        "total_kv": 6
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.001953125,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.003,
+      "candidate_local_sol": 0.931,
+      "control_ms": 0.003,
+      "control_local_sol": 0.9306
+    },
+    {
+      "name": "wl11",
+      "uuid": "121a7fdc-3a6a-4c84-8481-233af59214d6",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 1,
+        "total_kv": 1
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 4.76837158203125e-07,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0027,
+      "candidate_local_sol": 0.9237,
+      "control_ms": 0.0027,
+      "control_local_sol": 0.9243
+    },
+    {
+      "name": "wl12",
+      "uuid": "221384a1-1d62-48aa-b062-cc91b0f949fc",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0043,
+      "candidate_local_sol": 0.902,
+      "control_ms": 0.0044,
+      "control_local_sol": 0.9001
+    },
+    {
+      "name": "wl13",
+      "uuid": "9200effe-dc13-4348-a484-6fdaf015f175",
+      "axes": {
+        "len_indptr": 2,
+        "total_q": 34,
+        "total_kv": 34
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0043,
+      "candidate_local_sol": 0.9024,
+      "control_ms": 0.0044,
+      "control_local_sol": 0.8997
+    },
+    {
+      "name": "wl14",
+      "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+      "axes": {
+        "len_indptr": 16,
+        "total_q": 969,
+        "total_kv": 969
+      },
+      "timing_window": "cupti_kernel_span",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0,
+      "candidate_ms": 0.0312,
+      "candidate_local_sol": 0.9807,
+      "control_ms": 0.0313,
+      "control_local_sol": 0.9806
+    }
+  ],
+  "official_evaluation_id": null
+}

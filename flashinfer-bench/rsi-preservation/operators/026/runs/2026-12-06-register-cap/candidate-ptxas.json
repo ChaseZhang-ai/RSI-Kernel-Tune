@@ -1,0 +1,11 @@
+{
+  "triton": "3.5.0",
+  "sha256": "d4f09e312726f567faf503ab3d2023c9aae7c5b95429dc0a7795bf3176f29ff6",
+  "target": "sm_100a",
+  "maxnreg": 64,
+  "used_registers_per_thread": 64,
+  "stack_frame_bytes": 16,
+  "spill_store_bytes": 16,
+  "spill_load_bytes": 16,
+  "shared_bytes": 16
+}

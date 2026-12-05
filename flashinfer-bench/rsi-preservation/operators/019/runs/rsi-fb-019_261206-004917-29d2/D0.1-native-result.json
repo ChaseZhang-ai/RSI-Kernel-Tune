@@ -1,0 +1,23 @@
+{
+  "iter": 0,
+  "decision_id": "D0.1",
+  "change": "Bound split ranges to the live causal tile count and mask query loads for empty ranges while preserving zero FP32 partial vectors and negative-infinity base-two FP32 LSE for the merge.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0466,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "fdaa7caf5e3782d5e60c08ac121ae8d689bfeffa",
+  "base_sha": "582ba9a6a2633ec5ec569ca4f2f8d0c2f9f967ff",
+  "n_workloads": 38,
+  "rsi_run": "rsi-fb-019_261206-004917-29d2",
+  "ncu_job_id": "1796491627",
+  "ncu_scope": "wl0 representative",
+  "ncu_summary": {
+    "time_ns": 9624,
+    "regs_per_thread": 158,
+    "smem_dynamic": 149504,
+    "spill_ld_sectors": 0,
+    "spill_st_sectors": 0,
+    "dominant_launches": 8
+  }
+}

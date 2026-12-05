@@ -36,3 +36,7 @@ Offline SM100 code generation for the exact seed confirmed 128-bit global loads 
 B200 job `1796479187` reached the Triton JIT under NCU. Its GCC build of `cuda_utils.c` failed with `fatal error: Python.h: No such file or directory` using `-I/usr/include/python3.12`. Neither `python3.12-dev` nor `libpython3.12-dev` was installed at the read-only package check, and the standard and virtualenv include locations contained no matching header. The job established the dependency failure and produced no correctness or timing result. Coordination for the shared Python development headers is pending.
 
 Official submission and quota verification are pending authenticated access through the shared dispatcher.
+
+## 2026-12-06 campaign target
+
+The official B200 v1.1 fifth-place entry was Infinigence AI, submission 61796, at 0.844306 SOL. The campaign now targets top five. Use the live ranked cutoff for central staging, with all 14 workloads required to pass and time. The native Forge latency goal remains a separate part of its decision contract. [Official leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200)

@@ -1,0 +1,58 @@
+[
+  {
+    "role": "candidate",
+    "source_sha256": "073e09b04b534a75af7e10da4a900b992a904d5d13f3ffb082d100ec6ee04fd8",
+    "job_id": "1796482214",
+    "expected_workloads": 14,
+    "passed_batches": [
+      7,
+      1,
+      34,
+      170
+    ],
+    "partial_timings": [
+      {
+        "workload": "wl0",
+        "latency_ms_as_printed": 0.0028,
+        "sol_as_printed": 0.7496
+      },
+      {
+        "workload": "wl1",
+        "latency_ms_as_printed": 0.003,
+        "sol_as_printed": 0.767
+      },
+      {
+        "workload": "wl2",
+        "latency_ms_as_printed": 0.0029,
+        "sol_as_printed": 0.7433
+      }
+    ],
+    "local_sol": null,
+    "error": "SSH job exceeded 1980 seconds including time queued for the shared lock."
+  },
+  {
+    "role": "seed",
+    "source_sha256": "c9ae1e82560b1ab0aca422b418a66731bc2fc22a2f6786105fe5ee9d732a39fd",
+    "job_id": "1796482412",
+    "expected_workloads": 14,
+    "passed_batches": [
+      7,
+      1,
+      34
+    ],
+    "partial_timings": [
+      {
+        "workload": "wl0",
+        "latency_ms_as_printed": 0.0028,
+        "sol_as_printed": 0.7459
+      },
+      {
+        "workload": "wl1",
+        "latency_ms_as_printed": 0.003,
+        "sol_as_printed": 0.7659
+      }
+    ],
+    "local_sol": null,
+    "error": "SSH job exceeded 1980 seconds including time queued for the shared lock."
+  }
+]

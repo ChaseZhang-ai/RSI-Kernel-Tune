@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "operator": 18,
+  "evaluator_replay": {
+    "upstream_revision": "a9fa0804c793d438e70850c33fe34426e66d53dd",
+    "image": "solbench-evaluator:a9fa0804-launchfix",
+    "local_image_change": "Provide the launcher header at the fbtriton NVIDIA backend include path.",
+    "gpu": "NVIDIA B200",
+    "clock_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "source_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+    "workloads_passed": 47,
+    "workloads_expected": 47,
+    "official_submission_id": 107617
+  },
+  "archived_failure": {
+    "submission_id": 106238,
+    "source_sha256": "6f737fd76f1dc0bde6fdd8d59a1f62123b320dbfbed144bafea5b66537f928a4",
+    "runtime_errors": 46,
+    "workloads_total": 47,
+    "reproduced_compiler_error": "expected broadcast left input to be a distributed_type"
+  }
+}

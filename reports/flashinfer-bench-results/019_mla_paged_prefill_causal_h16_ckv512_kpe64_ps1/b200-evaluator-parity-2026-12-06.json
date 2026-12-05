@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-06",
+  "operator": 19,
+  "evaluator_replay": {
+    "upstream_revision": "a9fa0804c793d438e70850c33fe34426e66d53dd",
+    "image": "solbench-evaluator:a9fa0804-launchfix",
+    "local_image_change": "Provide the launcher header at the fbtriton NVIDIA backend include path.",
+    "gpu": "NVIDIA B200",
+    "clock_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "source_sha256": "72b016970ee6317508115f51937c8bb9debc6ca06601dac0a788047cec1052ef",
+    "workloads_passed": 38,
+    "workloads_expected": 38,
+    "official_submission_id": null
+  },
+  "archived_failure": {
+    "submission_id": 106246,
+    "source_sha256": "c64fc642f781aee4d09b888fa5163536cc996f69b28b3cdb725ee07575a95a0c",
+    "runtime_errors": 18,
+    "workloads_total": 38,
+    "reproduced_compiler_error": "expected expand_dims input to be a distributed_type"
+  }
+}

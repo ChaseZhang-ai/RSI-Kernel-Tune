@@ -1,0 +1,15 @@
+{
+  "checked_on": "2026-12-06",
+  "timezone": "Asia/Shanghai",
+  "kernel_id": 217,
+  "gpu": "B200",
+  "evaluation_stack_version": "v1.1",
+  "required_rank": 10,
+  "cutoff": {
+    "official_submission_id": 104027,
+    "username": "mlp_enjoyer",
+    "sol_score": 0.667724,
+    "geomean_latency_ms": 0.033067
+  },
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/217/B200"
+}

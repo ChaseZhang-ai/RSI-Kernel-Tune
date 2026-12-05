@@ -4,7 +4,7 @@ Optimize the official B200 score for this one FlashInfer operator. Read `prior/B
 
 Use the shared Nebius B200 for development correctness, compilation, and timing through the native RSI delivery queue and its shared GPU lock. Use the B200 specifications and authentic B200 evidence to select substantive candidates. Archived GB300 results provide historical diagnostics. Preserve all workload semantics and the official integrity checks.
 
-Public web search is available for research on CUDA, Triton, CUTLASS, B200 and kernel algorithms. Use public sources according to their licenses and do not send benchmark data, candidate code, or credentials in search queries. Iterate using the RSI teacher and student for this operator. The coordinator submits each selected trial to SOL and pushes the official score to the GitHub score ledger as it arrives.
+Public web search is available for research on CUDA, Triton, CUTLASS, B200 and kernel algorithms. Use public sources according to their licenses and do not send benchmark data, candidate code, or credentials in search queries. Iterate using the RSI teacher and student for this operator. The central dispatcher is the sole submitter. Preserve the strongest measured seed when a candidate regresses or the difference is within measurement noise. Record the controlled readings and push official score evidence to the GitHub ledger as it arrives. Checkpoint on evaluator acceptance and release the GPU slot while scoring runs. Re-enter only if the official score misses the live cutoff.
 
 ### Normalize every hardware budget to B200
 

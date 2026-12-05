@@ -1,0 +1,12 @@
+{
+  "rsi_run": "rsi-fb-015_261206-030508-350c",
+  "author": "operator coordinator",
+  "teacher_milestone": "teacher-milestone-v1.md",
+  "scope": "Native stop threshold and campaign eligibility metadata",
+  "gate_window": "device",
+  "teacher_target_ms": 0.5467041419545887,
+  "active_proxy_target_ms": 0.005187,
+  "qualification": "Live rank 10 by mean SOL plus full locked workload correctness/timing and exact evaluator replay",
+  "local_scenario_baseline_job": 1796497647,
+  "previous_target_confirmation_job_left_to_finish": 1796499625
+}

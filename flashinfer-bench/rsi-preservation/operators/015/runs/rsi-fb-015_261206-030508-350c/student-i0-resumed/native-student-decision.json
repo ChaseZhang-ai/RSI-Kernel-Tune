@@ -1,0 +1,13 @@
+{
+  "iter": 0,
+  "decision_id": "D0.1+D0.2",
+  "change": "Unified the four-warp producer and merge around a 132-float partition-major scratch record with 64-bit indexing and retained the stationary 16-row query tile with FP32 online softmax state and BF16 dot inputs.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0087,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "51b3732ebacb45a770a5a1654cf15496ead5939f",
+  "base_sha": "80554e7e84efa1b9376e28d10bfcb72ba24d2d10",
+  "n_workloads": 38,
+  "cluster": "nebius-b200-8"
+}

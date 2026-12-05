@@ -1,0 +1,19 @@
+--- milestone.md
++++ milestone.md
+@@ -5 +5 @@
+-Implement destination-passing ragged causal grouped-query prefill over a page-size-one KV cache in Triton. Optimize for rank #1 on SOL-ExecBench B200 with full correctness and timing coverage. The fixed workload roster is in the Worked Example. The eager definition in `eval/leaderboard/problem.json` is the correctness golden. Use `eval/leaderboard.py` through `gpu_entry.sh` for the locked evaluator.
++Implement destination-passing ragged causal grouped-query prefill over a page-size-one KV cache in Triton. Optimize for the top ten on SOL-ExecBench B200 v1.1 with full correctness and timing coverage. The fixed workload roster is in the Worked Example. The eager definition in `eval/leaderboard/problem.json` is the correctness golden. Use `eval/leaderboard.py` through `gpu_entry.sh` for the locked evaluator.
+@@ -7 +7 @@
+-target_ms: 0.5467041419545887
++target_ms: 0.005187
+@@ -10 +10,3 @@
+-- ARCH_REF is the frozen board scoring baseline T_b, geomean of the per-workload device medians [MEASURED, `arch_baseline.json`, job ID unavailable]. The parity divisor is 1.0 per run configuration. The oracle source teaches the architecture. The board timing archive contains no evidence attributing its timing or launch topology to that source.
++Campaign stop threshold is a 5.187 µs device geomean proxy. It comes from the repaired seed and the uniform-latency reduction associated with rank 10. The live tenth-place mean SOL cutoff, full B200 correctness and timing, and the exact standalone evaluator replay govern actual candidate eligibility. The reference paragraph below describes the scoring baseline available at launch.
++
++- ARCH_REF is the frozen board scoring baseline T_b, geomean of the per-workload device medians [MEASURED, `arch_baseline.json`, job ID unavailable]. This is the board reference for computing SOL. The oracle source teaches the architecture. The board timing archive contains no evidence attributing its timing or launch topology to that source.
+@@ -12 +14 @@
+-- Board rank uses the official mean of per-workload SOL scores. The archived v1.1 leader has SOL 0.992423 and a reported aggregate of 0.003516 ms [MEASURED, official submission 77831, snapshot in `prior/top-ten-cutoff.json`]. These are rank context. The archived seed already clears the configured device parity threshold, so the driver can stop before the optimization phase executes. A parity stop certifies only the configured latency comparison.
++- Board rank uses the official mean of per-workload SOL scores. The archived v1.1 leader has SOL 0.992423 and a reported aggregate of 0.003516 ms [MEASURED, official submission 77831, snapshot in `prior/top-ten-cutoff.json`]. These are rank context. The measured seed is below the campaign cutoff at 0.9810 local SOL.
+@@ -171 +173 @@
+-- [ ] Device geomean at or below 0.5467041419545887 ms [MEASURED, ARCH_REF board device geomean, job ID unavailable, parity divisor 1.0]. The raw KEEP watermark and official rank evidence still govern promotion. A passing device time with a missing mechanism reading requires mechanism attribution before phase closure. At this final gate resolve every deferred item as specified in Rules.
++- [ ] Device geomean at or below the 0.005187 ms campaign proxy [ESTIMATE, job 1796497647 anchor and public rank 10]. The raw KEEP watermark and official rank evidence still govern promotion. A passing device time with a missing mechanism reading requires mechanism attribution before phase closure. At this final gate resolve every deferred item as specified in Rules.

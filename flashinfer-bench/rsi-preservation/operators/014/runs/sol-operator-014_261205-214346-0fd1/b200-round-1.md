@@ -1,0 +1,18 @@
+# Native B200 startup and first milestone
+
+Run `sol-operator-014_261205-214346-0fd1` reached GPU 0 through the campaign SSH runner and shared GPU lock. Its entry detected NVIDIA B200, PyTorch 2.9.0 with CUDA 13.0, and CUPTI Python. It locked and verified 1500 MHz SM and 3996 MHz memory clocks. All measured runs and profiler requests use the shared lock.
+
+The optional profiler startup job 1796479073 returned `can't open file 'eval/ncu_probe.py': [Errno 2] No such file or directory` because the original generated card lacked the probe. Forge fell back to timing-only mode. The next local task card has the unmodified shipped probe, and the active frozen evaluator remains byte-identical to its templates.
+
+The job environment probe 1796479133 then reached `safetensors/torch.py:5`, where `from packaging.version import Version` raised `ModuleNotFoundError: No module named 'packaging'`. The coordinator reproduced the import failure, reported it for shared-environment coordination, and restored the import with packaging 26.4 through Forge's per-run `submit.local.toml` environment override. The override sources the campaign environment and adds a dependency directory scoped to this run. The shared Python installation and GPU lock are unchanged.
+
+## Independent agent work
+
+The initial Codex student turn reported exhaustion because the restored card had no milestone. Independent teacher diagnose and patch turns delivered [the first milestone](teacher-milestone-v1.md), SHA-256 `ec347b072ce5056508b719a44a00296b2b63d3ee829ce375a9ff2e5cebdb3cc2`. It prioritizes reproducing the archived workload 22 failure, checking all destination writes, and applying the full frozen numerical and timing gates. Both roles are configured as separate Codex sessions with `gpt-6.2-sol` at medium effort.
+
+The student authored a launch-only probe at native commit `bb1d8e4`. Job 1796479675 was queued before the per-run dependency override and loaded 0/30 workloads because of the missing package. The student queued job 1796479955 at `619647a2dc2cfaa7a3ecde58f8676bca8d673ffc` after the override. Its launch verdict is pending at this checkpoint. The seed source SHA-256 still matches archived submission 107612. These are smoke and environment checks. B200 numerical validation, latency readings, and a distinct submission are pending.
+
+## Additional seed checks
+
+- The offline SM100 compiler replay produced 25 cubins for all 30 dispatches with Triton 3.5.0, matching the shared runner's Triton version. Every PTX target was `sm_100a`. The maximum shared requirement was 65,544 bytes per CTA in the dense specialization.
+- Run `python sparse_ownership.py` from the repository root with NumPy and safetensors, using the restored card described in [the bootstrap record](README.md). The coordinator's host model matched the causal rule for all 18 sparse workloads against the official indptr arrays. For workload 22 it assigned one owner per row to 36 visible and 10,107 empty rows. The check covers integer ownership in the host model.

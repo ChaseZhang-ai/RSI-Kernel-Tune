@@ -1,0 +1,43 @@
+{
+  "ms": 0.0219,
+  "n_workloads": 7,
+  "workloads": [
+    "wl0",
+    "wl1",
+    "wl2",
+    "wl3",
+    "wl4",
+    "wl5",
+    "wl6"
+  ],
+  "ms_device": 0.0053,
+  "host_enqueue_ms": 0.0122,
+  "device_window_basis": "cupti_kernel_span",
+  "samples_ms": [
+    0.0224,
+    0.0226,
+    0.0219
+  ],
+  "chosen_job": 1796484095,
+  "source_sha256": "e8cdfd8fd54725feb46ea6ad91cf93308ad89851a3657ba5dd1fee3ca252e44d",
+  "samples": [
+    {
+      "job": 1796479322,
+      "e2e_ms": 0.0224,
+      "device_ms": 0.0053,
+      "local_sol": 0.5772
+    },
+    {
+      "job": 1796482147,
+      "e2e_ms": 0.0226,
+      "device_ms": 0.0053,
+      "local_sol": 0.5769
+    },
+    {
+      "job": 1796484095,
+      "e2e_ms": 0.0219,
+      "device_ms": 0.0053,
+      "local_sol": 0.5766
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "iter": 8,
+  "decision_id": "D1.2",
+  "change": "Switched streaming weight loads from noncoherent L1 retention to default coherent caching and verified in offline B200 PTX that both tile specializations retain 32-byte loads and stores and the odd-tail store remains predicated.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "a2c946948c77fd5ae1cba186a9289d632a337a2c",
+  "base_sha": "29c8d61bc7f82bf8a0dcb906874f287dad2d5b9d",
+  "full_job": "1796495274",
+  "ncu_job": "1796495325"
+}

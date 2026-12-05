@@ -1,0 +1,7 @@
+# Default coherent caching for streaming weight loads
+
+The [student tested](student-decision.json) replacing the noncoherent L1 retention modifier on the streaming weight load with default coherent caching under D1.2 in the [independent teacher milestone](../round-04-34-row-warps/milestone.md). The change retains wide accesses and the prior round's activation and destination policies. Native commit `a2c946948c77fd5ae1cba186a9289d632a337a2c` contains the [exact source](submission.py). The [patch](weight-cache.patch) applies to the streaming-store trial.
+
+Locked B200 GPU 2 job `1796495274` passed and timed all seven workloads at **0.6678 local SOL** and **5.3 µs** across the group. The exact #106629 same-device seed scored **0.6879** at **5.2 µs**. The streaming workloads increased from the parent's repeated 25.3 and 20.4 µs to **28.6 and 23.5 µs**. This controlled change regressed both streaming workloads. Retain noncoherent L1 caching for the weight in the operator seed. [Trial result](b200-gpu2-job-1796495274.json) · [Parent repeat](../round-06-stream-store-cache/b200-gpu2-job-1796495167.json) · [Same-device control](../round-01-alignment/b200-gpu2-seed-job-1796493893.json)
+
+Replay through the frozen card's locked full-group `all` job on B200 at verified 1500/3996 MHz clocks. Require cold-L2 CUPTI timing and numeric correctness for all seven workloads. Compare the two large-batch timings to isolate the workloads reached by this cache policy.

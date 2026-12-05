@@ -1,0 +1,23 @@
+[
+  {
+    "batch_size": 1,
+    "workloads": 15,
+    "local_geomean_ms": 0.013316584812598486,
+    "local_mean_sol": 0.9256066666666667,
+    "contribution_to_global_deficit": 0.02374255319148936
+  },
+  {
+    "batch_size": 16,
+    "workloads": 16,
+    "local_geomean_ms": 0.021185750641251215,
+    "local_mean_sol": 0.9368875,
+    "contribution_to_global_deficit": 0.02148510638297872
+  },
+  {
+    "batch_size": 64,
+    "workloads": 16,
+    "local_geomean_ms": 0.0458126131792859,
+    "local_mean_sol": 0.96273125,
+    "contribution_to_global_deficit": 0.012687234042553192
+  }
+]

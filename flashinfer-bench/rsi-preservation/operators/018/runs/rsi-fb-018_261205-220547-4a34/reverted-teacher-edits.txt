@@ -1,0 +1,77 @@
+*** Begin Patch
+*** Update File: milestone.md
+@@
+ | M1 | Evaluate one long-route split-size change against that baseline | D1.1 | M1-gate |
++| M2 | Certify the warm-start resource topology on the retained delivery | D2.1 | M2-gate |
+@@
+ D0.1 -> M0-gate (PASS) -> D1.1 -> M1-gate
++D0.1 + retained M1 tree -> D2.1 -> M2-gate
+@@
+-## 4. Known dead ends
++### D2.1 Certify D0.1 resource topology by dispatch route
++
++- **Action** — Certify each route's intermediate handoffs, shared-memory accesses and paired issue-order and live-set budget against the digest-matched B200 warm start.
++- **Purpose** — Catch a change in intermediate residency, cache reuse or the cross-iteration gather that the full-card timing alone cannot identify.
++- **Trigger condition** — M1 has ruled on the split-size candidate. Profile the retained tree through the native entry point using the route witnesses in Worked Example. [ESTIMATE] If the probe falsifies a topology row, restoring only that handoff, wait relation or fragment lifetime is a candidate for a same-tree B200 A/B.
++- **Cost** — The all-head producer keeps FP32 normalization state and the numerator live across tiles. CTA exchanges occupy shared memory through their last reader. Split routes also write and reread the global numerator and statistics. See Worked Example for the measured shared footprint and segment budgets.
++- **Depends on** — ⇐ D0.1, D1.1. The retained M1 tree is either the accepted candidate or the warm-start control.
++
++**Intermediate consumption and shared exchanges** [MEASURED, B200 cubin evidence in Worked Example]. The small and merge kernels have no MMA-to-MMA intermediate.
++
++| Route or handoff | Consumer, ownership and lifetime | Shared write | Shared read |
++|---|---|---|---|
++| Direct per-head | Gathered content is redistributed before FP32 scoring and reused for the weighted reduction. The content query is redistributed for broadcast. Warp partials feed CTA reductions, and packed output is redistributed for the destination store. | Content \`STS.64\`, query \`STSM.16.M88\`, reductions \`STS\`, output \`STSM.16.M88.4\` | Content \`LDS.64\`, query \`LDSM.16.M88.4\`, reductions \`LDS\`, output \`LDSM.16.M88\` |
++| All-head query and cache feed | Query tiles feed content and positional score chains in head-by-feature ownership. The content tile lands once. The score consumes it transposed as feature-by-page and the value chain consumes the same landing as page-by-feature. Reuse storage only after its final reader. | Queries \`STS.128\`. Single-tile cache uses global loads and \`STS.128\`. Looping cache uses \`LDGSTS.E.BYPASS.128\`. | Query and score cache fragments \`LDSM.16.M88.4\`, value content fragments \`LDSM.16.MT88.4\` |
++| All-head IDs and CTA reductions | Looping decode stages the two page-ID views through cache address formation. Single-tile decode uses register-held IDs from global loads. Cross-warp score/statistic reductions and any slot-owner reduction use CTA scratch until the corresponding result is read. | Loop IDs \`LDGSTS.E\`, reductions \`STS\` | IDs and reductions \`LDS\` |
++| All-head content score → positional score | The producer owns head-by-page FP32 accumulators. The consumer extends the same orientation through its accumulator input. A shared round trip or reshuffle falsifies accumulator continuity. | Register accumulator | Register accumulator |
++| All-head combined score → value MMA | The score has head-by-page accumulator ownership. Value A needs a BF16 head-by-page fragment with different lane ownership. [SOURCE: smem] Exchange the packed weights after the last FP32 use. A spill-free, correctness-passing accumulator-to-A lane bijection falsifies the need for the exchange. | \`STSM.16.M88.2\` | \`LDSM.16.M88.4\` |
++| All-head numerator → destination or split handoff | Direct output normalizes in FP32 before BF16 output. Split decode writes the unnormalized numerator (FP32 for single row, BF16 for batched) and FP32 peak and denominator to the row's global slots. Merge consumes only its live slots for that row and head. An extra content fetch, cross-row read or premature tile reuse falsifies the respective handoff. | Numerator layout \`STS.128\` | FP32 partial \`LDS.128\`, BF16 partial or direct destination \`LDSM.16.MT88.4\` |
++| Merge, one-pass or streaming | Group maxima, denominators and numerator fragments feed FP32 weighted reductions. Streaming carries the result across groups. The final packed result passes through the output layout exchange, and only the owning output part writes LSE. | Reductions \`STS\`. Output \`STS.U16\` for single row and \`STS.64\` for batched. | Reductions \`LDS\`. Output \`LDS.U16\` for single row and \`LDS.64\` for batched. |
++
++**Issue order and coexisting fragments** [MEASURED, B200 SASS and live-range evidence in Worked Example]. Each segment has a corresponding upper bound on non-accumulator live GPR words in Worked Example.
++
++| Route | Ordered segments and live fragments |
++|---|---|
++| Direct per-head | **Gather/score** resolves the current page IDs, interleaves independent query and cache loads, and reduces content and positional operands with page masks and address state live. **Weights/value** starts after the score peak and keeps content, weights, denominator and value partials through the weighted reduction. **Output** packs the normalized result and retains packed values and destination state through the stores. The exchanges are CTA-local and there is no cross-tile wait. |
++| All-head single-tile producer | **Feed** resolves current IDs and lands queries and cache via synchronous loads/stores, with masks, addresses and feed fragments live. **Score** consumes that tile after the shared rendezvous, interleaving operand reads with content HMMA and extending the score with positional HMMA. **Normalize/pack** consumes the score into FP32 peak, denominator and weights. **Value** uses the packed weight and retained content fragments with the FP32 numerator. **Output** exchanges and publishes the FP32 split partial and statistics. Shared barriers protect the same tile's handoffs. There is no next tile to prime or wait for. |
++| All-head looping producer | **Prologue** stages queries, issues and waits for tile-zero IDs, then primes one cache tile and the following tile's IDs. **Score** begins with the copy wait for cache tile i and IDs i+1, issued by the prologue for i=0 and by the preceding iteration thereafter. Query/cache fragments and score coexist with carried FP32 numerator/statistics and next-tile address state. **Normalize/pack** consumes the score, rebases the numerator and prepares the next gather with FP32 row scalars, decay and transient weights live. **Value** reads packed weights and the same content landing. The running state, value operands and next addresses coexist. Looping split producers begin the next cache refill among the final value HMMAs after the last content read. Direct all-head starts that refill after the final value HMMA issue. **Tail** finishes issuing cache i+1 and IDs i+2 while carrying numerator/statistics and masked address state. Copy groups advance into the following score segment. The exit copy drain finishes pending groups before scratch reuse. **Output** exchanges the result with final statistics and destination state live. The HMMAs are per-warp and the observed waits are copy-group waits. |
++| Merge, one-pass or streaming | **Slot/stats** resolves the slot mask and issues global reads for maxima and sums, with numerator loads interleaved with peak and scale work. Slot/address state, maxima and incoming partials can coexist with carried FP32 state. **Weighted reduction** keeps group weights and partials with the FP32 peak, denominator and numerator until their last use. One-pass has a single group. Streaming carries only its reduction state to the next group. **Output** normalizes and packs, then exchanges the result while retaining the statistics and destination address. There is no asynchronous tile wait. |
++
++- End the upstream FP32 score or weight live range at its last FP32 reduction or BF16 conversion use. End FP32 result fragments at the partial or destination handoff. If a cap is exceeded or spill grows, first shorten dead index, mask and conversion lifetimes, then rematerialize cheap addresses or restrict operands to their current consumer. A persistent overage falsifies the corresponding coexistence budget and goes to meta with the route, segment and live fragments.
++
++### M2-gate
++
++- [ ] Mechanism-verification line [VERIFY: correctness] Require a B200 route probe PASS through the native entry point for both destinations and the applicable split-slot handoffs. Attach the report's per-exchange atoms, wait targets and paired live-range bounds for each route. Use the manually inspected cubins as report evidence.
++- [ ] [VERIFY: ncu-direct] On the same route witnesses, compare local spill sectors to the unchanged warm start and require no increase. For looping decode with nonzero warm-start \`tensor_pct\`, require at least 0.75× the matching witness reading [ESTIMATE, margin for detecting lost overlap]. Record both readings. If the tensor line misses, inspect warm-up and the previous-iteration copy dependency before attributing the miss to live-set pressure.
++- [ ] Use the retained tree's complete Forge result if the topology is confirmed by an evidence-only delivery. If a repair is delivered, require full-card correctness and compare device geomeans with the retained M1 tree under the same window. Reject a repair with a supported regression. Apply the four-state ruling to each line. PASS needs evidence. Remove N/A only for structural inapplicability. There is no later receiving gate for DEFERRED. Any applicable line that remains unresolved requires the Rules-section INFEASIBLE evidence before final closure.
++
++## 4. Known dead ends
+@@
+ - Use the actual CSR row intervals in Forge's diagnostic check to derive live split counts and verify the slot handoff. The totals in the table establish allocation and grid size. Row boundaries determine which slots are live.
++
++**D2.1 B200 topology witnesses.** [MEASURED, Nebius B200 GPU 0, Triton 3.5.0, \`/tmp/mla-sm100-compile.2rimn6\` on the runner] SM100 cubin instruction sections for the card witnesses match the B200 JIT cache from the prior run of the same source digest (\`6188a487…\`). Forge job 1796485916 supplies full-card warm-start execution coverage and job 1796486898 supplies the small-route NCU reading. The synthetic single-row streaming merge is outside the card and its SASS and live ranges are SM100 compile evidence [MEASURED, compile capture].
++
++| Route and witness | Dynamic shared bytes per CTA [MEASURED, cubin metadata] | Non-accumulator cap by segment [ESTIMATE, derived below] |
++|---|---:|---|
++| Per-head direct, wl0 | 8192 | 53 / 54 / 39 |
++| All-head direct, wl1 | 56576 | 144 / 163 / 154 / 196 / 163 / 95 |
++| Single-row single-tile split producer, wl2 and wl11 | 83968 | 92 / 90 / 19 / 93 / 73 |
++| Single-row looping split producer, wl10 | 56576 | 122 / 142 / 131 / 191 / 128 / 76 |
++| Batched short split producer, wl15 | 56576 | 129 / 148 / 140 / 186 / 141 / 75 |
++| Batched long split producer, wl46 | 56576 | 122 / 141 / 132 / 192 / 127 / 71 |
++| Single-row one-pass merge, wl2 / wl4 / wl11 and wl10 / wl9 (slot tiles 8 / 16 / 32 / 64) | 1024 | 20 / 24 / 18, 24 / 22 / 17, 28 / 29 / 18, 37 / 39 / 16 |
++| Batched streaming merge, wl15 and wl46 | 4096 | 51 / 52 / 16 |
++| Single-row streaming merge, synthetic 4160 pages | 2048 | 29 / 29 / 16 |
++
++- The entries use the measured \`nvdisasm\` peak live GPR count in each listed segment as a conservative upper bound on its non-accumulator subset. Segment boundaries are first score read or loop copy wait, end of score HMMA, first value operand reload, end of value HMMA and exit copy drain as applicable. For per-head decode the cuts are first exponentiation and first output pack. For merge they are first exponentiation and final reciprocal. The synthetic streaming producer shares the wl10 specialization. Counts describe live words per thread in the compiled witnesses. Launch allocation and candidate spill are assessed separately.
+*** End Patch
+
+*** Begin Patch
+*** Update File: milestone.md
+@@
+-- End the upstream FP32 score or weight live range at its last FP32 reduction or BF16 conversion use. End FP32 result fragments at the partial or destination handoff. If a cap is exceeded or spill grows, first shorten dead index, mask and conversion lifetimes, then rematerialize cheap addresses or restrict operands to their current consumer. A persistent overage falsifies the corresponding coexistence budget and goes to meta with the route, segment and live fragments.
++- The looping witnesses use `DEPBAR.LE SB0, 0x0` at the initial ID wait, tile-entry copy wait and exit drain [MEASURED, B200 cubin evidence in Worked Example]. End the upstream FP32 score or weight live range at its last FP32 reduction or BF16 conversion use. End FP32 result fragments at the partial or destination handoff. If a cap is exceeded or spill grows, first shorten dead index, mask and conversion lifetimes, then rematerialize cheap addresses or restrict operands to their current consumer. A persistent overage falsifies the corresponding coexistence budget and goes to meta with the route, segment and live fragments.
+@@
+-- [ ] Use the retained tree's complete Forge result if the topology is confirmed by an evidence-only delivery. If a repair is delivered, require full-card correctness and compare device geomeans with the retained M1 tree under the same window. Reject a repair with a supported regression. Apply the four-state ruling to each line. PASS needs evidence. Remove N/A only for structural inapplicability. There is no later receiving gate for DEFERRED. Any applicable line that remains unresolved requires the Rules-section INFEASIBLE evidence before final closure.
++- [ ] Use the retained tree's complete Forge result if the topology is confirmed by an evidence-only delivery. If a repair is delivered, require full-card correctness and compare device geomeans with the retained M1 tree under the same window. Reject a repair with a supported regression. Apply the four-state ruling to each line. Record PASS with evidence and remove N/A only for structural inapplicability. DEFERRED requires a named receiving gate, so settle every applicable line here as PASS or document INFEASIBLE under template A.6 with a metric-by-metric reference comparison.
+*** End Patch

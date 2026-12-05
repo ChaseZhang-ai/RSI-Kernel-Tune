@@ -7,3 +7,5 @@ Locked B200 job `1796490506` passed and timed 7/7 with a 5.1 µs geometric mean 
 The [replay test](test_addressing.py) passed in the Triton CPU interpreter on the five small dense batches and on strided input, weight, and destination with a padding canary. Run `OMP_NUM_THREADS=1 python test_addressing.py` with Torch and Triton installed. The locked native full-card job exercised both GPU streaming variants.
 
 The generated milestone set the internal stop threshold to the board's 9.170 µs scoring baseline. Forge stopped on that machine-readable field despite the 0.6909 local SOL. The task's separate 1.2134203 µs device target remains the internal optimization target for continuation. Only full-workload local SOL against the live rank-5 cutoff governs dispatcher eligibility.
+
+The already-queued locked replay completed 7/7 with local SOL below rank 5. The controller was checkpointed while the detached replay continued. After the replay, I restored only the run-local milestone's `target_ms` to the frozen task's 1.2134203 µs value. The archived teacher milestone records the original text. [Locked replay](b200-replay-job-1796491848.json)

@@ -12,6 +12,7 @@ import triton
 from triton.backends.compiler import GPUTarget
 from triton.backends.nvidia.compiler import CUDAOptions
 from triton.compiler import ASTSource
+from triton.runtime.jit import JITFunction
 
 
 class TensorArgument:
@@ -79,9 +80,9 @@ def main():
     cases = {}
     run_source = ast.parse(inspect.getsource(candidate.run))
     launch_names = dict.fromkeys(
-        node.func.value.id for node in ast.walk(run_source)
-        if isinstance(node, ast.Call) and isinstance(node.func, ast.Subscript)
-        and isinstance(node.func.value, ast.Name)
+        node.value.id for node in ast.walk(run_source)
+        if isinstance(node, ast.Subscript) and isinstance(node.value, ast.Name)
+        and isinstance(getattr(candidate, node.value.id, None), JITFunction)
     )
     for name in launch_names:
         kernel = getattr(candidate, name)

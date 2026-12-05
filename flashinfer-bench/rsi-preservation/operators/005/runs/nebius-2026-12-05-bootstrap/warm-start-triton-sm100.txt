@@ -1,0 +1,5 @@
+Triton 3.9.0
+_strided_gemm {} 8192 shared bytes 44528 cubin bytes
+_tma_gemm {'TM': 32, 'TN': 64, 'TK': 128, 'WORKERS': 116, 'SWAP': True, 'TMA_STORE': True} 102448 shared bytes 39224 cubin bytes
+_tma_gemm {'c': None, 'TM': 128, 'TN': 256, 'TK': 64, 'WORKERS': 94, 'SWAP': False, 'TMA_STORE': False} 196656 shared bytes 155240 cubin bytes
+_tma_gemm {'c': None, 'TM': 128, 'TN': 256, 'TK': 64, 'WORKERS': 111, 'SWAP': False, 'TMA_STORE': False} 196656 shared bytes 155240 cubin bytes

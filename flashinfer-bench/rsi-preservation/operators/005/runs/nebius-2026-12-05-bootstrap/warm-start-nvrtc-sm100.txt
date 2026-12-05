@@ -1,0 +1,8 @@
+NVRTC status, major, minor: (<nvrtcResult.NVRTC_SUCCESS: 0>, 13, 3)
+FACT target native gemv_direct_2 dyn/static=0/1136 regs=34 CTA cap=3
+FACT target native mma_8_16_7_8_swap dyn/static=6144/1600 regs=64 CTA cap=4
+FACT target native mma_16_8_7_8_normal dyn/static=8192/1600 regs=64 CTA cap=4
+FACT target native mma_16_16_7_8_normal dyn/static=12288/2160 regs=86 CTA cap=2
+FACT target native mma_32_16_7_8_normal dyn/static=24576/3168 regs=122 CTA cap=2
+FACT target native mma_32_32_8_7_normal dyn/static=35840/5136 regs=128 CTA cap=2
+Compiled variants: 6

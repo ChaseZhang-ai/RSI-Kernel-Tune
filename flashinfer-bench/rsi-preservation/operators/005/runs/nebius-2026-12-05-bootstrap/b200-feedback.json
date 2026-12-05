@@ -1,0 +1,38 @@
+{
+  "kernel_id": 214,
+  "evaluation_stack": "v1.1",
+  "public_snapshot_utc": "2026-12-05T13:39:53.620834+00:00",
+  "public_leaderboard": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/214/B200",
+  "public_leader": {"id": 77722, "name": "Golden Bridge", "sol": 0.738054, "latency_ms": 0.006159},
+  "warm_start": {
+    "sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+    "id": 106581,
+    "collection_id": 107909,
+    "passed": 17,
+    "total": 17,
+    "sol": 0.669531,
+    "latency_ms": 0.007564,
+    "public_rank": null,
+    "leader_minus_warm_start_sol": 0.068523
+  },
+  "latest_visible_b200": [
+    {"id": 112236, "status": "PENDING_RESULT"},
+    {"id": 112224, "status": "COMPLETED", "is_correct": true, "sol": 0.721511, "latency_ms": 0.006467},
+    {"id": 112209, "status": "COMPLETED", "is_correct": true, "sol": 0.731747, "latency_ms": 0.006262},
+    {"id": 112193, "status": "COMPLETED", "is_correct": false, "sol": 0.595914, "latency_ms": 0.006724},
+    {"id": 112168, "status": "COMPLETED", "is_correct": true, "sol": 0.733319, "latency_ms": 0.006189}
+  ],
+  "archived_campaign_results": [
+    {
+      "id": 107949, "description": "latest archived", "timed": 15, "total": 17, "reported_sol": 0.354655,
+      "runtime_errors": [
+        {"M": 1, "uuid": "b01eaa0e-4579-4d3a-a2d5-4c32360db254"},
+        {"M": 4, "uuid": "836551f9-5866-4fca-b5f7-881bc393ea80"}
+      ]
+    },
+    {
+      "id": 107831, "description": "best archived incomplete", "timed": 16, "total": 17, "reported_sol": 0.630355,
+      "runtime_errors": [{"M": 55, "uuid": "00dcf020-d394-49fe-bec8-6071a4043eec"}]
+    }
+  ]
+}

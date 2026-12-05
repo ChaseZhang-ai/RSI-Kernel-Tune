@@ -1,0 +1,47 @@
+{
+  "source": "flashinfer-bench/rsi-preservation/operators/005/current/kernel.py",
+  "arch": "sm100",
+  "ok": true,
+  "conclusions": [
+    {
+      "target": "static",
+      "status": "ok",
+      "detail": "no blocking rule fired",
+      "line": 0
+    },
+    {
+      "target": "cuda-inline",
+      "status": "ok",
+      "detail": "compiled for sm_100a (-gencode=arch=compute_100a,code=sm_100a, -O3, --use_fast_math)",
+      "line": 21
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 9:13:): this check is about the target, not about the call the harness will make",
+      "line": 388
+    },
+    {
+      "target": "triton",
+      "status": "unknown",
+      "detail": "Triton failed before code generation (triton.compiler.errors.CompilationError: at 14:17:): this check is about the target, not about the call the harness will make",
+      "line": 404
+    },
+    {
+      "target": "cutedsl",
+      "status": "ok",
+      "detail": "no CuTe DSL kernel in this submission",
+      "line": 0
+    }
+  ],
+  "findings": [],
+  "notes": [
+    "CUDA sources are compiled with the board's flags (sm_100a, -O3, --use_fast_math) and not run; a submission's own extra flags are reflected through the static rules, not through this build"
+  ],
+  "targets": [
+    "cuda-inline",
+    "cutedsl",
+    "static",
+    "triton"
+  ]
+}

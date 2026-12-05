@@ -1,0 +1,21 @@
+[task]
+language = "triton"
+arch = "sm100"
+dev_arch = "sm100"
+
+[leaderboard]
+suite = "sol-execbench"
+card = "leaderboard/card"
+
+[agent.teacher]
+backend = "codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+
+[agent.student]
+backend = "codex"
+model = "gpt-6.2-sol"
+effort = "medium"
+
+[target]
+ms = 0.0014135234

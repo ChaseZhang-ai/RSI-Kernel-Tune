@@ -46,7 +46,15 @@
       "cold_start_job_id": 1796479106,
       "cold_start_exit_code": 1,
       "cold_start_error": "safetensors.torch: ModuleNotFoundError: No module named 'packaging'",
-      "correctness": "pending"
-    }
+      "correctness": "no verdict",
+      "job_id": 1796479376,
+      "correctness_workload_count": 0,
+      "expected_workloads": 19
+    },
+    "native_job_env_preflight": {
+      "job_id": 1796479317,
+      "error": "safetensors.torch: ModuleNotFoundError: No module named 'packaging'"
+    },
+    "fresh_run": "rsi-fb-020_261205-220831-b367"
   }
 }

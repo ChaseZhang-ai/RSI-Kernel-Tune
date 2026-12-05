@@ -1,0 +1,7 @@
+# Two warps per CTA for the short tiers
+
+The [student tested](student-decision.json) two warps per CTA across the three contiguous short-batch dispatch tiers with the same shard counts and row replication. The student compiled both shard specializations for B200 and measured eight bytes of shared memory in each. Native commit `a0245e6a1fa7f3af05c3dd300f30071cce574f34` contains the [exact source](submission.py). The [patch](two-warp-short-tiers.patch) applies to the one-warp trial. The independent [teacher milestone](../teacher-milestone-v2.md) defined the comparison.
+
+Locked B200 GPU 2 job `1796499533` passed and timed **7/7** at **0.6829 local SOL** and **5.3 µs**. It recovered part of the one-warp loss of 0.6760 and 5.4 µs. The same-card exact seed measured **0.6875** at **5.2 µs**. A wider short-row reduction still gave the better full-group result. The independent teacher's audit patch reached a plateau and Forge reverted the patch and its workspace segment at the same 5.2 µs best. [Trial result](b200-gpu2-job-1796499533.json) · [One-warp trial](../round-02-one-warp-short-tiers/b200-gpu2-job-1796499393.json) · [Same-card seed](../b200-gpu2-seed-job-1796497492.json) · [Native patch disposition](teacher-patch-disposition.json)
+
+Replay through the repaired card's locked full-group `all` job on SM100 at verified 1500/3996 MHz clocks. Require cold-L2 CUPTI timing and numeric correctness on all seven workloads. Profile both short shard specializations to compare launch width and shared resource use.

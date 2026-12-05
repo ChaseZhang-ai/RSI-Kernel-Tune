@@ -1,0 +1,11 @@
+diff --git a/kernel.py b/kernel.py
+index 6bf6c85..ae6f09e 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -11,3 +11,3 @@ _ROW_CONFIGS = (
+-    (6, 4, 1),
+-    (34, 4, 1),
+-    (79, 2, 1),
++    (6, 4, 2),
++    (34, 4, 2),
++    (79, 2, 2),

@@ -1,0 +1,11 @@
+{
+  "iter": 4,
+  "decision_id": "D1.1",
+  "change": "Set all three contiguous short-batch bands to two warps per CTA with the existing shard counts and full-row replication, and verified both shard specializations compile for B200 with two warps and 8 bytes of shared memory.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "a0245e6a1fa7f3af05c3dd300f30071cce574f34",
+  "base_sha": "d376e366d9819de33a30b42b2e64d80feb2b3b8d",
+  "full_job": "1796499533",
+  "ncu_job": "1796499588"
+}

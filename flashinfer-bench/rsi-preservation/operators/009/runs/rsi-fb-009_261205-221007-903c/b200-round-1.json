@@ -1,0 +1,1064 @@
+{
+  "checked_at_date": "2026-12-06",
+  "b200_v1_1_rank_five": {
+    "rank": 5,
+    "submission_id": 55531,
+    "sol_score": 0.534421
+  },
+  "probe": {
+    "job": "1796487939",
+    "path": "tests/d02_pointer_coordinates.py",
+    "status": "PASS",
+    "max_diff": 0.0
+  },
+  "development_evaluations": [
+    {
+      "job": "1796485935",
+      "rsi_commit": "f567b141cd2d95aa2f2b584f593490b315301df8",
+      "source": "candidates/d01.py",
+      "sha256": "698dafd9a6282e2593db5d5ca51cec226fae47da5e88803744a1598b318f8d94",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0252,
+      "local_mean_sol": 0.3868,
+      "workloads": [
+        {
+          "uuid": "b0a78c88-11ee-4f4e-a818-184c13c6f2e5",
+          "name": "wl0",
+          "axes": {
+            "M": 6
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4516
+        },
+        {
+          "uuid": "107f3ae3-6c78-43c6-acd3-5e080208f536",
+          "name": "wl1",
+          "axes": {
+            "M": 1
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0074,
+          "sol": 0.5668
+        },
+        {
+          "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+          "name": "wl2",
+          "axes": {
+            "M": 34
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0128,
+          "sol": 0.3852
+        },
+        {
+          "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+          "name": "wl3",
+          "axes": {
+            "M": 17
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4413
+        },
+        {
+          "uuid": "e23cf1f3-9437-4a46-8fce-f4e286db5178",
+          "name": "wl4",
+          "axes": {
+            "M": 952
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.032,
+          "sol": 0.3256
+        },
+        {
+          "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+          "name": "wl5",
+          "axes": {
+            "M": 16
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4824
+        },
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "name": "wl6",
+          "axes": {
+            "M": 172
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0161,
+          "sol": 0.3899
+        },
+        {
+          "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+          "name": "wl7",
+          "axes": {
+            "M": 16294
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2815,
+          "sol": 0.269
+        },
+        {
+          "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+          "name": "wl8",
+          "axes": {
+            "M": 12251
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2147,
+          "sol": 0.2858
+        },
+        {
+          "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+          "name": "wl9",
+          "axes": {
+            "M": 64
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0126,
+          "sol": 0.3836
+        },
+        {
+          "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+          "name": "wl10",
+          "axes": {
+            "M": 63
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0127,
+          "sol": 0.3761
+        },
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "name": "wl11",
+          "axes": {
+            "M": 2
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0108,
+          "sol": 0.4191
+        },
+        {
+          "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+          "name": "wl12",
+          "axes": {
+            "M": 93
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0144,
+          "sol": 0.3867
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "name": "wl13",
+          "axes": {
+            "M": 4
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.451
+        },
+        {
+          "uuid": "34442751-7a39-4c04-b644-51d59670281b",
+          "name": "wl14",
+          "axes": {
+            "M": 289
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0164,
+          "sol": 0.4241
+        },
+        {
+          "uuid": "c024ea6f-609d-43fd-b2f3-373a23f6377a",
+          "name": "wl15",
+          "axes": {
+            "M": 5
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4547
+        },
+        {
+          "uuid": "36e150b3-eda5-44b1-b967-c76f2874b300",
+          "name": "wl16",
+          "axes": {
+            "M": 25
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4432
+        },
+        {
+          "uuid": "ad06a472-befb-404d-8989-d1aac9cfea8f",
+          "name": "wl17",
+          "axes": {
+            "M": 8
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4473
+        },
+        {
+          "uuid": "289bfc8a-6705-40fc-a686-863d3e8366e9",
+          "name": "wl18",
+          "axes": {
+            "M": 492
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0219,
+          "sol": 0.3371
+        },
+        {
+          "uuid": "bc2ff685-f855-40e2-9890-991117e88b29",
+          "name": "wl19",
+          "axes": {
+            "M": 14915
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2412,
+          "sol": 0.3358
+        },
+        {
+          "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+          "name": "wl20",
+          "axes": {
+            "M": 32
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.011,
+          "sol": 0.4519
+        },
+        {
+          "uuid": "7e8ab916-0ca2-4efa-a460-1704a3c2a0dd",
+          "name": "wl21",
+          "axes": {
+            "M": 12853
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2322,
+          "sol": 0.2848
+        },
+        {
+          "uuid": "e2492f59-04ad-46ad-a9c1-6d3afefcc5db",
+          "name": "wl22",
+          "axes": {
+            "M": 11006
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2387,
+          "sol": 0.2033
+        },
+        {
+          "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+          "name": "wl23",
+          "axes": {
+            "M": 8828
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1644,
+          "sol": 0.3116
+        },
+        {
+          "uuid": "21b49277-3af2-4580-bbe0-1fdf52f8a427",
+          "name": "wl24",
+          "axes": {
+            "M": 128
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0143,
+          "sol": 0.3632
+        }
+      ]
+    },
+    {
+      "job": "1796488759",
+      "rsi_commit": "e059c9377f90771e49d88713f68b5b54d20f6d6a",
+      "source": "candidates/d02.py",
+      "sha256": "9e852f15717fb4124e72feb07401c5e3c9a045f7ca25e072c8a8cb875609831f",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0247,
+      "local_mean_sol": 0.3986,
+      "workloads": [
+        {
+          "uuid": "b0a78c88-11ee-4f4e-a818-184c13c6f2e5",
+          "name": "wl0",
+          "axes": {
+            "M": 6
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4525
+        },
+        {
+          "uuid": "107f3ae3-6c78-43c6-acd3-5e080208f536",
+          "name": "wl1",
+          "axes": {
+            "M": 1
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0074,
+          "sol": 0.5668
+        },
+        {
+          "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+          "name": "wl2",
+          "axes": {
+            "M": 34
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0128,
+          "sol": 0.3854
+        },
+        {
+          "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+          "name": "wl3",
+          "axes": {
+            "M": 17
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4431
+        },
+        {
+          "uuid": "e23cf1f3-9437-4a46-8fce-f4e286db5178",
+          "name": "wl4",
+          "axes": {
+            "M": 952
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.032,
+          "sol": 0.325
+        },
+        {
+          "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+          "name": "wl5",
+          "axes": {
+            "M": 16
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4826
+        },
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "name": "wl6",
+          "axes": {
+            "M": 172
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0161,
+          "sol": 0.3895
+        },
+        {
+          "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+          "name": "wl7",
+          "axes": {
+            "M": 16294
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.251,
+          "sol": 0.3544
+        },
+        {
+          "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+          "name": "wl8",
+          "axes": {
+            "M": 12251
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1889,
+          "sol": 0.3832
+        },
+        {
+          "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+          "name": "wl9",
+          "axes": {
+            "M": 64
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0126,
+          "sol": 0.3839
+        },
+        {
+          "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+          "name": "wl10",
+          "axes": {
+            "M": 63
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0127,
+          "sol": 0.3759
+        },
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "name": "wl11",
+          "axes": {
+            "M": 2
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0108,
+          "sol": 0.4188
+        },
+        {
+          "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+          "name": "wl12",
+          "axes": {
+            "M": 93
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0144,
+          "sol": 0.3863
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "name": "wl13",
+          "axes": {
+            "M": 4
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4513
+        },
+        {
+          "uuid": "34442751-7a39-4c04-b644-51d59670281b",
+          "name": "wl14",
+          "axes": {
+            "M": 289
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0163,
+          "sol": 0.4249
+        },
+        {
+          "uuid": "c024ea6f-609d-43fd-b2f3-373a23f6377a",
+          "name": "wl15",
+          "axes": {
+            "M": 5
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.455
+        },
+        {
+          "uuid": "36e150b3-eda5-44b1-b967-c76f2874b300",
+          "name": "wl16",
+          "axes": {
+            "M": 25
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4427
+        },
+        {
+          "uuid": "ad06a472-befb-404d-8989-d1aac9cfea8f",
+          "name": "wl17",
+          "axes": {
+            "M": 8
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4479
+        },
+        {
+          "uuid": "289bfc8a-6705-40fc-a686-863d3e8366e9",
+          "name": "wl18",
+          "axes": {
+            "M": 492
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0219,
+          "sol": 0.3367
+        },
+        {
+          "uuid": "bc2ff685-f855-40e2-9890-991117e88b29",
+          "name": "wl19",
+          "axes": {
+            "M": 14915
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.241,
+          "sol": 0.3367
+        },
+        {
+          "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+          "name": "wl20",
+          "axes": {
+            "M": 32
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4514
+        },
+        {
+          "uuid": "7e8ab916-0ca2-4efa-a460-1704a3c2a0dd",
+          "name": "wl21",
+          "axes": {
+            "M": 12853
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.228,
+          "sol": 0.2955
+        },
+        {
+          "uuid": "e2492f59-04ad-46ad-a9c1-6d3afefcc5db",
+          "name": "wl22",
+          "axes": {
+            "M": 11006
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1949,
+          "sol": 0.2967
+        },
+        {
+          "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+          "name": "wl23",
+          "axes": {
+            "M": 8828
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1635,
+          "sol": 0.3148
+        },
+        {
+          "uuid": "21b49277-3af2-4580-bbe0-1fdf52f8a427",
+          "name": "wl24",
+          "axes": {
+            "M": 128
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0143,
+          "sol": 0.3628
+        }
+      ]
+    },
+    {
+      "job": "1796490457",
+      "rsi_commit": "e059c9377f90771e49d88713f68b5b54d20f6d6a",
+      "source": "candidates/d02.py",
+      "sha256": "9e852f15717fb4124e72feb07401c5e3c9a045f7ca25e072c8a8cb875609831f",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0251,
+      "local_mean_sol": 0.3878,
+      "workloads": [
+        {
+          "uuid": "b0a78c88-11ee-4f4e-a818-184c13c6f2e5",
+          "name": "wl0",
+          "axes": {
+            "M": 6
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4525
+        },
+        {
+          "uuid": "107f3ae3-6c78-43c6-acd3-5e080208f536",
+          "name": "wl1",
+          "axes": {
+            "M": 1
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0074,
+          "sol": 0.5672
+        },
+        {
+          "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+          "name": "wl2",
+          "axes": {
+            "M": 34
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0128,
+          "sol": 0.3847
+        },
+        {
+          "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+          "name": "wl3",
+          "axes": {
+            "M": 17
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4418
+        },
+        {
+          "uuid": "e23cf1f3-9437-4a46-8fce-f4e286db5178",
+          "name": "wl4",
+          "axes": {
+            "M": 952
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.032,
+          "sol": 0.3247
+        },
+        {
+          "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+          "name": "wl5",
+          "axes": {
+            "M": 16
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4817
+        },
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "name": "wl6",
+          "axes": {
+            "M": 172
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0161,
+          "sol": 0.3892
+        },
+        {
+          "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+          "name": "wl7",
+          "axes": {
+            "M": 16294
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2807,
+          "sol": 0.2706
+        },
+        {
+          "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+          "name": "wl8",
+          "axes": {
+            "M": 12251
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.217,
+          "sol": 0.2794
+        },
+        {
+          "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+          "name": "wl9",
+          "axes": {
+            "M": 64
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0126,
+          "sol": 0.3832
+        },
+        {
+          "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+          "name": "wl10",
+          "axes": {
+            "M": 63
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0127,
+          "sol": 0.3759
+        },
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "name": "wl11",
+          "axes": {
+            "M": 2
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0108,
+          "sol": 0.4193
+        },
+        {
+          "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+          "name": "wl12",
+          "axes": {
+            "M": 93
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0143,
+          "sol": 0.388
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "name": "wl13",
+          "axes": {
+            "M": 4
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4507
+        },
+        {
+          "uuid": "34442751-7a39-4c04-b644-51d59670281b",
+          "name": "wl14",
+          "axes": {
+            "M": 289
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0164,
+          "sol": 0.4237
+        },
+        {
+          "uuid": "c024ea6f-609d-43fd-b2f3-373a23f6377a",
+          "name": "wl15",
+          "axes": {
+            "M": 5
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4544
+        },
+        {
+          "uuid": "36e150b3-eda5-44b1-b967-c76f2874b300",
+          "name": "wl16",
+          "axes": {
+            "M": 25
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4432
+        },
+        {
+          "uuid": "ad06a472-befb-404d-8989-d1aac9cfea8f",
+          "name": "wl17",
+          "axes": {
+            "M": 8
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4468
+        },
+        {
+          "uuid": "289bfc8a-6705-40fc-a686-863d3e8366e9",
+          "name": "wl18",
+          "axes": {
+            "M": 492
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0219,
+          "sol": 0.3368
+        },
+        {
+          "uuid": "bc2ff685-f855-40e2-9890-991117e88b29",
+          "name": "wl19",
+          "axes": {
+            "M": 14915
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2605,
+          "sol": 0.2828
+        },
+        {
+          "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+          "name": "wl20",
+          "axes": {
+            "M": 32
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.011,
+          "sol": 0.4524
+        },
+        {
+          "uuid": "7e8ab916-0ca2-4efa-a460-1704a3c2a0dd",
+          "name": "wl21",
+          "axes": {
+            "M": 12853
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2267,
+          "sol": 0.299
+        },
+        {
+          "uuid": "e2492f59-04ad-46ad-a9c1-6d3afefcc5db",
+          "name": "wl22",
+          "axes": {
+            "M": 11006
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1976,
+          "sol": 0.2885
+        },
+        {
+          "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+          "name": "wl23",
+          "axes": {
+            "M": 8828
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1688,
+          "sol": 0.2971
+        },
+        {
+          "uuid": "21b49277-3af2-4580-bbe0-1fdf52f8a427",
+          "name": "wl24",
+          "axes": {
+            "M": 128
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0144,
+          "sol": 0.3625
+        }
+      ]
+    },
+    {
+      "job": "1796490854",
+      "rsi_commit": "e059c9377f90771e49d88713f68b5b54d20f6d6a",
+      "source": "candidates/d02.py",
+      "sha256": "9e852f15717fb4124e72feb07401c5e3c9a045f7ca25e072c8a8cb875609831f",
+      "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+      "basis": "cupti_kernel_span",
+      "device_geomean_ms": 0.0251,
+      "local_mean_sol": 0.389,
+      "workloads": [
+        {
+          "uuid": "b0a78c88-11ee-4f4e-a818-184c13c6f2e5",
+          "name": "wl0",
+          "axes": {
+            "M": 6
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4519
+        },
+        {
+          "uuid": "107f3ae3-6c78-43c6-acd3-5e080208f536",
+          "name": "wl1",
+          "axes": {
+            "M": 1
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0074,
+          "sol": 0.5673
+        },
+        {
+          "uuid": "22298d10-a6b5-4f90-9130-11335cb6b6ec",
+          "name": "wl2",
+          "axes": {
+            "M": 34
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0128,
+          "sol": 0.386
+        },
+        {
+          "uuid": "7b579664-05e4-4b3d-8a3c-9512309ed30a",
+          "name": "wl3",
+          "axes": {
+            "M": 17
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0111,
+          "sol": 0.4423
+        },
+        {
+          "uuid": "e23cf1f3-9437-4a46-8fce-f4e286db5178",
+          "name": "wl4",
+          "axes": {
+            "M": 952
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0319,
+          "sol": 0.3262
+        },
+        {
+          "uuid": "d27ef156-426c-4866-b670-55a7ae9d1d64",
+          "name": "wl5",
+          "axes": {
+            "M": 16
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0098,
+          "sol": 0.4817
+        },
+        {
+          "uuid": "f1f0557b-06ca-4d5d-ad0d-c8bb33cd708b",
+          "name": "wl6",
+          "axes": {
+            "M": 172
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0161,
+          "sol": 0.3898
+        },
+        {
+          "uuid": "a9e6fb35-fd26-4eb6-a963-42f5b0021d06",
+          "name": "wl7",
+          "axes": {
+            "M": 16294
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2797,
+          "sol": 0.2729
+        },
+        {
+          "uuid": "451a49fc-9c9d-4ecb-a0a0-f41406df708f",
+          "name": "wl8",
+          "axes": {
+            "M": 12251
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2167,
+          "sol": 0.2802
+        },
+        {
+          "uuid": "1d7f3a89-3639-413c-b8e6-4007c90b320c",
+          "name": "wl9",
+          "axes": {
+            "M": 64
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0126,
+          "sol": 0.3832
+        },
+        {
+          "uuid": "c7b9632f-de06-427b-b979-9ada3a011fa0",
+          "name": "wl10",
+          "axes": {
+            "M": 63
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0127,
+          "sol": 0.3753
+        },
+        {
+          "uuid": "02922cc8-6ba6-4653-b56b-b82c6fac3859",
+          "name": "wl11",
+          "axes": {
+            "M": 2
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0109,
+          "sol": 0.4181
+        },
+        {
+          "uuid": "c7d685c6-bd5a-4198-9df4-b282fd976e02",
+          "name": "wl12",
+          "axes": {
+            "M": 93
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0143,
+          "sol": 0.3873
+        },
+        {
+          "uuid": "a31da9a2-850c-4c98-a13a-a7fab92bc21b",
+          "name": "wl13",
+          "axes": {
+            "M": 4
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4516
+        },
+        {
+          "uuid": "34442751-7a39-4c04-b644-51d59670281b",
+          "name": "wl14",
+          "axes": {
+            "M": 289
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0164,
+          "sol": 0.4238
+        },
+        {
+          "uuid": "c024ea6f-609d-43fd-b2f3-373a23f6377a",
+          "name": "wl15",
+          "axes": {
+            "M": 5
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0099,
+          "sol": 0.4535
+        },
+        {
+          "uuid": "36e150b3-eda5-44b1-b967-c76f2874b300",
+          "name": "wl16",
+          "axes": {
+            "M": 25
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0112,
+          "sol": 0.4422
+        },
+        {
+          "uuid": "ad06a472-befb-404d-8989-d1aac9cfea8f",
+          "name": "wl17",
+          "axes": {
+            "M": 8
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.01,
+          "sol": 0.4462
+        },
+        {
+          "uuid": "289bfc8a-6705-40fc-a686-863d3e8366e9",
+          "name": "wl18",
+          "axes": {
+            "M": 492
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0219,
+          "sol": 0.3369
+        },
+        {
+          "uuid": "bc2ff685-f855-40e2-9890-991117e88b29",
+          "name": "wl19",
+          "axes": {
+            "M": 14915
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2604,
+          "sol": 0.2829
+        },
+        {
+          "uuid": "2f13c3b2-f64b-4c09-bb2d-39efd1fb809b",
+          "name": "wl20",
+          "axes": {
+            "M": 32
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.011,
+          "sol": 0.4524
+        },
+        {
+          "uuid": "7e8ab916-0ca2-4efa-a460-1704a3c2a0dd",
+          "name": "wl21",
+          "axes": {
+            "M": 12853
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.2144,
+          "sol": 0.3364
+        },
+        {
+          "uuid": "e2492f59-04ad-46ad-a9c1-6d3afefcc5db",
+          "name": "wl22",
+          "axes": {
+            "M": 11006
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1922,
+          "sol": 0.3054
+        },
+        {
+          "uuid": "046247e6-9df1-4575-88f9-52948a88bdbd",
+          "name": "wl23",
+          "axes": {
+            "M": 8828
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.1785,
+          "sol": 0.2694
+        },
+        {
+          "uuid": "21b49277-3af2-4580-bbe0-1fdf52f8a427",
+          "name": "wl24",
+          "axes": {
+            "M": 128
+          },
+          "status": "PASSED",
+          "device_median_ms": 0.0144,
+          "sol": 0.3621
+        }
+      ]
+    }
+  ]
+}

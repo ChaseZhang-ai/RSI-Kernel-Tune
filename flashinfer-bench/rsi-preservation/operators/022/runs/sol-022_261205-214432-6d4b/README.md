@@ -1,0 +1,11 @@
+# Operator 022 B200 startup and M0 recovery
+
+Native RSI run `sol-022_261205-214432-6d4b` on 2026-12-05. Framework checkout `d056812`. Both roles are independent Codex sessions requested as `gpt-6.2-sol` at medium effort. The eight-workload task uses SM100 as the development and submission target. The warmstart is the exact source from #106855, SHA-256 `8433d9cfa9a887aaa0b5afee2946a2a06e0bd042f3e1cfad763942c529c5ac61`.
+
+- Locked SSH job 1796479082 detected NVIDIA B200 and read back SM 1500 MHz and memory 3996 MHz. The generated leaderboard card lacked `eval/ncu_probe.py`. The optional NCU startup check fell back to timing-only mode.
+- Locked SSH job 1796479193 reached the frozen card's NCU entry. On PyTorch 2.9.0+cu130 with Triton 3.5.0, GCC failed building the Triton runtime's `cuda_utils.c` with `fatal error: Python.h: No such file or directory`. Python 3.12.3 reports `/usr/include/python3.12` as its include directory. Both `python3.12-dev` and `libpython3.12-dev` were absent at the subsequent read-only package check. The shared environment was left untouched.
+- The initial student turn exhausted at iteration 0 because the card had no source distillation input and no milestone. The independent teacher diagnosed G1 at M0 and recovered the workflow with the archived [first milestone](milestone.md), which passes the repository's milestone validator. The next student turn submitted the M0 launch probe as job 1796479726. It was waiting on the shared GPU lock at this checkpoint.
+- Run `sol-022_261205-220544-f351` is a separate recovery lineage with a teacher-only source oracle and the original shipped NCU probe restored in the local task. Its first GPU job 1796479551 collected actual `gpu__time_active.sum` counters from the PyTorch NCU smoke probe. That probe establishes profiling availability for the follow-up.
+- An offline SM100 archive compile with the host's Triton version (3.5.0) reproduced the one-row and four-row PTX equality between #107480 and #107618. Only the eight-row specialization changed. This confirms the compiler comparison from the reference review for both stock compiler versions.
+
+This checkpoint contains teacher guidance and launch diagnostics. The student had no completed correctness gate, and no distinct candidate or official submission ID was produced.

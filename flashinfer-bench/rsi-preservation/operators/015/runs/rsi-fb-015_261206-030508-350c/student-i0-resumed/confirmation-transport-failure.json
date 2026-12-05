@@ -1,0 +1,14 @@
+{
+  "job_id": 1796499625,
+  "kind": "Native target confirmation",
+  "host": "nebius-b200-8",
+  "gpu": 1,
+  "source_rsi_commit": "51b3732ebacb45a770a5a1654cf15496ead5939f",
+  "status": "Failed",
+  "completed_correctness_rows": 11,
+  "full_workload_result": null,
+  "sanitized_failure": "SSH connection closed by remote host; gpu_entry all exited rc=255",
+  "direct_probe_at_checkpoint": "SSH port 22 timed out with strict host-key verification enabled",
+  "supervisor_gate_at_checkpoint": "pause",
+  "supersedes_full_b200_result": false
+}

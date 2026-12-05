@@ -1,0 +1,97 @@
+{
+  "checked_at_utc": "2026-12-05T17:43:56.287985+00:00",
+  "nvidia_kernel_id": 224,
+  "gpu_type": "B200",
+  "evaluation_stack_version": "v1.1",
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/224/B200?evaluation_stack_version=v1.1",
+  "ranked_top_ten": [
+    {
+      "rank": 1,
+      "submission_id": 77831,
+      "username": "LoongSage @ baidu-baige",
+      "sol_score": 0.992423,
+      "latency_ms": 0.003516,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 2,
+      "submission_id": 82663,
+      "username": "Amir M. Mir | SF Tensor",
+      "sol_score": 0.992153,
+      "latency_ms": 0.003727,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 3,
+      "submission_id": 68688,
+      "username": "Donglin Zhuang",
+      "sol_score": 0.991901,
+      "latency_ms": 0.003838,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 4,
+      "submission_id": 76009,
+      "username": "ForgeKernel",
+      "sol_score": 0.991536,
+      "latency_ms": 0.004089,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 5,
+      "submission_id": 54856,
+      "username": "Databricks",
+      "sol_score": 0.991444,
+      "latency_ms": 0.004109,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 6,
+      "submission_id": 88182,
+      "username": "GLM | ZWarp",
+      "sol_score": 0.991028,
+      "latency_ms": 0.004461,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 7,
+      "submission_id": 84713,
+      "username": "QiMeng-KernelAgent",
+      "sol_score": 0.990161,
+      "latency_ms": 0.004908,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 8,
+      "submission_id": 38473,
+      "username": "Geometric",
+      "sol_score": 0.989494,
+      "latency_ms": 0.005026,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 9,
+      "submission_id": 104055,
+      "username": "random_gpu",
+      "sol_score": 0.989223,
+      "latency_ms": 0.005353,
+      "fast_1_total": 38
+    },
+    {
+      "rank": 10,
+      "submission_id": 107718,
+      "username": "Xiao Long@ZTE",
+      "sol_score": 0.988595,
+      "latency_ms": 0.00568,
+      "fast_1_total": 38
+    }
+  ],
+  "local_warmstart": {
+    "job_id": 1796489496,
+    "local_sol": 0.981,
+    "workloads_passed": 38,
+    "workloads_timed": 38
+  },
+  "cutoff_sol": 0.988595,
+  "distinct_full_workload_candidates_at_cutoff": 0
+}

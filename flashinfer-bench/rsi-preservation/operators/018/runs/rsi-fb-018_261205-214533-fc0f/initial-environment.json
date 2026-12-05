@@ -1,0 +1,69 @@
+{
+  "run": "rsi-fb-018_261205-214533-fc0f",
+  "kernel_id": 227,
+  "device": "NVIDIA B200 SM100",
+  "workloads": 47,
+  "software": {
+    "torch": "2.9.0+cu130",
+    "triton": "3.5.0"
+  },
+  "verified_clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "decision": "D01",
+  "candidate_commit": "ee9fa5ff8ed2f82ba9011efccac9fdcc5088adeb",
+  "source_edit_commit": "6c049c3d002eec47b3702de0c26d19c97d5fc30c",
+  "candidate_sha256": "9ea1101a1b3e56b752f3d170c589d0dfc50dd3722e838c22dd411c0379d7876d",
+  "archived_baseline_official_id": 107617,
+  "environment_events": [
+    {
+      "job": 1796479069,
+      "phase": "ncu_probe",
+      "error": "eval/ncu_probe.py absent in generated card"
+    },
+    {
+      "job": 1796479120,
+      "phase": "ncu_preflight",
+      "error": "ModuleNotFoundError: No module named 'packaging' in safetensors.torch"
+    },
+    {
+      "job": 1796479388,
+      "phase": "full_evaluation",
+      "error": "ModuleNotFoundError: No module named 'packaging' in safetensors.torch"
+    }
+  ],
+  "recovery": {
+    "scope": "operator 018 job-local PYTHONPATH overlay",
+    "packaging_version": "26.4",
+    "validated_imports": [
+      "torch",
+      "triton",
+      "cupti",
+      "safetensors.torch"
+    ]
+  },
+  "record_type": "initial environment evidence",
+  "agent_sessions": [
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a24681-c4af-79d3-be26-bcd1f8224ca0",
+      "rc": 0,
+      "refusal_check": "clean",
+      "effort": "medium"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a24683-3733-7452-93c0-046b7aba7b6c",
+      "rc": 0,
+      "refusal_check": "clean",
+      "effort": "medium"
+    }
+  ]
+}

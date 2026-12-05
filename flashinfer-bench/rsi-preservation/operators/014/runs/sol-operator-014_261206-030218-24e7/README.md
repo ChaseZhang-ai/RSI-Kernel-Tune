@@ -13,3 +13,5 @@ The first confirmation, job 1796498776, again passed and timed 30/30 with local 
 Forge initially stopped the native inner loop because the teacher milestone inherited the scoring-reference latency of 0.802439 ms. The coordinator checkpointed the controller while its existing confirmation finished, then restored the task's original device stop line of 6.87179e-05 ms in the live milestone. The archived teacher text is preserved. The developer check remains measured mean SOL against the live top-ten cutoff and complete workload coverage.
 
 The second confirmation again measured 0.9685 local SOL and 0.0117 ms over 30/30 in job 1796499119. [Second confirmation](candidates/2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715/b200-1796499119.json)
+
+The final detached confirmation job 1796499458 passed and timed wl0–wl10 before the SSH connection closed with exit 255. A fresh strict SSH probe timed out on port 22 and the supervisor returned `pause`. The controller remains checkpointed with no live GPU job. [Partial transport-failure record](candidates/2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715/b200-1796499458-transport-failure.json)

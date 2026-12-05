@@ -1,0 +1,64 @@
+{
+  "observed_at": "2026-12-06T03:42:32.402396+08:00",
+  "rsi_run": "sol-operator-014_261206-030218-24e7",
+  "local_job_id": "1796499458",
+  "source_sha256": "2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715",
+  "gpu_index": 7,
+  "assigned_host": "nebius-b200-8",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "timing_basis": "cupti_kernel_span",
+  "expected_workloads": 30,
+  "workloads_passed": 11,
+  "workloads_timed": 11,
+  "terminal_error": "SSH connection closed by remote host, runner exited 255",
+  "followup_access": "Strict SSH connection timed out on port 22",
+  "workloads": [
+    {
+      "name": "wl0",
+      "latency_ms": 0.0061
+    },
+    {
+      "name": "wl1",
+      "latency_ms": 0.0194
+    },
+    {
+      "name": "wl2",
+      "latency_ms": 0.0037
+    },
+    {
+      "name": "wl3",
+      "latency_ms": 0.0044
+    },
+    {
+      "name": "wl4",
+      "latency_ms": 0.0241
+    },
+    {
+      "name": "wl5",
+      "latency_ms": 0.0159
+    },
+    {
+      "name": "wl6",
+      "latency_ms": 0.0212
+    },
+    {
+      "name": "wl7",
+      "latency_ms": 0.0163
+    },
+    {
+      "name": "wl8",
+      "latency_ms": 0.0038
+    },
+    {
+      "name": "wl9",
+      "latency_ms": 0.0244
+    },
+    {
+      "name": "wl10",
+      "latency_ms": 0.024
+    }
+  ]
+}

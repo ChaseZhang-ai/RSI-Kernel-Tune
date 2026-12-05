@@ -70,7 +70,7 @@ def main():
     spec = importlib.util.spec_from_file_location('archived_mla_prefill', args.kernel)
     candidate = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(candidate)
-    candidate.os = SimpleNamespace(getenv=lambda _: None)
+    candidate.os = SimpleNamespace(getenv=lambda _: None, environ={})
     candidate.torch = SimpleNamespace(
         cuda=SimpleNamespace(get_device_properties=lambda _: SimpleNamespace(multi_processor_count=148)),
         empty=lambda shape, *, device, dtype: TensorArgument(dtype),

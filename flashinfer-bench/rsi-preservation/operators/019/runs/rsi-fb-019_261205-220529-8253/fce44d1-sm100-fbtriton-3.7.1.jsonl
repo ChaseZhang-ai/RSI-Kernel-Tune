@@ -1,0 +1,27 @@
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 1, "PAD": 1, "ROWS": 16, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 92160}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 1, "PAD": 1, "ROWS": 16, "KEYS": 32, "PARTS": 1}, "warps": 4, "stages": 1, "shared_bytes": 55296}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 4, "PAD": 4, "ROWS": 16, "KEYS": 128, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 157696}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 1, "PAD": 1, "ROWS": 32, "KEYS": 32, "PARTS": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_scalar_attention", "constants": {"REQUESTS": 1, "PAD": 1, "KEYS": 8}, "warps": 4, "stages": 1, "shared_bytes": 16384}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 3, "PAD": 4, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_scalar_attention", "constants": {"REQUESTS": 1, "PAD": 1, "KEYS": 16}, "warps": 4, "stages": 1, "shared_bytes": 16384}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 2, "PAD": 2, "ROWS": 16, "KEYS": 32, "PARTS": 1}, "warps": 4, "stages": 1, "shared_bytes": 55296}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 56, "PAD": 64, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 2, "PAD": 2, "ROWS": 16, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 92160}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 1, "PAD": 1, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 22, "PAD": 32, "ROWS": 16, "KEYS": 32, "PARTS": 32}, "warps": 4, "stages": 1, "shared_bytes": 55296}
+{"kernel": "_join_partitions", "constants": {"REQUESTS": 22, "PAD": 32, "PARTS": 32}, "warps": 4, "stages": 1, "shared_bytes": 0}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 3, "PAD": 4, "ROWS": 16, "KEYS": 128, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 157696}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 28, "PAD": 32, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 5, "PAD": 8, "ROWS": 32, "KEYS": 32, "PARTS": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 1, "PAD": 1, "ROWS": 16, "KEYS": 128, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 157696}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 11, "PAD": 16, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 6, "PAD": 8, "ROWS": 16, "KEYS": 128, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 157696}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 4, "PAD": 4, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 2, "PAD": 2, "ROWS": 16, "KEYS": 128, "PARTS": 1}, "warps": 8, "stages": 1, "shared_bytes": 157696}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 20, "PAD": 32, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 18, "PAD": 32, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 26, "PAD": 32, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 4, "PAD": 4, "ROWS": 32, "KEYS": 32, "PARTS": 1}, "warps": 4, "stages": 2, "shared_bytes": 75776}
+{"kernel": "_tiled_attention", "constants": {"REQUESTS": 2, "PAD": 2, "ROWS": 64, "KEYS": 64, "PARTS": 1}, "warps": 8, "stages": 2, "shared_bytes": 221736}
+{"workloads": 38, "specializations": 26, "arch": "sm100", "triton": "3.7.0+fb.beta", "failures": 0}

@@ -5,3 +5,18 @@ Native run `rsi-fb-019_261205-220529-8253` starts from exact official 107558 sou
 Native preflight succeeded in jobs `1796479538`, `1796479781` and `1796479994`. The repeated capability probe `1796482690` also completed, after the shared `packaging` fix. The coordinator reused the validated preflight for this unchanged run rather than issuing duplicate GPU work. The local runner watchdog is set to 3,600 s to account for the queue, leaving the frozen evaluator and its scoring clock in place. The resumed native backend checks the campaign supervisor gate before every teacher and student session. The student session waited for the detached repeated probe if that job was still in flight.
 
 The separate teacher authored eight decisions. D0.1–D0.6 preserve the split and merge contract, FP32 online statistics, live page loading, short and long dispatch, and the wide feature-major accumulation path. D1.1 proposes measuring staging depth and D1.2 proposes measuring the split-KV producer-plus-merge span across partition counts. The native schema gate accepted the milestone with zero violations. The independent student session started from that milestone. The milestone SHA-256 is `cf829fb6462a519bd64c3d6b290ffb8cd3f4ab13d6f153d5c499b227baecc4ac`. [Exact teacher guidance](milestone.md)
+
+## First student probe and SM100 compiler screen
+
+Student probe commit `fce44d1da6f8a602907e12f34f782dbabd0b8be2` carries a standalone DPS candidate with SHA-256 `5b7eb02cadec07c586f58e668027a3329469cc9b42e884446a24947c6fe821e8`. The student preserved scalar, tiled, wide and split-KV branches, splitting the live key tiles across producer partitions and merging FP32 partials in base-two log space. Job `1796484784` runs the student's split-handoff test through Forge. It covers repeated and changed page IDs, empty ranges, scratch overwrite, and both outputs. [Exact probe source](mla_split_handoff.py) · [Exact kernel source](kernel-fce44d1.py)
+
+The coordinator replayed the launch specializations against the same 38 official workload shapes. The exact draft's 26 specializations compiled under fbtriton 3.7.1. Under upstream Triton 3.5.0, its ten wide two-stage specializations failed at `ttng.wait_barrier` with an invalid barrier descriptor. Independent compile-only controls changed only the `_LAUNCH` entry keyed by `("wide", 0)` in a local copy of the draft.
+
+| Wide route `(rows, keys, warps, stages)` | Upstream Triton 3.5.0 | Wide shared bytes per CTA |
+| --- | --- | ---: |
+| `(64, 64, 8, 2)` exact draft | 16/26 compiled | unavailable |
+| `(64, 64, 8, 1)` | 26/26 compiled | 147,712 |
+| `(64, 32, 8, 1)` | 26/26 compiled | 110,848 |
+| `(32, 32, 4, 2)` | All captured specializations compiled | 75,776 for the wide route |
+
+Reproduce with the archived [`check_sm100.py`](../2026-12-05-bootstrap/check_sm100.py) and the official `workload.jsonl`. The same-width one-stage control isolates the pipeline option and restores code generation on the shared compiler. These controls have compiler evidence only. They require their own GPU correctness and timing.

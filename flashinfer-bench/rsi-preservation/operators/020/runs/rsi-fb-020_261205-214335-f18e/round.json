@@ -98,7 +98,10 @@
       "cold_start_job_id": 1796480266,
       "dependency_scope": "job-local only",
       "locked_gpu": true,
-      "verdict": "pending"
+      "verdict": "pending",
+      "cold_start_seconds": 3.353,
+      "cold_start_status": "passed on locked B200",
+      "eval_status": "resumed after gate opened"
     },
     "supervisor_checkpoint": {
       "gate_exit": 3,
@@ -108,6 +111,19 @@
         1796480076,
         1796480266
       ]
+    },
+    "fresh_locked_job_env_check": {
+      "job_id": 1796480076,
+      "status": "passed",
+      "torch": "2.9.0+cu130",
+      "triton": "3.5.0"
+    },
+    "recovery_run_checkpoint": {
+      "job_id": 1796480231,
+      "probe": "passed non-numeric launch smoke on the seed",
+      "workspace_commit": "2732269",
+      "driver": "stopped after the detached job finished",
+      "live_run": "rsi-fb-020_261205-220831-b367"
     }
   }
 }

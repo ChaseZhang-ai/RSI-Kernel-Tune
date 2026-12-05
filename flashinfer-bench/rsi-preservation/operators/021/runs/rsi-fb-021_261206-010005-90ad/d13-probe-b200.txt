@@ -1,0 +1,24 @@
+batch=192 seed vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=192 candidate vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=192 incumbent vector=16 full=True SASS {'LDG.E.64': 8, 'SHFL.BFLY': 3, 'STG.E.64': 4}
+batch=4 seed vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=4 candidate vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=4 incumbent vector=16 full=True SASS {'LDG.E.64': 8, 'SHFL.BFLY': 3, 'STG.E.64': 4}
+batch=1088 seed vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=1088 candidate vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=1088 incumbent vector=16 full=True SASS {'LDG.E.64': 8, 'SHFL.BFLY': 3, 'STG.E.64': 4}
+batch=520128 seed vector=8 full=True SASS {'LDG.E.128': 3, 'SHFL.BFLY': 8, 'STG.E.128': 2}
+batch=520128 candidate vector=16 full=True SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=520128 Triton control vector=8 full=True SASS {'LDG.E.128': 3, 'SHFL.BFLY': 8, 'STG.E.128': 2}
+batch=65016 seed vector=8 full=False SASS {'LDG.E.128': 9, 'SHFL.BFLY': 32, 'STG.E.128': 8}
+batch=65016 candidate vector=16 full=False SASS {'LDG.E.128': 20, 'SHFL.BFLY': 24, 'STG.E.128': 16}
+batch=65016 Triton control vector=8 full=False SASS {'LDG.E.128': 9, 'SHFL.BFLY': 32, 'STG.E.128': 8}
+batch=49532 seed vector=8 full=False SASS {'LDG.E.128': 9, 'SHFL.BFLY': 32, 'STG.E.128': 8}
+batch=49532 candidate vector=16 full=False SASS {'LDG.E.128': 20, 'SHFL.BFLY': 24, 'STG.E.128': 16}
+batch=49532 Triton control vector=8 full=False SASS {'LDG.E.128': 9, 'SHFL.BFLY': 32, 'STG.E.128': 8}
+batch=5 seed vector=16 full=False SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=5 candidate vector=16 full=False SASS {'LDG.E.128': 4, 'SHFL.BFLY': 3, 'STG.E.128': 2}
+batch=5 incumbent vector=16 full=False SASS {'LDG.E.64': 8, 'SHFL.BFLY': 3, 'STG.E.64': 4}
+PROBE PASS max_diff=0.03125
+PROBE PASS max_diff=0.0
+PROBE PASS max_diff=n/a

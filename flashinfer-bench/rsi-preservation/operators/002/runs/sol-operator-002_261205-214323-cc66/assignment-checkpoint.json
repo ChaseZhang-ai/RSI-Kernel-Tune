@@ -1,0 +1,11 @@
+{
+  "recorded_at": "2026-12-06T01:57:38+08:00",
+  "rsi_run": "sol-operator-002_261205-214323-cc66",
+  "state": "paused_pending_dedicated_gpu_assignment",
+  "iterations_completed": 0,
+  "completed_launch_smoke_job_id": "1796482266",
+  "draining_preflight_job_id": "1796492854",
+  "full_card_results": [],
+  "rank10_b200_v1_1_sol": 0.892465,
+  "official_evaluation_id": null
+}

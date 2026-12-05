@@ -1,0 +1,47 @@
+{
+  "run": "rsi-fb-020_261206-001428-d8b3",
+  "baseline": {
+    "ref_name": "SOL-ExecBench eager correctness reference, measured separately",
+    "hardware": "B200",
+    "job": "1796489421",
+    "ms": 17.7675,
+    "ms_device": 18.2819,
+    "device_window_basis": "cupti_kernel_span",
+    "n_workloads": 19,
+    "workloads": [
+      "wl0",
+      "wl1",
+      "wl2",
+      "wl3",
+      "wl4",
+      "wl5",
+      "wl6",
+      "wl7",
+      "wl8",
+      "wl9",
+      "wl10",
+      "wl11",
+      "wl12",
+      "wl13",
+      "wl14",
+      "wl15",
+      "wl16",
+      "wl17",
+      "wl18"
+    ],
+    "samples_ms": [
+      17.7965,
+      17.7745,
+      17.7675
+    ],
+    "sample_jobs": [
+      1796487617,
+      1796488526,
+      1796489421
+    ]
+  },
+  "initial_stop": "KB provenance lint matched the generic filename reference.py in two KB notes",
+  "repair": "unique teacher-only filename for byte-identical oracle, including deny of original source directory",
+  "reference_sha256": "515e1d2c0a4fbfd346a954a25598d7e6968266b164dd0a25ebc2c6aa62d8f699",
+  "lint": "passed"
+}

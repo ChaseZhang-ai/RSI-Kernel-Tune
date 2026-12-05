@@ -24,7 +24,9 @@
   "job_env_check": {
     "job_id": 1796492847,
     "status_at_checkpoint": "Failed",
-    "owner_for_cancellation": "campaign coordinator"
+    "owner_for_cancellation": "campaign coordinator",
+    "runner_status": "Failed",
+    "disposition": "canceled by SIGTERM before the environment check produced a result"
   },
   "strongest_measured_local_source": {
     "sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
@@ -41,5 +43,10 @@
   },
   "official_control_evaluation_id": 106686,
   "official_candidate_staged": false,
-  "top_ten_cutoff_evidence": "top-ten-cutoff.json"
+  "top_ten_cutoff_evidence": "top-ten-cutoff.json",
+  "supervisor": {
+    "gate": "pause",
+    "live_rsi_jobs": 0,
+    "unresolved_candidates": 0
+  }
 }

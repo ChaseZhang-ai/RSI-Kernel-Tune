@@ -1,0 +1,77 @@
+{
+  "run": "rsi-fb-018_261205-214533-fc0f",
+  "status": "stopped",
+  "stop": "budget",
+  "meta_steps": 0,
+  "diagnostic_job": 1796482355,
+  "diagnostic_result": "SSH deadline expired before acquiring GPU lock",
+  "full_workload_verdict": null,
+  "official_evaluation_id": null,
+  "rows": [
+    {
+      "iter": 0,
+      "decision_id": "D01",
+      "sha": "",
+      "verdict": "REVERT",
+      "correctness": false,
+      "device_median_ms": null,
+      "error": "correctness FAIL: no eval JSON block in the job log (job died before the verdict?)"
+    },
+    {
+      "iter": 1,
+      "decision_id": "D0.1",
+      "sha": "6a8009414612b4398e73bb534c651c41f2dc392d",
+      "verdict": "NEUTRAL",
+      "correctness": null,
+      "device_median_ms": null,
+      "error": ""
+    },
+    {
+      "iter": 2,
+      "decision_id": "M0-gate",
+      "sha": "",
+      "verdict": "REVERT",
+      "correctness": false,
+      "device_median_ms": null,
+      "error": "correctness FAIL: no eval JSON block in the job log (job died before the verdict?)"
+    }
+  ],
+  "agent_sessions": [
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a24683-3733-7452-93c0-046b7aba7b6c",
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a2468b-991d-75b2-987c-8a011a5efe2f",
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a2468c-1deb-7e41-8138-93e2f7cf2e80",
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "session_id": "01a24692-542b-72a0-9a6e-3ebe8e16f471",
+      "rc": 0,
+      "refusal_check": "clean"
+    }
+  ]
+}

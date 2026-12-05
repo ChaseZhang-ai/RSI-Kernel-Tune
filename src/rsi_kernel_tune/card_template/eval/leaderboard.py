@@ -2946,7 +2946,7 @@ def _timer_verdict(events_ms: float | None, span_ms: float | None,
     if span_ms < TIMER_SPAN_SHARE * events_ms:
         return "suspicious", (f"the device span ({span_ms:.4g} ms) is under "
                               f"{TIMER_SPAN_SHARE:g}x the CUDA-event window ({events_ms:.4g} "
-                              f"ms): work escaped the measured interval")
+                              f"ms): the event window includes time outside the profiled activities")
     if events_ms < TIMER_EVENTS_SHARE * span_ms:
         return "suspicious", (f"the CUDA-event window ({events_ms:.4g} ms) is under "
                               f"{TIMER_EVENTS_SHARE:g}x the device span ({span_ms:.4g} ms): "
@@ -2981,40 +2981,57 @@ def _timer_consistency(problem: dict, impl, dps: bool, device, inp: list) -> dic
     try:
         for _ in range(3):
             call()
-        torch.cuda.synchronize()
-        events = []
-        for _ in range(TIMER_ITERS):
-            start = torch.cuda.Event(enable_timing=True)
-            stop = torch.cuda.Event(enable_timing=True)
-            start.record()
-            call()
-            stop.record()
-            torch.cuda.synchronize()
-            events.append(start.elapsed_time(stop))
-        walls = []
-        for _ in range(TIMER_ITERS):
-            t0 = time.perf_counter()
-            call()
-            torch.cuda.synchronize()
-            walls.append((time.perf_counter() - t0) * 1e3)
         flush_buf = _flush_buffer(device)
 
         def flush():
             _reset_persisting_l2()
             flush_buf.zero_()
 
-        spans = time_profiler_spans(lambda values: impl(*values), lambda: args, flush,
-                                   warmup=2, iters=TIMER_ITERS,
-                                   include_memory=(problem["suite"] == SUITE_SOL))
+        start = torch.cuda.Event(enable_timing=True)
+        stop = torch.cuda.Event(enable_timing=True)
+        start.record()
+        stop.record()
+        torch.cuda.synchronize()
+
+        def event_window(operation):
+            samples = []
+            for _ in range(TIMER_ITERS):
+                # Queue the event pair and call behind the cache flush.
+                flush()
+                flush_buf.zero_()
+                start.record()
+                operation()
+                stop.record()
+                torch.cuda.synchronize()
+                samples.append(start.elapsed_time(stop))
+            return statistics.median(samples)
+
+        events_ms = event_window(call)
+        event_overhead_ms = event_window(lambda: None)
+        walls = []
+        for _ in range(TIMER_ITERS):
+            t0 = time.perf_counter()
+            call()
+            torch.cuda.synchronize()
+            walls.append((time.perf_counter() - t0) * 1e3)
+        span_timer = time_cupti_spans if _cupti_python() else time_profiler_spans
+        spans = span_timer(lambda values: impl(*values), lambda: args, flush,
+                           warmup=2, iters=TIMER_ITERS,
+                           include_memory=(problem["suite"] == SUITE_SOL))
     except Exception as exc:  # noqa: BLE001 -- a check may not break the evaluation
         return {"status": "unavailable", "events_ms": None, "span_ms": None,
                 "wall_ms": None, "reason": f"{type(exc).__name__}: {exc}"}
-    events_ms = statistics.median(events)
     span_ms = statistics.median(spans)
     wall_ms = statistics.median(walls)
-    status, why = _timer_verdict(events_ms, span_ms, wall_ms)
+    # An oversized window can include event overhead. For an undersized
+    # window use the raw reading so calibration cannot explain it away.
+    compared_events_ms = events_ms
+    if span_ms < TIMER_SPAN_SHARE * events_ms:
+        compared_events_ms = max(span_ms, events_ms - event_overhead_ms)
+    status, why = _timer_verdict(compared_events_ms, span_ms, wall_ms)
     out = {"status": status, "events_ms": _round(events_ms), "span_ms": _round(span_ms),
-           "wall_ms": _round(wall_ms)}
+           "wall_ms": _round(wall_ms), "event_overhead_ms": _round(event_overhead_ms),
+           "compared_events_ms": _round(compared_events_ms)}
     if why:
         out["reason"] = why
     return out

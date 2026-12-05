@@ -1,0 +1,10 @@
+{
+  "run": "rsi-fb-024_261206-030247-a6ad",
+  "job_id": "1796497376",
+  "line": 16,
+  "error": "python3: can't open file '/home/solbench/solbench-rsi/rsi-fb-024_261206-030247-a6ad/rsi-fb-024/eval/ncu_probe.py': [Errno 2] No such file or directory",
+  "repaired_run": "rsi-fb-024_261206-030437-761a",
+  "repaired_job_id": "1796497477",
+  "environment_job_id": "1796497511",
+  "resolution_commit": "a388e37"
+}

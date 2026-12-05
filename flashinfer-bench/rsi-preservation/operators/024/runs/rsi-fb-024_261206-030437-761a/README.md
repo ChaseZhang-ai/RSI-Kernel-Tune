@@ -1,0 +1,7 @@
+# Operator 024 on the repaired B200 card
+
+Run `rsi-fb-024_261206-030437-761a` uses Forge's frozen seven-workload card, including the timer and watchdog repairs in `0668525` and `7f15122`. The entry point and workloads match the SOL-ExecBench definition. The exact official #106629 seed is the warmstart. The run uses independent Codex GPT-6.2 Sol sessions at medium effort on `nebius-b200-8` GPU 2. The native 4.4 µs target guides iteration. The live B200 v1.1 top-ten cutoff was 0.786506 SOL when the run started and governs admission independently of the native time target. A qualifying file requires a successful exact-source evaluator replay before staging. [NVIDIA SOL-ExecBench B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/233/B200)
+
+Forge's first smoke job hit a missing `eval/ncu_probe.py` in the generated card. Commit `a388e37` packages the existing probe, and the fresh run's smoke job `1796497477` returned GPU metrics. Job `1796497511` validated the supplied environment and the NCU launch target. The initial attempt's workspace and logs were retained. [Smoke recovery](ncu-smoke-recovery.json)
+
+The exact seed passed and timed all seven workloads in full-group job `1796497492` at **0.6875 local SOL** and **5.2 µs**. The lock read back 1500 MHz SM and 3996 MHz memory. Use this same-card CUPTI control when judging subsequent trials. [Per-workload seed record](b200-gpu2-seed-job-1796497492.json)

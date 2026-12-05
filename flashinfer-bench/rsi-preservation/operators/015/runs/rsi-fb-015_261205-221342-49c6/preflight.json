@@ -1,0 +1,45 @@
+{
+  "run": "rsi-fb-015_261205-221342-49c6",
+  "device": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "toolchain": {
+    "pytorch": "2.9.0+cu130",
+    "triton": "3.5.0",
+    "packaging": "26.4 card-local"
+  },
+  "jobs": [
+    {
+      "id": 1796480033,
+      "status": "Succeeded",
+      "purpose": "NCU counter probe"
+    },
+    {
+      "id": 1796480603,
+      "status": "Succeeded",
+      "purpose": "Tool import check"
+    },
+    {
+      "id": 1796482428,
+      "status": "Succeeded",
+      "purpose": "Operator NCU preflight"
+    }
+  ],
+  "operator_ncu_metric_rows": 128,
+  "operator_ncu_kernel_names": [
+    "_fused"
+  ],
+  "stop": "One-hour run budget exhausted during startup and queueing",
+  "teacher_turns": 0,
+  "student_turns": 0,
+  "evaluations": 0,
+  "next_run": "rsi-fb-015_261205-232720-dc21",
+  "next_budget": {
+    "hours": 0,
+    "max_meta": 2
+  },
+  "candidate_source_sha256": "de8dde4acf322a94165b4528f6ee68c64782eaa6fbc59e96cfc46b05c3bb79d3"
+}

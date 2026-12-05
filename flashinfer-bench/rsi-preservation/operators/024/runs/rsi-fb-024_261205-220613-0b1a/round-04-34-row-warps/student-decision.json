@@ -1,0 +1,12 @@
+{
+  "iter": 5,
+  "decision_id": "D1.1",
+  "change": "Changed the 34-row RMSNorm tier from four warps to eight, verified the unchanged (34, 4) dispatch grid, and confirmed that B200 offline compilation increased shared memory from 16 to 32 bytes per CTA.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "912438052876895d6c9e333362033dcf1e81e9b9",
+  "base_sha": "bdf46c3c44d2963f666b8e063fb4a789ca9cf97e",
+  "full_job": "1796494680",
+  "ncu_job": "1796494741",
+  "ncu_scope_note": "The default profile launches the six-row case and does not establish the 34-row resource change. The student recorded a separate offline CC 10.0 compile comparison."
+}

@@ -1,0 +1,38 @@
+{
+  "meta_step": 1,
+  "cause_class": "G1",
+  "deficient_locus": "M1-gate",
+  "patch_class": "additive",
+  "patch_direction": "Tie M1’s final performance rung to the active device `target_ms` and document its provenance by reconciling the measured architecture baseline with the driver’s configured equivalence ratio.",
+  "patch_landed": true,
+  "changed_entries": [
+    "§0",
+    "§2",
+    "D1.3",
+    "M1-gate",
+    "Worked Example"
+  ],
+  "milestone_violations": [],
+  "optional_stall_probes": [
+    {
+      "job": "1796494184",
+      "outcome": "No profiler report or stall ledger",
+      "matched_section_error": true
+    },
+    {
+      "job": "1796494269",
+      "outcome": "No profiler report or stall ledger",
+      "matched_section_error": true
+    },
+    {
+      "job": "1796494365",
+      "outcome": "No profiler report or stall ledger",
+      "matched_section_error": true
+    },
+    {
+      "job": "1796494422",
+      "outcome": "No profiler report or stall ledger",
+      "matched_section_error": true
+    }
+  ]
+}

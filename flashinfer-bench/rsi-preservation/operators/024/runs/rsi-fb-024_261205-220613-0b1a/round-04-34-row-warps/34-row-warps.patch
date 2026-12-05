@@ -1,0 +1,13 @@
+diff --git a/kernel.py b/kernel.py
+index c7b0327..14635ea 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -10,7 +10,7 @@ _HIDDEN = 2048
+ _ROW_CONFIGS = (
+     (1, 4, 4),
+     (6, 4, 4),
+-    (34, 4, 4),
++    (34, 4, 8),
+     (79, 2, 4),
+ )
+ _STREAM_CONFIG = (2, 8)  # Rows per CTA and warps per CTA.

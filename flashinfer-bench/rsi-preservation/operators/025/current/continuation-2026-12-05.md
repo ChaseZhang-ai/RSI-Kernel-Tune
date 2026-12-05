@@ -29,4 +29,10 @@ The first comparison isolates the 128-bit vector and two-output-partition small-
 
 ## Round status
 
-The shared Nebius B200 SSH endpoint timed out from the coordinator. The first on-device card self-test, seed remeasurement, and native teacher/student optimization round are pending the working route. Official submission and quota verification are pending access to the shared dispatcher. There is no new candidate commit or B200 result for this continuation.
+Strict host-key SSH through the authorized Nebius alias reached an NVIDIA B200. Native run `rsi-fb-025_261205-214321-fdc4` is running through the shared GPU lock. The first remote job confirmed the requested 1500/3996 MHz clock state and CUPTI installation. Its NCU command could not open `eval/ncu_probe.py` because the leaderboard scaffold omitted the shipped probe. Forge selected its timing path. The next locally prepared card includes the unchanged copy of the probe from `src/rsi_kernel_tune/card_template/eval/ncu_probe.py`.
+
+Offline SM100 code generation for the exact seed confirmed 128-bit global loads and stores in each of its four launch configurations with aligned, contiguous pointers. The two-byte pointer alignment profile generated scalar BF16 loads and stores. That makes CTA ownership and reduction the isolated small-batch hypotheses for an aligned comparison. The local code generation check did not launch the seed.
+
+B200 job `1796479187` reached the Triton JIT under NCU. Its GCC build of `cuda_utils.c` failed with `fatal error: Python.h: No such file or directory` using `-I/usr/include/python3.12`. Neither `python3.12-dev` nor `libpython3.12-dev` was installed at the read-only package check, and the standard and virtualenv include locations contained no matching header. The job established the dependency failure and produced no correctness or timing result. Coordination for the shared Python development headers is pending.
+
+Official submission and quota verification are pending authenticated access through the shared dispatcher.

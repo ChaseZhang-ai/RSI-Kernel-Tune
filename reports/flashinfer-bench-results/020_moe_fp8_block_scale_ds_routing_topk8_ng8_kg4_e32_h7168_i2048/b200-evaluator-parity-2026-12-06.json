@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-06",
+  "operator": 20,
+  "evaluator_replay": {
+    "upstream_revision": "a9fa0804c793d438e70850c33fe34426e66d53dd",
+    "image": "solbench-evaluator:a9fa0804-launchfix",
+    "local_image_change": "Provide the launcher header at the fbtriton NVIDIA backend include path.",
+    "gpu": "NVIDIA B200",
+    "clock_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "source_sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
+    "workloads_passed": 19,
+    "workloads_expected": 19,
+    "official_submission_id": null
+  }
+}

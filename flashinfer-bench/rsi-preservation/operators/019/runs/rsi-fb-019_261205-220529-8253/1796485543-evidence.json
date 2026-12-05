@@ -1,0 +1,96 @@
+{
+  "job_id": 1796485543,
+  "commit": "bc48fd8d3a5a2915f44a41cc085396821f3bb325",
+  "sha256": "e6f47f9302966e135bb98fd270c9659ab604cf407b18f8ea22d608b9685712b4",
+  "gpu": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "triton": "3.5.0",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "verdict": "RUNTIME_ERROR",
+  "compiler_error": "'ttng.wait_barrier' op barrier allocation must be a descriptor of 1xi64 type",
+  "frozen_card_error": "workload wl7 {\"total_q\": 1187, \"num_pages\": 989669, \"len_indptr\": 4, \"num_kv_indices\": 1205}: round 0: RuntimeError: PassManager::run failed (30 later workload(s) not run)",
+  "workloads_expected": 38,
+  "workloads": [
+    {
+      "name": "wl0",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl1",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl2",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl3",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl4",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl5",
+      "status": "PASSED",
+      "max_abs": 0.015625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl6",
+      "status": "PASSED",
+      "max_abs": 0.00390625,
+      "matched_ratio": 1.0
+    },
+    {
+      "name": "wl7",
+      "status": "RUNTIME_ERROR",
+      "max_abs": 0.0,
+      "matched_ratio": 1.0
+    }
+  ],
+  "partial_timing": {
+    "wl0": {
+      "device_median_ms": 0.0093,
+      "card_sol_score": 0.9808
+    },
+    "wl1": {
+      "device_median_ms": 0.01,
+      "card_sol_score": 0.9774
+    },
+    "wl2": {
+      "device_median_ms": 0.0083,
+      "card_sol_score": 0.9829
+    },
+    "wl3": {
+      "device_median_ms": 0.0122,
+      "card_sol_score": 0.9934
+    },
+    "wl4": {
+      "device_median_ms": 0.0571,
+      "card_sol_score": 0.907
+    },
+    "wl5": {
+      "device_median_ms": 0.0387,
+      "card_sol_score": 0.9301
+    },
+    "wl6": {
+      "device_median_ms": 0.0071,
+      "card_sol_score": 0.9847
+    }
+  }
+}

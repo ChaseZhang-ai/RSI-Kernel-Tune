@@ -1,0 +1,262 @@
+{
+  "job_id": 1796498434,
+  "status": "Succeeded",
+  "probe_commit": "8e8c015",
+  "host": "nebius-b200-8",
+  "gpu": 5,
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "profiles": [
+    {
+      "workload": "wl7",
+      "launch": {
+        "binary": "1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c",
+        "symbol": "_Z12gemm_clusterILi8ELi16ELi7ELi8ELb1ELb0EEvPKtS1_Pti",
+        "m": 4,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_Z12gemm_clusterILi8ELi16ELi7ELi8ELb1ELb0EEvPKtS1_Pti",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 62
+      }
+    },
+    {
+      "workload": "wl4",
+      "launch": {
+        "binary": "1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c",
+        "symbol": "_Z12gemm_clusterILi16ELi8ELi7ELi8ELb0ELb0EEvPKtS1_Pti",
+        "m": 16,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_Z12gemm_clusterILi16ELi8ELi7ELi8ELb0ELb0EEvPKtS1_Pti",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 64
+      }
+    },
+    {
+      "workload": "wl1",
+      "launch": {
+        "binary": "1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c",
+        "symbol": "_Z12gemm_clusterILi16ELi16ELi7ELi8ELb0ELb0EEvPKtS1_Pti",
+        "m": 32,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_Z12gemm_clusterILi16ELi16ELi7ELi8ELb0ELb0EEvPKtS1_Pti",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 84
+      }
+    },
+    {
+      "workload": "wl10",
+      "launch": {
+        "binary": "1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c",
+        "symbol": "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti",
+        "m": 63,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_Z12gemm_clusterILi32ELi16ELi7ELi8ELb0ELb1EEvPKtS1_Pti",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 117
+      }
+    },
+    {
+      "workload": "wl2",
+      "launch": {
+        "binary": "1faaddf47b164e3cb4a3a0a3ab66ae259f3494b0fe9e23712f00c5b08b3b612c",
+        "symbol": "_Z12gemm_clusterILi32ELi32ELi8ELi7ELb0ELb0EEvPKtS1_Pti",
+        "m": 80,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_Z12gemm_clusterILi32ELi32ELi8ELi7ELb0ELb0EEvPKtS1_Pti",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 128
+      }
+    },
+    {
+      "workload": "wl3",
+      "launch": {
+        "binary": "944ccb690db132ac96d0a4abb4b8fdb1c53251c11165774e9a63e2f489116e39",
+        "symbol": "_tma_gemm",
+        "m": 901,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_tma_gemm",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 40
+      }
+    },
+    {
+      "workload": "wl8",
+      "launch": {
+        "binary": "9404cd0c353d605a26fde06d4305db84bdb63aa8223742ccbecdf06030169eb4",
+        "symbol": "_tma_gemm",
+        "m": 14104,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_tma_gemm",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 226
+      }
+    },
+    {
+      "workload": "wl9",
+      "launch": {
+        "binary": "403d7dbd917fedf4150426c372293e50b230a260a62beb974219e0910977f945",
+        "symbol": "_tma_gemm",
+        "m": 11948,
+        "strides": [
+          [
+            7168,
+            1
+          ],
+          [
+            7168,
+            1
+          ],
+          [
+            256,
+            1
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_tma_gemm",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 226
+      }
+    },
+    {
+      "workload": "wl7_strided_unaligned",
+      "launch": {
+        "binary": "9b0c0a6e4970f50f77e4fe7d961172da23b243ba8b99c4461d9d0d6340ea4b38",
+        "symbol": "_strided_gemm",
+        "m": 4,
+        "strides": [
+          [
+            14337,
+            2
+          ],
+          [
+            14337,
+            2
+          ],
+          [
+            513,
+            2
+          ]
+        ]
+      },
+      "counters": {
+        "symbol": "_strided_gemm",
+        "local_ld": 0,
+        "local_st": 0,
+        "regs": 128
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "run": "rsi-fb-001_261205-214332-f152",
+  "state": "stopped after documented development-image blocker",
+  "agent_reasoning_effort": "medium",
+  "turns": [
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "teacher",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    },
+    {
+      "role": "student",
+      "backend": "codex",
+      "model_requested": "gpt-6.2-sol",
+      "model_used": null,
+      "rc": 0,
+      "refusal_check": "clean"
+    }
+  ],
+  "teacher_decision": "D0.1 \u2014 Fused full-row CTA",
+  "candidate": {
+    "rsi_commit": "130cb62d3e6339a6fba14739fea436b8af7d94b4",
+    "sha256": "660709bf335a5a7a17deaf921652b465f21ba48ec81ddff4c4828e1ef358d6b5",
+    "job_id": 1796479529,
+    "workloads_expected": 7,
+    "status": "RUNTIME_ERROR",
+    "failing_batch_size": 6,
+    "passed": false,
+    "failure": "GCC failed to build the Triton Python 3.12 launcher. Standalone preprocessing returned fatal error: Python.h: No such file or directory. The -lcuda link succeeded.",
+    "official_submission_id": null,
+    "workloads_attempted": 1,
+    "student_decision": "Replaced NVRTC dispatch with the Apache-2.0 starter\u2019s Triton row kernel."
+  },
+  "remote_seed_job_id": 1796479322,
+  "remote_seed_profile_job_id": 1796479094,
+  "next_run": "rsi-fb-001_261205-221152-0b83"
+}

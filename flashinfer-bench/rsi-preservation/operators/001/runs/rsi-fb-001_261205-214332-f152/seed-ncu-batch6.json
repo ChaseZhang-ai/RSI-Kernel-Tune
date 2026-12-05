@@ -1,0 +1,223 @@
+{
+  "job": 1796479094,
+  "scope": {
+    "batch_size": 6
+  },
+  "kernel": "small",
+  "seed_sha256": "e8cdfd8fd54725feb46ea6ad91cf93308ad89851a3657ba5dd1fee3ca252e44d",
+  "device": "NVIDIA B200",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "metrics": {
+    "dram__bytes_read.sum": {
+      "unit": "byte",
+      "samples": [
+        "58368",
+        "58368",
+        "58368",
+        "58624",
+        "58624",
+        "58624",
+        "58624",
+        "58368"
+      ]
+    },
+    "dram__bytes_write.sum": {
+      "unit": "byte",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        "0.21",
+        "0.20",
+        "0.19",
+        "0.22",
+        "0.21",
+        "0.19",
+        "0.20",
+        "0.21"
+      ]
+    },
+    "gpu__time_active.sum": {
+      "unit": "ns",
+      "samples": [
+        "3680",
+        "3776",
+        "3968",
+        "3584",
+        "3680",
+        "4000",
+        "3808",
+        "3744"
+      ]
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+      "unit": "",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+      "unit": "",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+      "unit": "sector",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+      "unit": "sector",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "launch__registers_per_thread": {
+      "unit": "register/thread",
+      "samples": [
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44",
+        "44"
+      ]
+    },
+    "launch__shared_mem_per_block_dynamic": {
+      "unit": "byte/block",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "launch__shared_mem_per_block_static": {
+      "unit": "byte/block",
+      "samples": [
+        "64",
+        "64",
+        "64",
+        "64",
+        "64",
+        "64",
+        "64",
+        "64"
+      ]
+    },
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    },
+    "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+      "unit": "%",
+      "samples": [
+        "0.18",
+        "0.15",
+        "0.16",
+        "0.17",
+        "0.18",
+        "0.17",
+        "0.15",
+        "0.17"
+      ]
+    },
+    "smsp__average_warps_issue_stalled_barrier_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        "0.23",
+        "0.23",
+        "0.21",
+        "0.21",
+        "0.23",
+        "1.05",
+        "0.22",
+        "0.24"
+      ]
+    },
+    "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        "6.93",
+        "6.95",
+        "6.97",
+        "6.90",
+        "6.97",
+        "7.77",
+        "6.97",
+        "6.90"
+      ]
+    },
+    "smsp__average_warps_issue_stalled_mio_throttle_per_issue_active.ratio": {
+      "unit": "inst",
+      "samples": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ]
+    }
+  }
+}

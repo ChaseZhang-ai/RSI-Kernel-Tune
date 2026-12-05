@@ -1,0 +1,9 @@
+# Operator 001 first shared B200 round
+
+The native teacher authored a fused full-row CTA milestone after the initial student turn found no milestone. A separate student session implemented D0.1 by replacing packed NVRTC dispatch with the seed's Triton row path. Forge submitted that exact source to the shared B200 in job 1796479529. [Teacher milestone](milestone.md) · [Student source](../../commits/130cb62d3e6339a6fba14739fea436b8af7d94b4/kernel.py) · [Round and agent record](round.json)
+
+The run stopped after batch 6 returned `RUNTIME_ERROR` while building Triton's launcher. The separate compiler diagnostic returned `fatal error: Python.h: No such file or directory` with `/usr/include/python3.12` selected by Python. The development header packages were absent and a separate `-lcuda` link succeeded. This was a development-host build failure before a kernel launch, with no timing and no official evaluation.
+
+The unchanged packed seed passed full-workload revalidation on the same B200 in job 1796479322. Its locked CUPTI device geomean was 5.3 µs and its local SOL estimate was 0.5772. NCU job 1796479094 measured 44 registers per thread, 64 bytes of static shared memory, and zero local-memory sectors for the batch-6 seed kernel. The auxiliary timer-consistency diagnostic was unavailable because its callback rejected one positional argument. The primary CUPTI result, clock check and fresh-input recheck completed. [Seed timing record](seed-b200.json) · [Seed NCU record](seed-ncu-batch6.json)
+
+The next native run uses a fresh B200 task snapshot, the unchanged packed seed, separate teacher-only source and evidence declared via the native oracle policy, and `ref_mode = "all"` for the packed seed. Its task card includes the repository's stock `eval/ncu_probe.py`, which the first generated leaderboard card omitted. The correctness judge and board timing code use the same version in both snapshots.

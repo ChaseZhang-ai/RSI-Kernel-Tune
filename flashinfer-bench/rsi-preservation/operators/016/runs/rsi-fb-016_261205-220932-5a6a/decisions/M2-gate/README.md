@@ -1,0 +1,3 @@
+# M2 gate
+
+The in-flight B200 probe finished before the operator checkpointed. It passed all 15 launch smoke cases and ten supplemental numerical ragged cases. Its timing certificate failed. The three affected six-token cases returned a paired speedup of **0.850563×** against the D1.1 parent, with 95% interval **0.847109–0.853943×**. The full-card geomean was 8.763 µs versus the parent's 8.475 µs in the same probe. The exact standalone D2.1 source also lost to the confirmed causal-width seed on the ordinary full card. [Paired results](paired-evidence.json) · [Native probe](probe_m2_gate.py) · [Ordinary full-card result](../D2.1/b200-result.json) · [Teacher gate](../D2.1/teacher.md)

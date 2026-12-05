@@ -1,0 +1,14 @@
+{
+  "iter": 4,
+  "decision_id": "D1.1",
+  "change": "Changed the six-row RMSNorm tier from eight warps to four at the existing (6, 4) grid and verified that B200 offline compilation reduced shared memory from 32 to 16 bytes per CTA.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "device_median_ms": 0.0052,
+  "device_window_basis": "cupti_kernel_span",
+  "sha": "bdf46c3c44d2963f666b8e063fb4a789ca9cf97e",
+  "base_sha": "5895df4ded2904e644728ece7da8d1cf4ed759a1",
+  "n_workloads": 7,
+  "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+  "full_card_job": "1796494091"
+}

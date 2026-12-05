@@ -1,0 +1,13 @@
+diff --git a/kernel.py b/kernel.py
+index 479b3ec..c7b0327 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -9,7 +9,7 @@ _HIDDEN = 2048
+ # Maximum batch for each regime, with its number of output shards and warps.
+ _ROW_CONFIGS = (
+     (1, 4, 4),
+-    (6, 4, 8),
++    (6, 4, 4),
+     (34, 4, 4),
+     (79, 2, 4),
+ )

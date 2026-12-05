@@ -1,0 +1,23 @@
+--- seed/kernel.py
++++ initial-prototype/kernel.py
+@@ -20,0 +21,3 @@
++_HAS_TMA_ASYNC_LOAD = gl.constexpr(hasattr(tma, "async_load"))
++
++
+@@ -195,0 +199,8 @@
++@gluon.jit
++def _tma_load(desc, coord, barrier, dst):
++    if _HAS_TMA_ASYNC_LOAD:
++        tma.async_load(desc, coord, barrier, dst)
++    else:
++        tma.async_copy_global_to_shared(desc, coord, barrier, dst)
++
++
+@@ -202 +213 @@
+-    tma.async_copy_global_to_shared(Q, [first, group, 0, 0], qready, qbuf)
++    _tma_load(Q, [first, group, 0, 0], qready, qbuf)
+@@ -209,2 +220,2 @@
+-        tma.async_copy_global_to_shared(K, [ks + i * BN, group, 0], barrier, kbuf.index(slot))
+-        tma.async_copy_global_to_shared(V, [ks + i * BN, group, 0], barrier, vbuf.index(slot))
++        _tma_load(K, [ks + i * BN, group, 0], barrier, kbuf.index(slot))
++        _tma_load(V, [ks + i * BN, group, 0], barrier, vbuf.index(slot))

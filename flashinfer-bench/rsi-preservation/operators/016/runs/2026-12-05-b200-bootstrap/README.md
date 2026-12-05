@@ -12,7 +12,7 @@ Direct SSH to the assigned development host timed out before authentication. Nat
 
 ## Offline compatibility result
 
-The student initially guarded both TMA calls inside the Gluon JIT function. Triton 3.6 resolved the missing `async_load` attribute while hashing both branches of the first long specialization, so the prototype failed admission on that compiler. The revised prototype binds the available builtin once at Python import and keeps the three loads' arguments and ordering intact. The revised source passed upload validation and export integrity. [Student decision](student-preparation-v2.md) · [Unpromoted prototype](portable-tma/kernel.py)
+The student initially guarded both TMA calls inside the Gluon JIT function. Triton 3.6 resolved the missing `async_load` attribute while hashing both branches of the first long specialization, so the prototype failed admission on that compiler. The revised prototype binds the available builtin once at Python import and keeps the three loads' arguments and ordering intact. The revised source passed upload validation and export integrity. [Initial diff](initial-prototype.patch) · [Revised student decision](student-preparation-v2.md) · [Unpromoted prototype](portable-tma/kernel.py)
 
 | Source | Triton 3.6.0 | Triton 3.9.0 |
 |---|---|---|

@@ -12,5 +12,7 @@ reported shared allocation was 49,168 bytes per CTA.
 
 The exact 107615 seed's locked Nebius recheck stopped in the first
 workload because GCC could not find the Python 3.12 development headers
-while compiling Triton's launcher. D0.1 is pending the locked runtime
-evaluation. Official submission 107615 remains the confirmed seed.
+while compiling Triton's launcher. Locked D0.1 evaluation job 1796479676
+reproduced that build error on M=256 in correctness round 0. It timed
+zero workloads. D0.1 awaits a replay after the shared compiler environment
+is repaired. Official submission 107615 remains the confirmed seed.

@@ -36,7 +36,15 @@
   },
   "candidate_nebius_evaluation": {
     "job": 1796479676,
-    "status": "queued",
-    "official_evaluation_id": null
+    "status": "environment_failure",
+    "official_evaluation_id": null,
+    "evaluator_verdict": "RUNTIME_ERROR",
+    "workload": "wl0",
+    "m": 256,
+    "correctness_round": 0,
+    "workloads_unrun": 42,
+    "workloads_timed": 0,
+    "launcher": "__triton_launcher.c",
+    "error": "fatal error: Python.h: No such file or directory"
   }
 }

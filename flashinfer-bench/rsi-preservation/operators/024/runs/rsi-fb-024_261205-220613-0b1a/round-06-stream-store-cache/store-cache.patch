@@ -1,0 +1,10 @@
+diff --git a/kernel.py b/kernel.py
+index f08c71f..e1da265 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -155 +155 @@ def _rms_stream(
+-            "st.global.L1::no_allocate.v8.u32 [$1], {$2,$3,$4,$5,$6,$7,$8,$9};",
++            "st.global.v8.u32 [$1], {$2,$3,$4,$5,$6,$7,$8,$9};",
+@@ -167 +167 @@ def _rms_stream(
+-            @valid st.global.L1::no_allocate.v8.u32 [$1], {$2,$3,$4,$5,$6,$7,$8,$9};
++            @valid st.global.v8.u32 [$1], {$2,$3,$4,$5,$6,$7,$8,$9};

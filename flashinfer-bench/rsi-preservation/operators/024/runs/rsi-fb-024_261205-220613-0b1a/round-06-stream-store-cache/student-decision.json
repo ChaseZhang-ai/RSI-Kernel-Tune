@@ -1,0 +1,15 @@
+{
+  "iter": 7,
+  "decision_id": "D1.2",
+  "change": "Switched streaming destination stores to the default cache policy and verified in offline B200 PTX that both specializations retain 32-byte stores and the odd-tail store remains predicated.",
+  "correctness": true,
+  "verdict": "KEEP",
+  "sha": "29c8d61bc7f82bf8a0dcb906874f287dad2d5b9d",
+  "base_sha": "3de0a82b6a0411d8ab0af2d2c1437c2add4b0fae",
+  "full_job": "1796494987",
+  "ncu_job": "1796495041",
+  "repeat_jobs": [
+    "1796495083",
+    "1796495167"
+  ]
+}

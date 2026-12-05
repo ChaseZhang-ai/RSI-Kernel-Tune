@@ -1,0 +1,27 @@
+{
+  "run": "sol-campaign-005_261205-215901-de1d",
+  "status": "checkpointed for GPU migration",
+  "decision": "D0.3",
+  "workspace_commit": "affc1d66571346a2416a02baa6ebb65e8aa31294",
+  "old_gpu_job": "1796492664",
+  "old_gpu_job_state": "observed waiting for GPU lock",
+  "destination": {
+    "host": "nebius-b200-8",
+    "gpu": 5
+  },
+  "old_gpu_job_outcome": "Cancelled by Forge while waiting for the old shared GPU lock",
+  "decision_status": "Probe committed, GPU evidence pending on the assigned device",
+  "student_commit": "8e3355f29e9b5757751232e64e00034ee5bfd60c",
+  "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
+  "verified_delivery": {
+    "host": "nebius-b200-8",
+    "gpu": 5,
+    "arch": "sm_100a"
+  },
+  "first_preflight": {
+    "job_id": "1796493578",
+    "outcome": "Succeeded",
+    "sm_mhz": 1500,
+    "mem_mhz": 3996
+  }
+}

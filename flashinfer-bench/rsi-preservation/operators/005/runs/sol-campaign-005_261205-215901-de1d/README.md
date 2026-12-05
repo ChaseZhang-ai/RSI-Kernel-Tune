@@ -55,3 +55,7 @@ The direct CUPTI retry in job 1796491756 passed. It captured exactly one kernel 
 ## Top-ten campaign checkpoint
 
 Rank ten is **0.716581 SOL** on the [ranked B200 v1.1 snapshot](top-ten-cutoff.json). The confirmed seed’s 0.6768 local estimate is 0.039781 below the cutoff. All measured full-group deliveries in the resumed native lineage still use the seed digest. The comparison reference remains the three seed confirmations on the same B200. Score changes within measurement noise preserve that reference.
+
+## Dedicated GPU migration
+
+The Forge controller checkpointed D0.3 while old-host job 1796492664 waited for its shared lock. Forge stopped that queued job. The supervisor then activated the assigned B200 at GPU index 5, and the same native lineage resumed. The rewritten delivery metadata selected `nebius-b200-8` GPU 5. Its first NCU preflight, job 1796493578, succeeded with the board’s clocks locked. The [migration record](gpu-migration.json) and the [D0.3 probe](d0.3-segment-probe.py) identify the exact tree and interrupted test.

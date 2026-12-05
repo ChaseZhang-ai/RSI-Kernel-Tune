@@ -1,0 +1,212 @@
+{
+  "job_id": "1796480036",
+  "gpu": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "kernel_sha256": "0164ff2db94fef7ccf7de8616c7d8e5b60b2af2e9f9e7256f43a3a5e7a39342c",
+  "kind": "synchronized launch smoke",
+  "passed": 48,
+  "expected": 48,
+  "routes": {
+    "tiny direct": 1,
+    "grouped direct": 12,
+    "row-split producer and merge": 3,
+    "packed-chunk producer and merge": 32
+  },
+  "workloads": {
+    "wl3": {
+      "route": "tiny direct",
+      "launches": 1
+    },
+    "wl11": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl12": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl5": {
+      "route": "row-split producer and merge",
+      "launches": 2
+    },
+    "wl21": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl46": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl0": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl1": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl2": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl4": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl6": {
+      "route": "row-split producer and merge",
+      "launches": 2
+    },
+    "wl7": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl8": {
+      "route": "row-split producer and merge",
+      "launches": 2
+    },
+    "wl9": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl10": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl13": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl14": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl15": {
+      "route": "grouped direct",
+      "launches": 1
+    },
+    "wl16": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl17": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl18": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl19": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl20": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl22": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl23": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl24": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl25": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl26": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl27": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl28": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl29": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl30": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl31": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl32": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl33": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl34": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl35": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl36": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl37": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl38": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl39": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl40": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl41": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl42": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl43": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl44": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl45": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    },
+    "wl47": {
+      "route": "packed-chunk producer and merge",
+      "launches": 2
+    }
+  }
+}

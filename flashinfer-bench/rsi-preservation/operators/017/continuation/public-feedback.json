@@ -1,0 +1,92 @@
+{
+  "date": "2026-12-05",
+  "kernel_id": 226,
+  "gpu": "B200",
+  "stack": "v1.1",
+  "public_leader": {
+    "id": 104032,
+    "username": "mlp_enjoyer",
+    "submission_mode": "release",
+    "status": "COMPLETED",
+    "sol_score": 0.945392,
+    "is_correct": true,
+    "latency_ms": 0.005369,
+    "fast_1_count": 21,
+    "fast_1_total": 21,
+    "evaluation_stack_version": "v1.1",
+    "submitted_at": "2026-11-25T02:35:51.138141",
+    "benchmark_rows_returned": 0
+  },
+  "public_runner_up": {
+    "id": 107098,
+    "username": "Xiao Long@ZTE",
+    "submission_mode": "release",
+    "status": "COMPLETED",
+    "sol_score": 0.944749,
+    "is_correct": true,
+    "latency_ms": 0.005426,
+    "fast_1_count": 21,
+    "fast_1_total": 21,
+    "evaluation_stack_version": "v1.1",
+    "submitted_at": "2026-11-27T16:30:04.312034",
+    "benchmark_rows_returned": 0
+  },
+  "recent_public": [
+    {
+      "id": 112198,
+      "username": "QiMeng-KernelAgent",
+      "submission_mode": "release",
+      "status": "COMPLETED",
+      "sol_score": 0.932015,
+      "is_correct": true,
+      "latency_ms": 0.006763,
+      "fast_1_count": 21,
+      "fast_1_total": 21,
+      "evaluation_stack_version": "v1.1",
+      "submitted_at": "2026-12-05T10:12:20.381490",
+      "benchmark_rows_returned": 0
+    },
+    {
+      "id": 112195,
+      "username": "QiMeng-KernelAgent",
+      "submission_mode": "release",
+      "status": "COMPLETED",
+      "sol_score": 0.936986,
+      "is_correct": true,
+      "latency_ms": 0.006292,
+      "fast_1_count": 21,
+      "fast_1_total": 21,
+      "evaluation_stack_version": "v1.1",
+      "submitted_at": "2026-12-05T09:53:56.553107",
+      "benchmark_rows_returned": 0
+    },
+    {
+      "id": 112191,
+      "username": "QiMeng-KernelAgent",
+      "submission_mode": "release",
+      "status": "COMPLETED",
+      "sol_score": 0.84678,
+      "is_correct": false,
+      "latency_ms": 0.007129,
+      "fast_1_count": 19,
+      "fast_1_total": 19,
+      "evaluation_stack_version": "v1.1",
+      "submitted_at": "2026-12-05T09:36:43.946734",
+      "benchmark_rows_returned": 0
+    },
+    {
+      "id": 112190,
+      "username": "Weiyan Creatify",
+      "submission_mode": "release",
+      "status": "COMPLETED",
+      "sol_score": 0.790033,
+      "is_correct": false,
+      "latency_ms": 0.006624,
+      "fast_1_count": 18,
+      "fast_1_total": 18,
+      "evaluation_stack_version": "v1.1",
+      "submitted_at": "2026-12-05T09:31:58.867623",
+      "benchmark_rows_returned": 0
+    }
+  ]
+}

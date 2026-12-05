@@ -1,0 +1,95 @@
+{
+  "source_sha256": "f973ea978cc8228785aff56aab95a97b29151d66462a854ecec7907b623d688d",
+  "triton": "3.9.0",
+  "torch": "2.15.0+cu132",
+  "arch": "sm100",
+  "specializations": [
+    {
+      "kernel": "_simt_short",
+      "shared_bytes": 0,
+      "workloads": [
+        "wl0",
+        "wl6",
+        "wl12"
+      ]
+    },
+    {
+      "kernel": "_single",
+      "shared_bytes": 0,
+      "workloads": [
+        "wl1",
+        "wl7",
+        "wl13"
+      ]
+    },
+    {
+      "kernel": "_short",
+      "shared_bytes": 20480,
+      "workloads": [
+        "wl2",
+        "wl8",
+        "wl9",
+        "wl14",
+        "wl15"
+      ]
+    },
+    {
+      "kernel": "_short",
+      "shared_bytes": 36864,
+      "workloads": [
+        "wl3"
+      ]
+    },
+    {
+      "kernel": "_ragged",
+      "shared_bytes": 81928,
+      "workloads": [
+        "wl4"
+      ]
+    },
+    {
+      "kernel": "_ragged",
+      "shared_bytes": 81928,
+      "workloads": [
+        "wl5"
+      ]
+    },
+    {
+      "kernel": "_short",
+      "shared_bytes": 12288,
+      "workloads": [
+        "wl10",
+        "wl11"
+      ]
+    },
+    {
+      "kernel": "_ragged",
+      "shared_bytes": 81952,
+      "workloads": [
+        "wl16"
+      ]
+    },
+    {
+      "kernel": "_short",
+      "shared_bytes": 36864,
+      "workloads": [
+        "wl17",
+        "wl18"
+      ]
+    },
+    {
+      "kernel": "_ragged",
+      "shared_bytes": 81928,
+      "workloads": [
+        "wl19"
+      ]
+    },
+    {
+      "kernel": "_short",
+      "shared_bytes": 36864,
+      "workloads": [
+        "wl20"
+      ]
+    }
+  ]
+}

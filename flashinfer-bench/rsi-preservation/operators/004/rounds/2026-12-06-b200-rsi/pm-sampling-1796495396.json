@@ -1,0 +1,27 @@
+{
+  "rsi_run": "rsi-fb-004_261206-011847-d0b4",
+  "job_id": 1796495396,
+  "target": "optional stall diagnostics for wl7",
+  "evidence": [
+    {
+      "log_line": 19,
+      "text": "==ERROR== Option '--section PmSampling_WarpStates' did not match any section."
+    },
+    {
+      "log_line": 20,
+      "text": "==ERROR== Use --list-sections to see the list of available sections."
+    },
+    {
+      "log_line": 41,
+      "text": "STALL-FAIL reason=no-report (ncu produced no .ncu-rep \u2014 see tail above)"
+    },
+    {
+      "log_line": 42,
+      "text": "PMTL-FAIL reason=no-report (same collection)"
+    },
+    {
+      "log_line": 44,
+      "text": "[gpu_entry.sh] task=cmd finished"
+    }
+  ]
+}

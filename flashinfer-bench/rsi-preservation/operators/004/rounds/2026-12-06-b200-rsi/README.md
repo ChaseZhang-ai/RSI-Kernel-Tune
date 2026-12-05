@@ -79,3 +79,9 @@ The second D1.1 trial [reduced the 64-row Gluon supply ring from four to two sta
 ## Large-route K traversal
 
 Forge's native meta loop recorded `REVERT_PATCH` for the previous patch because its best remained 5.5 µs. The independent teacher then proposed [D1.3](teacher-k-traversal.md), which compares the inherited CTA-dependent K offset with ascending K starting at zero under the original four- and six-stage presets. Forge accepted the patch with no milestone violations. Patched milestone SHA-256 `9c739cad2e2a793ac3781d1c47f6465ce9b6d777675bc0dcbd0c53912e52c387`. The trial holds ring epochs, tiling, grid, roles and the output drain fixed and asks the student to verify the changed producer sequence on B200. The live tenth-place cutoff remained **0.712437 SOL** when rechecked after the depth trials. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200)
+
+## Campaign pause
+
+The supervisor closed the gate for evaluator parity and reliability work while student iteration 5 was preparing the K-traversal probe. The controller and its student session stopped with no queued or executing operator 004 job. The native workspace retains its previous passing control and the paused probe draft. [The exact draft](staged-k-order-probe-paused.py) passed Python parsing. Its SHA-256 is `fa88bce739ee3efa2b499a3bcdf18fdb8b225a876fc0912f336f821571d87c75`. It has no GPU verdict, timing or submission. The warmstart remains the strongest full-card reading at **0.6551 local SOL**. No candidate entered the evaluator queue.
+
+Optional stall sampling again failed with the same [NCU error and missing report](pm-sampling-1796495396.json) on job `1796495396`. The ordinary locked-clock CUPTI measurements and correctness checks completed on both stage candidates before the hold.

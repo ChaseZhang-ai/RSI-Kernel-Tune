@@ -9,3 +9,16 @@ The [native task](../../../../../../tasks/rsi-fb-016/task.toml) uses SM100 for d
 `forge new tasks/rsi-fb-016 --dry-run`, the board upload validator, and export integrity passed. The focused GPU-free suite passed 235 tests. The generic SM100 compile check raised no blocking static finding and classified ten code-generation probes as unknown. An exact specialization probe reached the removed `tma.async_copy_global_to_shared` frontend at local Triton 3.9. That error is specific to the reproduced compiler and long route. It does not diagnose either archived short-route failure.
 
 Direct SSH to the assigned development host timed out before authentication. Native GPU evaluation and official submission were pending when this preparation started. The teacher preparation is a fresh, unevaluated guidance turn using the shipped Codex backend. This bootstrap carries no new GPU latency, confirmed candidate, or official evaluation ID.
+
+## Offline compatibility result
+
+The student initially guarded both TMA calls inside the Gluon JIT function. Triton 3.6 resolved the missing `async_load` attribute while hashing both branches of the first long specialization, so the prototype failed admission on that compiler. The revised prototype binds the available builtin once at Python import and keeps the three loads' arguments and ordering intact. The revised source passed upload validation and export integrity. [Student decision](student-preparation-v2.md) · [Unpromoted prototype](portable-tma/kernel.py)
+
+| Source | Triton 3.6.0 | Triton 3.9.0 |
+|---|---|---|
+| Preserved warmstart | 18/18 compiled | 15/18 compiled |
+| Revised prototype | 18/18 compiled | 18/18 compiled |
+
+The local probe compiled the dispatch selected for all 15 contiguous workload shapes and the three strided-Q long cases. It uses meta tensors to select launch signatures and compiles cubins for SM100 without launching them. No kernel output, GPU latency, or throughput was measured. The portability result leaves the archived one-token and six-token grader failures unresolved. [Probe](compile_specializations.py) · [Results and source hashes](offline-results.json) · [Reference notes](reference-notes.md)
+
+Forge created the immutable task snapshot `rsi-fb-016_261205-214820-493b` from bootstrap commit `aeccbbaf069f290c1906d6b77933ece570bd1dd5`. The native run is waiting on SSH transport. Prepare the first replay from that snapshot on the shared GPU 0 lock, using the paired same-shape controls in the teacher guidance. The official dispatcher receives only a B200-validated candidate. The private grader and its quotas have not been verified in this chat.

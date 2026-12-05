@@ -16,3 +16,5 @@ The student authored the [launch-only probe](d01_seed_smoke.py) at native commit
 
 - The offline SM100 compiler replay produced 25 cubins for all 30 dispatches with Triton 3.5.0, matching the shared runner's Triton version. Every PTX target was `sm_100a`. The maximum shared requirement was 65,544 bytes per CTA in the dense specialization.
 - Run `python sparse_ownership.py` from the repository root with NumPy and safetensors, using the restored card described in [the bootstrap record](README.md). The coordinator's host model matched the causal rule for all 18 sparse workloads against the official indptr arrays. For workload 22 it assigned one owner per row to 36 visible and 10,107 empty rows. The check covers integer ownership in the host model.
+
+The campaign gate returned `pause` after the transport failure was recorded. The coordinator paused the native controller and verified that the separate runner for queued follow-up NCU job 1796482322 remained alive. The blocked full-workload validation is recorded for campaign coordination. Candidate staging awaits a distinct source with complete correctness evidence.

@@ -124,6 +124,14 @@
       "workspace_commit": "2732269",
       "driver": "stopped after the detached job finished",
       "live_run": "rsi-fb-020_261205-220831-b367"
+    },
+    "fresh_run_result": {
+      "ncu_preflight_job": 1796482126,
+      "ncu_preflight_status": "passed",
+      "stop": "budget",
+      "completed_student_iterations": 0,
+      "budget_hours": 1,
+      "next_run_budget_hours": 3
     }
   }
 }

@@ -13,8 +13,12 @@ cd "$(git -C "$current" rev-parse --show-toplevel)"
 
 task=sol-rsi-fb-003
 definition=FlashInfer-Bench/003_fused_add_rmsnorm_h7168
-oracle="$dataset/$definition/reference.py"
-test -s "$oracle"
+source_oracle="$dataset/$definition/reference.py"
+test -s "$source_oracle"
+# The KB lint derives terms from the basename. Name the exact copy for its operator.
+oracle="$PWD/.artifacts/oracles/003_fused_add_rmsnorm_h7168.py"
+mkdir -p "$(dirname "$oracle")"
+cp "$source_oracle" "$oracle"
 
 forge init "$task" --leaderboard sol-execbench --dataset "$dataset" \
     --definition "$definition" --workload 0-7 --sol-board "$board" --language triton \
@@ -33,14 +37,15 @@ cp src/rsi_kernel_tune/card_template/eval/ncu_probe.py "$task_dir/leaderboard/ca
 
 # The benchmark's math reference is the source oracle. Each comparison job
 # restores the archived seed in its fresh execution tree before using the same judge.
-python3 - "$oracle" "$task_dir/leaderboard/card/loop.toml.example" <<'PY'
+python3 - "$oracle" "$source_oracle" "$task_dir/leaderboard/card/loop.toml.example" <<'PY'
 import json
 import sys
 from pathlib import Path
 
-oracle, template = sys.argv[1:]
+oracle, source_oracle, template = sys.argv[1:]
 with Path(template).open("a") as loop:
     loop.write(f"\noracle = {json.dumps(oracle)}\n")
+    loop.write(f"ref_source_paths = {json.dumps([source_oracle])}\n")
     loop.write('ref_name = "B200 full-coverage seed, official submission 106583"\n')
     loop.write('ref_mode = "cmd:cp prior/kernel.py kernel.py && python3 eval/bench.py --mode all"\n')
 PY

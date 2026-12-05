@@ -1,0 +1,21 @@
+arm,m,repeat,verdict,max_abs,cupti_ms,error
+seed,32,1,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,32,1,pass,0.125,0.01376,
+seed,32,2,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,32,2,pass,0.125,0.013696,
+seed,24,1,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,24,1,pass,0.125,0.012688,
+seed,24,2,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,24,2,pass,0.125,0.012752,
+seed,72,1,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,72,1,pass,0.125,0.0130715,
+seed,72,2,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,72,2,pass,0.125,0.013104000000000001,
+seed,40,1,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,40,1,pass,0.125,0.0127525,
+seed,40,2,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,40,2,pass,0.125,0.012831,
+seed,80,1,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,80,1,pass,0.125,0.013024,
+seed,80,2,compile-error,,,TensorMemoryLayout col_stride unsupported
+library,80,2,pass,0.125,0.0130875,

@@ -1,0 +1,18 @@
+{
+  "rsi_run": "sol-rsi-fb-003_261205-215245-9ff8",
+  "iteration": 5,
+  "probe_commit": "e4b13d5a962c4dac3d969e226fd5aae57c0e0ecb",
+  "source": "workspace/notes/paired_fp32.py",
+  "source_sha256": "bc1d34ec227c167abf787b2e0b4c165865a380b3684d3088cf06898fe536e08a",
+  "job_id": "1796494230",
+  "ssh_alias": "nebius-b200-8",
+  "gpu_index": 7,
+  "command": "python3 notes/paired_fp32.py",
+  "scope": "Scoped scalar-versus-packed arithmetic correctness and target lowering",
+  "observations": [
+    "A PTX={'add.rn.f32': 12, 'fma.rn.f32': 8, 'mul.rn.f32': 17, 'cvt.rn.bf16.f32': 8, 'cvt.u32.u16': 8} SASS={'FADD': 12, 'FFMA': 8, 'FMUL': 17, 'F2F.BF16.F32': 8} regs=22 spills=0",
+    "B PTX={'add.rn.f32x2': 5, 'fma.rn.f32x2': 4, 'add.rn.f32': 2, 'mul.rn.f32': 1, 'mul.rn.f32x2': 8, 'cvt.rn.bf16x2.f32': 4} SASS={'FADD2': 5, 'FFMA2': 4, 'FADD': 2, 'FMUL': 1, 'FMUL2': 8, 'F2FP.BF16.F32.PACK_AB': 4} regs=24 spills=0",
+    "PROBE PASS max_diff=0.0"
+  ],
+  "checkpoint": "The supervisor reported assigned GPU unavailable after the controller had queued the probe. The controller stopped launching work while the detached job completed under the assigned GPU lock."
+}

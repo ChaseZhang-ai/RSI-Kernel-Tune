@@ -11,4 +11,6 @@ The highest reported score among the preserved incomplete evaluations belongs to
 | wl21 | `4eeb9b51-ce9b-40a3-9f8f-2604fed79629` | 199 | 203 |
 | wl23 | `9722a8a5-542e-4b96-b962-7ae93eb259ac` | 96 | 98 |
 
+The seed's offline fbtriton replay compiled all 26 SM100 specializations. Its two-stage 64×64 prefill requests 221,736 bytes of shared memory per CTA, limiting that path to one shared-memory-resident CTA per SM. Long-paged gathers, split-KV grid order and short one-tile dispatch are mechanisms to consider. Based on the board's normalization, a 5 µs increment at the SOL bound costs about 0.000300 aggregate SOL on `wl1` and about 0.000001 on `wl25`. These are sensitivity calculations. Rank proposed changes with paired B200 timings and preserve each call's live request metadata.
+
 The teacher should cite the result and coverage that motivate each decision. The student should preserve the DPS signature, use general input properties and device indptr/page values, and gate each distinct implementation on all 38 workloads. The coordinator will handle official evaluation and promotion. [Official B200 v1.1 board](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200)

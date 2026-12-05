@@ -42,4 +42,4 @@ The `fbtriton==3.7.1` wheel reported `triton.__version__ == 3.7.0+fb.beta` and p
 
 ## Round status
 
-Direct SSH to the shared B200 timed out twice with exit 255. A verified route and the commander's official dispatcher are pending. The native run `rsi-fb-019_261205-214851-229f` is in the `created` state. The teacher milestone, student decision, runtime experiment and official evaluation for the first new round are pending. The archived score belongs to the seed.
+Direct SSH to the shared B200 timed out twice with exit 255. A verified route and the commander's official dispatcher are pending. The native run `rsi-fb-019_261205-215224-fb8d` is in the `created` state. The teacher milestone, student decision, runtime experiment and official evaluation for the first new round are pending. The archived score belongs to the seed. [Reference and provenance review](reference-review.md)

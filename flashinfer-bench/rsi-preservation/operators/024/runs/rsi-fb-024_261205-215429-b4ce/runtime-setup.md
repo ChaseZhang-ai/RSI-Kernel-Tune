@@ -1,0 +1,7 @@
+# Native B200 runtime setup
+
+Native run `rsi-fb-024_261205-215429-b4ce` started from the byte-identical official #106629 seed at harness commit `6d03d3a`. The task targets SM100 for both development and submission. It configures separate Codex teacher and student turns at `gpt-6.2-sol` medium.
+
+The first locked SSH job, `1796479084`, verified the NVIDIA B200, PyTorch 2.9.0+cu130, CUPTI availability, and clock readback at 1500/3996 MHz. The NCU smoke then exited with error 2 because the generated leaderboard card lacks `eval/ncu_probe.py`. Forge selected timing-only mode. The next card source has the unchanged NCU smoke script from the harness template. The running snapshot, official judge, and stopwatch remain as frozen at launch.
+
+An isolated local cross-compile with Triton 3.5.0's bundled assembler generated PTX 8.7 for SM100a and failed in the stream specialization. The assembler reported `Illegal vector size: 8` and `Vector type too large, exceeds 128 bit limit` at the 256-bit global accesses. The same exact seed and six specializations compiled offline on SM100 with Triton 3.5.0 pointing to the local CUDA 13.3 assembler. The B200 already has CUDA 13.4.92 at `/usr/local/cuda/bin/ptxas`. A run-local, gitignored `submit.local.toml` uses that binary for subsequent jobs, with the same shared lock and board clock requirement. The shared host environment was left as configured. [Compile evidence](sm100-triton35-system-ptxas.json)

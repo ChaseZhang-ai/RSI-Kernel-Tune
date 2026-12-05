@@ -1,0 +1,14 @@
+{
+  "rsi_run": "rsi-fb-004_261206-030205-b2e3",
+  "local_observation_time": "2026-12-06T03:42:26+08:00",
+  "assignment": "nebius-b200-8 GPU 4",
+  "gate": "pause",
+  "gate_reason": "Assigned GPU is unavailable",
+  "verified_host_indices": [],
+  "live_rsi_jobs": 0,
+  "latest_completed_job_id": 1796499665,
+  "ssh_exit": 255,
+  "ssh_evidence": "Connection to nebius-b200-8 port 22 timed out after the 5-second connect timeout.",
+  "checkpoint_workspace_commit": "387de95f05e1a34672a67e6d5dc88f7ef51ab967",
+  "draft_source_sha256": "d001625a01fbda9f8539538a8a8957fc8c4019f1e7ab2969312809a33f579c86"
+}

@@ -1,0 +1,145 @@
+{
+  "date_asia_shanghai": "2026-12-06",
+  "kernel_id": 233,
+  "eval_stack": "v1.1",
+  "public_cutoff": {
+    "rank": 10,
+    "username": "Geometric",
+    "sol_score": 0.786506,
+    "latency_ms": 0.003937
+  },
+  "gpu": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "workloads_passed_and_timed": 7,
+  "timer": "CUPTI kernel span, native cold-L2 card",
+  "retained_seed": {
+    "official_submission_id": 106629,
+    "official_sol": 0.677491,
+    "sha256": "f21be2479b207d02f46262624afc51df8db7e4398949a189fb655c0ca0b31b53",
+    "local_sol_range": [
+      0.6901,
+      0.6911
+    ],
+    "samples": [
+      {
+        "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+        "job": 1796484085,
+        "local_sol": 0.6904,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0027,
+          "wl3": 0.0029,
+          "wl4": 0.0254,
+          "wl5": 0.0204,
+          "wl6": 0.0028
+        }
+      },
+      {
+        "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+        "job": 1796485598,
+        "local_sol": 0.6901,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0027,
+          "wl3": 0.0029,
+          "wl4": 0.0254,
+          "wl5": 0.0205,
+          "wl6": 0.0028
+        }
+      },
+      {
+        "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+        "job": 1796486007,
+        "local_sol": 0.6911,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0027,
+          "wl3": 0.0029,
+          "wl4": 0.0254,
+          "wl5": 0.0205,
+          "wl6": 0.0029
+        }
+      },
+      {
+        "rsi_run": "rsi-fb-024_261205-215429-b4ce",
+        "job": 1796487063,
+        "local_sol": 0.6908,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0028,
+          "wl3": 0.0028,
+          "wl4": 0.0254,
+          "wl5": 0.0205,
+          "wl6": 0.0029
+        }
+      },
+      {
+        "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+        "job": 1796480023,
+        "local_sol": 0.6909,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0028,
+          "wl3": 0.0029,
+          "wl4": 0.0253,
+          "wl5": 0.0205,
+          "wl6": 0.0029
+        }
+      }
+    ]
+  },
+  "dense_addressing": {
+    "sha256": "7f4ffb6928a881c8e33d31cf586af3bd59a5d36f75db928f3c6e7d4c871c3c02",
+    "local_sol_range": [
+      0.6908,
+      0.6909
+    ],
+    "samples": [
+      {
+        "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+        "job": 1796490506,
+        "local_sol": 0.6909,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0028,
+          "wl3": 0.0029,
+          "wl4": 0.0254,
+          "wl5": 0.0205,
+          "wl6": 0.0028
+        }
+      },
+      {
+        "rsi_run": "rsi-fb-024_261205-220613-0b1a",
+        "job": 1796491848,
+        "local_sol": 0.6908,
+        "device_median_ms": 0.0051,
+        "workload_device_ms": {
+          "wl0": 0.0027,
+          "wl1": 0.0029,
+          "wl2": 0.0028,
+          "wl3": 0.0029,
+          "wl4": 0.0254,
+          "wl5": 0.0204,
+          "wl6": 0.0028
+        }
+      }
+    ],
+    "qualifies_for_dispatch": false,
+    "repeatable_gain_demonstrated": false
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "rsi_run": "sol-rsi-fb-003_261205-215245-9ff8",
+  "operator": 3,
+  "checkpointed_at": "2026-12-06T01:57:32+08:00",
+  "status": "paused_pending_dedicated_healthy_gpu",
+  "completed_native_iterations": 3,
+  "strongest_seed_official_submission_id": 106583,
+  "experimental_best_rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+  "eligible_candidate_staged": false,
+  "in_flight_probe": {
+    "job_id": "1796493253",
+    "rsi_probe_commit": "91adb596d70c21af95e71bd055a27f4eb91e7065",
+    "state": "allowed_to_finish"
+  },
+  "resume_conditions": [
+    "coordinator assigns a dedicated healthy GPU",
+    "campaign supervisor gate is open"
+  ]
+}

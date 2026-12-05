@@ -29,3 +29,5 @@ The student’s D1.1 commit `27a1aea` tried an assembler-selected 256-bit whole-
 Locked B200 job `1796491603` passed and timed all eight D1.1 workloads at 0.6453 local SOL and 8.4 µs device geomean. The prior student source measured 0.6510 SOL, and the new wide path lost ground on all three whole-row workloads. D1.1 stays out of the official dispatcher because it also has an export integrity finding.
 
 Forge retained D1.1 in the experimental lineage and started iteration 3. The NCU follow-up `1796492165` profiled the unchanged narrow route at batch 7. The coordinator retained #106583 as the strongest validated seed. The D1.1 candidate fails the export gate and is below the current 0.734967 top-ten cutoff.
+
+The coordinator paused after iteration 3’s input-eviction probe was submitted. The detached job `1796493253` was allowed to finish without starting another teacher or student turn. Resume requires a dedicated healthy GPU assignment and an open supervisor gate. [Checkpoint](pause-checkpoint.json) · [Exact probe source](workspace/notes/input_eviction.py)

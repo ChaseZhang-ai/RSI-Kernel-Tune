@@ -36,6 +36,8 @@ forge init rsi-fb-015 --language triton --leaderboard sol-execbench \
 cp "$record/task.toml" tasks/rsi-fb-015/task.toml
 cp "$record/official-feedback.json" tasks/rsi-fb-015/leaderboard/card/prior/B200_CAMPAIGN.json
 cp "$record/CAMPAIGN.md" tasks/rsi-fb-015/leaderboard/card/prior/CAMPAIGN.md
+cp src/rsi_kernel_tune/card_template/eval/ncu_probe.py \
+  tasks/rsi-fb-015/leaderboard/card/eval/ncu_probe.py
 env -u FK_TARGET_SMS python "$record/sm100_specializations.py" "$op/current/kernel.py" \
   tasks/rsi-fb-015/leaderboard/card/eval/leaderboard/problem.json
 ```
@@ -57,3 +59,11 @@ TRITON_INTERPRET=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 \
 The strongest same-device archived comparison on GB300 measured published v2 at 8.208 µs versus 12.357 µs for the earlier direct-launch baseline, each with all 38 workloads passing. The fused empty-prefix path and the bounded split-KV grid produced the largest documented wins for the long empty-prefix and long-KV cases, respectively. The isolated-query repair attempts shifted failures to other workloads in official grading. Replaying the seed's one failure and the latest trial's three failures on SM100 is the next way to distinguish launch, arithmetic, and timing failures. [Archived GB300 evidence](../../../../../../reports/flashinfer-bench-results/015_gqa_paged_prefill_causal_h32_kv8_d128_ps1/README.md)
 
 The local kernel library has AKO4X's MIT-licensed paged GQA decode source at `ce030ebd855dffb7ba6bdaef7ba7504a92cb9393`, which provides an adjacent split-KV merge and launch-topology reference. Hyra's Apache-2.0 ragged GQA prefill at `b24e7f5543f08069fe190e98c5c05b62ca28a074` provides causal tiling context for a contiguous input layout. The SM100 hardware knowledge base documents indexed TMA gather and Triton descriptor setup costs, which give a way to price a separate long-KV experiment after covering the failing workloads. [AKO4X metadata](../../../../../../kernel_library/kernels/ako4x-gqa-paged-decode-h32-kv8-d128-ps1-triton_flash_decode_split_stages4/meta.json) · [Hyra metadata](../../../../../../kernel_library/kernels/hyra-016_gqa_ragged_prefill_causal_h32_kv4_d128/meta.json) · [Triton TMA notes](../../../../../../hw_kb/triton/sm100/blackwell_tma_and_warp_specialize.md) · [Indexed TMA gather notes](../../../../../../hw_kb/cuda/sm100/tma_gather4_indexed_rows.md)
+
+## Shared B200 bring-up
+
+SSH and clock verification succeeded through the shared job runner. In job `1796479078`, NCU reported that `eval/ncu_probe.py` was missing from the staged board card. The first run was stopped before teacher or student work, and the unmodified probe was copied from the repository template into the local card. Forge created the replacement native run `rsi-fb-015_261205-220100-b782`, using the same SM100 kernel, evaluator, and shared GPU lock.
+
+The local cross-compile was repeated with Triton 3.5.0 to match the development image. All 28 launch specializations again produced SM100 cubins, with a maximum of 32 KiB shared memory. This compile-only test used the preserved `106734` source and covered the dispatch choices of all 38 workloads.
+
+The `107942` source differs from `106734` by an isolated-query dispatch and its kernel, selected when there is one request, at most two queries and 5 to 64 page indices. None of `107942`'s three failing workload shapes select that branch. The same kernel bodies run on those shapes in both exports. Those result differences alone cannot isolate a kernel regression. Compare synchronized launches and the evaluator timing phase on the matched B200 cases before attributing the failures to the isolated-query repair.

@@ -28,7 +28,8 @@ model = "gpt-6.2-sol"
 effort = "medium"
 
 [budget]
-hours = 1
+# Shared B200 lock waits count against the native wall-clock budget.
+hours = 3
 max_meta = 2
 
 [target]

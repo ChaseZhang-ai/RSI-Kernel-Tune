@@ -1,0 +1,28 @@
+--- a/milestone.md
++++ b/milestone.md
+@@ -26 +26 @@
+-- M0 build order — D0.1 “freeze fused DPS and precision”, D0.2 “map live ragged tiles”, D0.3 “mount tiny paths”, D0.4 “mount short and streaming direct paths”, then D0.5 “mount descriptor supply” ⊗ D0.6 “mount two-beat long schedule” ⊗ D0.7 “mount rescale and epilogue”. Submit M0-gate alone.
++- M0 build order — D0.1 “freeze fused DPS and precision”, D0.2 “map live ragged tiles”, D0.3 “mount tiny paths”, D0.4 “mount short and streaming direct paths”, then D0.5 “mount descriptor supply” ⊗ D0.6 “mount two-beat long schedule” ⊗ D0.7 “mount rescale and epilogue”. Then run D0.8 “verify long shared access atoms” on the delivered long route. Submit M0-gate alone.
+@@ -122,0 +123,17 @@
++### D0.8 Long shared access atom verification
++
++- Action — Trace each D0.5 Q, K and V shared write to its matrix read in the exact judged long-route binary.
++- Purpose — Confirm that descriptor-fed TMA supply and matrix consumption survive lowering on each long specialization.
++- Trigger condition — The D0.5–D0.7 long route is delivered and M0 is pending closure. Scope the GPU probe to the long anchors in the Worked Example.
++- Cost — Capture the successful launch and inspect its cubin or NCU SASS with compiled IR or line mapping for operand attribution. Record each operand’s write and read sites, shared region, job ID, kernel symbol and binary identity. If the trace exposes a different path, restoring the collection’s descriptor path is an [ESTIMATE] candidate for meta review.
++- Depends on — ⇐ D0.5 D0.6 D0.7.
++- [VERIFY: correctness] The GPU probe must establish a complete trace for all three operands on each anchor, using the existing ordered-layout canary for logical mapping. Attribute K and V individually to their shared ring regions. Trace the V read in both the steady PV loop and the drain.
++
++| Shared operand from D0.5 | Shared write family | Shared read family and operand |
++|---|---|---|
++| Q | `UTMALDG.4D` | `UTCHMMA`, shared descriptor in QK A |
++| K | `UTMALDG.3D` | `UTCHMMA`, shared descriptor in QK B |
++| V | `UTMALDG.3D` | `UTCHMMA`, shared descriptor in PV B, with tensor-memory P in A |
++
++[MEASURED, collection long-route SM100a SASS] The families and roles above appear in all three Triton 3.9.0 reference cubins after the TMA API rename. Attribution uses source-line-mapped `nvdisasm` and the compiled operand forms. The Worked Example records the cubin fingerprints. The static observation establishes the instruction families.
++
+@@ -128,0 +146 @@
++- [VERIFY: correctness] **D0.8 shared access atom mechanism** — require GPU PROBE PASS on every Worked Example long anchor. For each anchor, attach [MEASURED, GPU job ID] launch evidence tying the exact judged build to its long specialization and a SASS transcription attributing both access families in the D0.8 table to each of Q, K and V. A missing or mismatched operand trace leaves M0 open even if correctness and timing pass.
+@@ -259,0 +278,2 @@
++
++**D0.8 probe scope** — Execute `wl4`, `wl5` and `wl19` on the exact judged build. [MEASURED, collection long-route cross-compile and static SM100a disassembly] The reference `_gluon_long` cubin SHA-256 prefixes for these batch specializations are respectively `59d4ac35079b1`, `97119deaecd2` and `11a351392d4c`. Compare access families and operand roles. Record the judged build’s own artifact identities.

@@ -1,0 +1,28 @@
+{
+  "meta_step": 1,
+  "cause_class": "G1",
+  "deficient_locus": "D0.5",
+  "patch_class": "additive",
+  "changed_entries": [
+    "D0.8",
+    "§2",
+    "§3",
+    "Worked Example"
+  ],
+  "patch_direction": "Anchor D0.5’s Q, K, and V shared-memory access atoms in measured B200 SASS from the collection’s long route and require the judged build to demonstrate those write and read instruction families on wl4, wl5, and wl19 before M0 closes.",
+  "resume_after": "D0.7",
+  "best_before": 0.0097,
+  "best_after": null,
+  "outcome": "PENDING",
+  "certified": null,
+  "milestone_violations": [],
+  "patch_landed": true,
+  "milestone_delta": "+21/-1 lines",
+  "probe_rounds": 0,
+  "probe_readings": [],
+  "gate_contract": {},
+  "lever_prices": [],
+  "reopen_price": "phase_verdict:",
+  "phase_verdict": "",
+  "infeasible_refusals": []
+}

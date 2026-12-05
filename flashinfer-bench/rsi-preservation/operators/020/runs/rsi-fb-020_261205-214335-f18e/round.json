@@ -55,6 +55,37 @@
       "job_id": 1796479317,
       "error": "safetensors.torch: ModuleNotFoundError: No module named 'packaging'"
     },
-    "fresh_run": "rsi-fb-020_261205-220831-b367"
+    "fresh_run": "rsi-fb-020_261205-220831-b367",
+    "fresh_ncu_smoke": {
+      "job_id": 1796479841,
+      "passed": true,
+      "gpu": "NVIDIA B200",
+      "clocks_mhz": [
+        1500,
+        3996
+      ],
+      "metrics": [
+        {
+          "metric": "gpu__time_active.sum",
+          "unit": "ns",
+          "value": 3776.0
+        },
+        {
+          "metric": "gpu__time_active.sum",
+          "unit": "ns",
+          "value": 3680.0
+        },
+        {
+          "metric": "gpu__time_active.sum",
+          "unit": "ns",
+          "value": 8672.0
+        }
+      ]
+    },
+    "teacher_patch": {
+      "artifact": "native-milestone.md",
+      "basis": "board baseline and archived full-coverage seed",
+      "gpu_measurements": "none for the candidate at teacher turn"
+    }
   }
 }

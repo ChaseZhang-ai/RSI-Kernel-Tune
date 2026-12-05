@@ -36,3 +36,18 @@ The optimization driver was interrupted in its NCU preflight before any role
 turn. Resume after the shared header dependency is resolved and the seed's
 actual verdict is green across all eight workloads. No candidate was staged for
 official evaluation.
+
+## Dependency recovery
+
+The coordinator installed the matching shared headers. The worker verified
+that `/usr/include/python3.12/Python.h` is readable. Before the shared fix, a
+run-local fallback was prepared from the exact Ubuntu development package
+`libpython3.12-dev 3.12.3-1ubuntu0.17`. The package was checked against the
+APT index hash and its headers passed a GCC include probe. The overlay
+sourced the common benchmark environment and only added the private header
+search paths. It did not change the interpreter or the GPU lock.
+
+Job 1796480097 lost its SSH transport before producing a card verdict.
+Retry 1796480136 remained under Forge control after the shared fix. The native
+run returns to the shared environment after the seed recheck and consults the
+campaign supervisor before starting each independent Codex turn.

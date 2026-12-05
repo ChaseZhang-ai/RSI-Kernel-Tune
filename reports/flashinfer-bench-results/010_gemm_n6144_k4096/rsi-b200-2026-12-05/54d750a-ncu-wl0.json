@@ -1,0 +1,26 @@
+{
+  "purpose": "NCU kernel profiling (diagnostic)",
+  "job_id": "1796479938",
+  "kernel_id": 219,
+  "workload": "wl0",
+  "axes": {
+    "M": 256,
+    "N": 6144,
+    "K": 4096
+  },
+  "source_sha256": "8777d560d520e47b77186840e302e4a2bb85f4e2bcc578d5a17f9410ecede7e4",
+  "rsi_commit": "54d750aa5fc8a71f36722c4f4d76270cb8dce936",
+  "device": "NVIDIA B200",
+  "clock_lock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "recorded_launches": 8,
+  "median_metrics": {
+    "dram__bytes_read.sum": 52435968.0,
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": 10.35,
+    "gpu__time_active.sum": 66176.0,
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": 37.385,
+    "sm__warps_active.avg.pct_of_peak_sustained_elapsed": 24.63
+  }
+}

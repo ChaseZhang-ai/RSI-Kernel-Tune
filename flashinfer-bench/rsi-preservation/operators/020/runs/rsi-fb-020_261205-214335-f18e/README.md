@@ -37,7 +37,14 @@ Archived submission 107613 used a device-strided grid for both projections, four
 
 The collection source uses the MIT-licensed AKO4X indirect routing and block-scale promotion reference. The GB300 evidence compares native FP8 sparse dispatch and compact long-workload FP16 lowering under the same FP8 weight and FP32 scale ABI. Use this history to choose mechanisms and B200 comparisons. [Collection source](../../checkout/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/submission.py) · [AKO4X provenance](../../../../../../kernel_library/kernels/ako4x-moe-fp8-block-scale-fused_routing_v2/meta.json) · [GB300 report](../../../../../../reports/flashinfer-bench-results/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/README.md)
 
-The board-validation, submission-policy, agent-backend, and integrity-lint test selection passed all 83 cases. The broader suite exposed a calibration fixture that reads the local GPU name and fails on the GPU-free host. The failure reproduced in isolation.
+The focused repository suite passed 297 cases with the duplicate-archive-member warning from its rejection test. The broader suite was stopped after an existing calibration fixture failed on the GPU-free host. `test_the_driver_collects_a_probe_and_reports_the_ones_that_fail` reproduced in isolation because calibration requires a GPU name.
+
+```bash
+OMP_NUM_THREADS=2 pytest -q tests/test_agentbackends.py tests/test_agent_policy.py \
+  tests/test_board_validate.py tests/test_board_policy.py tests/test_leaderboard.py \
+  tests/test_leaderboard_runtime.py tests/test_target_compile_check.py \
+  tests/test_warmstart_init.py tests/test_job_lock.py tests/test_integrity_lint.py
+```
 
 ## GPU and official evaluation
 

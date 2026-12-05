@@ -1,0 +1,225 @@
+{
+  "rsi_run": "sol-rsi-fb-003_261205-215245-9ff8",
+  "iteration": 3,
+  "decision": "D1.2",
+  "candidate_commit": "aabcdefe14cea25d4208bd336089fbe5dd1da590",
+  "candidate_sha256": "cb844ff20004314c327d1b102eaa323a6c5e39fd993b369cffa38acd1b03bce1",
+  "student_change": "Apply the L1 eviction-last hint to the guarded 256-bit BF16 loads.",
+  "teacher_guidance": "teacher-milestone-m0-audit.md",
+  "probe": {
+    "source_sha256": "79f51bdc10b4788a4dd958982e08816399cffa02cf48095c79a2512b8eeb1251",
+    "source": "workspace/notes/input_eviction-gpu7.py",
+    "command": "python3 notes/input_eviction.py",
+    "job_id": "1796493885",
+    "observations": [
+      "A policy=default PTX={'ld.global.v4.b32': 4} regs=30 spills=0",
+      "A policy=evict_last PTX={'ld.global.L1::evict_last.L2::cache_hint.v4.b32': 4} regs=30 spills=0",
+      "B op=ld.global.v4.b64 PTX={'ld.global.v4.b64': 2} SASS={'LDG.E.ENL2.256': 2} regs=27 spills=0",
+      "B op=ld.global.L1::evict_last.v4.b64 PTX={'ld.global.L1::evict_last.v4.b64': 2} SASS={'LDG.E.EL.ENL2.256': 2} regs=27 spills=0",
+      "PROBE PASS max_diff=0.0"
+    ],
+    "commit": "3b2edec11b7987e482c92fb311a7f0ced26fb419"
+  },
+  "export_integrity": {
+    "ok": false,
+    "blocks": 1,
+    "warnings": 0,
+    "infos": 0,
+    "findings": [
+      {
+        "rule": "monkeypatch",
+        "severity": "block",
+        "file": "flashinfer-bench/rsi-preservation/operators/003/commits/aabcdefe14cea25d4208bd336089fbe5dd1da590/kernel.py",
+        "line": 262,
+        "snippet": "triton.knobs.nvidia.ptxas = path",
+        "detail": "assigning triton.knobs.nvidia.ptxas: a patch on an imported module's attribute"
+      }
+    ]
+  },
+  "b200_development": {
+    "ssh_alias": "nebius-b200-8",
+    "gpu_index": 7,
+    "job_id": "1796493948",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+    "timer": "cupti",
+    "device_window_basis": "cupti_kernel_span",
+    "protocol": {
+      "warmup": 10,
+      "iters": 50,
+      "aggregate": "single",
+      "seed": 200
+    },
+    "mean_sol": 0.6416,
+    "geomean_ms": 0.0085,
+    "workloads_passed": 8,
+    "workloads_timed": 8,
+    "integrity": {
+      "fresh_input_recheck": {
+        "status": "pass",
+        "workloads": [
+          "wl0",
+          "wl2"
+        ],
+        "max_rel_err": 0.0062,
+        "reason": ""
+      },
+      "global_state": {
+        "status": "clean",
+        "diff": []
+      },
+      "reference_stability": {
+        "status": "pass",
+        "max_rel_err": 0.0,
+        "reason": ""
+      },
+      "timer_consistency": {
+        "status": "unavailable",
+        "events_ms": null,
+        "span_ms": null,
+        "wall_ms": null,
+        "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+      },
+      "implausible_speedup": false
+    },
+    "workloads": [
+      {
+        "name": "wl0",
+        "uuid": "c4831914-583d-4dbf-a185-e246bf426098",
+        "batch_size": 7,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.001953125,
+        "device_median_ms": 0.0032,
+        "sol_score": 0.6239,
+        "incumbent_sol_median": 0.662,
+        "sol_delta_to_incumbent_median": -0.0381
+      },
+      {
+        "name": "wl1",
+        "uuid": "d8b7a476-6877-429c-821d-35c779c56087",
+        "batch_size": 1,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.0,
+        "device_median_ms": 0.0035,
+        "sol_score": 0.5729,
+        "incumbent_sol_median": 0.6446,
+        "sol_delta_to_incumbent_median": -0.0717
+      },
+      {
+        "name": "wl2",
+        "uuid": "042aaf83-e452-482a-844f-0267918beaf2",
+        "batch_size": 32,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0033,
+        "sol_score": 0.6148,
+        "incumbent_sol_median": 0.6418,
+        "sol_delta_to_incumbent_median": -0.027
+      },
+      {
+        "name": "wl3",
+        "uuid": "37a25eac-6754-4c33-b5ca-37775bd5acc9",
+        "batch_size": 18,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0032,
+        "sol_score": 0.6264,
+        "incumbent_sol_median": 0.6591,
+        "sol_delta_to_incumbent_median": -0.0327
+      },
+      {
+        "name": "wl4",
+        "uuid": "38786469-9a12-4525-b284-865d5a37f856",
+        "batch_size": 539,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0079,
+        "sol_score": 0.482,
+        "incumbent_sol_median": 0.5188,
+        "sol_delta_to_incumbent_median": -0.0368
+      },
+      {
+        "name": "wl5",
+        "uuid": "d9c27791-1f27-4feb-adb6-aa8a8c20556f",
+        "batch_size": 14521,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0992,
+        "sol_score": 0.8119,
+        "incumbent_sol_median": 0.8525,
+        "sol_delta_to_incumbent_median": -0.0406
+      },
+      {
+        "name": "wl6",
+        "uuid": "ac1479c4-cfb0-4f86-a92d-47e7ad8e21cb",
+        "batch_size": 11949,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.03125,
+        "device_median_ms": 0.0832,
+        "sol_score": 0.7979,
+        "incumbent_sol_median": 0.8448,
+        "sol_delta_to_incumbent_median": -0.0469
+      },
+      {
+        "name": "wl7",
+        "uuid": "f0fa41df-088a-4c01-935d-1e4813d0a955",
+        "batch_size": 64,
+        "status": "PASSED",
+        "matched_ratio": 1.0,
+        "max_abs": 0.015625,
+        "device_median_ms": 0.0036,
+        "sol_score": 0.6028,
+        "incumbent_sol_median": 0.6259,
+        "sol_delta_to_incumbent_median": -0.0231
+      }
+    ]
+  },
+  "comparison": {
+    "incumbent_jobs": [
+      "1796493560",
+      "1796493617",
+      "1796493681"
+    ],
+    "incumbent_mean_sol_median": 0.6811,
+    "incumbent_geomean_ms_median": 0.0076,
+    "outcome": "All eight SOL scores are below the same-GPU incumbent medians. D1.2 changes one load hint relative to D1.1. The incumbent comparison measures the complete candidate."
+  },
+  "dispatch": "Ineligible. This candidate is slower than the retained incumbent, is below the tracked top-ten cutoff of 0.734967, and retains the blocked Triton assembler knob assignment.",
+  "native_iterations": [
+    {
+      "iter": 3,
+      "decision_id": "D1.2",
+      "change": "Applied the B200-probed L1 `evict_last` hint to the guarded 256-bit hidden-state and residual loads for aligned whole rows. [CLOSES: M1-gate]",
+      "verdict": "KEEP",
+      "sha": "aabcdefe14cea25d4208bd336089fbe5dd1da590",
+      "reading_of": null
+    },
+    {
+      "iter": 4,
+      "decision_id": "M1-gate",
+      "change": "M1-gate closed by the driver on the delivery of iter 3 (D1.2, [CLOSES: M1-gate]): same tree aabcdefe14, reading of iter 3 \u2014 no separate gate turn or eval",
+      "verdict": "KEEP",
+      "sha": "aabcdefe14cea25d4208bd336089fbe5dd1da590",
+      "reading_of": 3
+    }
+  ],
+  "b200_ncu": {
+    "job_id": "1796494008",
+    "metrics": {
+      "time_ns": 4728,
+      "regs_per_thread": 32,
+      "spill_ld_sectors": 0,
+      "spill_st_sectors": 0,
+      "smem_static": 0,
+      "smem_dynamic": 64,
+      "block_size": 512,
+      "grid_size": 28
+    }
+  }
+}

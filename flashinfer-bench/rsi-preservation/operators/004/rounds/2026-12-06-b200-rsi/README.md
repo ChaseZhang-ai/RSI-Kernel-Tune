@@ -43,3 +43,9 @@ At 01:30 China Standard Time on December 6, B200 v1.1 ranked submission `109403`
 At 01:42 China Standard Time on December 6, the campaign switched to top ten. The live non-reference tenth-place entry was submission `42406` at **0.712437 SOL** and 4.307 µs. The two full B200 measurements remain below the cutoff. No source was staged. The warmstart remains the measured seed for same-protocol comparisons. Future promotions require a repeatable gain. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200)
 
 Holding the 19 smaller workloads at their warmstart timings, the six large workloads would need a mean local SOL of about 0.695, up from about 0.449. Using the published workload scoring constants, uniformly reaching that per-workload score would require about 7.0–11.0 µs across the six large workloads. Their measured warmstart medians were 14.4–20.6 µs. This is a planning sensitivity based on rounded local timings.
+
+## Focused follow-up teacher
+
+The independent teacher for `rsi-fb-004_261206-011847-d0b4` completed with exit 0 and a clean check using Codex `gpt-6.2-sol` at medium effort. Forge accepted the milestone with zero schema violations and started an independent student turn. Milestone SHA-256 `9925b802d5739ace4b9404512faffa86456abf3d3d6ba45af4a08fcc5ff14126`.
+
+The milestone retains the strong native short and middle routes. It calls for a column-isolation probe on M=34 and M=64, then separate Gluon stage-depth comparisons of 4 versus 2 for the 64-row tile and 6 versus 3 for the 128-row tile. It holds the tile, roles, K rotation, grid, and epilogue constant during each comparison. It requires the complete locked-clock card and a repeatable timing gain before carrying a depth override forward. Compiler resource values and possible occupancy changes are hypotheses to check on B200. The current top-ten threshold is the campaign's staging gate.

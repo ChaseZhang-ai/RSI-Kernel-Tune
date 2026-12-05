@@ -24,3 +24,13 @@ The separate Codex teacher authored [milestone v1](milestone-v1.md), then tighte
 The D0.2 source leaves the persistent kernel body unchanged. Its initial gains appeared mainly on large shapes served by that body and the first two confirmations returned to 25.1 µs. The notes preserve both exact candidates, including the 25/25 result for D0.1. The original seed's 24.824 µs and 0.3952 readings remain the development baseline. [Sanitized per-workload records](b200-round-1.json)
 
 On December 6 the B200 v1.1 ranked fifth entry **#55531** scored **0.534421 SOL**. The local readings are below the cutoff. No candidate was promoted or queued for official scoring in this round. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/218/B200)
+
+To rerun the full-card evaluations from the repository root with the prepared operator 009 task and shared-lock SSH setup, use the exact archived files.
+
+```bash
+archive=flashinfer-bench/rsi-preservation/operators/009/runs/rsi-fb-009_261205-221007-903c
+forge bench tasks/rsi-fb-009 --candidate "$archive/candidates/d01.py" --json .artifacts/009-d01-bench.json
+forge bench tasks/rsi-fb-009 --candidate "$archive/candidates/d02.py" --json .artifacts/009-d02-bench.json
+```
+
+The native pointer probe builds three exact-data cases for aligned, strided and misaligned pointers and checks the complete destination buffer including its untouched sentinel region. In a GPU-locked probe workspace, place `candidates/d02.py` at `kernel.py` and run `python3 tests/d02_pointer_coordinates.py`. Expected output is `PROBE PASS max_diff=0.0`.

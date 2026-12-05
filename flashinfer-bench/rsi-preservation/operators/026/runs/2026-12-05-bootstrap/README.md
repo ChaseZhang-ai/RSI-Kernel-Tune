@@ -36,3 +36,14 @@ CUDA_VISIBLE_DEVICES='' uv run --no-project --with 'triton==3.6.0' \
 ## Live round status
 
 Native card generation and loop dry-run passed. The independent teacher’s [native milestone](milestone.md) passed the framework’s fresh-authoring validator and is staged in the live workspace with the original seed. The student patch is archived as an experiment with no measured GPU correctness, speed, or official evaluation ID. Direct SSH from WSL to the shared Nebius B200 timed out. The live correctness and CUPTI gates await the verified route and shared GPU lock. Official evaluation awaits the shared dispatcher and authenticated quota check.
+
+## Locked B200 comparison on December 6
+
+Native job `1796491938` ran the exact archived source, passing and timing **8/8 workloads** at locked 1500/3996 MHz using the cold-L2 CUPTI kernel span. It measured **0.8038 local SOL** versus **0.7974** for the [exact seed](../2026-12-06-b200-seed/evaluation.json) under the same protocol. The aggregate geometric mean was 7.0 µs in both displayed readings. [Candidate evaluator evidence](b200-evaluation.json)
+
+| Batch | Seed (µs) | Candidate (µs) |
+| --- | ---: | ---: |
+| 14,521 | 67.4 | 65.7 |
+| 11,949 | 56.8 | 55.1 |
+
+Both large workloads showed a lower latency in the single comparison. Alternating seed and candidate runs are needed to establish the repeatable effect and quantify noise. The exact seed remains the comparison anchor. The candidate fell below the live tenth-place qualification cutoff of **0.857881** and stayed out of the central queue. [Public B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/235/B200)

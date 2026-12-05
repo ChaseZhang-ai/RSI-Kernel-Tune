@@ -1,0 +1,274 @@
+{
+  "rsi_run": "rsi-fb-015_261206-030508-350c",
+  "native_commit": "80554e7e84efa1b9376e28d10bfcb72ba24d2d10",
+  "native_branch": "forge-student-rsi-fb-015-i0",
+  "source_sha256": "90dcdba4b432da9a6c44e6323253d9da2ec632da952afd7c880c7a49e9c833bd",
+  "job_id": 1796498853,
+  "job_result": "Succeeded",
+  "assigned_device": {
+    "host": "nebius-b200-8",
+    "gpu": 1,
+    "model": "NVIDIA B200"
+  },
+  "harness_commit": "02f3ec6c7d2f54ae4f672b1b49c708e9a81cf535",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "workloads_passed": 38,
+  "workloads_timed": 38,
+  "correctness": {
+    "status": "PASSED",
+    "matched_ratio": 1.0,
+    "tolerance": {
+      "max_atol": 0.01,
+      "max_rtol": 0.01,
+      "required_matched_ratio": 0.99,
+      "max_error_cap": null,
+      "allow_negative_inf": true
+    },
+    "seed": 200
+  },
+  "device_window_basis": "cupti_kernel_span",
+  "device_geomean_ms": 0.0087,
+  "timer_consistency": {
+    "status": "ok",
+    "events_ms": 0.0092,
+    "span_ms": 0.0039,
+    "wall_ms": 0.0314,
+    "event_overhead_ms": 0.0029,
+    "compared_events_ms": 0.0063
+  },
+  "local_sol": 0.981,
+  "comparison_seed_job": 1796497647,
+  "seed_local_sol": 0.981,
+  "local_sol_delta": 0.0,
+  "official_evaluation_id": null,
+  "workloads": [
+    {
+      "name": "wl0",
+      "device_median_ms": 0.0039,
+      "seed_device_median_ms": 0.0039,
+      "local_sol": 0.9821
+    },
+    {
+      "name": "wl1",
+      "device_median_ms": 0.0057,
+      "seed_device_median_ms": 0.0057,
+      "local_sol": 0.9749
+    },
+    {
+      "name": "wl2",
+      "device_median_ms": 0.0212,
+      "seed_device_median_ms": 0.0212,
+      "local_sol": 0.9662
+    },
+    {
+      "name": "wl3",
+      "device_median_ms": 0.0204,
+      "seed_device_median_ms": 0.0204,
+      "local_sol": 0.9758
+    },
+    {
+      "name": "wl4",
+      "device_median_ms": 0.0044,
+      "seed_device_median_ms": 0.0043,
+      "local_sol": 0.9806
+    },
+    {
+      "name": "wl5",
+      "device_median_ms": 0.0044,
+      "seed_device_median_ms": 0.0044,
+      "local_sol": 0.9888
+    },
+    {
+      "name": "wl6",
+      "device_median_ms": 0.02,
+      "seed_device_median_ms": 0.02,
+      "local_sol": 0.9897
+    },
+    {
+      "name": "wl7",
+      "device_median_ms": 0.0156,
+      "seed_device_median_ms": 0.0156,
+      "local_sol": 0.9737
+    },
+    {
+      "name": "wl8",
+      "device_median_ms": 0.0108,
+      "seed_device_median_ms": 0.0108,
+      "local_sol": 0.9914
+    },
+    {
+      "name": "wl9",
+      "device_median_ms": 0.0158,
+      "seed_device_median_ms": 0.0158,
+      "local_sol": 0.9917
+    },
+    {
+      "name": "wl10",
+      "device_median_ms": 0.0056,
+      "seed_device_median_ms": 0.0056,
+      "local_sol": 0.9868
+    },
+    {
+      "name": "wl11",
+      "device_median_ms": 0.0141,
+      "seed_device_median_ms": 0.0141,
+      "local_sol": 0.9922
+    },
+    {
+      "name": "wl12",
+      "device_median_ms": 0.007,
+      "seed_device_median_ms": 0.007,
+      "local_sol": 0.9943
+    },
+    {
+      "name": "wl13",
+      "device_median_ms": 0.0046,
+      "seed_device_median_ms": 0.0046,
+      "local_sol": 0.9798
+    },
+    {
+      "name": "wl14",
+      "device_median_ms": 0.0055,
+      "seed_device_median_ms": 0.0055,
+      "local_sol": 0.9925
+    },
+    {
+      "name": "wl15",
+      "device_median_ms": 0.0132,
+      "seed_device_median_ms": 0.0132,
+      "local_sol": 0.9861
+    },
+    {
+      "name": "wl16",
+      "device_median_ms": 0.0243,
+      "seed_device_median_ms": 0.0243,
+      "local_sol": 0.9159
+    },
+    {
+      "name": "wl17",
+      "device_median_ms": 0.0044,
+      "seed_device_median_ms": 0.0044,
+      "local_sol": 0.9806
+    },
+    {
+      "name": "wl18",
+      "device_median_ms": 0.005,
+      "seed_device_median_ms": 0.005,
+      "local_sol": 0.9778
+    },
+    {
+      "name": "wl19",
+      "device_median_ms": 0.0044,
+      "seed_device_median_ms": 0.0044,
+      "local_sol": 0.9888
+    },
+    {
+      "name": "wl20",
+      "device_median_ms": 0.012,
+      "seed_device_median_ms": 0.0119,
+      "local_sol": 0.9908
+    },
+    {
+      "name": "wl21",
+      "device_median_ms": 0.0135,
+      "seed_device_median_ms": 0.0135,
+      "local_sol": 0.9803
+    },
+    {
+      "name": "wl22",
+      "device_median_ms": 0.0043,
+      "seed_device_median_ms": 0.0043,
+      "local_sol": 0.9808
+    },
+    {
+      "name": "wl23",
+      "device_median_ms": 0.0056,
+      "seed_device_median_ms": 0.0056,
+      "local_sol": 0.9923
+    },
+    {
+      "name": "wl24",
+      "device_median_ms": 0.0145,
+      "seed_device_median_ms": 0.0145,
+      "local_sol": 0.9916
+    },
+    {
+      "name": "wl25",
+      "device_median_ms": 0.017,
+      "seed_device_median_ms": 0.017,
+      "local_sol": 0.9357
+    },
+    {
+      "name": "wl26",
+      "device_median_ms": 0.0055,
+      "seed_device_median_ms": 0.0055,
+      "local_sol": 0.9867
+    },
+    {
+      "name": "wl27",
+      "device_median_ms": 0.0138,
+      "seed_device_median_ms": 0.0138,
+      "local_sol": 0.99
+    },
+    {
+      "name": "wl28",
+      "device_median_ms": 0.0072,
+      "seed_device_median_ms": 0.0072,
+      "local_sol": 0.9695
+    },
+    {
+      "name": "wl29",
+      "device_median_ms": 0.0077,
+      "seed_device_median_ms": 0.0077,
+      "local_sol": 0.9957
+    },
+    {
+      "name": "wl30",
+      "device_median_ms": 0.0039,
+      "seed_device_median_ms": 0.0039,
+      "local_sol": 0.982
+    },
+    {
+      "name": "wl31",
+      "device_median_ms": 0.0174,
+      "seed_device_median_ms": 0.0173,
+      "local_sol": 0.9681
+    },
+    {
+      "name": "wl32",
+      "device_median_ms": 0.0108,
+      "seed_device_median_ms": 0.0108,
+      "local_sol": 0.9879
+    },
+    {
+      "name": "wl33",
+      "device_median_ms": 0.0053,
+      "seed_device_median_ms": 0.0053,
+      "local_sol": 0.9769
+    },
+    {
+      "name": "wl34",
+      "device_median_ms": 0.0042,
+      "seed_device_median_ms": 0.0042,
+      "local_sol": 0.9812
+    },
+    {
+      "name": "wl35",
+      "device_median_ms": 0.0168,
+      "seed_device_median_ms": 0.0169,
+      "local_sol": 0.9922
+    },
+    {
+      "name": "wl36",
+      "device_median_ms": 0.0041,
+      "seed_device_median_ms": 0.0041,
+      "local_sol": 0.9815
+    },
+    {
+      "name": "wl37",
+      "device_median_ms": 0.0253,
+      "seed_device_median_ms": 0.0257,
+      "local_sol": 0.9836
+    }
+  ]
+}

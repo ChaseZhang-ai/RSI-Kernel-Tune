@@ -1,0 +1,146 @@
+{
+  "job_id": 1796491889,
+  "job_status": "Succeeded",
+  "run": "rsi-fb-001_261205-214332-f152",
+  "source_sha256": "660709bf335a5a7a17deaf921652b465f21ba48ec81ddff4c4828e1ef358d6b5",
+  "correctness": {
+    "pass": true,
+    "status": "PASSED",
+    "n_workloads": 7,
+    "tolerance": {
+      "max_atol": 0.01,
+      "max_rtol": 0.01,
+      "required_matched_ratio": 0.99,
+      "max_error_cap": null,
+      "allow_negative_inf": false
+    },
+    "seed": 200,
+    "max_abs": 0.0625,
+    "max_rel": 0.0078125,
+    "matched_ratio": 1.0
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "status": "PASSED",
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 6
+      },
+      "workload_uuid": "906efdc6-aa3b-4b4f-a291-3a2be509d354",
+      "device_median_ms": 0.0031,
+      "local_sol_estimate": 0.5136
+    },
+    {
+      "name": "wl1",
+      "status": "PASSED",
+      "max_abs": 0.0,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 1
+      },
+      "workload_uuid": "1526086b-0c06-41a1-b7b9-47b5cfc830d7",
+      "device_median_ms": 0.0035,
+      "local_sol_estimate": 0.4805
+    },
+    {
+      "name": "wl2",
+      "status": "PASSED",
+      "max_abs": 0.00390625,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 34
+      },
+      "workload_uuid": "78c9b621-e151-4fb2-9162-f1b39afe573a",
+      "device_median_ms": 0.0031,
+      "local_sol_estimate": 0.5075
+    },
+    {
+      "name": "wl3",
+      "status": "PASSED",
+      "max_abs": 0.00390625,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 79
+      },
+      "workload_uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+      "device_median_ms": 0.0032,
+      "local_sol_estimate": 0.4842
+    },
+    {
+      "name": "wl4",
+      "status": "PASSED",
+      "max_abs": 0.03125,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 16254
+      },
+      "workload_uuid": "724a6dfa-06ff-45b7-9972-d174a0e23737",
+      "device_median_ms": 0.0338,
+      "local_sol_estimate": 0.6199
+    },
+    {
+      "name": "wl5",
+      "status": "PASSED",
+      "max_abs": 0.0625,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 12383
+      },
+      "workload_uuid": "5ede385e-9b04-4b49-903f-375a5180d815",
+      "device_median_ms": 0.0272,
+      "local_sol_estimate": 0.6257
+    },
+    {
+      "name": "wl6",
+      "status": "PASSED",
+      "max_abs": 0.00390625,
+      "matched_ratio": 1.0,
+      "axes": {
+        "batch_size": 64
+      },
+      "workload_uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+      "device_median_ms": 0.0031,
+      "local_sol_estimate": 0.4866
+    }
+  ],
+  "hardware": "NVIDIA B200 SM100",
+  "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+  "timer": "cupti",
+  "timing_protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "aggregate": "single",
+    "seed": 200
+  },
+  "aggregate": {
+    "aggregate": "geomean",
+    "device_window_basis": "cupti_kernel_span",
+    "device_median_ms": 0.0061,
+    "bwd_median_ms": 0.0229
+  },
+  "local_sol_estimate": 0.5311,
+  "integrity": {
+    "fresh_input_recheck": {
+      "status": "pass",
+      "reason": ""
+    },
+    "global_state": {
+      "status": "clean"
+    },
+    "reference_stability": {
+      "status": "pass",
+      "reason": ""
+    },
+    "timer_consistency": {
+      "status": "unavailable",
+      "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+    }
+  },
+  "rsi_commit": "130cb62d3e6339a6fba14739fea436b8af7d94b4",
+  "mode": "all",
+  "reason_for_retry": "The development image has matching Python 3.12 headers for Triton launcher compilation.",
+  "local_fifth_place_cutoff": 0.681527,
+  "official_submission_id": null
+}

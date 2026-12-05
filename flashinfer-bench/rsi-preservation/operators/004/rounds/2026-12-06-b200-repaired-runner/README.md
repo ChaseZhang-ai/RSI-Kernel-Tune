@@ -26,3 +26,5 @@ PYTHONPATH=src python3 -m rsi_kernel_tune.submit rsi-fb-004 submit \
   --base-dir .artifacts/rsi-fb-004_261206-030205-b2e3 \
   --branch campaign-baseline-rsi-fb-004-repaired --mode all
 ```
+
+The independent teacher completed with exit 0 and a clean check. Forge accepted milestone v1 without violations, SHA-256 `1b9bc03524d536a8ba27a929b5f5a61bdd49a2118e6bce07fc38e5a3a4c0a64a`. It preserved the warmstart's short and middle paths and prioritized an isolated K-order trial on both large presets first. It calls for adjacent stage changes only when compiler resource checks and a GPU producer-lead probe justify them. Forge launched its separate student session. [Accepted M1 guidance](teacher-m1.md)

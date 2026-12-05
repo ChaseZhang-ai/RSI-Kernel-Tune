@@ -1,0 +1,14 @@
+{
+  "iter": 3,
+  "decision_id": "D1.1",
+  "change": "Added a fused one-warp short HMMA route guarded by canonical strides and 4-byte alignment, with direct BF16 probability register handoff, warp-local reductions, and the existing 16/32/64 causal widths and seed fallback.",
+  "verdict": "KEEP",
+  "sha": "e9eddcc91647029d70e4cf3ed5b9ec50ed74e35b",
+  "base_sha": "24dc4d7548954ad9d91446c22936a2ef215ae214",
+  "correctness": true,
+  "n_workloads": 15,
+  "device_median_ms": 0.011,
+  "probe_job_id": 1796499068,
+  "full_job_id": 1796499420,
+  "disposition": "Reject on teacher performance gate; keep the exact seed."
+}

@@ -1,0 +1,5 @@
+# Native inline-HMMA warp trial
+
+The native student tested an independently implemented one-warp route using inline HMMA, with canonical layout guards and measured seed fallback. Its probability-handoff probe passed with zero maximum difference. The full B200 card passed and timed 15/15 at **0.8869 local SOL** versus **0.9206** for the repaired control. The five 34-token rows slowed from 4.3 to 9.8 µs at the reported precision. This corroborates the earlier slowdown from the separate Gluon one-warp implementation. The native KEEP denotes the intermediate recorded decision. The operator retained the causal-width seed given the measured regression. [Teacher milestone](../milestone.md) · [Native student decision](student.json) · [Exact candidate](submission.py) · [B200 result](b200-result.json) · [Earlier Gluon result](../../2026-12-06-guarded-short-warp/b200-result.json)
+
+The archived probability-handoff script can run as a Forge native workspace probe on the matching tested source. [Probe](probe_warp_probability_handoff.py)

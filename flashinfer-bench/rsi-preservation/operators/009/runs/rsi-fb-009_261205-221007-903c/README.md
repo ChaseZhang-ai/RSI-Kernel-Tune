@@ -20,8 +20,9 @@ The separate Codex teacher authored [milestone v1](milestone-v1.md), then tighte
 | [D0.2](candidates/d02.py) | 1796488759 | 25/25 | 24.7 µs | 0.3986 |
 | D0.2 confirmation | 1796490457 | 25/25 | 25.1 µs | 0.3878 |
 | D0.2 confirmation | 1796490854 | 25/25 | 25.1 µs | 0.3890 |
+| D0.2 confirmation | 1796491748 | 25/25 | 24.8 µs | 0.3963 |
 
-The D0.2 source leaves the persistent kernel body unchanged. Its initial gains appeared mainly on large shapes served by that body and the first two confirmations returned to 25.1 µs. The notes preserve both exact candidates, including the 25/25 result for D0.1. The original seed's 24.824 µs and 0.3952 readings remain the development baseline. [Sanitized per-workload records](b200-round-1.json)
+The D0.2 source leaves the persistent kernel body unchanged. Its initial gains appeared mainly on large shapes served by that body and it returned to a 25.1 µs median over three confirmations on the same B200. The notes preserve both exact candidates, including the 25/25 result for D0.1. The original seed's 24.824 µs and 0.3952 readings remain the development baseline. [Sanitized per-workload records](b200-round-1.json)
 
 On December 6 the B200 v1.1 ranked fifth entry **#55531** scored **0.534421 SOL**. The local readings are below the cutoff. No candidate was promoted or queued for official scoring in this round. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/218/B200)
 

@@ -1,0 +1,57 @@
+{
+  "rsi_run": "sol-operator-014_261205-214346-0fd1",
+  "local_job_id": "1796480329",
+  "native_commit": "937687b3b4bcebb90828ff614edb4013e6f90cef",
+  "source_sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2",
+  "device": "NVIDIA B200",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "torch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "timing_basis": "cupti_kernel_span",
+  "gpu_entry_started_utc": "2026-12-05T14:51:18Z",
+  "expected_workloads": 30,
+  "passed_and_timed": 7,
+  "full_gate_complete": false,
+  "end_reason": "SSH delivery deadline includes shared lock wait",
+  "ssh_deadline_seconds": 1980,
+  "workloads": [
+    {
+      "name": "wl0",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0060"
+    },
+    {
+      "name": "wl1",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0193"
+    },
+    {
+      "name": "wl2",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0037"
+    },
+    {
+      "name": "wl3",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0044"
+    },
+    {
+      "name": "wl4",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0241"
+    },
+    {
+      "name": "wl5",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0160"
+    },
+    {
+      "name": "wl6",
+      "correctness": "PASSED",
+      "printed_kernel_ms": "0.0213"
+    }
+  ]
+}

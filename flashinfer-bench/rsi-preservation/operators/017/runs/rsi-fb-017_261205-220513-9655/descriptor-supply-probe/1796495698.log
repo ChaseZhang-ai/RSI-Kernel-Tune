@@ -1,0 +1,69 @@
+[direct] SSH B200 GPU 3 branch=forge-student-rsi-fb-017-i1probe mode=cmd:python3 notes/long_descriptor_supply.py
+FK_JOB_BEGIN
+=== gpu_entry.sh (017_gqa_ragged_prefill_causal_h32_kv8_d128, sol-execbench) ===
+  task:      cmd
+  hostname:  computeinstance-i00xj0tgpw74cqf50v
+  date:      2026-12-05 18:35:18
+  GPU:       NVIDIA B200, 1500 MHz, 3996 MHz, 1965 MHz
+  clocks:    locked sm=1500 mem=3996 (read 1500,3996)
+  PyTorch:   2.9.0+cu130 CUDA=13.0
+  timer:     FK_LB_TIMER=auto  cupti-python: yes
+
+[gpu_entry.sh] timeout=1800s
+Traceback (most recent call last):
+  File "<remote-job-file>", line 107, in <module>
+    main()
+  File "<remote-job-file>", line 86, in main
+    _descriptor_supply[(2,)](
+  File "<remote-job-file>", line 419, in <lambda>
+    return lambda *args, **kwargs: self.run(grid=grid, warmup=False, *args, **kwargs)
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 733, in run
+    kernel = self._do_compile(key, signature, device, constexprs, options, attrs, warmup)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 861, in _do_compile
+    kernel = self.compile(src, target=target, options=options.__dict__)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 242, in compile
+    key = get_cache_key(src, backend, options, env_vars=env_vars)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 308, in get_cache_key
+    key = f"{triton_key()}-{src.hash()}-{backend.hash()}-{backend_options.hash()}-{str(sorted(env_vars.items()))}"
+                            ^^^^^^^^^^
+  File "<remote-job-file>", line 75, in hash
+    key = f"{self.fn.cache_key}-{str(self.attrs)}-{sorted_sig}-{constants_key}"
+             ^^^^^^^^^^^^^^^^^
+  File "<remote-job-file>", line 548, in cache_key
+    dependencies_finder.visit(self.parse())
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ast.py", line 415, in generic_visit
+    self.visit(item)
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "<remote-job-file>", line 194, in visit_FunctionDef
+    self.generic_visit(node)
+  File "/usr/lib/python3.12/ast.py", line 415, in generic_visit
+    self.visit(item)
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "<remote-job-file>", line 248, in visit_Assign
+    self.generic_visit(node)
+  File "/usr/lib/python3.12/ast.py", line 417, in generic_visit
+    self.visit(value)
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/ast.py", line 417, in generic_visit
+    self.visit(value)
+  File "/usr/lib/python3.12/ast.py", line 407, in visit
+    return visitor(node)
+           ^^^^^^^^^^^^^
+  File "<remote-job-file>", line 187, in visit_Attribute
+    ret = getattr(lhs, node.attr)
+          ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'triton.experimental.gluon.language.nvidia.hopper.mbarrier' has no attribute 'allocate_mbarrier'
+[direct] gpu_entry cmd:python3 notes/long_descriptor_supply.py exited rc=1

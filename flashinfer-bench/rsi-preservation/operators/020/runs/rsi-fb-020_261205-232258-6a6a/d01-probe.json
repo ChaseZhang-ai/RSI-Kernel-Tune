@@ -22,6 +22,22 @@
     "inflight_full_eval_job_id": 1796487165,
     "driver": "checkpointed, detached evaluation retained",
     "reason": "switch next native run to the complete, repeatedly validated warm start",
-    "recoverable_via_native_runner": true
+    "recoverable_via_native_runner": true,
+    "full_eval_verdict": {
+      "correctness": false,
+      "status": "INCORRECT_NUMERICAL",
+      "failing_workload": "wl0",
+      "seq_len": 7,
+      "reason": "scaffold produced all-zero output against a nonzero reference",
+      "remaining_workloads_not_run": 18,
+      "timing": null
+    }
+  },
+  "continuation": {
+    "run": "rsi-fb-020_261206-001428-d8b3",
+    "warm_start_sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
+    "initial_gpu_probe_job_id": 1796487269,
+    "roles": "native independent teacher and student, source mode",
+    "teacher_source_sha256": "515e1d2c0a4fbfd346a954a25598d7e6968266b164dd0a25ebc2c6aa62d8f699"
   }
 }

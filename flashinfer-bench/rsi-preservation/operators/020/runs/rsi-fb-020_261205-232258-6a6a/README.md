@@ -9,3 +9,7 @@ Run the probe within the native card using `python3 notes/d01_clear.py` through 
 The separate, fully verified bounded down-projection candidate remains the warm start prepared for the next native run. [Alternating B200 comparison](../rsi-fb-020_261205-214335-f18e/b200-abba-confirmation.json)
 
 The student submitted a D0.1 scaffold to full-evaluation job `1796487165`. Its source differs from the successful clear-probe revision and does not yet implement the complete routing and projection pipeline. The driver was checkpointed with its in-flight record intact. The detached evaluation stays queued while the next teacher-led run starts from the complete confirmed warm start. [Submitted scaffold](d01-submitted-scaffold.py)
+
+The detached job completed and rejected the scaffold at `wl0` because it produced all-zero output against a nonzero reference. The other 18 workloads remained unrun and the card recorded no timing. This verdict belongs to the submitted scaffold and follows the successful clear-kernel probe of the earlier revision.
+
+Native continuation `rsi-fb-020_261206-001428-d8b3` was created from the exact, repeatedly validated down-projection candidate and entered the shared GPU queue as job `1796487269`. Its source-mode oracle is the public frozen correctness definition, with visibility restricted to the teacher by the native policy, and its reference measurement runs separately from the candidate. The board workload definitions, timing, and target remain in force.

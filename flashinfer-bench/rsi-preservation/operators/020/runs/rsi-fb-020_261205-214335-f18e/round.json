@@ -27,9 +27,14 @@
   "failed_archive_evaluation_id": 107841,
   "candidate_sha256": "a8fded5410c64d7048864290aef8e59be7f8964880d3cb1dbd05908db3a5b2d6",
   "candidate_official_evaluation_id": null,
-  "candidate_correctness_result": null,
-  "candidate_latency_ms": null,
-  "promotion": "held for B200 verification",
+  "candidate_correctness_result": {
+    "gpu": "B200",
+    "passed": 19,
+    "expected": 19,
+    "job_id": 1796484428
+  },
+  "candidate_latency_ms": 0.4439,
+  "promotion": "held for matched seed comparison and native RSI acceptance",
   "native_resume": {
     "gpu": "NVIDIA B200",
     "clock_lock_mhz": {
@@ -137,5 +142,6 @@
       "budget_hours": 1,
       "next_run_budget_hours": 3
     }
-  }
+  },
+  "candidate_dev_sol": 0.932
 }

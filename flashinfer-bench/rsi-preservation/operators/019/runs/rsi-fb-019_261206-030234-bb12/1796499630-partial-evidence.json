@@ -1,0 +1,111 @@
+{
+  "job_id": "1796499630",
+  "rsi_run": "rsi-fb-019_261206-030234-bb12",
+  "student_commit": "f4506d413add461af79c999da3457e0375957b74",
+  "candidate_sha256": "2af72c9cd1e44c4deb3ee8035382f0eb8f7024af84443c0dc513d831ec9df6bd",
+  "student_decision": "D1.1",
+  "classification": "transport interrupted",
+  "error": "Connection closed by the remote host (SSH exit 255)",
+  "workloads_passed_before_disconnect": 12,
+  "workloads_timed_before_disconnect": 11,
+  "workloads_expected": 38,
+  "local_sol": null,
+  "workloads": [
+    {
+      "name": "wl0",
+      "device_median_ms": 0.0093,
+      "control_device_median_ms": 0.0093,
+      "local_sol": 0.9808,
+      "control_local_sol": 0.9809
+    },
+    {
+      "name": "wl1",
+      "device_median_ms": 0.0101,
+      "control_device_median_ms": 0.0101,
+      "local_sol": 0.9772,
+      "control_local_sol": 0.9772
+    },
+    {
+      "name": "wl2",
+      "device_median_ms": 0.0084,
+      "control_device_median_ms": 0.0083,
+      "local_sol": 0.9828,
+      "control_local_sol": 0.9829
+    },
+    {
+      "name": "wl3",
+      "device_median_ms": 0.0122,
+      "control_device_median_ms": 0.0123,
+      "local_sol": 0.9934,
+      "control_local_sol": 0.9934
+    },
+    {
+      "name": "wl4",
+      "device_median_ms": 0.0571,
+      "control_device_median_ms": 0.0571,
+      "local_sol": 0.907,
+      "control_local_sol": 0.907
+    },
+    {
+      "name": "wl5",
+      "device_median_ms": 0.0385,
+      "control_device_median_ms": 0.0385,
+      "local_sol": 0.9304,
+      "control_local_sol": 0.9304
+    },
+    {
+      "name": "wl6",
+      "device_median_ms": 0.0071,
+      "control_device_median_ms": 0.0071,
+      "local_sol": 0.9848,
+      "control_local_sol": 0.9847
+    },
+    {
+      "name": "wl7",
+      "device_median_ms": 0.2457,
+      "control_device_median_ms": 0.1595,
+      "local_sol": 0.9187,
+      "control_local_sol": 0.9475
+    },
+    {
+      "name": "wl8",
+      "device_median_ms": 0.0127,
+      "control_device_median_ms": 0.0127,
+      "local_sol": 0.9731,
+      "control_local_sol": 0.9731
+    },
+    {
+      "name": "wl9",
+      "device_median_ms": 0.0071,
+      "control_device_median_ms": 0.007,
+      "local_sol": 0.9848,
+      "control_local_sol": 0.9849
+    },
+    {
+      "name": "wl10",
+      "device_median_ms": 0.0129,
+      "control_device_median_ms": 0.0129,
+      "local_sol": 0.9731,
+      "control_local_sol": 0.973
+    }
+  ],
+  "control_job": "1796497370",
+  "probe_job": "1796499568",
+  "successful_probe_cells": 6,
+  "probe_resource_rows": [
+    "medium/wl4 grid=(188,) stages=2 shared=75776 regs=255 spills=10 ir_ops={'ttg.local_alloc': 5, 'ttg.async_copy_global_to_local': 4, 'ttg.async_commit_group': 4, 'scf.for': 1, 'ttg.async_wait': 2, 'tt.dot': 3}",
+    "medium/wl4 stages=2 output_error=0.001932124 lse_error=7.014367e-07",
+    "medium/wl4 grid=(188,) stages=1 shared=102400 regs=255 spills=0 ir_ops={'ttg.local_alloc': 4, 'scf.for': 1, 'tt.dot': 3}",
+    "medium/wl4 stages=1 output_error=0.001932124 lse_error=7.014367e-07",
+    "wide/wl15 grid=(257,) stages=2 shared=221712 regs=255 spills=6 ir_ops={'ttg.local_alloc': 10, 'ttg.async_copy_global_to_local': 6, 'ttg.async_commit_group': 6, 'ttg.async_wait': 3, 'ttng.tc_gen5_mma': 6, 'ttng.wait_barrier': 6, 'scf.for': 1}",
+    "wide/wl15 stages=2 output_error=0.001932124 lse_error=7.116361e-07",
+    "wide/wl15 grid=(257,) stages=1 shared=147712 regs=255 spills=12 ir_ops={'ttg.local_alloc': 8, 'scf.for': 1, 'ttng.tc_gen5_mma': 3, 'ttng.wait_barrier': 3}",
+    "wide/wl15 stages=1 output_error=0.001932124 lse_error=7.116361e-07",
+    "wide/wl7 grid=(299,) stages=2 shared=221712 regs=255 spills=70 ir_ops={'ttg.local_alloc': 10, 'ttg.async_copy_global_to_local': 6, 'ttg.async_commit_group': 6, 'ttg.async_wait': 3, 'ttng.tc_gen5_mma': 6, 'ttng.wait_barrier': 6, 'scf.for': 1}",
+    "wide/wl7 stages=2 output_error=0.001937246 lse_error=7.117963e-07",
+    "wide/wl7 grid=(299,) stages=1 shared=147712 regs=255 spills=80 ir_ops={'ttg.local_alloc': 8, 'scf.for': 1, 'ttng.tc_gen5_mma': 3, 'ttng.wait_barrier': 3}",
+    "wide/wl7 stages=1 output_error=0.001937246 lse_error=7.117963e-07"
+  ],
+  "follow_up_ncu_job": "1796499708",
+  "detached_confirmation_job": "1796499771"
+}

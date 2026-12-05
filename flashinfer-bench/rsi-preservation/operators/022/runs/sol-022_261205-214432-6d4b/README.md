@@ -9,3 +9,11 @@ Native RSI run `sol-022_261205-214432-6d4b` on 2026-12-05. Framework checkout `d
 - An offline SM100 archive compile with the host's Triton version (3.5.0) reproduced the one-row and four-row PTX equality between #107480 and #107618. Only the eight-row specialization changed. This confirms the compiler comparison from the reference review for both stock compiler versions.
 
 This checkpoint contains teacher guidance and launch diagnostics. The student had no completed correctness gate, and no distinct candidate or official submission ID was produced.
+
+## Header recovery and supervisor checkpoint
+
+Student probe 1796479726 subsequently ran through the shared lock and confirmed the dependency failure on the actual launch path. GCC could not include `Python.h` while building Triton's `__triton_launcher.c`, so the process exited before a probe verdict. This was an environment failure, with zero correctness or timing results from the probe.
+
+For an operator-only fallback, the matching Ubuntu 24.04 Python 3.12.3 development package was extracted without installing anything in the shared environment. A GCC syntax check successfully included `Python.h` through that private include path. The campaign coordinator then installed the matching system headers. Operator 022 restored the shared launcher environment for subsequent runs.
+
+The first controller was checkpointed with its queued Forge job 1796480161 left in place. The source-aware second run `sol-022_261205-220544-f351` continued with its shared job 1796480010. The supervisor held new iterations while those two jobs drained. The local Codex launcher now checks the operator gate immediately before starting each new agent session.

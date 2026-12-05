@@ -39,4 +39,6 @@ Official submission and quota verification are pending authenticated access thro
 
 ## 2026-12-06 campaign target
 
-The official B200 v1.1 fifth-place entry was Infinigence AI, submission 61796, at 0.844306 SOL. The campaign now targets top five. Use the live ranked cutoff for central staging, with all 14 workloads required to pass and time. The native Forge latency goal remains a separate part of its decision contract. [Official leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200)
+The official B200 v1.1 fifth-place entry was Infinigence AI, submission 61796, at 0.844306 SOL. This was the initial 2026-12-06 cutoff check. The native Forge latency goal remains a separate part of its decision contract. [Official leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200)
+
+The current target is **top ten**. On 2026-12-06, Boreal Pegasus ranked tenth with 0.831031 SOL and all 14 workloads timed, submission 102367. Central staging requires a distinct source that passes and times every workload and whose measured local SOL reaches the live ranked cutoff. Compare each candidate and the strongest measured seed under the same B200 workload, clock and timing settings. Retain the seed if the difference is within measurement noise and require a repeat before counting a gain. [Official leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200)

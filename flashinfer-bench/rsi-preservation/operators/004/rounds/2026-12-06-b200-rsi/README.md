@@ -25,3 +25,7 @@ The student's [descriptor-copy probe](descriptor_copy.py), workspace commit `939
 ## First run checkpoint
 
 Forge reverted D0.3 after the failed group job. The student's next decision restored the complete one-launch graph, using the one-stage CTA-local FP32 split-K merge and a three-stage descriptor GEMM with masked FP16 output stores. The [restored scaffold](completed-scaffold.py) is workspace commit `0fd3a80c022a6731ba1df3e87f1b5273d72a6f01`, SHA-256 `7fb37f1a072346f3695a67dc67d3e00edac6ba7ad5419a64d6b4a0824df28312`. The run reached its budget after three recorded decisions, with zero `KEEP` decisions. The restored source reached `SCAFFOLD`, so its full-workload evaluation is still pending. The exact warmstart remains the validated baseline, and no candidate was staged for official evaluation.
+
+## Full-workload comparison
+
+[Standalone Forge job `1796490493`](completed-1796490493.json) replayed the archived restored source under the same locked B200 judge as the warmstart. It passed and timed **25/25** workloads at **8.0 µs** geomean, compared with **5.5 µs** for the warmstart. Every workload was slower at the evaluator's reported precision. The descriptor route completed M=14915 and M=16294 at 23.6 and 24.8 µs, versus 19.5 and 20.6 µs for the warmstart. This source was archived without promotion or an official queue entry. For the next round, keep the measured native routes and price one change to the large-M route while retaining full-workload coverage.

@@ -1,0 +1,189 @@
+{
+  "triton": "3.5.0",
+  "target": "sm100",
+  "workloads": 48,
+  "configurations": [
+    {
+      "kernel": "_single_row",
+      "constexpr": {
+        "N": 16,
+        "D": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 6144,
+      "cubin_bytes": 66248
+    },
+    {
+      "kernel": "_split",
+      "constexpr": {
+        "B": 1,
+        "N": 32,
+        "S": 136,
+        "CAN_OVERFLOW": false
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 12288,
+      "cubin_bytes": 74064
+    },
+    {
+      "kernel": "_merge",
+      "constexpr": {
+        "N": 32,
+        "M": 16,
+        "S": 136
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 0,
+      "cubin_bytes": 33880
+    },
+    {
+      "kernel": "_merge",
+      "constexpr": {
+        "N": 32,
+        "M": 8,
+        "S": 136
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 0,
+      "cubin_bytes": 25544
+    },
+    {
+      "kernel": "_short",
+      "constexpr": {
+        "N": 2
+      },
+      "options": {
+        "num_warps": 1,
+        "num_stages": 1
+      },
+      "shared_bytes": 0,
+      "cubin_bytes": 25232
+    },
+    {
+      "kernel": "_single_row",
+      "constexpr": {
+        "N": 64,
+        "D": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 28680,
+      "cubin_bytes": 154208
+    },
+    {
+      "kernel": "_single_row",
+      "constexpr": {
+        "N": 128,
+        "D": 64
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 53256,
+      "cubin_bytes": 242248
+    },
+    {
+      "kernel": "_merge",
+      "constexpr": {
+        "N": 32,
+        "M": 32,
+        "S": 136
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 0,
+      "cubin_bytes": 49760
+    },
+    {
+      "kernel": "_split",
+      "constexpr": {
+        "B": 64,
+        "N": 128,
+        "S": 136,
+        "CAN_OVERFLOW": true
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 40960,
+      "cubin_bytes": 187408
+    },
+    {
+      "kernel": "_merge",
+      "constexpr": {
+        "N": 128,
+        "M": 32,
+        "S": 136
+      },
+      "options": {
+        "num_warps": 4,
+        "num_stages": 1
+      },
+      "shared_bytes": 0,
+      "cubin_bytes": 49760
+    },
+    {
+      "kernel": "_split",
+      "constexpr": {
+        "B": 16,
+        "N": 32,
+        "S": 136,
+        "CAN_OVERFLOW": false
+      },
+      "options": {
+        "num_warps": 2,
+        "num_stages": 1
+      },
+      "shared_bytes": 9216,
+      "cubin_bytes": 111912
+    },
+    {
+      "kernel": "_split",
+      "constexpr": {
+        "B": 16,
+        "N": 128,
+        "S": 136,
+        "CAN_OVERFLOW": false
+      },
+      "options": {
+        "num_warps": 8,
+        "num_stages": 1
+      },
+      "shared_bytes": 36864,
+      "cubin_bytes": 138992
+    },
+    {
+      "kernel": "_split",
+      "constexpr": {
+        "B": 16,
+        "N": 128,
+        "S": 136,
+        "CAN_OVERFLOW": true
+      },
+      "options": {
+        "num_warps": 8,
+        "num_stages": 1
+      },
+      "shared_bytes": 40960,
+      "cubin_bytes": 141784
+    }
+  ]
+}

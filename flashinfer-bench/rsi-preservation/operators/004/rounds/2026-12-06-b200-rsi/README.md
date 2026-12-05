@@ -9,3 +9,7 @@ Forge measured the declared eager PyTorch correctness implementation in jobs `17
 ## Student vector tail probe
 
 The independent student implemented [a vector GEMV mechanism probe](vector_tail.py) in workspace commit `afb0b523407399bb615337ced3c4a097b802fb94`. It used one-hot weights, poisoned input padding and sentinel output rows at M=1, 5, and 6. It also checked the Triton IR for unmasked accesses on full tiles and masked accesses on the partial tile. Forge job `1796486452` printed `PROBE PASS max_diff=0.0` on B200 under the shared lock. The probe SHA-256 is `8670855207878b7c7a780b0829be678392eb82776c7f5f8177133d1bd08ac451`. This probe exercises a component and has no leaderboard latency or submission ID.
+
+## Student split-K probe
+
+The student's [CTA-local split-K probe](split_tail.py), workspace commit `f073e1375d95a4e6e12bdeac80c8eca744adc505`, tested M=34, 64, 93, 128, 289, and 952. Forge job `1796487394` passed both the exact-output and IR-lowering checks on B200. The compiler reported zero spills at all six presets, with 16–32 KiB shared memory and 40–94 registers per thread. The probe SHA-256 is `69a1c848a41bc602226c93ac0d06fad5d89ff696c36338b9fb7799398b94fde1`. The kernel still needs a complete standalone candidate and the 25-workload gate.

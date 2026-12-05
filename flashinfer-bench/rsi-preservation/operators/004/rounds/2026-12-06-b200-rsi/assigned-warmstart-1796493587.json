@@ -1,0 +1,295 @@
+{
+  "job": 1796493587,
+  "rsi_run": "rsi-fb-004_261206-015947-d47e",
+  "source_sha256": "2da948b553f63006009e383e4338e6092f64640ca9486845f37a94a5dfe36a54",
+  "hardware": "NVIDIA B200 (SM100)",
+  "assignment": "nebius-b200-8 GPU 4",
+  "clock_sm_mhz": 1500,
+  "clock_mem_mhz": 3996,
+  "torch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "timing_basis": "cupti_kernel_span",
+  "timed": 25,
+  "expected": 25,
+  "full_correctness": true,
+  "geomean_ms": 0.0055,
+  "local_sol": 0.6551,
+  "official_evaluation_id": null,
+  "workloads": [
+    {
+      "name": "wl0",
+      "workload_id": "6ba7c7de-dc5a-48d2-8ada-1382feb5ceac",
+      "axes": {
+        "M": 6
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.003
+    },
+    {
+      "name": "wl1",
+      "workload_id": "91e43228-c0a7-457e-9424-1d3461621362",
+      "axes": {
+        "M": 1
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "latency_ms": 0.0028
+    },
+    {
+      "name": "wl2",
+      "workload_id": "4fa7da89-3488-4343-a154-591cbbf584eb",
+      "axes": {
+        "M": 34
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0035
+    },
+    {
+      "name": "wl3",
+      "workload_id": "4954f02d-95ab-4f09-87a3-f62da27aac7f",
+      "axes": {
+        "M": 17
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0035
+    },
+    {
+      "name": "wl4",
+      "workload_id": "cc2cb35a-bf2c-4a51-a82a-5a762b17e07b",
+      "axes": {
+        "M": 952
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0089
+    },
+    {
+      "name": "wl5",
+      "workload_id": "95871c0a-ddfe-4bed-a5ab-43b8b9e5fe49",
+      "axes": {
+        "M": 16
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0035
+    },
+    {
+      "name": "wl6",
+      "workload_id": "8b7de598-4a93-4571-9402-4a04d7dcd024",
+      "axes": {
+        "M": 172
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0045
+    },
+    {
+      "name": "wl7",
+      "workload_id": "c49c96bd-bee4-479b-8000-3e6bf297aef1",
+      "axes": {
+        "M": 16294
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0204
+    },
+    {
+      "name": "wl8",
+      "workload_id": "2d8af22f-d4c7-4613-8baa-7eaeb4c9bacb",
+      "axes": {
+        "M": 12251
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0178
+    },
+    {
+      "name": "wl9",
+      "workload_id": "9c00593a-4795-4e11-880b-b382efd55be9",
+      "axes": {
+        "M": 64
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0037
+    },
+    {
+      "name": "wl10",
+      "workload_id": "d599ade0-e289-4d11-ad8f-d922f3f8c797",
+      "axes": {
+        "M": 63
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0036
+    },
+    {
+      "name": "wl11",
+      "workload_id": "a32cca89-8f03-45b7-8764-c1aaceb8322e",
+      "axes": {
+        "M": 2
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.015625,
+      "latency_ms": 0.0029
+    },
+    {
+      "name": "wl12",
+      "workload_id": "6458ded0-a0d3-4382-abcd-f2815b852ae9",
+      "axes": {
+        "M": 93
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0041
+    },
+    {
+      "name": "wl13",
+      "workload_id": "89454d43-ccd5-435c-bf98-45314c686239",
+      "axes": {
+        "M": 4
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0029
+    },
+    {
+      "name": "wl14",
+      "workload_id": "65301657-76be-4c6c-ba44-e740c186bc37",
+      "axes": {
+        "M": 289
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0053
+    },
+    {
+      "name": "wl15",
+      "workload_id": "f7e7b669-f209-414e-8d09-bcecae61dc5e",
+      "axes": {
+        "M": 5
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0029
+    },
+    {
+      "name": "wl16",
+      "workload_id": "71f7d7f0-4a50-4caa-a130-ac054eb249c7",
+      "axes": {
+        "M": 25
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0035
+    },
+    {
+      "name": "wl17",
+      "workload_id": "18c79630-975a-45ec-babf-ef5aecb151e6",
+      "axes": {
+        "M": 8
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0031
+    },
+    {
+      "name": "wl18",
+      "workload_id": "b241cadb-ab4d-4113-8579-4eae2ba74a37",
+      "axes": {
+        "M": 492
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0063
+    },
+    {
+      "name": "wl19",
+      "workload_id": "63929760-1e74-4c64-8016-4d8e1223f97a",
+      "axes": {
+        "M": 14915
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0194
+    },
+    {
+      "name": "wl20",
+      "workload_id": "4c0d086f-f376-477d-875e-ccc1ca56b063",
+      "axes": {
+        "M": 32
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.03125,
+      "latency_ms": 0.0035
+    },
+    {
+      "name": "wl21",
+      "workload_id": "5893ab1a-2e62-4157-b845-ee089f9fb9f4",
+      "axes": {
+        "M": 12853
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0181
+    },
+    {
+      "name": "wl22",
+      "workload_id": "f359b25e-6be6-4bb5-b688-52c5294da1e6",
+      "axes": {
+        "M": 11006
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0172
+    },
+    {
+      "name": "wl23",
+      "workload_id": "e3fced00-f851-471a-b2a3-d3b1fb632c5b",
+      "axes": {
+        "M": 8828
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0142
+    },
+    {
+      "name": "wl24",
+      "workload_id": "fba63f05-eb94-4a25-81ab-ee727bc2bc39",
+      "axes": {
+        "M": 128
+      },
+      "status": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs": 0.0625,
+      "latency_ms": 0.0043
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/225/B200?evaluation_stack_version=v1.1",
+  "checked_at": "2026-12-06T01:43:48+08:00",
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "ranked_entries": [
+    {
+      "rank": 1,
+      "submission_id": 102969,
+      "sol_score": 0.950865,
+      "latency_ms": 0.005264
+    },
+    {
+      "rank": 2,
+      "submission_id": 110006,
+      "sol_score": 0.950431,
+      "latency_ms": 0.005285
+    },
+    {
+      "rank": 3,
+      "submission_id": 77722,
+      "sol_score": 0.950266,
+      "latency_ms": 0.005417
+    },
+    {
+      "rank": 4,
+      "submission_id": 102065,
+      "sol_score": 0.949564,
+      "latency_ms": 0.00539
+    },
+    {
+      "rank": 5,
+      "submission_id": 90183,
+      "sol_score": 0.948583,
+      "latency_ms": 0.005649
+    },
+    {
+      "rank": 6,
+      "submission_id": 68570,
+      "sol_score": 0.948234,
+      "latency_ms": 0.005624
+    },
+    {
+      "rank": 7,
+      "submission_id": 68677,
+      "sol_score": 0.946541,
+      "latency_ms": 0.005782
+    },
+    {
+      "rank": 8,
+      "submission_id": 102904,
+      "sol_score": 0.944517,
+      "latency_ms": 0.005989
+    },
+    {
+      "rank": 9,
+      "submission_id": 67218,
+      "sol_score": 0.943651,
+      "latency_ms": 0.006185
+    },
+    {
+      "rank": 10,
+      "submission_id": 112180,
+      "sol_score": 0.943486,
+      "latency_ms": 0.006153
+    }
+  ],
+  "score_to_match": 0.943486
+}

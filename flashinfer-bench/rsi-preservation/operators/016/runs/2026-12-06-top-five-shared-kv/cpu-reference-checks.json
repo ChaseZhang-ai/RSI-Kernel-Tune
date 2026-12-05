@@ -1,0 +1,68 @@
+{
+  "toolchain": "Triton 3.5.0 CPU interpreter",
+  "stock_control": "Stock interpreter produced identical large BF16 dot errors on both sources in the first strided 23-by-9 case. It stores BF16 as uint16 and sends their raw bit representations to NumPy matmul. The supplemental checker decodes those operands before the CPU dot.",
+  "results": [
+    {
+      "mode": "Triton CPU interpreter with explicit BF16 dot decoding",
+      "checks": [
+        {
+          "nq": 23,
+          "nk": 9,
+          "strided_q_and_k": true,
+          "status": "passed"
+        },
+        {
+          "nq": 21,
+          "nk": 17,
+          "strided_q_and_k": false,
+          "status": "passed"
+        },
+        {
+          "nq": 35,
+          "nk": 57,
+          "strided_q_and_k": true,
+          "status": "passed"
+        },
+        {
+          "nq": 34,
+          "nk": 34,
+          "strided_q_and_k": false,
+          "status": "passed"
+        }
+      ],
+      "source": "seed",
+      "source_sha256": "e4df23eca2fed0ee9a4a38ff2a896eb486ea03010b4e8dfd2678db9197433dfb"
+    },
+    {
+      "mode": "Triton CPU interpreter with explicit BF16 dot decoding",
+      "checks": [
+        {
+          "nq": 23,
+          "nk": 9,
+          "strided_q_and_k": true,
+          "status": "passed"
+        },
+        {
+          "nq": 21,
+          "nk": 17,
+          "strided_q_and_k": false,
+          "status": "passed"
+        },
+        {
+          "nq": 35,
+          "nk": 57,
+          "strided_q_and_k": true,
+          "status": "passed"
+        },
+        {
+          "nq": 34,
+          "nk": 34,
+          "strided_q_and_k": false,
+          "status": "passed"
+        }
+      ],
+      "source": "candidate",
+      "source_sha256": "a0a62d4274b086f9645104289c8216114be4da3915f6c518860dbaa18c79d9e5"
+    }
+  ]
+}

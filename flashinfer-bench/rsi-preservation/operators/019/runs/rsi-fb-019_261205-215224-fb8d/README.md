@@ -18,3 +18,14 @@ The local board-runtime, workload-timing and correctness-monitor suites passed 1
 The student bundled `D0.1+D0.2` in workspace commit `60920e0373b4c93b0f444088caf2f44c69d79b01`. Its kernel maps the query token to a request from live `qo_indptr`, computes that token's causal KV extent, and uses one CTA per token across all 16 heads. The fused stream uses FP32 score, softmax and value accumulation. The checked-in candidate has SHA-256 `0ad706f676dc75fea8219ef0682c18e75b82fe45d4cbabceba038ecc3898aba3`. The candidate passed static DPS signature and board-file validation. All seven dispatch specializations across the 38 problem shapes produced SM100 cubins with upstream Triton 3.5.0 and fbtriton 3.7.1. [Exact student source](kernel-60920e0.py) · [Upstream compiler replay](60920e0-sm100-triton-3.5.0.jsonl) · [fbtriton replay](60920e0-sm100-fbtriton-3.7.1.jsonl)
 
 Forge delivered job `1796479835` in `all` mode through the shared GPU lock. It exited 1 during safetensors workload loading with the same missing `packaging` dependency, before the candidate ran. The CPU Triton interpreter was also unsuitable for this candidate's BF16 arithmetic checks. A control 16×16 BF16 dot of all ones produced `4228120576` per output instead of `16`. The B200 correctness verdict and performance measurement are pending. The candidate remains outside the official evaluation queue.
+
+## B200 retry and short-workload profile
+
+After the campaign owner installed `packaging` 26.4 and the matching Python 3.12 headers, the shared interpreter imported `safetensors.torch` and both previously queued NCU jobs completed. They profiled the first frozen workload, `wl0` (33 queries, 34 referenced pages), at the same 1500/3996 MHz B200 clocks under PyTorch 2.9.0+cu130 and Triton 3.5.0. Eight kernel activities per trial gave these medians. NCU counter activity is diagnostic and differs from the board's cold-L2 CUPTI timing protocol.
+
+| Exact source | NCU job | Kernel | GPU active time | Registers/thread | Dynamic shared bytes/CTA | Active warps |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| 107558 warmstart | 1796479994 | `_prefill` | 9.568 µs | 158 | 149,504 | 1.855% |
+| Student 60920e0 | 1796480045 | `_attention` | 12.496 µs | 214 | 83,968 | 0.720% |
+
+The first student kernel increased `wl0` NCU active time by 30.6% and reduced shared memory use. Test whether the fused path's register pressure and extra key iteration account for the regression before extending it to short workloads. The directed full card run for the exact `60920e0` commit was requeued as job `1796480637` after the old profiling jobs drained and the campaign gate opened.

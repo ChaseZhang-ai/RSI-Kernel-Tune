@@ -217,5 +217,15 @@
       "decision_id": null,
       "change": null
     }
-  ]
+  ],
+  "qualification_cutoff": {
+    "checked_date_asia_shanghai": "2026-12-06",
+    "rank": 10,
+    "gpu": "B200",
+    "evaluation_stack_version": "v1.1",
+    "submission_id": 82341,
+    "sol": 0.65106,
+    "latency_ms": 0.055838,
+    "source": "https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/220/B200"
+  }
 }

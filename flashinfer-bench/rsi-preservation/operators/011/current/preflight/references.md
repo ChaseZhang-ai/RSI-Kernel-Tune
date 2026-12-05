@@ -70,3 +70,22 @@ This coordinator review records prior evidence and hypotheses for teacher
 evaluation. It contains no copied external kernel code and no independent
 teacher or student turn. Archived teacher material stays outside the student
 card. Any teacher-only findings reach the student through native RSI guidance.
+
+## Top-ten qualification and comparison
+
+The December 6 qualification cutoff is **0.651060 SOL**, set by public
+B200 v1.1 submission **82341** at rank 10. SOL Bound is excluded.
+[NVIDIA B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/220/B200)
+
+The strongest validated seed remains exact submission 107615. Use a fresh
+locked B200 replay of that source as the comparison for new candidates.
+Keep all 43 workloads, 1500 MHz SM and 3996 MHz memory clocks, and the same
+cold-L2 CUPTI timing and input generation for both sources. Repeat close
+comparisons under the same settings and preserve the seed if the measured
+gain fails to repeat beyond run-to-run variation. Archive regressions
+against their exact source and job IDs.
+
+The local qualification score is the arithmetic mean of the board's
+per-workload SOL formula over all 43 workloads. Central submission
+requires all 43 workloads to pass and time, a cutoff recheck, and the
+exact candidate source hash. The dispatcher records official scoring.

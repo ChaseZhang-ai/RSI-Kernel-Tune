@@ -17,3 +17,7 @@ The campaign supervisor held operator 005 while its two queued GPU jobs drained.
 ## Partial seed run
 
 After a long shared-lock wait, job 1796480090 passed six workloads and timed five before the SSH runner’s 1,980-second wall deadline. The [partial CUPTI record](seed-b200-partial.json) carries each observed workload result. The supervisor reopened with one active job, and the local coordinator resumed its native run.
+
+## Teacher milestone
+
+The independent Codex teacher diagnosed G1 at M0 and authored the accepted [milestone](milestone.md). It gives the student two foundation decisions. First qualify the exact destination-passing warm start on all workloads, then certify the seed’s fused reduction and writeback topology. The separate student session has started the first decision. The [role ledger](agent-turns.json) records the requested model and successful turns observed by this checkpoint.

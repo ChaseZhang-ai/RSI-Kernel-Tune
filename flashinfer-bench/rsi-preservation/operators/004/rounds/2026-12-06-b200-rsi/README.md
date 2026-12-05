@@ -37,3 +37,9 @@ The preserved [dispatch and lowering smoke](m0_smoke.py), workspace commit `ddb9
 ## Top-five campaign gate
 
 At 01:30 China Standard Time on December 6, B200 v1.1 ranked submission `109403` fifth at **0.716743 SOL**. The local card reported **0.6539** for the fully timed warmstart and **0.5613** for the fully timed Triton scaffold. Neither qualifies at that cutoff. The active follow-up's independent agent turns receive the updated campaign endpoint and the local measurement summary, while its frozen task card retains the official judge and timing. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200)
+
+## Top-ten campaign gate
+
+At 01:42 China Standard Time on December 6, the campaign switched to top ten. The live non-reference tenth-place entry was submission `42406` at **0.712437 SOL** and 4.307 µs. The two full B200 measurements remain below the cutoff. No source was staged. The warmstart remains the measured seed for same-protocol comparisons. Future promotions require a repeatable gain. [B200 leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200)
+
+Holding the 19 smaller workloads at their warmstart timings, the six large workloads would need a mean local SOL of about 0.695, up from about 0.449. Using the published workload scoring constants, uniformly reaching that per-workload score would require about 7.0–11.0 µs across the six large workloads. Their measured warmstart medians were 14.4–20.6 µs. This is a planning sensitivity based on rounded local timings.

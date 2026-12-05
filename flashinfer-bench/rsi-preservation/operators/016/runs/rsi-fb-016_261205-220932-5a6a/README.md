@@ -1,0 +1,12 @@
+# Operator 016 native B200 results
+
+The December 6 B200 v1.1 cutoff for fifth place is **0.948583 SOL**, submission 90183. The cutoff uses ranked entries only. [Ranked snapshot](top-five-cutoff.json) · [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/225/B200)
+
+| Native decision | Exact job | Workloads passed and timed | Local SOL | Device geomean |
+| --- | ---: | ---: | ---: | ---: |
+| D0.1, route through packed Triton when the descriptor compiler is unsupported | 1796484818 | 15/15 | 0.9118 | 8.9 µs |
+| D0.2, document MMA and shared-memory paths | 1796487542 | 15/15 | 0.9117 | 8.9 µs |
+
+Both jobs used CUPTI on SM100 at 1500 MHz SM and 3996 MHz memory. D0.2 changed source comments only. Its numerical and dispatch code matches D0.1 under Python AST comparison. The teacher ordered route-matched SASS analysis before the staging experiment. Probe 1796487163 passed. To replay the probe, copy it as `notes/probe_m0_routes.py` into the native D0.1 workspace with the driver-seeded `notes/sass_tools.py` and submit `cmd:python3 notes/probe_m0_routes.py` through Forge. Use mode `all` on the preserved sources for the full-workload readings. [Teacher milestone](milestone.md) · [Student source and per-workload evidence](native-evidence.json)
+
+The longest workloads remain the lowest-scoring cases at 0.8308 and 0.8357. The five 34-token workloads also score about 0.900 to 0.903. Both decisions remain below the cutoff for central evaluation. The earlier standalone prototype job 1796480198 passed its first two correctness workloads before its 1,980-second job deadline, with only the first timed. Its partial log carries no eligible score.

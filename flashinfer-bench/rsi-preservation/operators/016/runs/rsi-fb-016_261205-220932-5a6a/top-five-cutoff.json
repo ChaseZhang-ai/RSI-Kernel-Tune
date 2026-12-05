@@ -1,0 +1,39 @@
+{
+  "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/225/B200?evaluation_stack_version=v1.1",
+  "checked_at": "2026-12-06T01:32:54+08:00",
+  "gpu": "B200",
+  "evaluation_stack": "v1.1",
+  "ranked_entries": [
+    {
+      "rank": 1,
+      "submission_id": 102969,
+      "sol_score": 0.950865,
+      "latency_ms": 0.005264
+    },
+    {
+      "rank": 2,
+      "submission_id": 110006,
+      "sol_score": 0.950431,
+      "latency_ms": 0.005285
+    },
+    {
+      "rank": 3,
+      "submission_id": 77722,
+      "sol_score": 0.950266,
+      "latency_ms": 0.005417
+    },
+    {
+      "rank": 4,
+      "submission_id": 102065,
+      "sol_score": 0.949564,
+      "latency_ms": 0.00539
+    },
+    {
+      "rank": 5,
+      "submission_id": 90183,
+      "sol_score": 0.948583,
+      "latency_ms": 0.005649
+    }
+  ],
+  "score_to_match": 0.948583
+}

@@ -392,5 +392,224 @@
     "failed_route": "_gluon_long",
     "error": "TensorMemoryLayout.__init__() got an unexpected keyword argument 'col_stride'",
     "method": "Offline compiler using real dispatch shape and layout with meta tensors"
+  },
+  "public_top_five": {
+    "source": "https://research.nvidia.com/benchmarks/sol-execbench/api/leaderboard/kernel/225/B200?evaluation_stack_version=v1.1",
+    "checked_at": "2026-12-06T01:32:54+08:00",
+    "gpu": "B200",
+    "evaluation_stack": "v1.1",
+    "ranked_entries": [
+      {
+        "rank": 1,
+        "submission_id": 102969,
+        "sol_score": 0.950865,
+        "latency_ms": 0.005264
+      },
+      {
+        "rank": 2,
+        "submission_id": 110006,
+        "sol_score": 0.950431,
+        "latency_ms": 0.005285
+      },
+      {
+        "rank": 3,
+        "submission_id": 77722,
+        "sol_score": 0.950266,
+        "latency_ms": 0.005417
+      },
+      {
+        "rank": 4,
+        "submission_id": 102065,
+        "sol_score": 0.949564,
+        "latency_ms": 0.00539
+      },
+      {
+        "rank": 5,
+        "submission_id": 90183,
+        "sol_score": 0.948583,
+        "latency_ms": 0.005649
+      }
+    ],
+    "score_to_match": 0.948583
+  },
+  "native_b200_best": {
+    "native_run": "rsi-fb-016_261205-220932-5a6a",
+    "native_job": 1796484818,
+    "native_commit": "24c2e9b6e602421c2761c8488fb9a68e77f41fb5",
+    "source_sha256": "e4df23eca2fed0ee9a4a38ff2a896eb486ea03010b4e8dfd2678db9197433dfb",
+    "student_decision": "Cache explicit col_stride capability and route older Triton to the existing packed path.",
+    "local_sol": 0.9118,
+    "workloads_passed": 15,
+    "workloads_timed": 15,
+    "device_geomean_ms": 0.0089,
+    "timer": "cupti_kernel_span",
+    "clock": "locked sm=1500 mem=3996 (read 1500,3996)",
+    "workloads": [
+      {
+        "name": "wl0",
+        "uuid": "ebf7188b-4b31-4746-b57b-fa25b53f5e3e",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 6,
+          "total_kv": 6
+        },
+        "device_median_ms": 0.003,
+        "local_sol": 0.9284
+      },
+      {
+        "name": "wl1",
+        "uuid": "9350509c-c2da-4d5e-9585-dec9aff01725",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "device_median_ms": 0.0027,
+        "local_sol": 0.9245
+      },
+      {
+        "name": "wl2",
+        "uuid": "3ca7457e-e4b1-42a4-b6c7-c0b37c461054",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 34,
+          "total_kv": 34
+        },
+        "device_median_ms": 0.0044,
+        "local_sol": 0.9033
+      },
+      {
+        "name": "wl3",
+        "uuid": "1f97930e-1a06-4e84-9875-09a22fff8a7c",
+        "axes": {
+          "len_indptr": 4,
+          "total_q": 172,
+          "total_kv": 172
+        },
+        "device_median_ms": 0.0101,
+        "local_sol": 0.9588
+      },
+      {
+        "name": "wl4",
+        "uuid": "007ddabb-3c8c-48a1-a693-c0618d32243c",
+        "axes": {
+          "len_indptr": 34,
+          "total_q": 16294,
+          "total_kv": 16294
+        },
+        "device_median_ms": 0.9536,
+        "local_sol": 0.8308
+      },
+      {
+        "name": "wl5",
+        "uuid": "5c51d2e8-4c3e-42db-8f9c-73c09ab81e29",
+        "axes": {
+          "len_indptr": 28,
+          "total_q": 12251,
+          "total_kv": 12251
+        },
+        "device_median_ms": 0.6719,
+        "local_sol": 0.8357
+      },
+      {
+        "name": "wl6",
+        "uuid": "bc3eb7f5-4695-4087-9683-146d3864843a",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 6,
+          "total_kv": 6
+        },
+        "device_median_ms": 0.003,
+        "local_sol": 0.9306
+      },
+      {
+        "name": "wl7",
+        "uuid": "3860876f-aa97-4b4c-8016-592689ef76ef",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "device_median_ms": 0.0027,
+        "local_sol": 0.9237
+      },
+      {
+        "name": "wl8",
+        "uuid": "1cf13773-8521-47d9-a8e6-5652c5b77d47",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 34,
+          "total_kv": 34
+        },
+        "device_median_ms": 0.0044,
+        "local_sol": 0.9024
+      },
+      {
+        "name": "wl9",
+        "uuid": "3f33d63c-822e-410e-802e-615126af8cf5",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 34,
+          "total_kv": 34
+        },
+        "device_median_ms": 0.0044,
+        "local_sol": 0.9028
+      },
+      {
+        "name": "wl10",
+        "uuid": "53aaac2c-44a8-478e-ad97-96cb90372730",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 6,
+          "total_kv": 6
+        },
+        "device_median_ms": 0.003,
+        "local_sol": 0.931
+      },
+      {
+        "name": "wl11",
+        "uuid": "121a7fdc-3a6a-4c84-8481-233af59214d6",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 1,
+          "total_kv": 1
+        },
+        "device_median_ms": 0.0027,
+        "local_sol": 0.9243
+      },
+      {
+        "name": "wl12",
+        "uuid": "221384a1-1d62-48aa-b062-cc91b0f949fc",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 34,
+          "total_kv": 34
+        },
+        "device_median_ms": 0.0044,
+        "local_sol": 0.8998
+      },
+      {
+        "name": "wl13",
+        "uuid": "9200effe-dc13-4348-a484-6fdaf015f175",
+        "axes": {
+          "len_indptr": 2,
+          "total_q": 34,
+          "total_kv": 34
+        },
+        "device_median_ms": 0.0044,
+        "local_sol": 0.9002
+      },
+      {
+        "name": "wl14",
+        "uuid": "b3445888-8668-4721-9359-9da119ab9f34",
+        "axes": {
+          "len_indptr": 16,
+          "total_q": 969,
+          "total_kv": 969
+        },
+        "device_median_ms": 0.0312,
+        "local_sol": 0.9807
+      }
+    ]
   }
 }

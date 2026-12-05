@@ -1,0 +1,17 @@
+{
+  "ts": "2026-12-05T15:31:52Z",
+  "role": "student",
+  "backend": "codex",
+  "model_requested": "gpt-6.2-sol",
+  "model_used": null,
+  "rc": 0,
+  "refusal_check": "clean",
+  "effort": "medium",
+  "iteration": 0,
+  "decision_id": "D0.1+D0.2+D0.3+D0.4",
+  "rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+  "sha256": "69c7ed002281bb5b2af151d53bdd6c1e04be744de25d7084eef60f9b02075466",
+  "full_card_job": "1796484712",
+  "status": "awaiting_gpu",
+  "change": "One fused Triton launch, replicated short-batch stripe CTAs, whole-row BF16 fallback for misalignment, FP32 intermediate arithmetic."
+}

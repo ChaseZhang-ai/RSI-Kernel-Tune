@@ -1,0 +1,36 @@
+{
+  "rsi_commit": "fc26d7db2a087a9d79527ca3190beb9b0410ac52",
+  "arch": "sm100",
+  "triton": "3.5.0",
+  "matched_signature": "four BF16 pointers, WIDTH=7168, TILE=8192",
+  "compiled": [
+    {
+      "entry": "_aligned_row",
+      "warps": 16,
+      "stripes": 4,
+      "cubin_bytes": 24480,
+      "shared_bytes": 64
+    },
+    {
+      "entry": "_aligned_row",
+      "warps": 16,
+      "stripes": 2,
+      "cubin_bytes": 24480,
+      "shared_bytes": 64
+    },
+    {
+      "entry": "_aligned_row",
+      "warps": 8,
+      "stripes": 1,
+      "cubin_bytes": 36992,
+      "shared_bytes": 32
+    },
+    {
+      "entry": "_shifted_row",
+      "warps": 8,
+      "stripes": 1,
+      "cubin_bytes": 53224,
+      "shared_bytes": 32
+    }
+  ]
+}

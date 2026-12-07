@@ -1,0 +1,99 @@
+{
+  "rsi_run": "sol-operator-002_261205-214323-cc66",
+  "job_id": "1796492854",
+  "job_status": "Succeeded",
+  "purpose": "NCU startup diagnostic under the shared GPU lock",
+  "gpu": "NVIDIA B200 SM100",
+  "locked_clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "pytorch": "2.9.0+cu130",
+  "candidate_tree_commit": "60abb6f7fed440d04fb62ce21a3098cddd38f44b",
+  "source_sha256": "c6ed164c7847f4451b420d5ea346b31ca954dc5f3231b833f1d020126d45d837",
+  "workload": {
+    "name": "wl0",
+    "batch_size": 7
+  },
+  "kernel": "quartile_rows",
+  "grid": [
+    28,
+    1,
+    1
+  ],
+  "block": [
+    256,
+    1,
+    1
+  ],
+  "profiled_launches": [
+    {
+      "profiled_gpu_active_time_ns": 3520,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 3872,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 4000,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 3584,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 3552,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 3936,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 4000,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    },
+    {
+      "profiled_gpu_active_time_ns": 3712,
+      "local_load_sectors": 0,
+      "local_store_sectors": 0,
+      "registers_per_thread": 40,
+      "dynamic_shared_memory_bytes": 0,
+      "static_shared_memory_bytes": 32
+    }
+  ],
+  "full_card_correctness": null,
+  "full_card_timing": null,
+  "local_sol": null,
+  "official_evaluation_id": null
+}

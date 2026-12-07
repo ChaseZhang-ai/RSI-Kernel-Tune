@@ -1,0 +1,91 @@
+{
+  "run": "rsi-fb-024_261206-030437-761a",
+  "archive_date": "2026-12-08",
+  "measurement_date": "2026-12-06",
+  "native_workspace_head": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+  "native_workspace_source_sha256": "fdb0f7e164dea2a7e651ff06fb36a53cf7c0248dec760462f817c966ba7c235a",
+  "retained_seed_source_sha256": "f21be2479b207d02f46262624afc51df8db7e4398949a189fb655c0ca0b31b53",
+  "gate_window": "device",
+  "native_target_ms": 0.0044,
+  "student_iterations": [
+    {
+      "iter": 0,
+      "decision_id": "D0.1+D0.2",
+      "sha": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",
+      "verdict": "KEEP",
+      "correctness": true,
+      "n_workloads": 7,
+      "device_median_ms": 0.0052,
+      "reading_of": null
+    },
+    {
+      "iter": 1,
+      "decision_id": "D0.3+D0.4",
+      "sha": "39cb226f3a0ff4f7dfead86b94efe1c08e7787bd",
+      "verdict": "KEEP",
+      "correctness": true,
+      "n_workloads": 7,
+      "device_median_ms": 0.0052,
+      "reading_of": null
+    },
+    {
+      "iter": 2,
+      "decision_id": "M0-gate",
+      "sha": "39cb226f3a0ff4f7dfead86b94efe1c08e7787bd",
+      "verdict": "KEEP",
+      "correctness": true,
+      "n_workloads": 7,
+      "device_median_ms": 0.0052,
+      "reading_of": 1
+    },
+    {
+      "iter": 3,
+      "decision_id": "D1.1",
+      "sha": "d376e366d9819de33a30b42b2e64d80feb2b3b8d",
+      "verdict": "KEEP",
+      "correctness": true,
+      "n_workloads": 7,
+      "device_median_ms": 0.0054,
+      "reading_of": null
+    },
+    {
+      "iter": 4,
+      "decision_id": "D1.1",
+      "sha": "a0245e6a1fa7f3af05c3dd300f30071cce574f34",
+      "verdict": "KEEP",
+      "correctness": true,
+      "n_workloads": 7,
+      "device_median_ms": 0.0053,
+      "reading_of": null
+    }
+  ],
+  "teacher_iterations": [
+    {
+      "meta_step": 0,
+      "cause_class": "DISTILL",
+      "deficient_locus": "(initial)",
+      "patch_class": "author",
+      "patch_landed": null,
+      "outcome": "AUTHORED",
+      "best_before": null,
+      "best_after": null
+    },
+    {
+      "meta_step": 1,
+      "cause_class": "G1",
+      "deficient_locus": "D0.1",
+      "patch_class": "additive",
+      "patch_landed": true,
+      "outcome": "REVERT_PATCH",
+      "best_before": 0.0052,
+      "best_after": 0.0052
+    }
+  ],
+  "checkpoint_job": {
+    "id": "1796499690",
+    "status": "Failed",
+    "entered_gpu_job": false,
+    "retry_stopped": true,
+    "failure": "SSH banner exchange timed out"
+  }
+}

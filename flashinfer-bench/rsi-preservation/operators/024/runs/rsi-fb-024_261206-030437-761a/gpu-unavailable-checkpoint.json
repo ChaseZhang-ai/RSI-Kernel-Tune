@@ -4,7 +4,6 @@
   "local_time": "2026-12-06T03:43:18.249900+08:00",
   "supervisor_gate": "pause",
   "supervisor_reason": "Assigned GPU is unavailable",
-  "gpu_host": "nebius-b200-8",
   "gpu_index": 2,
   "live_rsi_jobs": 0,
   "native_head": "781840c4dc82446e84cb8e7bad2c8d5df4c4241e",

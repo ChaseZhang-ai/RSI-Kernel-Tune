@@ -1,6 +1,5 @@
 {
   "run": "rsi-fb-024_261205-220613-0b1a",
-  "host": "nebius-b200-8",
   "gpu": 2,
   "jobs": [
     {

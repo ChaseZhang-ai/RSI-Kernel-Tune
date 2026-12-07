@@ -8,7 +8,7 @@ The run resumed after the first native RSI run closed. Forge imported job `17964
 
 ## Dedicated B200 GPU 2
 
-The supervisor assigned GPU 2 on `nebius-b200-8`. The previous delivery had finished before the controller adopted the new lease. The resumed Forge runner used the shared GPU 2 lock, and jobs `1796493509`, `1796493536`, and `1796493561` completed the clocked NCU, environment, and card preflights. The independent teacher and student used Codex GPT-6.2 Sol at medium effort. [Migration and first locked comparison](round-01-alignment/README.md)
+The supervisor assigned a dedicated B200. The previous delivery had finished before the controller adopted the new lease. The resumed Forge runner used the shared GPU 2 lock, and jobs `1796493509`, `1796493536`, and `1796493561` completed the clocked NCU, environment, and card preflights. The independent teacher and student used Codex GPT-6.2 Sol at medium effort. [Migration and first locked comparison](round-01-alignment/README.md)
 
 | Experiment | Full-workload local SOL | Evidence |
 | --- | ---: | --- |

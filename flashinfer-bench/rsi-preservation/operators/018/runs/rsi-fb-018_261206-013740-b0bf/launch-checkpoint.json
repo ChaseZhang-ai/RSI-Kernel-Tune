@@ -1,0 +1,23 @@
+{
+  "checked_date": "2026-12-08",
+  "run": "rsi-fb-018_261206-013740-b0bf",
+  "persisted_status": "running",
+  "persisted_stage": "the loop",
+  "last_observed_stage": "job-environment preflight",
+  "student_iterations_recorded": 0,
+  "workspace_commit": "89482495f51572a61df079114cb0635c8f7df17d",
+  "workspace_kernel_sha256": "6188a4876296420fd9bf3afa10789fce3ffb4ab3d0b0e8c5e98f6ead8f5e8c12",
+  "preflight_jobs": [
+    {
+      "job_id": 1796492261,
+      "phase": "ncu_smoke",
+      "status": "Succeeded"
+    },
+    {
+      "job_id": 1796493189,
+      "phase": "job_environment",
+      "status": "Succeeded"
+    }
+  ],
+  "candidate_verdict": null
+}

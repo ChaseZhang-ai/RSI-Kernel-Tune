@@ -2,6 +2,8 @@
 
 This snapshot preserves one RSI workspace per FlashInfer operator. Its index gives the archived rounds, source commits and official B200 export counts for each operator.
 
+The [2026-12-08 operator handoffs](operator-handoffs-2026-12-08.md) link to the latest candidate code, measurements, failed trials, and next experiments on all 26 operator branches. The [B200 local replay notes](campaign/b200-local-replay.md) include workload-level timings and shared evaluator findings.
+
 - `operators/NNN/current/` contains the current task source and B200 campaign context.
 - `operators/NNN/runs/` contains native RSI milestones, student decisions, tests, notes, and saved workspace changes.
 - `operators/NNN/commits/` contains source from locally recorded RSI commits.

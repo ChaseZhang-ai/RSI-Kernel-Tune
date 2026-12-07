@@ -23,3 +23,9 @@ Job **1796480062** completed its detached environment check, and Forge adopted i
 ## Top-ten campaign endpoint
 
 The coordinator superseded the top-five goal with top ten. On 2026-12-06 the tenth-ranked B200 v1.1 entry was Donglin Zhuang at **0.926614 SOL**. The controller carries this score and requires a repeatable gain over the strongest measured seed under the same B200 protocol before promotion. Job **1796491949** (profiling probe) and job **1796492021** (untouched 48-workload seed benchmark) were preserved when the controller was checkpointed to update the teacher and student prompt. The revised controller waits on the supervisor gate. [NVIDIA leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200)
+
+## Final recorded outcome
+
+The detached full seed benchmark **1796492021** completed all 48 numerical checks and CUPTI measurements at the prescribed B200 clocks. It recorded **0.8894 local SOL** and **17.6 µs** device geomean. The artifact records hashes for the exact kernel, frozen workload card and evaluator. [Sanitized benchmark evidence](b200-seed-full.json)
+
+The resumed native RSI run completed its profiling and environment preflight. Job **1796494020** finished the final NCU preflight. Source-mode distillation then stopped with `no_ref_baseline` because no library-side reference baseline or measurement command was configured. The run had zero student decisions and produced no new kernel source. [Continuation checkpoint](../../current/CHECKPOINT.md)

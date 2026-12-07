@@ -9,3 +9,5 @@ Offline Triton 3.5.0 compilation produced SM100 cubins for all 15 distinct typed
 Use unchanged official judge and timing for evaluation. Treat cold compile, individual launch completion, correctness, warmup and CUPTI collection as separate diagnostic stages. Any kernel dispatch must use general input properties and support the full operation. Use the card's full workload coverage as the candidate gate and exact-source official B200 results for score claims.
 
 Compare each change against the strongest measured seed on the same B200 workloads, clock lock and timing protocol. Require a repeatable gain before promoting a source. Keep the seed when a trial regresses or the difference falls within measurement noise.
+
+The full local replay of the installed seed, job 1796492021, passed and timed all 48 workloads on B200 under the board clock lock and CUPTI timing. It measured 0.8894 local SOL and a 17.6 µs device geomean in one job. This is the measured local comparison anchor. The independent historical official results remain as recorded above. [Full local replay](../../runs/sol-fb-013-b200_261205-221112-2c30/b200-seed-full.json)

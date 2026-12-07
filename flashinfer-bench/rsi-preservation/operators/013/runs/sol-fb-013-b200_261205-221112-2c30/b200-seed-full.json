@@ -1,0 +1,393 @@
+{
+  "kind": "local B200 development benchmark",
+  "local_job_id": "1796492021",
+  "rsi_run": "sol-fb-013-b200_261205-221112-2c30",
+  "bench_run": "benchx_261205-221712-2474",
+  "kernel_id": 222,
+  "kernel_sha256": "0164ff2db94fef7ccf7de8616c7d8e5b60b2af2e9f9e7256f43a3a5e7a39342c",
+  "source": "../../current/kernel.py",
+  "bench_tree_commit": "38e180813891f8f185b6cc0cef4e3445ec910ae6",
+  "harness_sha256": {
+    "eval/leaderboard.py": "aafb7d9253a99f66cb5a3d339add071a2edfc532b527399f4fe7fc01e96d27bc",
+    "eval/leaderboard/problem.json": "09cbeb5cc5493fb230695f8372d51e11c17af5861f6326817505ab416bd543a6",
+    "gpu_entry.sh": "9fbaa56110d6455532e0c473fbf97799705ad411f6112c553cfeaf6a38f9588a"
+  },
+  "gpu": "NVIDIA B200 (SM100)",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "pytorch": "2.9.0+cu130",
+  "triton": "3.5.0",
+  "timer": "cupti",
+  "device_window_basis": "cupti_kernel_span",
+  "workloads_passed": 48,
+  "workloads_timed": 48,
+  "measurement_jobs": 1,
+  "device_geomean_ms": 0.0176,
+  "local_sol": 0.8894,
+  "max_abs_error": 0.0078125,
+  "matched_ratio": 1.0,
+  "integrity": {
+    "fresh_input_recheck": "skipped",
+    "global_state": "clean",
+    "reference_stability": "pass",
+    "timer_consistency": "unavailable",
+    "implausible_speedup": false
+  },
+  "batch_groups": {
+    "1": {
+      "count": 16,
+      "device_geomean_ms_from_rounded_workloads": 0.00598,
+      "mean_local_sol_from_rounded_workloads": 0.84605
+    },
+    "16": {
+      "count": 16,
+      "device_geomean_ms_from_rounded_workloads": 0.014441,
+      "mean_local_sol_from_rounded_workloads": 0.912775
+    },
+    "64": {
+      "count": 16,
+      "device_geomean_ms_from_rounded_workloads": 0.063265,
+      "mean_local_sol_from_rounded_workloads": 0.909319
+    }
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "batch_size": 1,
+      "median_ms": 0.006,
+      "local_sol": 0.8533,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl1",
+      "batch_size": 1,
+      "median_ms": 0.0052,
+      "local_sol": 0.854,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl2",
+      "batch_size": 1,
+      "median_ms": 0.006,
+      "local_sol": 0.8517,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl3",
+      "batch_size": 1,
+      "median_ms": 0.0034,
+      "local_sol": 0.8998,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl4",
+      "batch_size": 1,
+      "median_ms": 0.0052,
+      "local_sol": 0.8554,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl5",
+      "batch_size": 1,
+      "median_ms": 0.0116,
+      "local_sol": 0.7717,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl6",
+      "batch_size": 1,
+      "median_ms": 0.0114,
+      "local_sol": 0.8067,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl7",
+      "batch_size": 1,
+      "median_ms": 0.0053,
+      "local_sol": 0.8538,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl8",
+      "batch_size": 1,
+      "median_ms": 0.0115,
+      "local_sol": 0.781,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl9",
+      "batch_size": 1,
+      "median_ms": 0.0052,
+      "local_sol": 0.8545,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl10",
+      "batch_size": 1,
+      "median_ms": 0.0053,
+      "local_sol": 0.8585,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl11",
+      "batch_size": 1,
+      "median_ms": 0.0046,
+      "local_sol": 0.8698,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl12",
+      "batch_size": 1,
+      "median_ms": 0.0047,
+      "local_sol": 0.8677,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl13",
+      "batch_size": 1,
+      "median_ms": 0.0052,
+      "local_sol": 0.8553,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl14",
+      "batch_size": 1,
+      "median_ms": 0.0061,
+      "local_sol": 0.8506,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl15",
+      "batch_size": 1,
+      "median_ms": 0.0053,
+      "local_sol": 0.853,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl16",
+      "batch_size": 16,
+      "median_ms": 0.0135,
+      "local_sol": 0.9151,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl17",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9134,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl18",
+      "batch_size": 16,
+      "median_ms": 0.0113,
+      "local_sol": 0.9239,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl19",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9117,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl20",
+      "batch_size": 16,
+      "median_ms": 0.025,
+      "local_sol": 0.8982,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl21",
+      "batch_size": 16,
+      "median_ms": 0.0114,
+      "local_sol": 0.9236,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl22",
+      "batch_size": 16,
+      "median_ms": 0.0136,
+      "local_sol": 0.9163,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl23",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9146,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl24",
+      "batch_size": 16,
+      "median_ms": 0.0339,
+      "local_sol": 0.8822,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl25",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.913,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl26",
+      "batch_size": 16,
+      "median_ms": 0.0115,
+      "local_sol": 0.9224,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl27",
+      "batch_size": 16,
+      "median_ms": 0.0155,
+      "local_sol": 0.9106,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl28",
+      "batch_size": 16,
+      "median_ms": 0.0136,
+      "local_sol": 0.9187,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl29",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9162,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl30",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9131,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl31",
+      "batch_size": 16,
+      "median_ms": 0.0133,
+      "local_sol": 0.9114,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl32",
+      "batch_size": 64,
+      "median_ms": 0.0597,
+      "local_sol": 0.9094,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl33",
+      "batch_size": 64,
+      "median_ms": 0.0638,
+      "local_sol": 0.9116,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl34",
+      "batch_size": 64,
+      "median_ms": 0.0617,
+      "local_sol": 0.908,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl35",
+      "batch_size": 64,
+      "median_ms": 0.0636,
+      "local_sol": 0.9084,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl36",
+      "batch_size": 64,
+      "median_ms": 0.0648,
+      "local_sol": 0.9094,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl37",
+      "batch_size": 64,
+      "median_ms": 0.0637,
+      "local_sol": 0.9076,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl38",
+      "batch_size": 64,
+      "median_ms": 0.0617,
+      "local_sol": 0.9087,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl39",
+      "batch_size": 64,
+      "median_ms": 0.0656,
+      "local_sol": 0.9069,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl40",
+      "batch_size": 64,
+      "median_ms": 0.0637,
+      "local_sol": 0.9087,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl41",
+      "batch_size": 64,
+      "median_ms": 0.0618,
+      "local_sol": 0.9097,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl42",
+      "batch_size": 64,
+      "median_ms": 0.0637,
+      "local_sol": 0.9092,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl43",
+      "batch_size": 64,
+      "median_ms": 0.0617,
+      "local_sol": 0.9104,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl44",
+      "batch_size": 64,
+      "median_ms": 0.0658,
+      "local_sol": 0.9091,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl45",
+      "batch_size": 64,
+      "median_ms": 0.0637,
+      "local_sol": 0.9112,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl46",
+      "batch_size": 64,
+      "median_ms": 0.0658,
+      "local_sol": 0.91,
+      "correctness": "PASSED"
+    },
+    {
+      "name": "wl47",
+      "batch_size": 64,
+      "median_ms": 0.0618,
+      "local_sol": 0.9108,
+      "correctness": "PASSED"
+    }
+  ]
+}

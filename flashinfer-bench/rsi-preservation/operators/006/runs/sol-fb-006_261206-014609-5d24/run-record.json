@@ -14,5 +14,25 @@
   "teacher_guidance": "teacher-guidance.md",
   "run_budget_hours": 3,
   "student_decision": null,
-  "official_evaluation_id": null
+  "official_evaluation_id": null,
+  "checkpoint_date": "2026-12-08",
+  "last_local_run_state": {
+    "status": "running",
+    "stage": "probing NCU",
+    "active_driver_observed": false,
+    "student_workspace_present": false
+  },
+  "development_preflight": {
+    "job_id": 1796492769,
+    "status": "failed",
+    "gpu": "NVIDIA B200",
+    "verified_clocks_mhz": {
+      "sm": 1500,
+      "memory": 3996
+    },
+    "exit_code": 2,
+    "failure": "Frozen card did not contain eval/ncu_probe.py. Python reported Errno 2.",
+    "candidate_correctness": null,
+    "candidate_timing": null
+  }
 }

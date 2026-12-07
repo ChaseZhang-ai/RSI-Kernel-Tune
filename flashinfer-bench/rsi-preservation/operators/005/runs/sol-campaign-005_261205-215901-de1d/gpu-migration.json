@@ -6,7 +6,6 @@
   "old_gpu_job": "1796492664",
   "old_gpu_job_state": "observed waiting for GPU lock",
   "destination": {
-    "host": "nebius-b200-8",
     "gpu": 5
   },
   "old_gpu_job_outcome": "Cancelled by Forge while waiting for the old shared GPU lock",
@@ -14,7 +13,6 @@
   "student_commit": "8e3355f29e9b5757751232e64e00034ee5bfd60c",
   "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
   "verified_delivery": {
-    "host": "nebius-b200-8",
     "gpu": 5,
     "arch": "sm_100a"
   },

@@ -3,7 +3,6 @@
   "active_gpu_jobs_at_checkpoint": 0,
   "rsi_run": "sol-campaign-005_261205-215901-de1d",
   "gpu_assignment": {
-    "host": "nebius-b200-8",
     "gpu": 5,
     "retained": true
   },

@@ -1,5 +1,4 @@
 {
-  "host": "nebius-b200-8",
   "gpu": 5,
   "report_suffix": ".ncu-repz",
   "seed_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",

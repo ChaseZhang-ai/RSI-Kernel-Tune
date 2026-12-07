@@ -2,7 +2,6 @@
   "job_id": 1796498434,
   "status": "Succeeded",
   "probe_commit": "8e8c015",
-  "host": "nebius-b200-8",
   "gpu": 5,
   "kernel_sha256": "7670abf8fd6c7ef726b8d2782c0b11c4e13f4862d1ca576a7f0396a65dcb5f51",
   "profiles": [

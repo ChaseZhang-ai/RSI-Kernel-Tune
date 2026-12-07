@@ -1,7 +1,6 @@
 {
   "gate": "pause",
   "reason": "Assigned GPU is unavailable",
-  "host": "nebius-b200-8",
   "gpu": 5,
   "controller_state": "stopped",
   "native_probe_commit": "166421a3295173015fd7d8cd7e735dc4c6fcf23d",

@@ -1,0 +1,259 @@
+{
+  "operator": "001_fused_add_rmsnorm_h2048",
+  "kernel_id": 210,
+  "gpu": "B200",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "primary_timer": "CUPTI",
+  "tested_seed_sha256": "e8cdfd8fd54725feb46ea6ad91cf93308ad89851a3657ba5dd1fee3ca252e44d",
+  "official_submission": false,
+  "runs": [
+    {
+      "run": "benchx_261205-215627-4292",
+      "local_job_id": 1796479041,
+      "job_status": "Succeeded",
+      "harness_base_commit": "4645cce2fcf00127130fb013c39c4a6dbe147104",
+      "frozen_eval_sha256": "aafb7d9253a99f66cb5a3d339add071a2edfc532b527399f4fe7fc01e96d27bc",
+      "scope": "full workload group",
+      "workloads_passed": 7,
+      "workloads_timed": 7,
+      "device_geomean_ms": 0.0053,
+      "local_sol_estimate": 0.578,
+      "workloads": [
+        {
+          "name": "wl0",
+          "batch_size": 6,
+          "uuid": "906efdc6-aa3b-4b4f-a291-3a2be509d354",
+          "device_ms": 0.0025,
+          "local_sol_estimate": 0.5825
+        },
+        {
+          "name": "wl1",
+          "batch_size": 1,
+          "uuid": "1526086b-0c06-41a1-b7b9-47b5cfc830d7",
+          "device_ms": 0.0024,
+          "local_sol_estimate": 0.5831
+        },
+        {
+          "name": "wl2",
+          "batch_size": 34,
+          "uuid": "78c9b621-e151-4fb2-9162-f1b39afe573a",
+          "device_ms": 0.0026,
+          "local_sol_estimate": 0.5615
+        },
+        {
+          "name": "wl3",
+          "batch_size": 79,
+          "uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+          "device_ms": 0.0029,
+          "local_sol_estimate": 0.5185
+        },
+        {
+          "name": "wl4",
+          "batch_size": 16254,
+          "uuid": "724a6dfa-06ff-45b7-9972-d174a0e23737",
+          "device_ms": 0.0335,
+          "local_sol_estimate": 0.6312
+        },
+        {
+          "name": "wl5",
+          "batch_size": 12383,
+          "uuid": "5ede385e-9b04-4b49-903f-375a5180d815",
+          "device_ms": 0.0265,
+          "local_sol_estimate": 0.6487
+        },
+        {
+          "name": "wl6",
+          "batch_size": 64,
+          "uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+          "device_ms": 0.0028,
+          "local_sol_estimate": 0.5202
+        }
+      ],
+      "advisory_timer": {
+        "status": "unavailable",
+        "events_ms": null,
+        "span_ms": null,
+        "wall_ms": null,
+        "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+      }
+    },
+    {
+      "run": "benchx_261206-024918-0493",
+      "local_job_id": 1796496579,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "9c77c91fe56c0e415d5abb0d77e7d5d9af087498bb4791e3da040c82460c3ffe",
+      "scope": "full workload group",
+      "workloads_passed": 7,
+      "workloads_timed": 7,
+      "device_geomean_ms": 0.0052,
+      "local_sol_estimate": 0.5795,
+      "workloads": [
+        {
+          "name": "wl0",
+          "batch_size": 6,
+          "uuid": "906efdc6-aa3b-4b4f-a291-3a2be509d354",
+          "device_ms": 0.0025,
+          "local_sol_estimate": 0.5769
+        },
+        {
+          "name": "wl1",
+          "batch_size": 1,
+          "uuid": "1526086b-0c06-41a1-b7b9-47b5cfc830d7",
+          "device_ms": 0.0024,
+          "local_sol_estimate": 0.5869
+        },
+        {
+          "name": "wl2",
+          "batch_size": 34,
+          "uuid": "78c9b621-e151-4fb2-9162-f1b39afe573a",
+          "device_ms": 0.0026,
+          "local_sol_estimate": 0.5597
+        },
+        {
+          "name": "wl3",
+          "batch_size": 79,
+          "uuid": "7fd454c3-9611-4376-a920-3d1c30639790",
+          "device_ms": 0.0028,
+          "local_sol_estimate": 0.5262
+        },
+        {
+          "name": "wl4",
+          "batch_size": 16254,
+          "uuid": "724a6dfa-06ff-45b7-9972-d174a0e23737",
+          "device_ms": 0.0336,
+          "local_sol_estimate": 0.6273
+        },
+        {
+          "name": "wl5",
+          "batch_size": 12383,
+          "uuid": "5ede385e-9b04-4b49-903f-375a5180d815",
+          "device_ms": 0.0265,
+          "local_sol_estimate": 0.6511
+        },
+        {
+          "name": "wl6",
+          "batch_size": 64,
+          "uuid": "1602b8db-16e2-4d3f-b63d-68d4ee32e2cc",
+          "device_ms": 0.0027,
+          "local_sol_estimate": 0.5282
+        }
+      ],
+      "advisory_timer": {
+        "status": "unavailable",
+        "events_ms": null,
+        "span_ms": null,
+        "wall_ms": null,
+        "reason": "RuntimeError: the call launched no kernel the profiler could see"
+      }
+    },
+    {
+      "run": "benchx_261206-025121-e0f3",
+      "local_job_id": 1796496703,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "86aa3cbf88d5aef71a1d158c7aa8c634e2b1b583d6ca73c98ea2525575944730",
+      "scope": "workload 0 (batch 6)",
+      "workloads_passed": 1,
+      "workloads_timed": 1,
+      "device_ms": 0.0025,
+      "advisory_timer": {
+        "status": "suspicious",
+        "events_ms": 0.0218,
+        "span_ms": 0.0023,
+        "wall_ms": 0.0213,
+        "reason": "the device span (0.002336 ms) is under 0.5x the CUDA-event window (0.02182 ms): work escaped the measured interval"
+      }
+    },
+    {
+      "run": "benchx_261206-025340-1a15",
+      "local_job_id": 1796496842,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "677fa91ef002c8fd74a0d6bab6dc2fd7de34f04c5cc455edc9df9857fddf9ead",
+      "scope": "workload 0 (batch 6)",
+      "workloads_passed": 1,
+      "workloads_timed": 1,
+      "device_ms": 0.0025,
+      "advisory_timer": {
+        "status": "suspicious",
+        "events_ms": 0.0059,
+        "span_ms": 0.0024,
+        "wall_ms": 0.0203,
+        "graph_compared": true,
+        "eager_events_ms": 0.0212,
+        "reason": "the device span (0.002368 ms) is under 0.5x the CUDA-event window (0.005856 ms): work escaped the measured interval"
+      }
+    },
+    {
+      "run": "benchx_261206-025545-08a3",
+      "local_job_id": 1796496966,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "677fa91ef002c8fd74a0d6bab6dc2fd7de34f04c5cc455edc9df9857fddf9ead",
+      "scope": "workload 0 (batch 6)",
+      "workloads_passed": 1,
+      "workloads_timed": 1,
+      "device_ms": 0.0025,
+      "advisory_timer": {
+        "status": "suspicious",
+        "events_ms": 0.0067,
+        "span_ms": 0.0025,
+        "wall_ms": 0.0196,
+        "graph_compared": true,
+        "eager_events_ms": 0.0205,
+        "reason": "the device span (0.002495 ms) is under 0.5x the CUDA-event window (0.00672 ms): work escaped the measured interval"
+      }
+    },
+    {
+      "run": "benchx_261206-025641-0dd3",
+      "local_job_id": 1796497020,
+      "job_status": "Failed",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "cb09b6545865e174381198a31f035e9ef49fcbd975b479091f10c7d6f50d09ba",
+      "scope": "workload 0 (batch 6)",
+      "correctness": "PASSED printed before crash",
+      "workloads_timed": 0,
+      "failure": "Process segfaulted with exit 139. No final evaluation JSON."
+    },
+    {
+      "run": "benchx_261206-025835-6808",
+      "local_job_id": 1796497136,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "f92a190787654843004d3847aa79b9382b434a676ce3dc3249449f69c3fd9bbd",
+      "scope": "workload 0 (batch 6)",
+      "workloads_passed": 1,
+      "workloads_timed": 1,
+      "device_ms": 0.0025,
+      "advisory_timer": {
+        "status": "suspicious",
+        "events_ms": 0.0072,
+        "span_ms": 0.0025,
+        "wall_ms": 0.0205,
+        "reason": "the device span (0.002496 ms) is under 0.5x the CUDA-event window (0.007168 ms): the event window includes time outside the profiled activities"
+      }
+    },
+    {
+      "run": "benchx_261206-025936-84c0",
+      "local_job_id": 1796497198,
+      "job_status": "Succeeded",
+      "harness_base_commit": "5949c19005fcbd4a330122e302803b0f308bf3cf",
+      "frozen_eval_sha256": "361fdb8029aa0d07c1a45e3a123ccddb88b563384103c4ecba4462dde24178a3",
+      "scope": "workload 0 (batch 6)",
+      "workloads_passed": 1,
+      "workloads_timed": 1,
+      "device_ms": 0.0025,
+      "advisory_timer": {
+        "status": "ok",
+        "events_ms": 0.0072,
+        "span_ms": 0.0025,
+        "wall_ms": 0.0224,
+        "event_overhead_ms": 0.0031
+      }
+    }
+  ]
+}

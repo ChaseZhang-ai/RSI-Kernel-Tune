@@ -1,5 +1,7 @@
 # Operator 010 shared B200 experiments
 
+[2026-12-08 接手记录](CHECKPOINT.md)记录了已完成的参考计时、候选源码归档及恢复条件。
+
 The run restarted on the shared Nebius B200 through the native Forge SSH runner and its shared GPU lock. The card verified 1500 MHz SM and 3996 MHz memory clocks. The 43-workload SOL-ExecBench v1.1 card, FP16 destination contract, numerical gate, and CUPTI clock protocol remain in use.
 
 ## Archived seed on the development B200

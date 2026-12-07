@@ -1,0 +1,14 @@
+diff --git a/kernel.py b/kernel.py
+index 0ff59aa..64c1314 100644
+--- a/kernel.py
++++ b/kernel.py
+@@ -28,2 +28,9 @@ _GEMV_PRESETS = {2: (1, 8), "default": (2, 8)}
+ # (M tile, K tile, operand ring depth, drain warps)
++# Both starting presets keep 192 KiB of A/B payload in the shared ring.
++# The producer waits for the previous use of the stage. Each MMA waits for its
++# matched A/B pair, releases the stage on retirement, and publishes the output
++# slot after the last beat. The drain converts the FP32 readout to FP16 before
++# releasing the slot and storing the tile.
++# The B200 schedule audit observed three and five beats of producer lead,
++# respectively, and zero spills on both ragged presets with output-slot reuse.
+ _LARGE_PRESETS = {9216: (64, 128, 4, 4), "default": (128, 64, 6, 4)}

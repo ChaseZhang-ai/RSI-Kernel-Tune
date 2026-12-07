@@ -1,10 +1,10 @@
 <div align="center">
 
-# RSI-Kernel-Tune: Self-Evolving Kernels Catching and Surpassing Experts and Agents
+# RSI-Kernel-Tune
 
 **English** | [中文](README_zh.md)
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.04998-b31b1b)](https://arxiv.org/abs/2611.04998)
+[![ForgeKernel paper](https://img.shields.io/badge/arXiv-2611.04998-b31b1b)](https://arxiv.org/abs/2611.04998)
 [![Quick Start](https://img.shields.io/badge/Docs-Quick%20Start-blue.svg)](#quick-start)
 [![Design](https://img.shields.io/badge/Docs-Design-blue.svg)](docs/design/v1-launch.md)
 
@@ -15,71 +15,24 @@
 
 </div>
 
-this project is a **self-evolving GPU kernel agent** that starts from a **reference kernel**.
-It reads the reference's architecture by running, timing and profiling it, turns that into an
-architecture-first milestone curriculum that a coding agent implements, and **promotes every
-accepted kernel to the next reference**, so optimization keeps going past the best known
-implementation. Findings certified by a hardware probe accumulate in a
-**knowledge base shared across operators**. In the paper, across 27 operators on Hopper and
-Blackwell, RSI-Kernel-Tune matches or beats **18 of 22 expert-library kernels** (FlashAttention-4,
-cuDNN, DeepGEMM and others) and **all 7 published kernels** of three kernel-generation systems,
-by up to **+170.6%** (+39.4% geometric mean). The kernels are released in [`kernels/`](kernels/).
+RSI-Kernel-Tune builds on ForgeKernel's self-evolving GPU kernel optimization framework
+and applies it to FlashInfer-Bench on NVIDIA B200.
 
-this project is part of the **Forge family**, together with
-[ForgeTrain](https://github.com/OpenBMB/ForgeTrain) and
-[ForgeStencil](https://github.com/OpenBMB/ForgeStencil).
+## FlashInfer-Bench results
 
-## FlashInfer-Bench scoreboard
+**16 of 26 operators** have a recorded NVIDIA SOL-ExecBench v1.1 submission that passed
+every workload on B200. The three highest-scoring operators in the repository are below.
 
-**B200 collection target to beat** · **0.940633 SOL** on the public v1.1 board, checked 2026-11-26. [Collection leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/collection/4/B200)
+| Operator | B200 SOL | Workloads passed | Submission |
+|---|---:|---:|---|
+| [019 · MLA paged causal prefill](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200) | **0.970082** | 38/38 | [#107558](flashinfer-bench/b200-scores/submissions/107558.json) |
+| [018 · MLA paged decode](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/227/B200) | **0.942347** | 47/47 | [#107617](flashinfer-bench/b200-scores/submissions/107617.json) |
+| [020 · FP8 block-scaled MoE](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200) | **0.932883** | 19/19 | [#106686](flashinfer-bench/b200-scores/submissions/106686.json) |
 
-Contributors should push their **best candidate so far** to `flashinfer-bench/<operator>/submission.py` and sanitized benchmark evidence to `reports/flashinfer-bench-results/<operator>/`. The collection coordinator can then archive the `flashinfer-bench/` tree for the final bulk submission. [Submission format](https://research.nvidia.com/benchmarks/sol-execbench/blog/submission-guide)
-
-**Push an update when each benchmark result is ready.** Update only your operator’s row in this README section. Include the device, outcome, passed/total workloads, and submission ID or evidence link. For your best complete B200 result, refresh the public operator board and record the leader’s SOL score, your candidate’s current public rank, the signed gap, and the UTC check time. Calculate the gap as leader SOL minus candidate SOL. A positive gap means the candidate is behind. Use `Unranked (private)` for a private candidate. For GB300, pending, or invalid runs, use the latest-run column and preserve the previous best. Use a branch and PR if you lack direct write access.
-
-**Shared GPU** · Acquire the common GPU lock and check for other compute jobs before running. Wait when another agent is using the device and recheck before starting. Repeat timings affected by contention.
-
-| Operator | B200 leader SOL | Campaign best B200 SOL | Public rank | SOL gap to leader | Latest run and evidence | Best candidate |
-|---|---:|---:|---:|---:|---|---|
-| [001_fused_add_rmsnorm_h2048](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/210/B200) | 0.721444 | 0.538098 | Unranked (private) | +0.183346 | GB300 passed 7/7 · B200 #105846 failed (2/7 timed) · retry HTTP 429 · [evidence](reports/flashinfer-bench-results/001_fused_add_rmsnorm_h2048/README.md) · B200 #107478 (7/7) full pass | [GB300 only](flashinfer-bench/001_fused_add_rmsnorm_h2048/submission.py) |
-| [002_fused_add_rmsnorm_h4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/211/B200) | 0.975342 | 0.798396 | Unranked (private) | +0.176946 | GB300 tuned CUDA · 14/14 passed · 1.34× vs Triton · [evidence](reports/flashinfer-bench-results/002_fused_add_rmsnorm_h4096/README.md) · B200 #107423 (14/14) full pass | [GB300 only](flashinfer-bench/002_fused_add_rmsnorm_h4096/submission.py) |
-| [003_fused_add_rmsnorm_h7168](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/212/B200) | 0.863498 | 0.669344 | Unranked (private) | +0.194154 | B200 #106235 archived 8/8 · revised GB300 8/8 at 7.658 µs GM · [evidence](reports/flashinfer-bench-results/003_fused_add_rmsnorm_h7168/followup-2026-11-27.md) · B200 #107840 (8/8) full pass | [GB300 follow-up](flashinfer-bench/003_fused_add_rmsnorm_h7168/submission.py) |
-| [004_gemm_n128_k2048](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/213/B200) | 0.894803 | — | — | — | GB300 only · revised CLI 25/25 passed · 5.368 µs geomean · [evidence](reports/flashinfer-bench-results/004_gemm_n128_k2048/README.md) | [Provisional](flashinfer-bench/004_gemm_n128_k2048/submission.py) |
-| [005_gemm_n256_k7168](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/214/B200) | 0.915728 | — | — | — | GB300 revised candidate passed 17/17 at 7.137 µs GM · B200 #106249 15/17 timed · [evidence](reports/flashinfer-bench-results/005_gemm_n256_k7168/FOLLOWUP.md) | [Provisional GB300 only](flashinfer-bench/005_gemm_n256_k7168/submission.py) |
-| [006_gemm_n2048_k4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/215/B200) | 1.000000 | — | — | — | GB300 revised direct path passed 29/29 · 23.913 µs GM · Archived B200 standalone #106252 timed 26/29 · [evidence](reports/flashinfer-bench-results/006_gemm_n2048_k4096/followup/README.md) | [GB300 provisional](flashinfer-bench/006_gemm_n2048_k4096/submission.py) |
-| [007_gemm_n4096_k4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/216/B200) | 1.000000 | — | — | — | GB300 revised exact DPS passed 43/43 at 18.63 µs geomean · 3.25% lower paired latency · released B200 standalone timed 37/43 · [evidence](reports/flashinfer-bench-results/007_gemm_n4096_k4096/) | [Provisional GB300 only](flashinfer-bench/007_gemm_n4096_k4096/submission.py) |
-| [008_gemm_n4096_k14336](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/217/B200) | 1.000000 | 0.303160 | Unranked (private) | +0.696840 | GB300 portable 43/43 on fbtriton and Triton 3.6 · released B200 standalone #106243 timed 38/43 · [evidence](reports/flashinfer-bench-results/008_gemm_n4096_k14336/followup/) · B200 #107453 (43/43) full pass | [Provisional GB300 only](flashinfer-bench/008_gemm_n4096_k14336/submission.py) |
-| [009_gemm_n5120_k2048](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/218/B200) | 1.000000 | 0.375971 | Unranked (private) | +0.624029 | Archived B200 #106253 passed 25/25 · revised GB300 CLI passed 25/25 at 22.703 µs geomean · [evidence](reports/flashinfer-bench-results/009_gemm_n5120_k2048/b200-followup.md) | [GB300 revision](flashinfer-bench/009_gemm_n5120_k2048/submission.py) |
-| [010_gemm_n6144_k4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/219/B200) | 1.000000 | — | — | — | GB300 43/43 at 24.61 µs GM · B200 #105840 invalid (0/43 verified) · Exact candidate B200 upload rate-limited · [evidence](reports/flashinfer-bench-results/010_gemm_n6144_k4096/) | [Provisional GB300 only](flashinfer-bench/010_gemm_n6144_k4096/submission.py) |
-| [011_gemm_n28672_k4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/220/B200) | 1.000000 | 0.405368 | Unranked (private) | +0.594632 | GB300 only · [43/43 passed on repeat](reports/flashinfer-bench-results/011_gemm_n28672_k4096/gb300-pointer-repeat.json) · [B200 105899 timing failure](reports/flashinfer-bench-results/011_gemm_n28672_k4096/b200-105899.json) · B200 #107615 (43/43) full pass | [Provisional](flashinfer-bench/011_gemm_n28672_k4096/submission.py) |
-| [012_gqa_paged_decode_h32_kv4_d128_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/221/B200) | 0.992633 | — | — | — | GB300 graph 48/48 · B200 #105900 pending with timing diagnostics · [evidence](reports/flashinfer-bench-results/012_gqa_paged_decode_h32_kv4_d128_ps1/README.md) | [Provisional](flashinfer-bench/012_gqa_paged_decode_h32_kv4_d128_ps1/submission.py) |
-| [013_gqa_paged_decode_h32_kv8_d128_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200) | 0.979799 | — | — | — | B200 private #105886 timing failure · 8/48 missing CUPTI · 0/48 confirmed while pending · GB300 v6 retry passed 48/48 · [evidence](reports/flashinfer-bench-results/013_gqa_paged_decode_h32_kv8_d128_ps1/README.md) | [GB300 only](flashinfer-bench/013_gqa_paged_decode_h32_kv8_d128_ps1/submission.py) |
-| [014_gqa_paged_prefill_causal_h32_kv4_d128_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/223/B200) | 0.995919 | — | — | — | GB300 only · official v2 30/30 · B200 upload rate-limited · [evidence](reports/flashinfer-bench-results/014_gqa_paged_prefill_causal_h32_kv4_d128_ps1/record.json) | [GB300 provisional](flashinfer-bench/014_gqa_paged_prefill_causal_h32_kv4_d128_ps1/submission.py) |
-| [015_gqa_paged_prefill_causal_h32_kv8_d128_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/224/B200) | 0.996676 | — | — | — | [B200 upload rate-limited](reports/flashinfer-bench-results/015_gqa_paged_prefill_causal_h32_kv8_d128_ps1/README.md) · GB300 v2 pass 38/38 · [evidence](reports/flashinfer-bench-results/015_gqa_paged_prefill_causal_h32_kv8_d128_ps1/gb300-v2-evaluator.jsonl) | [Provisional GB300 only](flashinfer-bench/015_gqa_paged_prefill_causal_h32_kv8_d128_ps1/submission.py) |
-| [016_gqa_ragged_prefill_causal_h32_kv4_d128](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/225/B200) | 0.965848 | — | — | — | GB300 15/15 passed ([evidence](reports/flashinfer-bench-results/016_gqa_ragged_prefill_causal_h32_kv4_d128/README.md)). Private B200 upload rate-limited, 0/15 evaluated ([attempt](reports/flashinfer-bench-results/016_gqa_ragged_prefill_causal_h32_kv4_d128/b200-final-attempt.json)) | [Provisional GB300 only](flashinfer-bench/016_gqa_ragged_prefill_causal_h32_kv4_d128/submission.py) |
-| [017_gqa_ragged_prefill_causal_h32_kv8_d128](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/226/B200) | 0.959860 | — | — | — | GB300 21/21 passed · 8.576 µs GM · [evidence](reports/flashinfer-bench-results/017_gqa_ragged_prefill_causal_h32_kv8_d128/README.md) | [Provisional GB300 only](flashinfer-bench/017_gqa_ragged_prefill_causal_h32_kv8_d128/submission.py) |
-| [018_mla_paged_decode_h16_ckv512_kpe64_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/227/B200) | 0.994987 | 0.942347 | Unranked (private) | +0.052640 | B200 archived hybrid 1/47 timed (106238) · GB300 portable 47/47 CLI pass on Triton 3.5.0 · 23.270 µs geomean · [evidence](reports/flashinfer-bench-results/018_mla_paged_decode_h16_ckv512_kpe64_ps1/README.md) · B200 #107617 (47/47) full pass | [GB300 provisional](flashinfer-bench/018_mla_paged_decode_h16_ckv512_kpe64_ps1/submission.py) |
-| [019_mla_paged_prefill_causal_h16_ckv512_kpe64_ps1](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200) | 0.998735 | 0.970082 | Unranked (private) | +0.028653 | B200 archive standalone #106246 timed 20/38 · portable GB300 CLI pass 38/38 · 55.962 µs geomean · [evidence](reports/flashinfer-bench-results/019_mla_paged_prefill_causal_h16_ckv512_kpe64_ps1/README.md) · B200 #107558 (38/38) full pass | [Provisional GB300 only](flashinfer-bench/019_mla_paged_prefill_causal_h16_ckv512_kpe64_ps1/submission.py) |
-| [020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200) | 1.000000 | 0.932883 | Unranked (private) | +0.067117 | GB300 19/19 official · 409.05 µs geomean · paired repeat 409.35 µs · [evidence](reports/flashinfer-bench-results/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/README.md) · B200 #106686 (19/19) full pass | [Provisional GB300 only](flashinfer-bench/020_moe_fp8_block_scale_ds_routing_topk8_ng8_kg4_e32_h7168_i2048/submission.py) |
-| [021_rmsnorm_h128](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/230/B200) | 0.799820 | — | — | — | GB300 14/14 passed · 4.504 µs geomean · [evidence](reports/flashinfer-bench-results/021_rmsnorm_h128/README.md) | [Provisional GB300 only](flashinfer-bench/021_rmsnorm_h128/submission.py) |
-| [022_rmsnorm_h512](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/231/B200) | 0.818143 | 0.495198 | Unranked (private) | +0.322945 | B200 archive 3/8 timed (#106231) · revised GB300 fbtriton CLI 8/8 at 3.347 µs · [evidence](reports/flashinfer-bench-results/022_rmsnorm_h512/README.md) · B200 #106855 (8/8) full pass | [Provisional GB300 only](flashinfer-bench/022_rmsnorm_h512/submission.py) |
-| [023_rmsnorm_h1536](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/232/B200) | 0.929768 | 0.822578 | Unranked (private) | +0.107190 | GB300 only · 8/8 evaluator pass · 3.822 µs geomean · [evidence](reports/flashinfer-bench-results/023_rmsnorm_h1536/README.md) · B200 #107848 (8/8) full pass | [Provisional](flashinfer-bench/023_rmsnorm_h1536/submission.py) |
-| [024_rmsnorm_h2048](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/233/B200) | 0.815575 | 0.677491 | Unranked (private) | +0.138084 | GB300 revised CLI passed 7/7 · 4.640 µs geomean · B200 archived #106229 timed 6/7 · [evidence](reports/flashinfer-bench-results/024_rmsnorm_h2048/followup.md) · B200 #106629 (7/7) full pass | [Provisional GB300 only](flashinfer-bench/024_rmsnorm_h2048/submission.py) |
-| [025_rmsnorm_h4096](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200) | 0.904060 | 0.720692 | Unranked (private) | +0.183368 | GB300 follow-up CLI 14/14 at 6.702 µs · [evidence](reports/flashinfer-bench-results/025_rmsnorm_h4096/) · B200 #107711 (14/14) full pass | [Provisional GB300 revision](flashinfer-bench/025_rmsnorm_h4096/submission.py) |
-| [026_rmsnorm_h7168](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/235/B200) | 0.937995 | 0.756158 | Unranked (private) | +0.181837 | GB300 Triton v1 8/8 passed with CUPTI timing · 7.067 µs paired geomean · edge checks passed · [evidence](reports/flashinfer-bench-results/026_rmsnorm_h7168/README.md) · B200 #107810 (8/8) full pass | [Provisional GB300 only](flashinfer-bench/026_rmsnorm_h7168/submission.py) |
-
-## News
-
-- 🛠️ **[2026-11]** Claude Code skill `forge-start` released: type `/forge-start` and it sets up
-  and launches (or resumes) a RSI-Kernel-Tune run for you. See
-  [integrations/claude-code](integrations/claude-code/README.md).
-- 📄 **[2026-11]** RSI-Kernel-Tune paper release: [arXiv:2611.04998](https://arxiv.org/abs/2611.04998).
-- 📄 **[2026-10]** JustGoal paper release: [arXiv:2610.36434](https://arxiv.org/abs/2610.36434).
-- 🏆 **[2026-10]** We reached **#1** on the FlashInfer-Bench leaderboard of NVIDIA
-  [SOL-ExecBench](https://research.nvidia.com/benchmarks/sol-execbench).
-- 🏆 **[2026-10]** We reached **#1** on Huawei CANN-Bench (Ascend A3).
-- 🏆 **[2026-10]** We also reached **#1** on Ascend 950DT on the
-  [CANN-Bench leaderboard](https://cannbench.com/leaderboard).
+These three submissions were evaluated privately and were unranked on the public
+B200 v1.1 leaderboard when checked on 2026-12-07. The [submission ledger](flashinfer-bench/b200-scores/README.md)
+and [campaign archive](flashinfer-bench/rsi-preservation/README.md) contain the underlying evidence,
+including earlier evaluations and candidate source code.
 
 ## TODO
 
@@ -96,10 +49,7 @@ Planned for **RSI-Kernel-Tune v1.5**:
 
 - 🔁 **Self-evolution: always one step past the reference.** Every accepted kernel becomes the
   next run's reference, so each generation has to beat the one before it, and the chain stops
-  only when the hardware gives no more (a gain below the noise floor). In the paper
-  every promoted reference was beaten again, by up to **+9.9%** a generation, including `/goal`
-  agent kernels already far ahead of the expert library: GDN prefill ends **+100%** over
-  FlashInfer, GQA attention forward **+29%** over FlashAttention-4 (`scripts/self_evolve.py`).
+  when the gain falls below the noise floor (`scripts/self_evolve.py`).
 - 🗺️ **Architecture-first curriculum: the error-prone decisions are settled first.** The decisions
   that are easiest to get wrong and most expensive to change later, the architecture (kernel
   split, tile shapes, warp roles, register and shared-memory budget) and the orchestration (what
@@ -333,7 +283,7 @@ evaluation code. → [docs/leaderboards.md](docs/leaderboards.md)
 
 ## Kernels
 
-[`kernels/`](kernels/) releases the kernels RSI-Kernel-Tune generated in the paper (24 kernels in CuTe
+[`kernels/`](kernels/) contains the kernels inherited from the ForgeKernel paper (24 kernels in CuTe
 DSL, on H100 and B200) and one generated after it (the DeepSeek-V4.1 fused sparse-attention
 prefill in CUDA C++, 1.10× FlashMLA on B200). They are grouped by operator type, then by operator
 and GPU:
@@ -386,7 +336,7 @@ hw_kb/               the hardware knowledge base (cutedsl/, cuda/), by GPU archi
 docs/                design notes, milestone template, leaderboards, KB
 scripts/             agent launcher, /goal driver, self-evolution
 tests/               pytest suite (CPU only)
-kernels/             kernels generated by RSI-Kernel-Tune, by operator type
+kernels/             upstream kernel examples, by operator type
 integrations/        claude-code/forge-start/: the Claude Code launch skill (for you, not the agents)
 ```
 
@@ -411,14 +361,14 @@ entry needs a GPU probe that certifies it; see [docs/kb-harvest.md](docs/kb-harv
 
 ## Citation
 
-If you use RSI-Kernel-Tune, please cite our paper:
+Please cite the upstream ForgeKernel paper when using its optimization framework.
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
-@misc{chen2026rsi_kernel_tune,
-  title  = {RSI-Kernel-Tune: Self-Evolving Kernels Catching and Surpassing Experts and Agents},
+@misc{chen2026forgekernel,
+  title  = {ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents},
   author = {Chen, Yaojian and Peng, Dazhi and Zheng, Yiyun and Zhu, Zhui and Xiang, Shengye
             and Li, Leshan and Li, Zhen and Deng, Xianglong and Sun, Haojun and He, Qingfeng
             and Li, Shangzhan and Shen, Yifei and Gan, Lin and Li, Yuxuan and Han, Xu

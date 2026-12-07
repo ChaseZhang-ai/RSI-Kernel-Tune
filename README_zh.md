@@ -1,10 +1,10 @@
 <div align="center">
 
-# RSI-Kernel-Tune：自进化 GPU 算子，追上并超越专家与 Agent
+# RSI-Kernel-Tune
 
 [English](README.md) | **中文**
 
-[![arXiv](https://img.shields.io/badge/arXiv-2611.04998-b31b1b)](https://arxiv.org/abs/2611.04998)
+[![ForgeKernel paper](https://img.shields.io/badge/arXiv-2611.04998-b31b1b)](https://arxiv.org/abs/2611.04998)
 [![Quick Start](https://img.shields.io/badge/Docs-快速开始-blue.svg)](#快速开始)
 [![Design](https://img.shields.io/badge/Docs-设计文档-blue.svg)](docs/design/v1-launch.md)
 
@@ -15,29 +15,21 @@
 
 </div>
 
-RSI-Kernel-Tune 是一个**自进化的 GPU 算子 agent**，从一个**参照 kernel** 出发。它通过运行、计时、
-剖析读出参照的架构，把它整理成一份「架构优先」的 milestone 课程
-交给 coding agent 实现，并**把每个被接受的 kernel 提升为下一轮的参照**，让优化越过目前最好的实现继续往前走。
-经硬件探针认证的结论沉淀进一个**跨算子共享的知识库**。论文中，RSI-Kernel-Tune 在 Hopper 与 Blackwell
-上的 27 个算子里，追平或超过 **22 个专家库 kernel 中的 18 个**（FlashAttention-4、cuDNN、
-DeepGEMM 等），并追平或超过三个 kernel 生成系统公开的**全部 7 个 kernel**，最高 **+170.6%**
-（几何平均 +39.4%）。这些 kernel 公开在 [`kernels/`](kernels/) 中。
+RSI-Kernel-Tune 基于 ForgeKernel 的自进化 GPU 算子优化框架，面向 NVIDIA B200 上的 FlashInfer-Bench。
 
-RSI-Kernel-Tune 属于 **Forge 家族**，同一家族的项目还有
-[ForgeTrain](https://github.com/OpenBMB/ForgeTrain) 和
-[ForgeStencil](https://github.com/OpenBMB/ForgeStencil)。
+## FlashInfer-Bench 成绩
 
-## 动态
+仓库归档的 NVIDIA SOL-ExecBench v1.1 评测记录中，**26 个算子已有 16 个**在 B200 上通过全部工作负载。
+以下是本仓库 SOL 得分最高的三个算子。
 
-- 🛠️ **[2026-11]** 发布 Claude Code skill `forge-start`：输入 `/forge-start`，它就替你配好并启动
-  （或续跑）一次 RSI-Kernel-Tune 运行。见 [integrations/claude-code](integrations/claude-code/README.md)。
-- 📄 **[2026-11]** RSI-Kernel-Tune 论文发布：[arXiv:2611.04998](https://arxiv.org/abs/2611.04998)。
-- 📄 **[2026-10]** JustGoal 论文发布：[arXiv:2610.36434](https://arxiv.org/abs/2610.36434)。
-- 🏆 **[2026-10]** 我们在 NVIDIA [SOL-ExecBench](https://research.nvidia.com/benchmarks/sol-execbench)
-  的 FlashInfer-Bench 榜单上取得**第一名**。
-- 🏆 **[2026-10]** 我们在华为 CANN-Bench（Ascend A3）上取得**第一名**。
-- 🏆 **[2026-10]** 我们在 [CANN-Bench 榜单](https://cannbench.com/leaderboard)的 Ascend 950DT
-  上也取得了**第一名**。
+| 算子 | B200 SOL | 通过的工作负载 | 提交记录 |
+|---|---:|---:|---|
+| [019 · MLA 分页因果预填充](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200) | **0.970082** | 38/38 | [#107558](flashinfer-bench/b200-scores/submissions/107558.json) |
+| [018 · MLA 分页解码](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/227/B200) | **0.942347** | 47/47 | [#107617](flashinfer-bench/b200-scores/submissions/107617.json) |
+| [020 · FP8 块缩放 MoE](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200) | **0.932883** | 19/19 | [#106686](flashinfer-bench/b200-scores/submissions/106686.json) |
+
+这三项均为私有评测提交，截至 2026-12-07 暂无 B200 v1.1 公开榜单名次。
+[评测记录](flashinfer-bench/b200-scores/README.md)和[优化归档](flashinfer-bench/rsi-preservation/README.md)中附有早期评测和候选算子源码。
 
 ## TODO
 
@@ -50,10 +42,7 @@ RSI-Kernel-Tune 属于 **Forge 家族**，同一家族的项目还有
 ## 亮点
 
 - 🔁 **自进化：永远领先参照一步。** 每个被接受的 kernel 都会成为下一轮的参照，所以每一代
-  都必须超过上一代；只有硬件再也给不出收益（提升低于噪声地板）时链条才停止。论文中每一个被
-  提升的参照都被再次超过，单代最高 **+9.9%**，连本已远超专家库的 `/goal` agent kernel 也不例外：
-  GDN prefill 最终比 FlashInfer 快 **100%**，GQA attention 前向比 FlashAttention-4 快 **29%**
-  （`scripts/self_evolve.py`）。
+  都必须超过上一代。提升低于测量噪声时停止迭代（`scripts/self_evolve.py`）。
 - 🗺️ **架构优先的课程：最容易出错的决策最先定。** 最容易做错、事后改动代价最大的决策——架构
   （kernel 拆分、tile 形状、warp 分工、寄存器与共享内存预算）和编排（什么常驻、发射次序、哪段
   计算藏在哪段之下）——全部在第一个 milestone **M0** 里定下，过了 M0 的 gate 就冻结。之后的
@@ -258,7 +247,7 @@ forge export .artifacts/rms_<id> --out solution.json
 
 ## 算子代码
 
-[`kernels/`](kernels/) 公开了论文里 RSI-Kernel-Tune 生成的 kernel（24 个，CuTe DSL，H100 与 B200），
+[`kernels/`](kernels/) 收录了上游 ForgeKernel 论文的 kernel（24 个，CuTe DSL，H100 与 B200），
 以及论文之后生成的一个（DeepSeek-V4.1 融合稀疏 attention prefill，CUDA C++，B200 上是 FlashMLA 的 1.10×）。
 先按算子类型分类，再按算子和 GPU 分目录：
 
@@ -307,7 +296,7 @@ hw_kb/               硬件知识库（cutedsl/、cuda/），按 GPU 架构组�
 docs/                设计说明、milestone 模板、榜单、知识库收割
 scripts/             agent 启动脚本、/goal 驱动、自进化
 tests/               pytest 测试（只需 CPU）
-kernels/             RSI-Kernel-Tune 生成的 kernel，按算子类型分类
+kernels/             上游 kernel 示例，按算子类型分类
 integrations/        claude-code/forge-start/：Claude Code 启动 skill（给用户用，不给 agent）
 ```
 
@@ -328,14 +317,14 @@ integrations/        claude-code/forge-start/：Claude Code 启动 skill（给�
 
 ## 引用
 
-如果 RSI-Kernel-Tune 对你有帮助，请引用我们的论文：
+使用上游优化框架时，请引用 ForgeKernel 论文。
 
 <details>
 <summary>BibTeX</summary>
 
 ```bibtex
-@misc{chen2026rsi_kernel_tune,
-  title  = {RSI-Kernel-Tune: Self-Evolving Kernels Catching and Surpassing Experts and Agents},
+@misc{chen2026forgekernel,
+  title  = {ForgeKernel: Self-Evolving Kernels Catching and Surpassing Experts and Agents},
   author = {Chen, Yaojian and Peng, Dazhi and Zheng, Yiyun and Zhu, Zhui and Xiang, Shengye
             and Li, Leshan and Li, Zhen and Deng, Xianglong and Sun, Haojun and He, Qingfeng
             and Li, Shangzhan and Shen, Yifei and Gan, Lin and Li, Yuxuan and Han, Xu

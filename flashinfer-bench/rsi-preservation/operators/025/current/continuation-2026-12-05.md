@@ -1,5 +1,7 @@
 # Operator 025 continuation
 
+Latest handoff: [2026-12-08 checkpoint](checkpoint-2026-12-08.md). The notes below preserve the earlier campaign state.
+
 ## Verified starting point
 
 - FlashInfer-Bench `025_rmsnorm_h4096`, SOL-ExecBench kernel 234, B200 v1.1. The [public leaderboard](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/234/B200) listed ForgeKernel first at 0.844858 SOL and 5.457 µs on 2026-12-05. The corresponding public submission ID is 76749.

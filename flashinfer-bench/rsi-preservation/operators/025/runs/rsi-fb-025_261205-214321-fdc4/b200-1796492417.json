@@ -1,0 +1,228 @@
+{
+  "operator": "025_rmsnorm_h4096",
+  "kernel_id": 234,
+  "date": "2026-12-06",
+  "rsi_run": "rsi-fb-025_261205-214321-fdc4",
+  "bench_run": "benchx_261206-013138-16e1",
+  "local_job_id": "1796492417",
+  "source_sha256": "073e09b04b534a75af7e10da4a900b992a904d5d13f3ffb082d100ec6ee04fd8",
+  "rsi_workspace_commit": "c1ab4bcb34c6172f20a4dedd5ada6772ea4be0aa",
+  "bench_workspace_commit": "b4ead0b0bcdcec2aaab2655a77843b4d1de9e890",
+  "hardware": "NVIDIA B200",
+  "sm100": true,
+  "sm_mhz": 1500,
+  "memory_mhz": 3996,
+  "evaluator": "NVIDIA/SOL-ExecBench@a9fa0804 (2026-07-15)",
+  "torch": "2.9.0+cu130",
+  "protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "aggregate": "single",
+    "seed": 200
+  },
+  "timer": "cupti",
+  "reading_basis": "cupti_kernel_span",
+  "repeat_count": 1,
+  "cold_start_s": 1.509,
+  "workloads_passed": 14,
+  "workloads_timed": 14,
+  "local_sol": 0.7338,
+  "geomean_device_ms": 0.0072,
+  "max_abs_error": 0.0625,
+  "max_rel_error": 0.0078125,
+  "matched_ratio": 1.0,
+  "tolerance": {
+    "max_atol": 0.01,
+    "max_rtol": 0.01,
+    "required_matched_ratio": 0.99,
+    "max_error_cap": null,
+    "allow_negative_inf": false
+  },
+  "integrity": {
+    "fresh_input_recheck": {
+      "status": "pass"
+    },
+    "global_state": {
+      "status": "clean"
+    },
+    "reference_stability": {
+      "status": "pass"
+    },
+    "timer_consistency": {
+      "status": "unavailable",
+      "reason": "TypeError: _timer_consistency.<locals>.call() takes 0 positional arguments but 1 was given"
+    },
+    "implausible_speedup": false
+  },
+  "official_submission_id": null,
+  "workloads": [
+    {
+      "name": "wl0",
+      "uuid": "33bf737d-3b37-4e38-be80-ea39b4b46ae6",
+      "batch_size": 7,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0,
+      "device_median_ms": 0.0028,
+      "t_b_ms": 0.007584,
+      "t_sol_ms": 0.0004,
+      "local_sol": 0.7508
+    },
+    {
+      "name": "wl1",
+      "uuid": "864d596c-a930-4fc4-b241-02e6a06e92cb",
+      "batch_size": 1,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0,
+      "device_median_ms": 0.003,
+      "t_b_ms": 0.0088,
+      "t_sol_ms": 0.0004,
+      "local_sol": 0.7647
+    },
+    {
+      "name": "wl2",
+      "uuid": "f7c3b329-5d22-491c-9635-5b5906f0f4b1",
+      "batch_size": 34,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0,
+      "device_median_ms": 0.0029,
+      "t_b_ms": 0.007552,
+      "t_sol_ms": 0.0005,
+      "local_sol": 0.7426
+    },
+    {
+      "name": "wl3",
+      "uuid": "b010c7f2-801d-41c0-b5d0-be619ecb4090",
+      "batch_size": 170,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0078125,
+      "device_median_ms": 0.0036,
+      "t_b_ms": 0.007728,
+      "t_sol_ms": 0.0008,
+      "local_sol": 0.7122
+    },
+    {
+      "name": "wl4",
+      "uuid": "f0f508c3-e880-4ec8-b8be-1062db313d36",
+      "batch_size": 14418,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0625,
+      "device_median_ms": 0.0403,
+      "t_b_ms": 0.057104,
+      "t_sol_ms": 0.0312,
+      "local_sol": 0.741
+    },
+    {
+      "name": "wl5",
+      "uuid": "cfddc087-69e0-4acb-a945-8cc6dff8afcf",
+      "batch_size": 11832,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0625,
+      "device_median_ms": 0.0342,
+      "t_b_ms": 0.048336,
+      "t_sol_ms": 0.0257,
+      "local_sol": 0.7261
+    },
+    {
+      "name": "wl6",
+      "uuid": "14531e96-f6e6-4515-abb4-10855f72c80e",
+      "batch_size": 64,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.000244140625,
+      "device_median_ms": 0.003,
+      "t_b_ms": 0.007552,
+      "t_sol_ms": 0.0005,
+      "local_sol": 0.7352
+    },
+    {
+      "name": "wl7",
+      "uuid": "a497c980-9e07-44cc-80c6-fc647ab29e84",
+      "batch_size": 16,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0,
+      "device_median_ms": 0.0029,
+      "t_b_ms": 0.007584,
+      "t_sol_ms": 0.0004,
+      "local_sol": 0.7421
+    },
+    {
+      "name": "wl8",
+      "uuid": "d1337dc1-e869-4174-9dcc-0f68950d3fef",
+      "batch_size": 10827,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.03125,
+      "device_median_ms": 0.0319,
+      "t_b_ms": 0.044864,
+      "t_sol_ms": 0.0235,
+      "local_sol": 0.7181
+    },
+    {
+      "name": "wl9",
+      "uuid": "0cf0fdba-799e-4086-8fd6-610d23ba5508",
+      "batch_size": 8804,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.03125,
+      "device_median_ms": 0.0269,
+      "t_b_ms": 0.037856,
+      "t_sol_ms": 0.0192,
+      "local_sol": 0.7088
+    },
+    {
+      "name": "wl10",
+      "uuid": "d9e317ac-cf73-4d56-94e0-11edfb536ff3",
+      "batch_size": 63,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.000244140625,
+      "device_median_ms": 0.003,
+      "t_b_ms": 0.007552,
+      "t_sol_ms": 0.0005,
+      "local_sol": 0.7371
+    },
+    {
+      "name": "wl11",
+      "uuid": "818219cc-f770-4957-84cd-cafdfb53e64b",
+      "batch_size": 79,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.000244140625,
+      "device_median_ms": 0.0034,
+      "t_b_ms": 0.007584,
+      "t_sol_ms": 0.0006,
+      "local_sol": 0.7173
+    },
+    {
+      "name": "wl12",
+      "uuid": "841b0afa-80fa-449a-9e1d-f294da92d02f",
+      "batch_size": 14509,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.03125,
+      "device_median_ms": 0.0409,
+      "t_b_ms": 0.057601,
+      "t_sol_ms": 0.0314,
+      "local_sol": 0.734
+    },
+    {
+      "name": "wl13",
+      "uuid": "9d403d2b-7859-4dab-aaf4-12e53c555001",
+      "batch_size": 15,
+      "correctness": "PASSED",
+      "matched_ratio": 1.0,
+      "max_abs_error": 0.0,
+      "device_median_ms": 0.0029,
+      "t_b_ms": 0.0075844999999999,
+      "t_sol_ms": 0.0004,
+      "local_sol": 0.7428
+    }
+  ]
+}

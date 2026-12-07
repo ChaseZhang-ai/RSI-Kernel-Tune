@@ -23,4 +23,6 @@ CUDA_VISIBLE_DEVICES='' uv run --no-project --with 'triton==3.6.0' \
   "$base/2026-12-05-replication/candidate.py" --extra-small-span 896
 ```
 
-B200 correctness, CUPTI, mechanism profiling, and official evaluation remain pending. The promotion gate requires complete workload coverage and an improved full official B200 SOL score. No GPU result or official evaluation ID exists for this source.
+## Locked B200 result on December 6
+
+Forge job `1796492628` evaluated the exact archived candidate and passed and timed all **8/8 workloads** at 1500/3996 MHz using the cold-L2 CUPTI kernel span. Its local SOL was **0.7970**, compared with **0.7974** for the [unchanged seed](../2026-12-06-b200-seed/evaluation.json). Batch 18 moved from **2.9 to 3.0 µs** at the recorded display precision. This single comparison provides no evidence of a repeatable improvement, so the seed remains the comparison anchor. Profiling did not establish the distribution of CTAs across SMs. The candidate has no official evaluation ID. [Sanitized evaluator result](b200-evaluation.json)

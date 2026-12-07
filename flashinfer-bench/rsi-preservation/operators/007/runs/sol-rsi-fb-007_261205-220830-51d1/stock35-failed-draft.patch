@@ -1,0 +1,5 @@
+--- stock35_compat_probe.py
++++ stock35_failed_draft.py
+@@ -32 +32 @@
+-        return TensorMemoryLayout((rows, cols), unpacked=True)
++        return TensorMemoryLayout((rows, cols), unpacked=False)

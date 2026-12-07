@@ -1,0 +1,107 @@
+{
+  "job_id": 1796492337,
+  "run": "sol-operator-011_261205-214708-0570",
+  "decision_id": "D0.1",
+  "profiled_rsi_commit": "81e6346e96f2e88e098bd3957974febe2efbc7d0",
+  "kernel_source_sha256": "1f7f3a8315b1ca03333e7327529af7ab861ae7fc3b0a06bed74c721a8685370a",
+  "kind": "NCU startup preflight profile; representative workload only",
+  "job_status": "Succeeded",
+  "gpu": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clocks_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "pytorch": "2.9.0+cu130",
+  "workload": {
+    "name": "wl0",
+    "M": 256,
+    "N": 28672,
+    "K": 4096
+  },
+  "launch": {
+    "name": "_project",
+    "grid": [
+      4,
+      224,
+      1
+    ],
+    "block": [
+      128,
+      1,
+      1
+    ],
+    "samples": 8
+  },
+  "metrics": {
+    "gpu__time_active.sum": {
+      "min": 140608.0,
+      "median": 141360.0,
+      "max": 141824.0
+    },
+    "dram__bytes_read.sum": {
+      "min": 239014656.0,
+      "median": 239027456.0,
+      "max": 239035904.0
+    },
+    "dram__bytes_write.sum": {
+      "min": 12377344.0,
+      "median": 12611840.0,
+      "max": 12757248.0
+    },
+    "dram__throughput.avg.pct_of_peak_sustained_elapsed": {
+      "min": 23.14,
+      "median": 23.21,
+      "max": 23.33
+    },
+    "launch__registers_per_thread": {
+      "min": 82.0,
+      "median": 82.0,
+      "max": 82.0
+    },
+    "launch__shared_mem_per_block_dynamic": {
+      "min": 49168.0,
+      "median": 49168.0,
+      "max": 49168.0
+    },
+    "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+      "min": 17.66,
+      "median": 17.745,
+      "max": 17.86
+    },
+    "sm__pipe_tensor_cycles_active.avg.pct_of_peak_sustained_elapsed": {
+      "min": 40.78,
+      "median": 40.835,
+      "max": 41.21
+    },
+    "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+      "min": 11.52,
+      "median": 11.58,
+      "max": 11.65
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+      "min": 26466.0,
+      "median": 28585.0,
+      "max": 30836.0
+    },
+    "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+      "min": 18236.0,
+      "median": 20982.0,
+      "max": 26412.0
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_ld.sum": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    },
+    "l1tex__t_sectors_pipe_lsu_mem_local_op_st.sum": {
+      "min": 0.0,
+      "median": 0.0,
+      "max": 0.0
+    }
+  },
+  "board_workloads_passed": null,
+  "board_workloads_timed": null,
+  "local_sol": null,
+  "official_evaluation_id": null
+}

@@ -32,3 +32,9 @@ completed calls and synchronized for M=1, 35, 256, and 8192 on the locked
 B200. The probe verified the Python 3.12 header and reported `PROBE PASS`.
 Its scope was launch verification. The full-workload gate and timing still
 have to run. [Exact successful probe](m0-smoke-retry.py)
+
+For the same D0.1 source, locked B200 preflight job 1796492337 captured
+eight NCU samples at M=256. Median kernel active time was 141.360 µs.
+This profile covers the representative workload. Full-workload correctness
+and SOL timing are pending.
+[Sanitized NCU evidence](b200-ncu-1796492337.json) · [Current checkpoint](../../current/CHECKPOINT.md)

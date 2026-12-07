@@ -82,5 +82,12 @@
     "python_header_present": true,
     "scope": "launch and CUDA synchronization only",
     "workloads_timed": 0
+  },
+  "repaired_environment_profile": {
+    "job": 1796492337,
+    "status": "succeeded",
+    "workload": "wl0",
+    "evidence": "b200-ncu-1796492337.json",
+    "scope": "representative NCU profile"
   }
 }

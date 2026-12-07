@@ -20,19 +20,21 @@ and applies it to FlashInfer-Bench on NVIDIA B200.
 
 ## FlashInfer-Bench results
 
-**16 of 26 operators** have a recorded NVIDIA SOL-ExecBench v1.1 submission that passed
-every workload on B200. The three highest-scoring operators in the repository are below.
+Chengzhu Zhang's five highest-ranked operators on the public NVIDIA SOL-ExecBench v1.1
+FlashInfer-Bench leaderboard for B200, verified on 2026-12-07. Average speedup is
+relative to the benchmark's scoring baseline.
 
-| Operator | B200 SOL | Workloads passed | Submission |
-|---|---:|---:|---|
-| [019 · MLA paged causal prefill](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200) | **0.970082** | 38/38 | [#107558](flashinfer-bench/b200-scores/submissions/107558.json) |
-| [018 · MLA paged decode](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/227/B200) | **0.942347** | 47/47 | [#107617](flashinfer-bench/b200-scores/submissions/107617.json) |
-| [020 · FP8 block-scaled MoE](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200) | **0.932883** | 19/19 | [#106686](flashinfer-bench/b200-scores/submissions/106686.json) |
+| Public rank | Operator | B200 SOL | Avg. speedup | Workloads passed | Submission |
+|---:|---|---:|---:|---:|---|
+| **#34** | [013 · GQA paged decode (8 KV heads)](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200) | 0.834200 | 4.78× | 48/48 | [#87744](https://research.nvidia.com/benchmarks/sol-execbench/submission/87744) |
+| **#34** | [017 · GQA ragged causal prefill (8 KV heads)](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/226/B200) | 0.793865 | 4.37× | 21/21 | [#88917](https://research.nvidia.com/benchmarks/sol-execbench/submission/88917) |
+| **#38** | [024 · RMSNorm (hidden size 2048)](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/233/B200) | 0.674641 | 1.68× | 7/7 | [#88977](https://research.nvidia.com/benchmarks/sol-execbench/submission/88977) |
+| **#39** | [015 · GQA paged causal prefill (8 KV heads)](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/224/B200) | 0.939674 | 19.39× | 38/38 | [#88914](https://research.nvidia.com/benchmarks/sol-execbench/submission/88914) |
+| **#39** | [022 · RMSNorm (hidden size 512)](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/231/B200) | 0.627207 | 1.54× | 8/8 | [#87680](https://research.nvidia.com/benchmarks/sol-execbench/submission/87680) |
 
-These three submissions were evaluated privately and were unranked on the public
-B200 v1.1 leaderboard when checked on 2026-12-07. The [submission ledger](flashinfer-bench/b200-scores/README.md)
-and [campaign archive](flashinfer-bench/rsi-preservation/README.md) contain the underlying evidence,
-including earlier evaluations and candidate source code.
+The RSI-Kernel-Tune campaign also passed every workload for **16 of 26 operators**
+in individual B200 evaluations. See the [submission ledger](flashinfer-bench/b200-scores/README.md)
+and [campaign archive](flashinfer-bench/rsi-preservation/README.md) for evaluation records and kernel source.
 
 ## TODO
 

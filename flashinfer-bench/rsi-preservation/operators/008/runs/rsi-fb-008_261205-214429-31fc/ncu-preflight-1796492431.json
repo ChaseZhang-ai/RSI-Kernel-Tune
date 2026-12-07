@@ -1,0 +1,112 @@
+{
+  "job_id": "1796492431",
+  "job_status": "Succeeded",
+  "experiment": "native job-env NCU preflight",
+  "device": {
+    "name": "NVIDIA B200",
+    "compute_capability": "10.0",
+    "sm_clock_mhz": 1500,
+    "memory_clock_mhz": 3996
+  },
+  "software": {
+    "pytorch": "2.9.0+cu130",
+    "cuda": "13.0"
+  },
+  "source": {
+    "rsi_commit": "3a231118486dec675bc0860b93d6d91155191b20",
+    "sha256": "873c932e36e32fc8a8431a0cd940b8ca8c9e18793665536d86c912c292e39e97",
+    "file": "attempts/3a23111/kernel.py"
+  },
+  "workload": {
+    "name": "wl0",
+    "axes": {
+      "M": 256,
+      "N": 4096,
+      "K": 14336
+    }
+  },
+  "ncu": {
+    "_split_merge": {
+      "launches_profiled": 8,
+      "grid": "(4096, 1, 1)",
+      "block": "(128, 1, 1)",
+      "metrics": {
+        "ncu_active_ns": {
+          "min": 5536.0,
+          "median": 5728.0,
+          "max": 5856.0
+        },
+        "registers_per_thread": {
+          "min": 16.0,
+          "median": 16.0,
+          "max": 16.0
+        },
+        "dynamic_shared_bytes_per_cta": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "tensor_active_percent": {
+          "min": 0.0,
+          "median": 0.0,
+          "max": 0.0
+        },
+        "active_warps_percent": {
+          "min": 28.24,
+          "median": 29.03,
+          "max": 31.74
+        },
+        "long_scoreboard_per_issue": {
+          "min": 57.6,
+          "median": 58.575,
+          "max": 60.28
+        }
+      }
+    },
+    "_split_producer": {
+      "launches_profiled": 8,
+      "grid": "(64, 2, 1)",
+      "block": "(128, 1, 1)",
+      "metrics": {
+        "ncu_active_ns": {
+          "min": 67488.0,
+          "median": 67824.0,
+          "max": 68032.0
+        },
+        "registers_per_thread": {
+          "min": 154.0,
+          "median": 154.0,
+          "max": 154.0
+        },
+        "dynamic_shared_bytes_per_cta": {
+          "min": 122896.0,
+          "median": 122896.0,
+          "max": 122896.0
+        },
+        "tensor_active_percent": {
+          "min": 41.34,
+          "median": 41.69,
+          "max": 41.9
+        },
+        "active_warps_percent": {
+          "min": 5.06,
+          "median": 5.08,
+          "max": 5.11
+        },
+        "long_scoreboard_per_issue": {
+          "min": 4.74,
+          "median": 4.785,
+          "max": 4.81
+        }
+      }
+    }
+  },
+  "paused_local_state": {
+    "governor_event": "policy",
+    "gate_window": "device",
+    "completed_student_decision_rows": 0
+  },
+  "full_correctness": null,
+  "full_cupti_benchmark": null,
+  "local_sol": null
+}

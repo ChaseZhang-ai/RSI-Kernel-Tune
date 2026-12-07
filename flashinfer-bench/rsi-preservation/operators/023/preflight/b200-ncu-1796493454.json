@@ -1,0 +1,41 @@
+{
+  "rsi_run": "rsi-fb-023_261205-214553-e263",
+  "local_job_id": 1796493454,
+  "mode": "ncu",
+  "device": "NVIDIA B200",
+  "status": "succeeded",
+  "kernel": "rmsnorm_split",
+  "source_sha256": "4d294ae5cded66441711e9a517b2e9e897819d61af2933a264f691b725c55639",
+  "scope": "representative workload wl0, batch_size=7",
+  "metrics": {
+    "gpu__time_active.sum": {
+      "unit": "ns",
+      "samples": [
+        3872,
+        4032,
+        3552,
+        3680,
+        4064,
+        3872,
+        3712,
+        3744
+      ],
+      "median": 3808.0
+    },
+    "launch__registers_per_thread": {
+      "unit": "register/thread",
+      "samples": [
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30,
+        30
+      ],
+      "median": 30.0
+    }
+  },
+  "classification": "Profiler diagnostic. Full-workload correctness, CUPTI gate timing, and SOL were not measured by this job."
+}

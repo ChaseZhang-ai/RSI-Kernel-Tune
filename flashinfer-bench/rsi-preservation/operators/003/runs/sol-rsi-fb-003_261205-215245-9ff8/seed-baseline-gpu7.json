@@ -3,7 +3,6 @@
   "seed_official_submission_id": 106583,
   "seed_sha256": "a6a50bb01f67fd25e6bd51fa5fb4e3a8b8dee8a356d3f64551db90bc76f12be0",
   "device": "NVIDIA B200 (SM100)",
-  "ssh_alias": "nebius-b200-8",
   "gpu_index": 7,
   "evaluation": "Forge development evaluator",
   "native_replay_command": "cp prior/kernel.py kernel.py && python3 eval/bench.py --mode all",

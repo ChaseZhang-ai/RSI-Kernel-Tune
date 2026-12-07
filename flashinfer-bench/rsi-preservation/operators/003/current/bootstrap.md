@@ -18,12 +18,12 @@ The tenth-ranked B200 v1.1 entry measured **0.734967 SOL**, by Geometric, submis
 
 The DPS entry is `run(hidden_states, residual, weight, output)`. The output is BF16 and the fused add, RMS reduction over 7168 columns, and normalization use FP32 before the final cast. Epsilon is 1e-6. Inputs and weights are BF16. The official dataset supplies all inputs for batches 7, 1, 32, 18, 539, 14521, 11949, and 64. Every workload has the default SOL gate of 0.01 absolute and relative tolerances with at least 99% element matches. The card also applies the board's finite-output, shape, dtype, and integrity gates and takes 50 timed cold-L2 trials with shifted addresses after 10 warmups. The board clock lock is SM 1500 MHz and memory 3996 MHz. [Dataset](https://huggingface.co/datasets/nvidia/SOL-ExecBench)
 
-The setup below expects the campaign's shared official dataset and kernel metadata. Run it from clone 3 with the repository's `forge` and Python environment on `PATH`. It creates a fresh ignored task and checks the settings without starting a GPU job.
+The setup below expects a local copy of the official dataset and kernel metadata. Run it from clone 3 with the repository's `forge` and Python environment on `PATH`. It creates a fresh ignored task and checks the settings without starting a GPU job.
 
 ```bash
 bash flashinfer-bench/rsi-preservation/operators/003/current/prepare.sh \
-  /home/zcz/solBench/.campaign/dataset \
-  /home/zcz/solBench/.campaign/public/212-kernel.json
+  "$SOL_DATASET_DIR" \
+  "$SOL_KERNEL_METADATA"
 ```
 
 The runner passes the public definition reference to the teacher as the source oracle and excludes that path from the student's read set. Both roles receive the seed and the selected official evidence through `prior/`. The comparison uses the same frozen evaluator in a fresh job with the archived seed restored. Create the run with `forge new tasks/sol-rsi-fb-003` and use the returned operator-specific run directory with `forge run` after SSH and the shared lock are verified. Keep board credentials in the coordinator or dispatcher environment.

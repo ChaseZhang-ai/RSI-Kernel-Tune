@@ -5,7 +5,6 @@
   "source": "workspace/notes/paired_fp32.py",
   "source_sha256": "bc1d34ec227c167abf787b2e0b4c165865a380b3684d3088cf06898fe536e08a",
   "job_id": "1796494230",
-  "ssh_alias": "nebius-b200-8",
   "gpu_index": 7,
   "command": "python3 notes/paired_fp32.py",
   "scope": "Scoped scalar-versus-packed arithmetic correctness and target lowering",

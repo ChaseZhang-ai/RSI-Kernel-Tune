@@ -37,7 +37,6 @@
     ]
   },
   "b200_development": {
-    "ssh_alias": "nebius-b200-8",
     "gpu_index": 7,
     "job_id": "1796493948",
     "clock": "locked sm=1500 mem=3996 (read 1500,3996)",

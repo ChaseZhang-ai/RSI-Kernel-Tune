@@ -1,0 +1,12 @@
+--- milestone.md
++++ milestone.md
+@@ -5 +5 @@
+-target_ms: 0.8024390242047663
++target_ms: 6.87179e-05
+@@ -8,3 +8,3 @@
+-Reproduce the board's device-window throughput or improve it. The threshold is ARCH_REF's group device geometric mean divided by the equivalence ratio of 1.0 [MEASURED, job unavailable; `arch_baseline.json`]. ARCH_REF is the board's scoring baseline T_b. The architecture source is the direct paged Triton seed. Its preserved copy and the supplied oracle are byte-identical. REF_BASELINE is that seed at **0.0117 ms** [MEASURED, job 1796497338, `ref_baseline.json`] and is the product comparison. The board timing archive has no compiled seed signature. Neither archive contains an NCU digest or a per-launch table. Use source and compiler artifacts for the architecture checks below and identify them as such.
+-
+-The objective is official B200 rank #1 with complete frozen-group coverage. The driver threshold is already looser than the recorded seed. Judge improvements by per-workload SOL contribution and verify eligibility and rank against the official board. The group device geometric mean measures throughput parity and the board aggregates the arithmetic mean of per-workload SOL scores. The archived B200 v1.1 snapshot lists submission 62742 at 0.991061 [MEASURED, archived official board snapshot]. Use the official result to establish rank.
++The native stop line uses the task's frozen hardware-floor geometric mean to keep the optimization loop active past the initial foundation. The campaign objective is top ten on the official B200 v1.1 leaderboard. The recorded rank-10 submission is 77722 at 0.984755 SOL. Full workload correctness and timing, the live mean SOL cutoff, and the standalone evaluator replay control staging.
++
++REF_BASELINE is the preserved direct paged Triton seed at 0.0117 ms device geometric mean and 0.9685 local SOL [MEASURED, job 1796497338, `ref_baseline.json`]. ARCH_REF is the board scoring reference T_b, not a candidate target. Measure each candidate and the seed with the same frozen workloads, clocks and CUPTI window. Require repeatable improvement before replacing the preserved seed; use per-workload SOL contributions to choose what to investigate.

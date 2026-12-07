@@ -1,0 +1,221 @@
+{
+  "rsi_run": "sol-operator-014_261206-030218-24e7",
+  "kind": "NCU diagnostic",
+  "device": "NVIDIA B200",
+  "workload": "wl0",
+  "kernel": "_one_query",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "grid": [
+    32,
+    1,
+    1
+  ],
+  "block": [
+    128,
+    1,
+    1
+  ],
+  "profiles": [
+    {
+      "local_job_id": "1796497875",
+      "role": "seed",
+      "source_sha256": "be12ddde25ccabb249f8d2a118c24d0458d4201d071f16ba0e2029a97ec576f2",
+      "launches": 8,
+      "metrics": {
+        "gpu__time_active.sum": {
+          "samples": [
+            7648.0,
+            7424.0,
+            7776.0,
+            7520.0,
+            7360.0,
+            8320.0,
+            7456.0,
+            7552.0
+          ],
+          "median": 7536.0
+        },
+        "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+          "samples": [
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0
+          ],
+          "median": 15360.0
+        },
+        "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+          "samples": [
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0
+          ],
+          "median": 15360.0
+        },
+        "launch__registers_per_thread": {
+          "samples": [
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0
+          ],
+          "median": 48.0
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "samples": [
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0
+          ],
+          "median": 2048.0
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+          "samples": [
+            0.74,
+            0.77,
+            0.73,
+            0.75,
+            0.78,
+            0.67,
+            0.75,
+            0.76
+          ],
+          "median": 0.75
+        },
+        "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+          "samples": [
+            5.47,
+            6.18,
+            6.23,
+            6.02,
+            6.03,
+            5.75,
+            5.84,
+            5.96
+          ],
+          "median": 5.99
+        }
+      }
+    },
+    {
+      "local_job_id": "1796498743",
+      "role": "D0 candidate",
+      "source_sha256": "2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715",
+      "launches": 8,
+      "metrics": {
+        "gpu__time_active.sum": {
+          "samples": [
+            7808.0,
+            7616.0,
+            7456.0,
+            7456.0,
+            7680.0,
+            7552.0,
+            7392.0,
+            8000.0
+          ],
+          "median": 7584.0
+        },
+        "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_ld.sum": {
+          "samples": [
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0
+          ],
+          "median": 15360.0
+        },
+        "l1tex__data_bank_conflicts_pipe_lsu_mem_shared_op_st.sum": {
+          "samples": [
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0,
+            15360.0
+          ],
+          "median": 15360.0
+        },
+        "launch__registers_per_thread": {
+          "samples": [
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0,
+            48.0
+          ],
+          "median": 48.0
+        },
+        "launch__shared_mem_per_block_dynamic": {
+          "samples": [
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0,
+            2048.0
+          ],
+          "median": 2048.0
+        },
+        "sm__warps_active.avg.pct_of_peak_sustained_elapsed": {
+          "samples": [
+            0.78,
+            0.75,
+            0.76,
+            0.75,
+            0.79,
+            0.75,
+            0.76,
+            0.73
+          ],
+          "median": 0.755
+        },
+        "smsp__average_warps_issue_stalled_long_scoreboard_per_issue_active.ratio": {
+          "samples": [
+            6.1,
+            6.16,
+            5.92,
+            5.91,
+            6.31,
+            6.3,
+            6.32,
+            6.0
+          ],
+          "median": 6.13
+        }
+      }
+    }
+  ]
+}

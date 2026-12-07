@@ -4,7 +4,6 @@
   "local_job_id": "1796499458",
   "source_sha256": "2828acb4d538d9864fe9537d219b4592b1f17d23f197379b311aac2e9325c715",
   "gpu_index": 7,
-  "assigned_host": "nebius-b200-8",
   "clock_mhz": {
     "sm": 1500,
     "memory": 3996

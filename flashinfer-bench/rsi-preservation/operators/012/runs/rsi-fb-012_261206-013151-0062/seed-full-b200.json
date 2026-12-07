@@ -1,0 +1,711 @@
+{
+  "rsi_run": "rsi-fb-012_261206-013151-0062",
+  "job_id": "1796492439",
+  "job_status": "Succeeded",
+  "kernel_id": 221,
+  "definition": "012_gqa_paged_decode_h32_kv4_d128_ps1",
+  "source_sha256": "ee0dda1218fa6a81dac5e82fad0ef4339efc207ba389540edb9290b175662aa7",
+  "source": "../../current/kernel.py",
+  "gpu": "NVIDIA B200",
+  "compute_capability": "10.0",
+  "clock_mhz": {
+    "sm": 1500,
+    "memory": 3996
+  },
+  "timing_basis": "cupti_kernel_span",
+  "protocol": {
+    "warmup": 10,
+    "iters": 50,
+    "seed": 200
+  },
+  "workloads_passed": 48,
+  "workloads_timed": 48,
+  "repetitions": 1,
+  "device_geomean_ms": 0.0205,
+  "local_sol": 0.8944,
+  "official_submission_id": null,
+  "batch_device_geomean_ms": {
+    "1": 0.00758679,
+    "16": 0.02056046,
+    "64": 0.05546003
+  },
+  "correctness": {
+    "matched_ratio": 1.0,
+    "max_abs": 0.015625,
+    "max_rel": 0.27370452880859375
+  },
+  "workloads": [
+    {
+      "name": "wl0",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 8,
+        "len_indptr": 2,
+        "num_kv_indices": 7
+      },
+      "passed": true,
+      "device_ms": 0.0055,
+      "t_b_ms": 0.087424,
+      "t_sol_ms": 4.023267339645773e-06,
+      "local_sol": 0.9406
+    },
+    {
+      "name": "wl1",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 412,
+        "len_indptr": 2,
+        "num_kv_indices": 362
+      },
+      "passed": true,
+      "device_ms": 0.0115,
+      "t_b_ms": 0.09616,
+      "t_sol_ms": 9.88455017346167e-05,
+      "local_sol": 0.8935
+    },
+    {
+      "name": "wl2",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 10,
+        "len_indptr": 2,
+        "num_kv_indices": 9
+      },
+      "passed": true,
+      "device_ms": 0.0055,
+      "t_b_ms": 0.086336,
+      "t_sol_ms": 4.557477110885045e-06,
+      "local_sol": 0.9398
+    },
+    {
+      "name": "wl3",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 191,
+        "len_indptr": 2,
+        "num_kv_indices": 141
+      },
+      "passed": true,
+      "device_ms": 0.0114,
+      "t_b_ms": 0.0937925,
+      "t_sol_ms": 3.9815322012677046e-05,
+      "local_sol": 0.8919
+    },
+    {
+      "name": "wl4",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 12,
+        "len_indptr": 2,
+        "num_kv_indices": 11
+      },
+      "passed": true,
+      "device_ms": 0.0056,
+      "t_b_ms": 0.0856639999999999,
+      "t_sol_ms": 5.0916868821243185e-06,
+      "local_sol": 0.9389
+    },
+    {
+      "name": "wl5",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 486,
+        "len_indptr": 2,
+        "num_kv_indices": 436
+      },
+      "passed": true,
+      "device_ms": 0.0117,
+      "t_b_ms": 0.096448,
+      "t_sol_ms": 0.00011861126327046979,
+      "local_sol": 0.893
+    },
+    {
+      "name": "wl6",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 15,
+        "len_indptr": 2,
+        "num_kv_indices": 14
+      },
+      "passed": true,
+      "device_ms": 0.0056,
+      "t_b_ms": 0.085488,
+      "t_sol_ms": 5.893001538983228e-06,
+      "local_sol": 0.9386
+    },
+    {
+      "name": "wl7",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 17,
+        "len_indptr": 2,
+        "num_kv_indices": 2
+      },
+      "passed": true,
+      "device_ms": 0.0033,
+      "t_b_ms": 0.086592,
+      "t_sol_ms": 2.687742911547591e-06,
+      "local_sol": 0.9632
+    },
+    {
+      "name": "wl8",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 81,
+        "len_indptr": 2,
+        "num_kv_indices": 64
+      },
+      "passed": true,
+      "device_ms": 0.0075,
+      "t_b_ms": 0.0859035,
+      "t_sol_ms": 1.9248245819965047e-05,
+      "local_sol": 0.9197
+    },
+    {
+      "name": "wl9",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9347,
+        "len_indptr": 2,
+        "num_kv_indices": 102
+      },
+      "passed": true,
+      "device_ms": 0.0076,
+      "t_b_ms": 0.08624,
+      "t_sol_ms": 2.9398231473511232e-05,
+      "local_sol": 0.9194
+    },
+    {
+      "name": "wl10",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9317,
+        "len_indptr": 2,
+        "num_kv_indices": 72
+      },
+      "passed": true,
+      "device_ms": 0.0075,
+      "t_b_ms": 0.08568,
+      "t_sol_ms": 2.1385084904922136e-05,
+      "local_sol": 0.9193
+    },
+    {
+      "name": "wl11",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 57,
+        "len_indptr": 2,
+        "num_kv_indices": 40
+      },
+      "passed": true,
+      "device_ms": 0.0074,
+      "t_b_ms": 0.0853605,
+      "t_sol_ms": 1.2837728565093774e-05,
+      "local_sol": 0.9202
+    },
+    {
+      "name": "wl12",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 67,
+        "len_indptr": 2,
+        "num_kv_indices": 50
+      },
+      "passed": true,
+      "device_ms": 0.0075,
+      "t_b_ms": 0.085072,
+      "t_sol_ms": 1.550877742129014e-05,
+      "local_sol": 0.9196
+    },
+    {
+      "name": "wl13",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 9332,
+        "len_indptr": 2,
+        "num_kv_indices": 87
+      },
+      "passed": true,
+      "device_ms": 0.0076,
+      "t_b_ms": 0.086848,
+      "t_sol_ms": 2.5391658189216686e-05,
+      "local_sol": 0.9202
+    },
+    {
+      "name": "wl14",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 302,
+        "len_indptr": 2,
+        "num_kv_indices": 252
+      },
+      "passed": true,
+      "device_ms": 0.0115,
+      "t_b_ms": 0.09384,
+      "t_sol_ms": 6.946396431645669e-05,
+      "local_sol": 0.8917
+    },
+    {
+      "name": "wl15",
+      "axes": {
+        "batch_size": 1,
+        "num_pages": 596,
+        "len_indptr": 2,
+        "num_kv_indices": 546
+      },
+      "passed": true,
+      "device_ms": 0.0121,
+      "t_b_ms": 0.0966245,
+      "t_sol_ms": 0.00014799280068862977,
+      "local_sol": 0.8894
+    },
+    {
+      "name": "wl16",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 28831,
+        "len_indptr": 65,
+        "num_kv_indices": 28815
+      },
+      "passed": true,
+      "device_ms": 0.0437,
+      "t_b_ms": 0.2541124999999999,
+      "t_sol_ms": 0.007834453400109553,
+      "local_sol": 0.8728
+    },
+    {
+      "name": "wl17",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 31007,
+        "len_indptr": 65,
+        "num_kv_indices": 30991
+      },
+      "passed": true,
+      "device_ms": 0.0438,
+      "t_b_ms": 0.2596485,
+      "t_sol_ms": 0.008415673631217884,
+      "local_sol": 0.8765
+    },
+    {
+      "name": "wl18",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 33183,
+        "len_indptr": 65,
+        "num_kv_indices": 33167
+      },
+      "passed": true,
+      "device_ms": 0.0458,
+      "t_b_ms": 0.2628645,
+      "t_sol_ms": 0.008996893862326211,
+      "local_sol": 0.8733
+    },
+    {
+      "name": "wl19",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 35359,
+        "len_indptr": 65,
+        "num_kv_indices": 35343
+      },
+      "passed": true,
+      "device_ms": 0.048,
+      "t_b_ms": 0.269024,
+      "t_sol_ms": 0.009578114093434544,
+      "local_sol": 0.871
+    },
+    {
+      "name": "wl20",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 37535,
+        "len_indptr": 65,
+        "num_kv_indices": 37519
+      },
+      "passed": true,
+      "device_ms": 0.0502,
+      "t_b_ms": 0.273057,
+      "t_sol_ms": 0.010159334324542869,
+      "local_sol": 0.8679
+    },
+    {
+      "name": "wl21",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 39711,
+        "len_indptr": 65,
+        "num_kv_indices": 39695
+      },
+      "passed": true,
+      "device_ms": 0.0521,
+      "t_b_ms": 0.276624,
+      "t_sol_ms": 0.010740554555651198,
+      "local_sol": 0.8653
+    },
+    {
+      "name": "wl22",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 41887,
+        "len_indptr": 65,
+        "num_kv_indices": 41871
+      },
+      "passed": true,
+      "device_ms": 0.0522,
+      "t_b_ms": 0.285344,
+      "t_sol_ms": 0.011321774786759527,
+      "local_sol": 0.8701
+    },
+    {
+      "name": "wl23",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 44063,
+        "len_indptr": 65,
+        "num_kv_indices": 44047
+      },
+      "passed": true,
+      "device_ms": 0.0544,
+      "t_b_ms": 0.2894569999999999,
+      "t_sol_ms": 0.011902995017867856,
+      "local_sol": 0.8673
+    },
+    {
+      "name": "wl24",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 46303,
+        "len_indptr": 65,
+        "num_kv_indices": 46287
+      },
+      "passed": true,
+      "device_ms": 0.0585,
+      "t_b_ms": 0.298609,
+      "t_sol_ms": 0.012501309961655842,
+      "local_sol": 0.8616
+    },
+    {
+      "name": "wl25",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 48479,
+        "len_indptr": 65,
+        "num_kv_indices": 48463
+      },
+      "passed": true,
+      "device_ms": 0.0586,
+      "t_b_ms": 0.301729,
+      "t_sol_ms": 0.013082530192764173,
+      "local_sol": 0.8638
+    },
+    {
+      "name": "wl26",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 50655,
+        "len_indptr": 65,
+        "num_kv_indices": 50639
+      },
+      "passed": true,
+      "device_ms": 0.0606,
+      "t_b_ms": 0.308896,
+      "t_sol_ms": 0.013663750423872498,
+      "local_sol": 0.8629
+    },
+    {
+      "name": "wl27",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 52831,
+        "len_indptr": 65,
+        "num_kv_indices": 52815
+      },
+      "passed": true,
+      "device_ms": 0.0628,
+      "t_b_ms": 0.3139524999999999,
+      "t_sol_ms": 0.01424497065498083,
+      "local_sol": 0.8606
+    },
+    {
+      "name": "wl28",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 55007,
+        "len_indptr": 65,
+        "num_kv_indices": 54991
+      },
+      "passed": true,
+      "device_ms": 0.065,
+      "t_b_ms": 0.314912,
+      "t_sol_ms": 0.014826190886089155,
+      "local_sol": 0.8567
+    },
+    {
+      "name": "wl29",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 57183,
+        "len_indptr": 65,
+        "num_kv_indices": 57167
+      },
+      "passed": true,
+      "device_ms": 0.0651,
+      "t_b_ms": 0.321073,
+      "t_sol_ms": 0.015407411117197487,
+      "local_sol": 0.8601
+    },
+    {
+      "name": "wl30",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 59359,
+        "len_indptr": 65,
+        "num_kv_indices": 59343
+      },
+      "passed": true,
+      "device_ms": 0.0671,
+      "t_b_ms": 0.3243205,
+      "t_sol_ms": 0.015988631348305814,
+      "local_sol": 0.8578
+    },
+    {
+      "name": "wl31",
+      "axes": {
+        "batch_size": 64,
+        "num_pages": 61535,
+        "len_indptr": 65,
+        "num_kv_indices": 61519
+      },
+      "passed": true,
+      "device_ms": 0.0692,
+      "t_b_ms": 0.3304964999999999,
+      "t_sol_ms": 0.01656985157941414,
+      "local_sol": 0.8564
+    },
+    {
+      "name": "wl32",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 1070,
+        "len_indptr": 17,
+        "num_kv_indices": 1020
+      },
+      "passed": true,
+      "device_ms": 0.0129,
+      "t_b_ms": 0.160528,
+      "t_sol_ms": 0.00030690351357696223,
+      "local_sol": 0.927
+    },
+    {
+      "name": "wl33",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 24732,
+        "len_indptr": 17,
+        "num_kv_indices": 15463
+      },
+      "passed": true,
+      "device_ms": 0.0216,
+      "t_b_ms": 0.1637445,
+      "t_sol_ms": 0.004164699376581371,
+      "local_sol": 0.9013
+    },
+    {
+      "name": "wl34",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 2158,
+        "len_indptr": 17,
+        "num_kv_indices": 2108
+      },
+      "passed": true,
+      "device_ms": 0.0151,
+      "t_b_ms": 0.1574715,
+      "t_sol_ms": 0.0005975136291311266,
+      "local_sol": 0.9156
+    },
+    {
+      "name": "wl35",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 25820,
+        "len_indptr": 17,
+        "num_kv_indices": 16551
+      },
+      "passed": true,
+      "device_ms": 0.0217,
+      "t_b_ms": 0.16576,
+      "t_sol_ms": 0.004455309492135535,
+      "local_sol": 0.9036
+    },
+    {
+      "name": "wl36",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 3246,
+        "len_indptr": 17,
+        "num_kv_indices": 3196
+      },
+      "passed": true,
+      "device_ms": 0.0152,
+      "t_b_ms": 0.1602565,
+      "t_sol_ms": 0.0008881237446852911,
+      "local_sol": 0.9173
+    },
+    {
+      "name": "wl37",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 26908,
+        "len_indptr": 17,
+        "num_kv_indices": 17639
+      },
+      "passed": true,
+      "device_ms": 0.0218,
+      "t_b_ms": 0.165744,
+      "t_sol_ms": 0.004745919607689699,
+      "local_sol": 0.9042
+    },
+    {
+      "name": "wl38",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 4334,
+        "len_indptr": 17,
+        "num_kv_indices": 4284
+      },
+      "passed": true,
+      "device_ms": 0.017,
+      "t_b_ms": 0.160432,
+      "t_sol_ms": 0.0011787338602394551,
+      "local_sol": 0.9098
+    },
+    {
+      "name": "wl39",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 27996,
+        "len_indptr": 17,
+        "num_kv_indices": 18727
+      },
+      "passed": true,
+      "device_ms": 0.0258,
+      "t_b_ms": 0.1668,
+      "t_sol_ms": 0.005036529723243864,
+      "local_sol": 0.8861
+    },
+    {
+      "name": "wl40",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 5422,
+        "len_indptr": 17,
+        "num_kv_indices": 5372
+      },
+      "passed": true,
+      "device_ms": 0.017,
+      "t_b_ms": 0.159536,
+      "t_sol_ms": 0.0014693439757936196,
+      "local_sol": 0.9104
+    },
+    {
+      "name": "wl41",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 29084,
+        "len_indptr": 17,
+        "num_kv_indices": 19815
+      },
+      "passed": true,
+      "device_ms": 0.0299,
+      "t_b_ms": 0.1668,
+      "t_sol_ms": 0.005327139838798027,
+      "local_sol": 0.8678
+    },
+    {
+      "name": "wl42",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 6510,
+        "len_indptr": 17,
+        "num_kv_indices": 6460
+      },
+      "passed": true,
+      "device_ms": 0.017,
+      "t_b_ms": 0.159776,
+      "t_sol_ms": 0.0017599540913477844,
+      "local_sol": 0.9119
+    },
+    {
+      "name": "wl43",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 30172,
+        "len_indptr": 17,
+        "num_kv_indices": 20903
+      },
+      "passed": true,
+      "device_ms": 0.03,
+      "t_b_ms": 0.167553,
+      "t_sol_ms": 0.005617749954352192,
+      "local_sol": 0.8694
+    },
+    {
+      "name": "wl44",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 7598,
+        "len_indptr": 17,
+        "num_kv_indices": 7548
+      },
+      "passed": true,
+      "device_ms": 0.0171,
+      "t_b_ms": 0.158881,
+      "t_sol_ms": 0.002050564206901948,
+      "local_sol": 0.9127
+    },
+    {
+      "name": "wl45",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 31260,
+        "len_indptr": 17,
+        "num_kv_indices": 21991
+      },
+      "passed": true,
+      "device_ms": 0.03,
+      "t_b_ms": 0.17064,
+      "t_sol_ms": 0.005908360069906357,
+      "local_sol": 0.8724
+    },
+    {
+      "name": "wl46",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 8686,
+        "len_indptr": 17,
+        "num_kv_indices": 8636
+      },
+      "passed": true,
+      "device_ms": 0.0192,
+      "t_b_ms": 0.159536,
+      "t_sol_ms": 0.0023411743224561127,
+      "local_sol": 0.9033
+    },
+    {
+      "name": "wl47",
+      "axes": {
+        "batch_size": 16,
+        "num_pages": 32348,
+        "len_indptr": 17,
+        "num_kv_indices": 23079
+      },
+      "passed": true,
+      "device_ms": 0.0301,
+      "t_b_ms": 0.1718239999999999,
+      "t_sol_ms": 0.006198970185460521,
+      "local_sol": 0.8739
+    }
+  ]
+}

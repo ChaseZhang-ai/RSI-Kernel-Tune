@@ -19,17 +19,19 @@ RSI-Kernel-Tune 基于 ForgeKernel 的自进化 GPU 算子优化框架，面向 
 
 ## FlashInfer-Bench 成绩
 
-仓库归档的 NVIDIA SOL-ExecBench v1.1 评测记录中，**26 个算子已有 16 个**在 B200 上通过全部工作负载。
-以下是本仓库 SOL 得分最高的三个算子。
+Chengzhu Zhang 在 NVIDIA SOL-ExecBench v1.1 的 B200 FlashInfer-Bench 公开单算子榜上名次最靠前的五项成绩，
+于 2026-12-07 核验。平均加速比以榜单计分基线为参照。
 
-| 算子 | B200 SOL | 通过的工作负载 | 提交记录 |
-|---|---:|---:|---|
-| [019 · MLA 分页因果预填充](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/228/B200) | **0.970082** | 38/38 | [#107558](flashinfer-bench/b200-scores/submissions/107558.json) |
-| [018 · MLA 分页解码](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/227/B200) | **0.942347** | 47/47 | [#107617](flashinfer-bench/b200-scores/submissions/107617.json) |
-| [020 · FP8 块缩放 MoE](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/229/B200) | **0.932883** | 19/19 | [#106686](flashinfer-bench/b200-scores/submissions/106686.json) |
+| 公开名次 | 算子 | B200 SOL | 平均加速比 | 通过的工作负载 | 提交记录 |
+|---:|---|---:|---:|---:|---|
+| **#34** | [013 · GQA 分页解码（8 个 KV 头）](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/222/B200) | 0.834200 | 4.78× | 48/48 | [#87744](https://research.nvidia.com/benchmarks/sol-execbench/submission/87744) |
+| **#34** | [017 · GQA 变长因果预填充（8 个 KV 头）](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/226/B200) | 0.793865 | 4.37× | 21/21 | [#88917](https://research.nvidia.com/benchmarks/sol-execbench/submission/88917) |
+| **#38** | [024 · RMSNorm（隐藏维度 2048）](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/233/B200) | 0.674641 | 1.68× | 7/7 | [#88977](https://research.nvidia.com/benchmarks/sol-execbench/submission/88977) |
+| **#39** | [015 · GQA 分页因果预填充（8 个 KV 头）](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/224/B200) | 0.939674 | 19.39× | 38/38 | [#88914](https://research.nvidia.com/benchmarks/sol-execbench/submission/88914) |
+| **#39** | [022 · RMSNorm（隐藏维度 512）](https://research.nvidia.com/benchmarks/sol-execbench/leaderboard/kernel/231/B200) | 0.627207 | 1.54× | 8/8 | [#87680](https://research.nvidia.com/benchmarks/sol-execbench/submission/87680) |
 
-这三项均为私有评测提交，截至 2026-12-07 暂无 B200 v1.1 公开榜单名次。
-[评测记录](flashinfer-bench/b200-scores/README.md)和[优化归档](flashinfer-bench/rsi-preservation/README.md)中附有早期评测和候选算子源码。
+RSI-Kernel-Tune 项目的 B200 单算子评测中，**26 个算子已有 16 个**通过全部工作负载。
+[评测记录](flashinfer-bench/b200-scores/README.md)和[优化归档](flashinfer-bench/rsi-preservation/README.md)收录了评测结果与算子源码。
 
 ## TODO
 

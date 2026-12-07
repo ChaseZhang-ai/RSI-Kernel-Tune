@@ -38,3 +38,5 @@ The priorities above come from archived measurements and coordinator analysis. A
 The prepared native run is `rsi-fb-009_261205-215447-a88c`. Both Codex roles request `gpt-6.2-sol` at medium effort. The exact warmstart and complete 25-workload card are frozen in its snapshot.
 
 The exact warmstart now has a 25/25 Nebius B200 development reading at locked 1500/3996 MHz clocks. Job 1796479989 measured 24.824 µs device geomean and passed M=6, 63 and 14,915. The largest deficits to the board's published scoring baseline came from M=8,828–16,294 and M=16–172. [Per-workload B200 seed evidence](../../../flashinfer-bench/rsi-preservation/operators/009/runs/rsi-fb-009_261205-215447-a88c/b200-seed.json)
+
+[2026-12-08 research checkpoint](CHECKPOINT.md)

@@ -1,0 +1,53 @@
+{
+  "archived_on": "2026-12-08",
+  "operator": "009_gemm_n5120_k2048",
+  "rsi_run": "rsi-fb-009_261205-221007-903c",
+  "stop_reason": "budget",
+  "candidate": {
+    "source": "candidates/d02.py",
+    "sha256": "9e852f15717fb4124e72feb07401c5e3c9a045f7ca25e072c8a8cb875609831f",
+    "rsi_commit": "e059c9377f90771e49d88713f68b5b54d20f6d6a"
+  },
+  "device_confirmation": {
+    "jobs": [
+      "1796490457",
+      "1796490854",
+      "1796491748"
+    ],
+    "median_ms": 0.0251,
+    "window": "device",
+    "fresh_reference_remeasurement": "unavailable: neither ref_cmd nor ref_mode was configured"
+  },
+  "correctness_monitor": {
+    "job": "1796492282",
+    "status": "ok",
+    "passed_profiles": [
+      "base",
+      "seed1",
+      "zero_block",
+      "amp",
+      "spikes",
+      "repeat",
+      "tiny",
+      "const_rows",
+      "seed2"
+    ],
+    "not_applicable": [
+      "int_edges"
+    ],
+    "not_applicable_reason": "The FP16 workloads do not exercise integer draw edges."
+  },
+  "diagnostic_failure": {
+    "job": "1796487297",
+    "channel": "NCU PM sampling",
+    "reason": "The NCU installation had no PmSampling_WarpStates section. No stall pricing ledger was produced."
+  },
+  "next_round": {
+    "rsi_run": "rsi-fb-009_261206-014424-de5a",
+    "recorded_stage": "probing NCU",
+    "capability_probe_job": "1796493285",
+    "capability_probe_status": "Succeeded",
+    "student_decisions_found": 0,
+    "candidate_evaluation_found": false
+  }
+}

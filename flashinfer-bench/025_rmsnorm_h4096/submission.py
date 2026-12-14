@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: Apache-2.0
-"""Standalone BF16 RMSNorm (H=4096, eps=1e-5) combining PDL keep-split, 128T PDL, dual-WG, and wide-row BF16-FMA."""
+"""Standalone BF16 RMSNorm (H=4096, eps=1e-5) combining PDL keep-split, 128T PDL, and wide-row BF16-FMA."""
 
 # Packed FP32 PTX arithmetic, BF16 FMA square accumulation, wide 256-bit vector
 # memory ops, PDL launch synchronization, and bulk L2 prefetch build on
@@ -89,7 +89,6 @@ DI V8 FN(const U16* s) {                                                       \
 
 LD8_OP(ld_w8, "L1::evict_last")
 LD8_OP(ld_x8_keep, "L1::no_allocate.L2::evict_last")
-LD8_OP(ld_x8_128b, "L1::no_allocate.L2::128B")
 LD8_OP(ld_x8_stream, "L1::no_allocate.L2::evict_first")
 
 DI void st_y8(U16* d, const V8& v) {
@@ -227,30 +226,6 @@ extern "C" __global__ __launch_bounds__(128) void pdl128_2(
     st_y8(y + (size_t)row * 4096 + col0, norm8(x0, w0, make_scale(sum4(ws))));
 }
 
-extern "C" __global__ __launch_bounds__(256) void dual_wg_170(
-    const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y, int batch) {
-    const int wg = threadIdx.x >> 7;
-    const int tid = threadIdx.x & 127;
-    const int row = blockIdx.x * 2 + wg;
-    if (row >= batch) return;
-
-    const int col0 = tid * 16, col1 = col0 + 2048;
-    const size_t ro = (size_t)row * 4096;
-    const V8 x0 = ld_x8_128b(x + ro + col0);
-    const V8 x1 = ld_x8_128b(x + ro + col1);
-    const V8 w0 = ld_w8(w + col0);
-    const V8 w1 = ld_w8(w + col1);
-
-    const float sum = shfl5(sq16(x0, x1));
-    __shared__ __align__(16) float ws[2][4];
-    if ((tid & 31) == 0) ws[wg][tid >> 5] = sum;
-    asm volatile("bar.sync %0, 128;" :: "r"(1 + wg) : "memory");
-
-    const U64 sc = make_scale(sum4(ws[wg]));
-    st_y8(y + ro + col0, norm8(x0, w0, sc));
-    st_y8(y + ro + col1, norm8(x1, w1, sc));
-}
-
 extern "C" __global__ __launch_bounds__(128, 8) void wide_row_bf16(
     const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y, int batch) {
     const int row = blockIdx.x;
@@ -263,9 +238,10 @@ extern "C" __global__ __launch_bounds__(128, 8) void wide_row_bf16(
     const V8 w0 = ld_w8(w + col0);
     const V8 w1 = ld_w8(w + col1);
 
-    if (tid == 0 && row + 1280 < batch) {
+    const int future = row + 2048;
+    if (tid == 0 && future < batch) {
         asm volatile("cp.async.bulk.prefetch.L2.global [%0], %1;"
-                     :: "l"(x + (size_t)(row + 1280) * 4096), "r"(8192) : "memory");
+                     :: "l"(x + (size_t)future * 4096), "r"(8192u) : "memory");
     }
 
     const float sum = shfl5(sq16(x0, x1));
@@ -293,9 +269,15 @@ def _checked(result):
 
 @lru_cache(maxsize=None)
 def _compile(major, minor, context):
-    prog = _checked(nvrtc.nvrtcCreateProgram(_CUDA.encode(), b"rmsnorm_4096_g5v3.cu", 0, [], []))
+    prog = _checked(nvrtc.nvrtcCreateProgram(_CUDA.encode(), b"rmsnorm_4096_g6v3.cu", 0, [], []))
     try:
-        flags = [f"--gpu-architecture=sm_{major}{minor}".encode(), b"--std=c++17"]
+        flags = [
+            f"--gpu-architecture=sm_{major}{minor}".encode(),
+            b"--std=c++17",
+            b"-ftz=true",
+            b"-prec-div=false",
+            b"-prec-sqrt=false",
+        ]
         if int(nvrtc.nvrtcCompileProgram(prog, len(flags), flags)[0]):
             log = bytearray(_checked(nvrtc.nvrtcGetProgramLogSize(prog)))
             _checked(nvrtc.nvrtcGetProgramLog(prog, log))
@@ -305,8 +287,7 @@ def _compile(major, minor, context):
     finally:
         _checked(nvrtc.nvrtcDestroyProgram(prog))
     mod = _checked(driver.cuModuleLoadData(cubin))
-    names = (b"pdl_keep_8", b"pdl_keep_4", b"pdl_keep_2",
-             b"pdl128_2", b"dual_wg_170", b"wide_row_bf16")
+    names = (b"pdl_keep_8", b"pdl_keep_4", b"pdl_keep_2", b"pdl128_2", b"wide_row_bf16")
     return (mod, *(_checked(driver.cuModuleGetFunction(mod, n)) for n in names))
 
 
@@ -355,7 +336,7 @@ def run(hidden_states, weight, output):
     with torch.cuda.device(device):
         stream = torch.cuda.current_stream(device).cuda_stream
         ctx = _checked(driver.cuCtxGetCurrent())
-        _, k8, k4, k2, k128, kdual, kwide = _compile(*capability, int(ctx))
+        _, k8, k4, k2, k128, kwide = _compile(*capability, int(ctx))
         if batch <= 64:
             if batch <= 16:
                 kern, parts = k8, 8
@@ -367,14 +348,11 @@ def run(hidden_states, weight, output):
             cfg.gridDimX = batch * parts
             cfg.hStream = stream
             _checked(driver.cuLaunchKernelEx(cfg, kern, (ptrs, _PTR3_TYPES), 0))
-        elif batch <= 79:
+        elif batch <= 256:
             cfg, _ = _pdl_cfg(128)
             cfg.gridDimX = batch * 2
             cfg.hStream = stream
             _checked(driver.cuLaunchKernelEx(cfg, k128, (ptrs, _PTR3_TYPES), 0))
-        elif batch <= 256:
-            args = ((*ptrs, batch), _PTR3_INT_TYPES)
-            _checked(driver.cuLaunchKernel(kdual, (batch + 1) // 2, 1, 1, 256, 1, 1, 0, stream, args, 0))
         else:
             args = ((*ptrs, batch), _PTR3_INT_TYPES)
             _checked(driver.cuLaunchKernel(kwide, batch, 1, 1, 128, 1, 1, 0, stream, args, 0))

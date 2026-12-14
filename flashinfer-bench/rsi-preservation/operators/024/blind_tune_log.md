@@ -19,8 +19,10 @@
 | 0 | `gen0_seed` (`f21be247`, Triton+PTX) | 122697 | COMPLETED | false (5/7) | 0.476421 | 0.007164 | 3.360 | FAIL | 3.056 | 3.072 | FAIL | 23.296 | 25.690 | CUPTI empty activity sequence on B=6 (iter 4), B=79 (iter 30) |
 | 0 | `repo_baseline` (`e8fd7456`, NVRTC) | 122704 | COMPLETED | false (5/7) | 0.500303 | 0.003977 | 2.656 | 2.624 | 2.656 | FAIL | 2.720 | 19.770 | FAIL | CUPTI empty activity sequence on B=64 (iter 12), B=16254 (iter 24) |
 | 1 | `gen1_v3_nvrtc` | 122745 | COMPLETED | **true (7/7)** | **0.659938** | 0.005729 | 3.424 | 2.784 | 2.882 | 3.744 | 3.776 | 20.080 | 25.968 | Validated 7/7 WAF-safe NVRTC (`<=14KB`); promoted to repo |
-| 1 | `gen1_v2_nvrtc` | 122748 | PENDING_RESULT | - | - | - | - | - | - | - | - | - | - | Result at `2026-12-14T16:05:37Z` |
-| 1 | `gen1_v1_nvrtc` | 122754 | PENDING_RESULT | - | - | - | - | - | - | - | - | - | - | Result at `2026-12-14T16:36:54Z` |
+| 1 | `gen1_v2_nvrtc` | 122748 | COMPLETED | **true (7/7)** | 0.669721 | 0.005580 | 2.784 | 3.024 | 3.151 | 3.265 | 3.962 | 19.712 | 24.896 | 1-warp cluster DSMEM push_mbar small-B + pipelined 128t large-B |
+| 1 | `gen1_v1_nvrtc` | 122754 | COMPLETED | **true (7/7)** | 0.688453 | 0.005161 | 2.676 | 2.815 | 2.832 | 2.912 | 3.056 | 19.903 | 25.823 | 1-warp cluster DSMEM B=1..79 + 4-warp large-B streaming |
+| 2 | `gen2_v2` | 122813 | COMPLETED | **true (7/7)** | **0.695556** | **0.005097** | 2.752 | 2.721 | 2.816 | 2.976 | 2.976 | 19.488 | 24.560 | Zero-cluster 1-warp p8/p4/p2 + 256t SMEM weight cache large-B; promoted to repo |
+| 2 | `gen2_v3` | 122816 | COMPLETED | false (5/7) | 0.503717 | 0.006276 | **2.528** | **2.528** | FAIL | **2.720** | FAIL | 21.280 | 26.315 | CUPTI empty activity on B=34,79 (`rmsnorm_256_p2_0_0_0_10`); fast small-B (2.528us!) |
 
 ## Generation 1 Observations & Findings
 

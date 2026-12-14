@@ -25,3 +25,29 @@ Replaced Triton/Gluon completely with header-free NVRTC CUDA (`cuda.bindings.dri
    - `gen1_v3` (`large_direct_2row_prefetch` with `cp.async.bulk.prefetch.L2.global`) achieved the fastest times (`6.848 / 7.730 µs`), beating `v1`'s `cur/nxt` pipeline (`6.886 / 7.904 µs`) and `v2`'s 64-warp persistent kernel (`6.912 / 7.732 µs`).
 4. **Remaining gap to Rank #1 (`2.399 µs` geomean, `0.761979` SOL)**:
    - Even combining Gen 1 per-workload winners gives ~`3.49 µs` geomean, still ~`1.1 µs` slower than Rank #1. Next generation must target radical reductions in both small-batch cold-L2 latency (`2.62 µs -> <2.0 µs`) and large-batch HBM efficiency (`6.85/7.73 µs -> <5.5/6.2 µs`).
+
+## Gen 2 — Split-Output + Plain Cache + UBLKPF Exploration
+
+| Variant | Submission ID | Correct / Timed | Geomean (ms) | SOL Score | B=1 (µs) | B=7 (µs) | B=18 (µs) | B=32 (µs) | B=64 (µs) | B=539 (µs) | B=11949 (µs) | B=14521 (µs) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gen2_v1` | `122753` | `false` (`7/8`) | `0.003683` | `0.581274` | 2.592 | *err* | 2.647 | 2.779 | 2.816 | 2.946 | 7.376 | 7.888 |
+| `gen2_v2` | `122749` | `false` (`6/8`) | `0.003090` | `0.482572` | 2.240 | 2.551 | 2.686 | 2.688 | 2.816 | *err* | 7.489 | *err* |
+| `gen2_v3` | `122737` | `false` (`7/8`) | `0.003729` | `0.578187` | 2.688 | 2.672 | 2.928 | *err* | 2.896 | 3.216 | 6.752 | 7.584 |
+
+## Gen 3 — SMEM Spread + PDL/Cluster A/B + L2::256B (`M1/M2`)
+
+| Variant | Submission ID | Correct / Timed | Geomean (ms) | SOL Score | B=1 (µs) | B=7 (µs) | B=18 (µs) | B=32 (µs) | B=64 (µs) | B=539 (µs) | B=11949 (µs) | B=14521 (µs) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| `gen3_v1` | `123412` | `false` (`6/8`) | `0.003136` | `0.482015` | 2.512 | 2.463 | *err* | 2.672 | 2.752 | 3.008 | 6.944 | *err* |
+| `gen3_v2` | `123424` | `false` (`7/8`) | `0.003352` | `0.604501` | 2.288 | **2.336** | **2.401** | *err* | **2.473** | **2.935** | **6.736** | **7.584** |
+| **`gen3_v3`** | **`123419`** | **`true` (`8/8`)** | **`0.003392`** | **`0.667156`** | **2.208** | 2.528 | 2.592 | **2.622** | 2.752 | 3.039 | 6.976 | 7.921 |
+
+### Gen 3 Findings & B200 Hardware Takeaways
+1. **New Full-Coverage Best (`gen3_v3`, `0.667156` SOL, +0.01294 vs `gen1_v2`)**: Passed `8/8` cleanly with zero CUPTI drops and set a new `B=1` record (`2.208 µs`).
+2. **PDL + Cluster (`gen3_v2`) is a huge breakthrough on `B=7..64`**:
+   - Comparing `gen3_v2` (PDL + Cluster + `100 KiB` SMEM spread) against its clean non-PDL control `gen3_v3`:
+     - `B=7`: `2.336` vs `2.528 µs` (**-192 ns**)
+     - `B=18`: `2.401` vs `2.592 µs` (**-191 ns**)
+     - `B=64`: `2.473` vs `2.752 µs` (**-279 ns**)
+   - `gen3_v2` also set new records on `B=539` (`2.935 µs`) and `B=11949` (`6.736 µs`), tying `B=14521` (`7.584 µs`). Combined Gen 3 per-workload best geomean is now ~`3.16 µs` (~`0.69` SOL).
+3. **Next frontier (Gen 4)**: Extend PDL + Cluster to `B=539` and `B=1`, investigate why `B=11949/14521` still carry `~2.8 µs` fixed overhead above HBM roofline, and explore Cluster DSMEM split-read/split-write + deeper PDL overlap to close the remaining gap to Rank #1 (`2.399 µs`).

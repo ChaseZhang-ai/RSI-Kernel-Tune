@@ -1,158 +1,328 @@
-"""Destination-passing BF16 RMSNorm with a fixed hidden size of 512."""
+# SPDX-License-Identifier: Apache-2.0
+#
+# Pure-CUDA (NVRTC) BF16 RMSNorm (H=512, eps=1e-6) — Gen1 v2 (Max-Occupancy Mixed-Precision).
+# Adapted from FlashInfer-bench 022_rmsnorm_h512 & 025_rmsnorm_h4096 pure-CUDA architecture:
+# - Warp-per-row 256-bit memory operations inspired by QianQu's CompoundingKernel-Explorer
+#   FlashInfer/022_rmsnorm_h512/src/main.py.
+# - Pure NVRTC driver compilation, dynamic capability/SM discovery, and mixed-precision
+#   fma.rn.f32.bf16 / packed f32x2 idioms following RSI-Kernel-Tune sm_100 kernel designs.
 
-import triton
-from triton.experimental import gluon
-from triton.experimental.gluon import language as gl
-from triton.experimental.gluon.language import BlockedLayout, SliceLayout
+"""Standalone BF16 RMSNorm (hidden_size=512, eps=1e-6) with pure-NVRTC CUDA and DPS entry point."""
+
+import os
+from ctypes import c_int, c_int64, c_void_p
+from functools import lru_cache
+
+import torch
+from cuda.bindings import driver, nvrtc
+
+_CUDA = r"""
+using U16 = unsigned short;
+using U32 = unsigned int;
+using U64 = unsigned long long;
+
+__device__ __forceinline__ float warp_sum(float v) {
+    #pragma unroll
+    for (int d = 16; d > 0; d >>= 1) v += __shfl_xor_sync(0xffffffffu, v, d);
+    return v;
+}
+
+#if !defined(__CUDA_ARCH__) || __CUDA_ARCH__ >= 1000
+
+struct Vec8 { U32 x[8]; };
+struct Vec4 { U32 x[4]; };
+
+__device__ __forceinline__ float sumsq_bf16x2_mixed(U32 w, float acc) {
+    asm("{\n"
+        ".reg .b16 h0, h1;\n"
+        "mov.b32 {h0, h1}, %1;\n"
+        "fma.rn.f32.bf16 %0, h0, h0, %0;\n"
+        "fma.rn.f32.bf16 %0, h1, h1, %0;\n"
+        "}\n" : "+f"(acc) : "r"(w));
+    return acc;
+}
+
+template <int N>
+__device__ __forceinline__ float sumsq_mixed(const U32* v) {
+    float a0 = 0.0f, a1 = 0.0f;
+    #pragma unroll
+    for (int i = 0; i < N; i += 2) {
+        a0 = sumsq_bf16x2_mixed(v[i], a0);
+        a1 = sumsq_bf16x2_mixed(v[i + 1], a1);
+    }
+    return a0 + a1;
+}
+
+__device__ __forceinline__ U32 norm_word_mixed(U32 xw, U32 ww, U64 scale) {
+    U32 out;
+    asm("{\n"
+        ".reg .b16 x0, x1, w0, w1;\n"
+        ".reg .f32 p0, p1, z;\n"
+        ".reg .b64 pv, y;\n"
+        "mov.f32 z, 0F00000000;\n"
+        "mov.b32 {x0, x1}, %1;\n"
+        "mov.b32 {w0, w1}, %2;\n"
+        "fma.rn.f32.bf16 p0, x0, w0, z;\n"
+        "fma.rn.f32.bf16 p1, x1, w1, z;\n"
+        "mov.b64 pv, {p0, p1};\n"
+        "mul.rn.f32x2 y, pv, %3;\n"
+        "mov.b64 {p0, p1}, y;\n"
+        "cvt.rn.bf16x2.f32 %0, p1, p0;\n"
+        "}\n"
+        : "=r"(out) : "r"(xw), "r"(ww), "l"(scale));
+    return out;
+}
+
+__device__ __forceinline__ Vec8 ld256_keep(const U16* p) {
+    Vec8 v;
+    asm volatile("ld.global.nc.L1::evict_last.L2::evict_last.v8.u32 {%0,%1,%2,%3,%4,%5,%6,%7}, [%8];"
+                 : "=r"(v.x[0]), "=r"(v.x[1]), "=r"(v.x[2]), "=r"(v.x[3]),
+                   "=r"(v.x[4]), "=r"(v.x[5]), "=r"(v.x[6]), "=r"(v.x[7]) : "l"(p));
+    return v;
+}
+
+__device__ __forceinline__ Vec8 ld256_stream(const U16* p) {
+    Vec8 v;
+    asm volatile("ld.global.nc.L1::no_allocate.L2::evict_first.L2::128B.v8.u32 {%0,%1,%2,%3,%4,%5,%6,%7}, [%8];"
+                 : "=r"(v.x[0]), "=r"(v.x[1]), "=r"(v.x[2]), "=r"(v.x[3]),
+                   "=r"(v.x[4]), "=r"(v.x[5]), "=r"(v.x[6]), "=r"(v.x[7]) : "l"(p));
+    return v;
+}
+
+__device__ __forceinline__ void st256_stream(U16* p, const Vec8& v) {
+    asm volatile("st.global.L1::no_allocate.L2::evict_first.v8.u32 [%0], {%1,%2,%3,%4,%5,%6,%7,%8};"
+                 :: "l"(p), "r"(v.x[0]), "r"(v.x[1]), "r"(v.x[2]), "r"(v.x[3]),
+                    "r"(v.x[4]), "r"(v.x[5]), "r"(v.x[6]), "r"(v.x[7]) : "memory");
+}
+
+extern "C" __global__ __launch_bounds__(64)
+void small_2warp_mixed(const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y) {
+    const int tid = threadIdx.x;
+    const int col = tid * 8;
+    const size_t off = (size_t)blockIdx.x * 512 + col;
+    Vec4 xv, wv;
+    asm volatile("ld.global.nc.v4.u32 {%0,%1,%2,%3}, [%4];"
+                 : "=r"(xv.x[0]), "=r"(xv.x[1]), "=r"(xv.x[2]), "=r"(xv.x[3]) : "l"(x + off));
+    asm volatile("ld.global.nc.L1::evict_last.v4.u32 {%0,%1,%2,%3}, [%4];"
+                 : "=r"(wv.x[0]), "=r"(wv.x[1]), "=r"(wv.x[2]), "=r"(wv.x[3]) : "l"(w + col));
+    float s = warp_sum(sumsq_mixed<4>(xv.x));
+    __shared__ float sm[2];
+    if ((tid & 31) == 0) sm[tid >> 5] = s;
+    __syncthreads();
+    float inv = rsqrtf((sm[0] + sm[1]) * (1.0f / 512.0f) + 1.0e-6f);
+    U64 scale;
+    asm("mov.b64 %0, {%1, %1};" : "=l"(scale) : "r"(__float_as_uint(inv)));
+    #pragma unroll
+    for (int i = 0; i < 4; ++i) xv.x[i] = norm_word_mixed(xv.x[i], wv.x[i], scale);
+    asm volatile("st.global.v4.u32 [%0], {%1,%2,%3,%4};"
+                 :: "l"(y + off), "r"(xv.x[0]), "r"(xv.x[1]), "r"(xv.x[2]), "r"(xv.x[3]) : "memory");
+}
+
+extern "C" __global__ __launch_bounds__(64)
+void med_2warp_indep_mixed(const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y, int batch) {
+    const int warp = threadIdx.x >> 5;
+    const int lane = threadIdx.x & 31;
+    const int row = blockIdx.x * 2 + warp;
+    if (row >= batch) return;
+    const int col = lane * 16;
+    const size_t off = (size_t)row * 512 + col;
+    Vec8 xv = ld256_stream(x + off);
+    Vec8 wv = ld256_keep(w + col);
+    float s = warp_sum(sumsq_mixed<8>(xv.x));
+    float inv = rsqrtf(s * (1.0f / 512.0f) + 1.0e-6f);
+    U64 scale;
+    asm("mov.b64 %0, {%1, %1};" : "=l"(scale) : "r"(__float_as_uint(inv)));
+    #pragma unroll
+    for (int i = 0; i < 8; ++i) xv.x[i] = norm_word_mixed(xv.x[i], wv.x[i], scale);
+    st256_stream(y + off, xv);
+}
+
+extern "C" __global__ __launch_bounds__(128, 16)
+void large_persist_mixed_32reg(const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y, int batch) {
+    const int warp = threadIdx.x >> 5;
+    const int lane = threadIdx.x & 31;
+    const int col = lane * 16;
+    Vec8 wv = ld256_keep(w + col);
+    const int stride = gridDim.x * 4;
+    #pragma unroll 1
+    for (int r = blockIdx.x * 4 + warp; r < batch; r += stride) {
+        const size_t off = (size_t)r * 512 + col;
+        Vec8 xv = ld256_stream(x + off);
+        float s = warp_sum(sumsq_mixed<8>(xv.x));
+        float inv = rsqrtf(s * (1.0f / 512.0f) + 1.0e-6f);
+        U64 scale;
+        asm("mov.b64 %0, {%1, %1};" : "=l"(scale) : "r"(__float_as_uint(inv)));
+        #pragma unroll
+        for (int i = 0; i < 8; ++i) xv.x[i] = norm_word_mixed(xv.x[i], wv.x[i], scale);
+        st256_stream(y + off, xv);
+    }
+}
+
+#endif
+
+extern "C" __global__ __launch_bounds__(32)
+void fallback_strided(const U16* __restrict__ x, const U16* __restrict__ w, U16* __restrict__ y,
+                      long long xs0, long long xs1, long long ws0, long long ys0, long long ys1) {
+    const int lane = threadIdx.x;
+    const long long row = blockIdx.x;
+    float xv[16];
+    U16 wv[16];
+    float sq = 0.0f;
+    #pragma unroll
+    for (int i = 0; i < 16; ++i) {
+        int c = lane + i * 32;
+        U16 xb = x[row * xs0 + (long long)c * xs1];
+        wv[i] = w[(long long)c * ws0];
+        float xf = __int_as_float((U32)xb << 16);
+        xv[i] = xf;
+        sq = fmaf(xf, xf, sq);
+    }
+    float inv = rsqrtf(warp_sum(sq) * (1.0f / 512.0f) + 1.0e-6f);
+    #pragma unroll
+    for (int i = 0; i < 16; ++i) {
+        int c = lane + i * 32;
+        float wf = __int_as_float((U32)wv[i] << 16);
+        float out = (xv[i] * inv) * wf;
+        U16 ob;
+        asm("cvt.rn.bf16.f32 %0, %1;" : "=h"(ob) : "f"(out));
+        y[row * ys0 + (long long)c * ys1] = ob;
+    }
+}
+"""
+
+_ARGS_3PTR = (c_void_p, c_void_p, c_void_p)
+_ARGS_3PTR_INT = (c_void_p, c_void_p, c_void_p, c_int)
+_ARGS_FALLBACK = (
+    c_void_p, c_void_p, c_void_p,
+    c_int64, c_int64, c_int64, c_int64, c_int64,
+)
 
 
-# Reduction adapted from kernel_library/kernels/sol-example-triton-rmsnorm/kernel.py.
-@gluon.jit
-def _blocked(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,
-             WARP_COLS: gl.constexpr, VECTOR: gl.constexpr):
-    layout: gl.constexpr = BlockedLayout([1, VECTOR], [1, 32], [WARPS // WARP_COLS, WARP_COLS], [1, 0])
-    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))
-    cols = gl.arange(0, 512, layout=SliceLayout(0, layout))
-    offsets = rows[:, None] * 512 + cols[None, :]
-    valid = rows[:, None] < batch_size
-    # Keep the distributed layout explicit after global loads for fbtriton.
-    x = gl.permute(gl.load(hidden_states + offsets, valid, 0), (0, 1)).to(gl.float32)
-    w = gl.permute(gl.load(weight + cols, eviction_policy="evict_last"), (0,)).to(gl.float32)
-    inv_rms = gl.rsqrt(gl.sum(x * x, axis=1) * (1.0 / 512) + 1.0e-6)
-    result = ((x * inv_rms[:, None]) * w[None, :]).to(gl.bfloat16)
-    gl.store(output + offsets, result, valid)
-
-# Warp-per-row 256-bit memory operations are inspired by QianQu's
-# CompoundingKernel-Explorer FlashInfer/022_rmsnorm_h512/src/main.py.
-# https://huggingface.co/spaces/QianQu/CompoundingKernel-Explorer/tree/main/kernels/FlashInfer/022_rmsnorm_h512
-# Each register holds two BF16 values. Bit shifts widen to two FP32 values,
-# which can be multiplied and accumulated in packed FP32 registers.
-def _read_activation_ptx(cache_modifier):
-    words = ", ".join(f"${i}" for i in range(8))
-    lines = [
-        "{",
-        ".reg .b32 lo, hi;",
-        ".reg .b64 pair, a, b;",
-        ".reg .f32 l, h;",
-        f"ld.global{cache_modifier}.v8.u32 {{{words}}}, [$9];",
-    ]
-    for i in range(8):
-        lines.extend([f"shl.b32 lo, ${i}, 16;", f"and.b32 hi, ${i}, 0xffff0000;",
-                      "mov.b64 pair, {lo, hi};"])
-        acc = "a" if i % 2 == 0 else "b"
-        if i < 2:
-            lines.append(f"mul.rn.f32x2 {acc}, pair, pair;")
-        else:
-            lines.append(f"fma.rn.f32x2 {acc}, pair, pair, {acc};")
-    lines += ["add.rn.f32x2 a, a, b;", "mov.b64 {l, h}, a;", "add.rn.f32 $8, l, h;", "}"]
-    return "\n".join(lines)
+def _checked(result):
+    code, *values = result
+    if int(code):
+        raise RuntimeError(f"CUDA operation failed with {code}")
+    return values[0] if len(values) == 1 else values
 
 
-def _store_ptx():
-    words = ", ".join(f"out{i}" for i in range(8))
-    lines = [
-        "{",
-        ".reg .pred valid;",
-        ".reg .b32 lo, hi, out<8>;",
-        ".reg .b64 x, w, inv, y;",
-        ".reg .f32 l, h;",
-        "mov.b32 $0, 0;",
-        "setp.ne.u32 valid, $19, 0;",
-        "mov.b64 inv, {$17, $17};",
-    ]
-    for i in range(8):
-        lines += [
-            f"shl.b32 lo, ${i + 1}, 16;",
-            f"and.b32 hi, ${i + 1}, 0xffff0000;",
-            "mov.b64 x, {lo, hi};",
-            f"shl.b32 lo, ${i + 9}, 16;",
-            f"and.b32 hi, ${i + 9}, 0xffff0000;",
-            "mov.b64 w, {lo, hi};",
-            "mul.rn.f32x2 y, x, inv;",
-            "mul.rn.f32x2 y, y, w;",
-            "mov.b64 {l, h}, y;",
-            f"cvt.rn.bf16x2.f32 out{i}, h, l;",
-        ]
-    lines += [f"@valid st.global.v8.u32 [$18], {{{words}}};", "}"]
-    return "\n".join(lines)
+@lru_cache(maxsize=None)
+def _props_sm_count(device_idx: int) -> int:
+    return torch.cuda.get_device_properties(device_idx).multi_processor_count
 
 
-_READ_DEFAULT = gl.constexpr(_read_activation_ptx(""))
-_READ_STREAMING = gl.constexpr(_read_activation_ptx(".nc.L1::no_allocate"))
-_STORE = gl.constexpr(_store_ptx())
-_WORDS = gl.constexpr((gl.uint32,) * 8)
-_ACTIVATION_TYPES = gl.constexpr((gl.uint32,) * 8 + (gl.float32,))
-_LOAD_CONSTRAINTS = gl.constexpr("=r," * 8 + "l")
-_STORE_CONSTRAINTS = gl.constexpr("=r," + "r," * 16 + "f,l,r")
+def _sm_count(device_idx: int) -> int:
+    props_sms = _props_sm_count(device_idx)
+    env_sms = os.environ.get("FK_TARGET_SMS")
+    if env_sms:
+        try:
+            return max(1, min(props_sms, int(env_sms)))
+        except ValueError:
+            pass
+    return props_sms
 
 
-@gluon.jit
-def _activation(pointer, STREAM: gl.constexpr):
-    if STREAM:
-        asm: gl.constexpr = _READ_STREAMING
+@lru_cache(maxsize=None)
+def _compile(major: int, minor: int, context: int):
+    program = _checked(nvrtc.nvrtcCreateProgram(_CUDA.encode(), b"rmsnorm_h512_v2.cu", 0, [], []))
+    try:
+        flags = [f"--gpu-architecture=sm_{major}{minor}".encode(), b"--std=c++17"]
+        if int(nvrtc.nvrtcCompileProgram(program, len(flags), flags)[0]):
+            log = bytearray(_checked(nvrtc.nvrtcGetProgramLogSize(program)))
+            _checked(nvrtc.nvrtcGetProgramLog(program, log))
+            raise RuntimeError(log.decode(errors="replace").strip("\x00"))
+        cubin = bytearray(_checked(nvrtc.nvrtcGetCUBINSize(program)))
+        _checked(nvrtc.nvrtcGetCUBIN(program, cubin))
+    finally:
+        _checked(nvrtc.nvrtcDestroyProgram(program))
+    module = _checked(driver.cuModuleLoadData(cubin))
+    fallback_k = _checked(driver.cuModuleGetFunction(module, b"fallback_strided"))
+    if major >= 10:
+        small_k = _checked(driver.cuModuleGetFunction(module, b"small_2warp_mixed"))
+        med_k = _checked(driver.cuModuleGetFunction(module, b"med_2warp_indep_mixed"))
+        large_k = _checked(driver.cuModuleGetFunction(module, b"large_persist_mixed_32reg"))
     else:
-        asm: gl.constexpr = _READ_DEFAULT
-    return gl.inline_asm_elementwise(
-        asm, constraints="=r," * 8 + "=f,l", args=[pointer],
-        dtype=_ACTIVATION_TYPES, is_pure=True, pack=1,
-    )
-
-
-@gluon.jit
-def _weight(pointer):
-    return gl.inline_asm_elementwise(
-        "ld.global.nc.v8.u32 {$0, $1, $2, $3, $4, $5, $6, $7}, [$8];",
-        constraints=_LOAD_CONSTRAINTS, args=[pointer], dtype=_WORDS, is_pure=True, pack=1,
-    )
-
-
-@gluon.jit
-def _write(x, w, inv, pointer, valid):
-    gl.inline_asm_elementwise(
-        _STORE, constraints=_STORE_CONSTRAINTS,
-        args=[x[0], x[1], x[2], x[3], x[4], x[5], x[6], x[7],
-              w[0], w[1], w[2], w[3], w[4], w[5], w[6], w[7],
-              inv, pointer, valid.to(gl.uint32)],
-        dtype=gl.uint32, is_pure=False, pack=1,
-    )
-
-
-@gluon.jit
-def _packed(hidden_states, weight, output, batch_size, ROWS: gl.constexpr, WARPS: gl.constexpr,
-           READ_STREAM: gl.constexpr):
-    layout: gl.constexpr = BlockedLayout([1, 1], [1, 32], [WARPS, 1], [1, 0])
-    rows = gl.program_id(0) * ROWS + gl.arange(0, ROWS, layout=SliceLayout(1, layout))
-    cols = gl.arange(0, 32, layout=SliceLayout(0, layout)) * 16
-    input_offsets = gl.minimum(rows[:, None], batch_size - 1) * 512 + cols[None, :]
-    a, b, c, d, e, f, g, h, lane_sums = _activation(hidden_states + input_offsets, READ_STREAM)
-    w = _weight(weight + cols)
-    inv = gl.rsqrt(gl.sum(lane_sums, axis=1) * (1.0 / 512) + 1.0e-6)
-    output_offsets = rows[:, None] * 512 + cols[None, :]
-    ww = (w[0][None, :], w[1][None, :], w[2][None, :], w[3][None, :],
-          w[4][None, :], w[5][None, :], w[6][None, :], w[7][None, :])
-    _write((a, b, c, d, e, f, g, h), ww, inv[:, None], output + output_offsets,
-           rows[:, None] < batch_size)
-
+        small_k = med_k = large_k = None
+    return module, small_k, med_k, large_k, fallback_k
 
 
 def run(hidden_states, weight, output):
-    batch = hidden_states.shape[0]
+    """Compute BF16 RMSNorm (hidden_size=512, eps=1e-6) into pre-allocated output."""
+    batch = int(hidden_states.shape[0])
     if batch == 0:
         return
-    if batch <= 64:
-        _blocked[(batch,)](hidden_states, weight, output, batch, 1, 4, 4, 8, num_warps=4)
-        return
 
-    # The 256-bit instructions require 32-byte aligned pointers.
-    if (hidden_states.data_ptr() | weight.data_ptr() | output.data_ptr()) & 31:
-        _blocked[(triton.cdiv(batch, 4),)](
-            hidden_states, weight, output, batch, 4, 4, 1, 8, num_warps=4,
+    x, w, y = hidden_states, weight, output
+    x_ptr, w_ptr, y_ptr = x.data_ptr(), w.data_ptr(), y.data_ptr()
+    device = y.device
+
+    with torch.cuda.device(device):
+        stream = torch.cuda.current_stream(device).cuda_stream
+        context = int(_checked(driver.cuCtxGetCurrent()))
+        major, minor = torch.cuda.get_device_capability(device)
+        _, small_k, med_k, large_k, fallback_k = _compile(major, minor, context)
+
+        fast_ok = (
+            major >= 10
+            and x.dtype == torch.bfloat16
+            and w.dtype == torch.bfloat16
+            and y.dtype == torch.bfloat16
+            and x.ndim == 2
+            and w.ndim == 1
+            and y.ndim == 2
+            and x.shape[1] == 512
+            and w.shape[0] == 512
+            and y.shape == x.shape
+            and x.is_contiguous()
+            and w.is_contiguous()
+            and y.is_contiguous()
+            and ((x_ptr | w_ptr | y_ptr) & 31) == 0
         )
-        return
 
-    # At medium batch sizes four rows expose more CTAs. At larger sizes,
-    # each warp handles two rows and reuses its weight fragment.
-    rows = 4 if batch <= 1024 else 8
-    _packed[(triton.cdiv(batch, rows),)](
-        hidden_states, weight, output, batch, rows, 4, batch <= 1024, num_warps=4,
-    )
+        if not fast_ok:
+            _checked(
+                driver.cuLaunchKernel(
+                    fallback_k,
+                    batch, 1, 1,
+                    32, 1, 1,
+                    0, stream,
+                    (
+                        (
+                            x_ptr, w_ptr, y_ptr,
+                            x.stride(0), x.stride(1),
+                            w.stride(0),
+                            y.stride(0), y.stride(1),
+                        ),
+                        _ARGS_FALLBACK,
+                    ),
+                    0,
+                )
+            )
+            return
+
+        if batch <= 64:
+            kernel = small_k
+            grid_x = batch
+            threads = 64
+            args = ((x_ptr, w_ptr, y_ptr), _ARGS_3PTR)
+        elif batch <= 1024:
+            kernel = med_k
+            grid_x = (batch + 1) // 2
+            threads = 64
+            args = ((x_ptr, w_ptr, y_ptr, batch), _ARGS_3PTR_INT)
+        else:
+            device_idx = device.index if device.index is not None else torch.cuda.current_device()
+            sm_count = _sm_count(device_idx)
+            kernel = large_k
+            grid_x = min(sm_count * 16, (batch + 3) // 4)
+            threads = 128
+            args = ((x_ptr, w_ptr, y_ptr, batch), _ARGS_3PTR_INT)
+
+        _checked(
+            driver.cuLaunchKernel(
+                kernel,
+                grid_x, 1, 1,
+                threads, 1, 1,
+                0, stream,
+                args, 0,
+            )
+        )

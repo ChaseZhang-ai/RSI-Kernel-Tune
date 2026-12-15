@@ -10,7 +10,9 @@
 | Baseline | Triton `106239` | 106239 | `true` (8/8) | `0.778375` | — | Starting repo `submission.py` |
 | 2026-12-14 | `gen3_v3c` | 123513 | `true` (8/8) | `0.780778` | `7.726` | First 8/8 NVRTC improvement over repo baseline (`+0.002403`) |
 | 2026-12-15 | `gen4_v3` | 123712 | `true` (8/8) | `0.798120` | `6.893` | Beat campaign best `0.788612`; `B=7` 2.624 µs, `B=18` 2.720 µs |
-| 2026-12-15 | `gen5_v1` | 124048 | `true` (8/8) | **`0.805308`** | **`6.628`** | New all-time best (`+0.007188`); `B=64` 2.991 µs (first sub-3 µs!), `B=32` 2.800 µs |
+| 2026-12-15 | `gen5_v1` | 124048 | `true` (8/8) | `0.805308` | `6.628` | `+0.007188`; `B=64` 2.991 µs, `B=32` 2.800 µs |
+| 2026-12-15 | `gen6_v2` | 124110 | `true` (8/8) | `0.808145` | `6.814` | `B=539` NEW BEST `5.568 µs` (`0.7719` SOL, `med_448_p1_clean`) |
+| 2026-12-15 | `gen6_v3` | 124109 | `true` (8/8) | **`0.815058`** | **`6.557`** | New all-time best (`+0.009750`); `B=7` 2.593 µs, `B=64` 2.944 µs, `pipe2_224_rev` 54.50/64.90 µs |
 
 ## Per-Workload B200 Telemetry (Gen 4 – Gen 5)
 | Workload `B` | `gen4_v1` (123643) | `gen4_v2` (123688) | `gen4_v3` (123712) | `gen5_v1` (124048) | `gen5_v2` (124030) | Best Observed (`µs` / SOL) |
@@ -51,3 +53,7 @@
    - **`pipe2_448_rev` (`gen5_v1`)** was `+3.2–3.7 µs` slower than 1-row `large_224_clean` (`57.20 / 67.84 µs` vs `54.02 / 64.16 µs`), confirming 2-row 448t register/barrier overhead hurts HBM3e throughput vs lean 1-row `224t`.
    - **Medium (`B=539`)**: Deduplicating pre-wait `x`/`w` prefetch recovered `med_224_p1_clean` to `5.824 µs` (`0.7579`) vs `med_128_clean` `6.400 µs` (`0.7283`) and Gen 4's `7.0–8.3 µs`.
    - **Small (`B=1..64`)**: Wide GPC cluster (`sm=49152`) strictly beats cluster-free (`cl=1, sm=0`) across all small batches (`B=1`: `2.432` vs `2.785 µs`, `B=64`: **`2.991 µs` / `0.8250` NEW BEST** vs `3.104 µs`).
+8. **Gen 6 Takeaways (`124109` `gen6_v3`, `124110` `gen6_v2`, `124115` `gen6_v1`)**:
+   - **Small (`B=1..64`)**: Pure `224t` wide-cluster + exit `PDL_L` (`gen6_v3`) set new records on **`B=7` (`2.593 µs` / `0.8530`)** and **`B=64` (`2.944 µs` / `0.8279`)**; post-`rcta` `PDL_L` (`gen6_v1`) set new records on **`B=18` (`2.704 µs` / `0.8377`)** and **`B=32` (`2.767 µs` / `0.8345`)**. Meanwhile `small896_p1` (`grid=B`, `gen6_v2`) regressed `B=18/32/64` to `3.17–3.39 µs`, proving `Parts > 1` wide-cluster is strictly superior.
+   - **Medium (`B=539`)**: **`med_448_p1_clean`** (`448t`, 1-wave at 4 CTAs/SM, `cl=1, sm=0, PDL=1`, `gen6_v2`) set a **new all-time best `5.568 µs` (`0.7719` SOL)**, beating `med_224_p1_clean` (`5.824 µs`), `med_pipe2_448` (`6.543 µs`), and `med_224_p2_nocluster` (`6.800 µs`).
+   - **Large (`B=11949, 14521`)**: `pipe2_224_rev` (`54.495 / 64.895 µs`) beat `large_448_clean` (`55.424 / 66.008 µs`) and `pipe4_448_rev` (`77.360 µs`, register spill), while 1-row `large_224_clean` (`54.019 / 64.159 µs`) remains the fastest large kernel.

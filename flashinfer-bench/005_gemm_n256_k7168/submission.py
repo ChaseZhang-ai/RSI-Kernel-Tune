@@ -1,281 +1,246 @@
 # SPDX-License-Identifier: Apache-2.0
-"""FP16 GEMM (005_gemm_n256_k7168). Small-M reduction inspired by QianQu's
-CompoundingKernel Explorer; Gluon tcgen05 draws on RSI-Kernel-Tune GEMMs."""
-from ctypes import c_int, c_void_p
+"""FP16 GEMM 005_gemm_n256_k7168 (NVRTC PTX tcgen05 cta_group::1 + DSMEM).
+Small-M DSMEM: QianQu CompoundingKernel Explorer; TMA/tcgen05: RSI-Kernel-Tune.
+"""
+from ctypes import CDLL,POINTER as P,addressof as ao,c_byte,c_int as ci,c_uint32 as u32,c_uint64 as u64,c_void_p as vp
 from functools import lru_cache
-import inspect
-import torch, triton as tr, triton.language as tl
-from cuda.bindings import driver as dr, nvrtc as nv
-from triton.experimental import gluon
-from triton.experimental.gluon import language as gl
-from triton.experimental.gluon.language.nvidia import blackwell as bw
-from triton.experimental.gluon.language.nvidia.hopper import fence_async_shared as fas, mbarrier as mb, tma
-from triton.experimental.gluon.nvidia.hopper import TensorDescriptor as GD
+import torch,triton,triton.language as tl
+from cuda.bindings import driver as D,nvrtc as N
 
-_CUDA = r"""
+_CUDA=r"""
 #define DI __device__ __forceinline__
 #define UR _Pragma("unroll")
+#define AV asm volatile
+#define A0(s) AV(s:::"memory")
 #define F(i,n) UR for(int i=0;i<(n);++i)
-#define LD(op) asm("ld.global.nc." op ".v8.b32 {%0,%1,%2,%3,%4,%5,%6,%7},[%8];":"=r"(v.x[0]),"=r"(v.x[1]),"=r"(v.x[2]),"=r"(v.x[3]),"=r"(v.x[4]),"=r"(v.x[5]),"=r"(v.x[6]),"=r"(v.x[7]):"l"(p))
-using U32=unsigned int; using U64=unsigned long long; using H=unsigned short;
-constexpr int K=7168,N=256;
-struct V{U32 x[8];};
-struct alignas(16) F4{float x,y,z,w; DI void add(const F4& r){x+=r.x;y+=r.y;z+=r.z;w+=r.w;}};
-template<bool W,bool L=false> DI V ld32(const H* p){V v;if constexpr(W&&L){LD("L1::no_allocate.L2::256B");}else if constexpr(W){LD("L1::no_allocate.L2::128B");}else{LD("L1::evict_last");}return v;}
-DI void m2(float& a,float& b,U32 x,U32 y){asm("{.reg .b16 a0,a1,b0,b1;mov.b32 {a0,a1},%2;mov.b32 {b0,b1},%3;fma.rn.f32.f16 %0,a0,b0,%0;fma.rn.f32.f16 %1,a1,b1,%1;}":"+f"(a),"+f"(b):"r"(x),"r"(y));}
-DI U32 sp(const void* p){return static_cast<U32>(__cvta_generic_to_shared(p));}
-DI U32 mp(const void* p,U32 r){U32 o;asm("mapa.shared::cluster.u32 %0,%1,%2;":"=r"(o):"r"(sp(p)),"r"(r));return o;}
-DI void arm(U64* b,U32 n){U32 a=sp(b);asm volatile("mbarrier.init.shared::cta.b64 [%0],1;fence.mbarrier_init.release.cluster;mbarrier.arrive.expect_tx.shared::cta.b64 _,[%0],%1;"::"r"(a),"r"(n):"memory");}
-DI void ca(){asm volatile("barrier.cluster.arrive.aligned;":::"memory");}
-DI void cw(){asm volatile("barrier.cluster.wait.acquire.aligned;":::"memory");}
-DI void st4(H* p,const F4& v){U32 l,h;asm("cvt.rn.f16x2.f32 %0,%1,%2;":"=r"(l):"f"(v.y),"f"(v.x));asm("cvt.rn.f16x2.f32 %0,%1,%2;":"=r"(h):"f"(v.w),"f"(v.z));asm volatile("st.global.v2.b32 [%0],{%1,%2};"::"l"(p),"r"(l),"r"(h):"memory");}
-DI void mma(float(&c)[4],U32 a0,U32 a1,U32 a2,U32 a3,U32 b0,U32 b1){asm("mma.sync.aligned.m16n8k16.row.col.f32.f16.f16.f32 {%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};":"+f"(c[0]),"+f"(c[1]),"+f"(c[2]),"+f"(c[3]):"r"(a0),"r"(a1),"r"(a2),"r"(a3),"r"(b0),"r"(b1));}
-__global__ __launch_bounds__(224,2) void gemv_1_7(const H* __restrict__ A,const H* __restrict__ B,H* __restrict__ C,int){
-__shared__ float pt[7];
-int tid=threadIdx.x,k0=16*tid,k1=k0+3584,w0=blockIdx.x;
-V a0=ld32<false>(A+k0),a1=ld32<false>(A+k1),b0=ld32<true,true>(B+(U64)w0*K+k0),b1=ld32<true,true>(B+(U64)w0*K+k1);
-float c0=0,c1=0,c2=0,c3=0;
-F(i,8){m2(c0,c1,a0.x[i],b0.x[i]);m2(c2,c3,a1.x[i],b1.x[i]);}
-float v=(c0+c1)+(c2+c3);
-UR for(int o=16;o>=1;o>>=1)v+=__shfl_down_sync(0xffffffffu,v,o);
-if((tid&31)==0)pt[tid>>5]=v;
-__syncthreads();
-if(tid==0){float s=0;F(w,7)s+=pt[w];H h;asm("cvt.rn.f16.f32 %0,%1;":"=h"(h):"f"(s));C[w0]=h;}
-}
-template<int TM,int TN,int CL,int W,bool SW=false>
-__global__ __cluster_dims__(CL,1,1) __launch_bounds__(32*W,1)
-void gemm_cl(const H* __restrict__ A,const H* __restrict__ B,H* __restrict__ C,int m){
-constexpr int PN=TN+8,G=TM*TN/4,PO=(G+CL-1)/CL,KPR=K/CL,KPW=KPR/W,MM=SW?TN/16:TM/16,MN=SW?TM/8:TN/8;
-static_assert(K==KPW*W*CL&&KPW%64==0&&G<=32*W);
-int grp=blockIdx.x/CL,rk=blockIdx.x%CL,m0=blockIdx.y*TM,n0=grp*TN,tid=threadIdx.x;
-int wp=tid>>5,g=(tid&31)>>2,t=tid&3,k=((rk+grp)%CL)*KPR+wp*KPW+t*16;
-int os=rk*PO,vg=min(m-m0,TM)*(TN/4),oe=min(os+PO,vg),rot=os<vg?os:0;
-__shared__ __align__(8) U64 bar;
-extern __shared__ __align__(16) unsigned char sh[];
-auto red=reinterpret_cast<float(*)[TM][PN]>(sh);
-__shared__ F4 pt[CL][PO];
-float acc[MM][MN][4]={};
-UR for(int st=0;st<KPW;st+=64){
-V a[TM/8],b[TN/8];
-F(j,TN/8)b[j]=ld32<true>(B+(U64)(n0+j*8+g)*K+k+st);
-F(i,TM/8){int r=m0+i*8+g;a[i]=r<m?ld32<false>(A+(U64)r*K+k+st):V{};}
-if(st==0){if(tid==0&&os<oe)arm(&bar,(U32)(oe-os)*(U32)(CL-1)*16u);__syncthreads();ca();}
-F(i,MM)F(j,MN){const V &l0=SW?b[2*i]:a[2*i],&l1=SW?b[2*i+1]:a[2*i+1],&rh=SW?a[j]:b[j];UR for(int w=0;w<8;w+=2)mma(acc[i][j],l0.x[w],l1.x[w],l0.x[w+1],l1.x[w+1],rh.x[w],rh.x[w+1]);}
-}
-F(i,MM)F(j,MN)F(l,4){int r=i*16+g+8*(l>>1),c=j*8+2*t+(l&1);if constexpr(SW)red[wp][c][r]=acc[i][j][l];else red[wp][r][c]=acc[i][j][l];}
-__syncthreads();cw();
-F4 own{};
-if(tid<vg){
-int i=tid+rot;if(i>=vg)i-=vg;
-int r=i/(TN/4),c=(i%(TN/4))*4,ow=i/PO;
-F4 s{};F(w,W)s.add(*reinterpret_cast<const F4*>(&red[w][r][c]));
-if(ow==rk)own=s;
-else asm volatile("st.async.shared::cluster.mbarrier::complete_tx::bytes.v4.b32 [%0],{%1,%2,%3,%4},[%5];"::"r"(mp(&pt[rk][i%PO],(U32)ow)),"f"(s.x),"f"(s.y),"f"(s.z),"f"(s.w),"r"(mp(&bar,(U32)ow)):"memory");
-}
-if(tid<oe-os){
-asm volatile("{.reg .pred r;L:mbarrier.test_wait.parity.acquire.cluster.shared::cta.b64 r,[%0],0;@!r bra L;}"::"r"(sp(&bar)):"memory");
-F(p,CL)if(p!=rk)own.add(pt[p][tid]);
-int i=os+tid;st4(C+(U64)(m0+i/(TN/4))*N+n0+(i%(TN/4))*4,own);
-}
-__syncthreads();ca();cw();
-}
-__global__ __launch_bounds__(448,2)
-void gemm_nc(const H* __restrict__ A,const H* __restrict__ B,H* __restrict__ C,int m){
-int m0=blockIdx.y*16,n0=blockIdx.x*8,tid=threadIdx.x,wp=tid>>5,g=(tid&31)>>2,t=tid&3,k=wp*512+t*16;
-__shared__ __align__(16) float red[14][16][16];
-float c[4]={};
-UR for(int st=0;st<512;st+=64){
-V b=ld32<true>(B+(U64)(n0+g)*K+k+st);
-int r0=m0+g,r1=r0+8;
-V a0=r0<m?ld32<false>(A+(U64)r0*K+k+st):V{},a1=r1<m?ld32<false>(A+(U64)r1*K+k+st):V{};
-UR for(int w=0;w<8;w+=2)mma(c,a0.x[w],a1.x[w],a0.x[w+1],a1.x[w+1],b.x[w],b.x[w+1]);
-}
-F(l,4)red[wp][g+8*(l>>1)][2*t+(l&1)]=c[l];
-__syncthreads();
-if(tid<32){int r=tid>>1,col=(tid&1)*4;if(m0+r<m){F4 s{};F(w,14)s.add(*reinterpret_cast<const F4*>(&red[w][r][col]));st4(C+(U64)(m0+r)*N+n0+col,s);}}
-}
+#define IC if constexpr
+#define SH __shared__
+#define SY __syncthreads()
+#define SW __syncwarp()
+#define SA ".sync.aligned"
+#define SC ".shared::cluster"
+#define ST ".shared::cta"
+#define MB "mbarrier"
+#define TG "tcgen05."
+#define CB "cp.async.bulk."
+#define GM const __grid_constant__ M
+#define TB (*(volatile U*)&th)
+#define FU __float_as_uint
+#define UF __uint_as_float
+#define LD32(o,v,p) asm(o ".v8.b32 {%0,%1,%2,%3,%4,%5,%6,%7},[%8];":"=r"(v.x[0]),"=r"(v.x[1]),"=r"(v.x[2]),"=r"(v.x[3]),"=r"(v.x[4]),"=r"(v.x[5]),"=r"(v.x[6]),"=r"(v.x[7]):"l"(p))
+#define MBW(s,b,p) AV("{.reg .pred q;W:" MB ".try_wait.parity.acquire." s ST ".b64 q,[%0],%1;@!q bra W;}"::"r"(su(b)),"r"(p):"memory")
+#define MC(b,p) MBW("cluster",b,p)
+#define MT(b,p) MBW("cta",b,p)
+#define U1 _Pragma("unroll 1")
+#define B1 A0("bar.sync 1,128;")
+#define MBA(b) AV(MB ".arrive" ST ".b64 _,[%0];"::"r"(su(b)):"memory")
+#define O(k) "=r"((v)[k])
+#define O8(k) O(k),O(k+1),O(k+2),O(k+3),O(k+4),O(k+5),O(k+6),O(k+7)
+#define TML32(a,v) AV(TG "ld" SA ".32x32b.x32.b32 {%0,%1,%2,%3,%4,%5,%6,%7,%8,%9,%10,%11,%12,%13,%14,%15,%16,%17,%18,%19,%20,%21,%22,%23,%24,%25,%26,%27,%28,%29,%30,%31},[%32];":O8(0),O8(8),O8(16),O8(24):"r"(a):"memory")
+#define TLD(d,t,x,y,b) AV(CB "tensor.2d" SC ".global.tile." MB "::complete_tx::bytes [%0],[%1,{%2,%3}],[%4];"::"r"(d),"l"(t),"r"(x),"r"(y),"r"(b):"memory")
+#define TMMA(d,a,b,i,c) AV("{.reg .pred p;setp.ne.b32 p,%4,0;" TG "mma.cta_group::1.kind::f16 [%0],%1,%2,%3,p;}"::"r"(d),"l"(a),"l"(b),"r"(i),"r"((U)(c)):"memory")
+#define TALL(n) AV(TG "alloc.cta_group::1" SA ST ".b32 [%0],%1;" TG "relinquish_alloc_permit.cta_group::1" SA ";"::"r"(su(&th)),"r"(n):"memory")
+#define TDE(t,n) AV(TG "dealloc.cta_group::1" SA ".b32 %0,%1;"::"r"(t),"r"(n):"memory")
+#define MBI(b,c) AV(MB ".init" ST ".b64 [%0],%1;"::"r"(su(b)),"r"(c):"memory")
+#define MBTX(b,n) AV(MB ".arrive.expect_tx" ST ".b64 _,[%0],%1;"::"r"(su(b)),"r"(n):"memory")
+#define CA A0("barrier.cluster.arrive.relaxed.aligned;")
+#define CW A0("barrier.cluster.wait.acquire.aligned;")
+#define TFB A0(TG "fence::before_thread_sync;")
+#define TFA A0(TG "fence::after_thread_sync;")
+#define TWL A0(TG "wait::ld" SA ";")
+#define PF(p) AV("prefetch.tensormap [%0];"::"l"(p):"memory")
+#define SG2(p,a,b) AV("st.global.v2.b32 [%0],{%1,%2};"::"l"(p),"r"(a),"r"(b):"memory")
+#define SG4(p,a,b,c,d) AV("st.global.v4.b32 [%0],{%1,%2,%3,%4};"::"l"(p),"r"(a),"r"(b),"r"(c),"r"(d):"memory")
+#define TCM1(b) AV(TG "commit.cta_group::1." MB "::arrive::one" SC ".b64 [%0];"::"r"(su(b)):"memory")
+using U=unsigned;using L=unsigned long long;using H=unsigned short;
+constexpr int K=7168,N=256;constexpr U HI=0x40004040u;
+struct alignas(64) M{L b[16];};
+struct V{U x[8];};
+struct alignas(16) Q{float x,y,z,w;DI void a(const Q&r){x+=r.x;y+=r.y;z+=r.z;w+=r.w;}};
+DI U su(const void*p){return(U)__cvta_generic_to_shared(p);}
+DI U dl(U s){return((s>>4)&0x3FFFu)|(1u<<16);}
+DI U mp(U a,U r){U d;asm("mapa" SC ".u32 %0,%1,%2;":"=r"(d):"r"(a),"r"(r));return d;}
+DI U e1(){U p;AV("{.reg .b32 x;.reg .pred q;elect.sync x|q,%1;selp.b32 %0,1,0,q;}":"=r"(p):"r"(~0u));return p;}
+DI U pk(float a,float b){U r;asm("cvt.rn.f16x2.f32 %0,%2,%1;":"=r"(r):"f"(a),"f"(b));return r;}
+template<int W>DI V ld(const H*p){V v;IC(W)LD32("ld.global.nc.L1::no_allocate.L2::256B",v,p);else LD32("ld.global.nc.L1::evict_last",v,p);return v;}
+DI void m2(float&a,float&b,U x,U y){asm("{.reg .b16 a0,a1,b0,b1;mov.b32 {a0,a1},%2;mov.b32 {b0,b1},%3;fma.rn.f32.f16 %0,a0,b0,%0;fma.rn.f32.f16 %1,a1,b1,%1;}":"+f"(a),"+f"(b):"r"(x),"r"(y));}
+DI void s4(U d,U a,U b,U c,U e,U m){AV("st.async" SC "." MB "::complete_tx::bytes.v4.b32 [%0],{%1,%2,%3,%4},[%5];"::"r"(d),"r"(a),"r"(b),"r"(c),"r"(e),"r"(m):"memory");}
+DI void mm(float*d,const V&l0,const V&l1,const V&rh){UR for(int w=0;w<8;w+=2)asm("mma" SA ".m16n8k16.row.col.f32.f16.f16.f32 {%0,%1,%2,%3},{%4,%5,%6,%7},{%8,%9},{%0,%1,%2,%3};":"+f"(d[0]),"+f"(d[1]),"+f"(d[2]),"+f"(d[3]):"r"(l0.x[w]),"r"(l1.x[w]),"r"(l0.x[w+1]),"r"(l1.x[w+1]),"r"(rh.x[w]),"r"(rh.x[w+1]));}
+DI void arm(L*b,U n){MBI(b,1);A0("fence.mbarrier_init.release.cluster;");MBTX(b,n);}
+
+__global__ __launch_bounds__(224,2)
+void gemv(const H*A,const H*B,H*C,int){
+SH float pt[7];int x=threadIdx.x,w0=blockIdx.x,k0=16*x,k1=k0+3584;
+V a0=ld<0>(A+k0),a1=ld<0>(A+k1),b0=ld<1>(B+(L)w0*K+k0),b1=ld<1>(B+(L)w0*K+k1);
+float s0=0,s1=0,s2=0,s3=0;
+F(i,8){m2(s0,s1,a0.x[i],b0.x[i]);m2(s2,s3,a1.x[i],b1.x[i]);}
+float r=(s0+s1)+(s2+s3);
+UR for(int o=16;o>=1;o>>=1)r+=__shfl_down_sync(~0u,r,o);
+if((x&31)==0)pt[x>>5]=r;
+SY;if(x==0){float u=0.f;F(w,7)u+=pt[w];H h;asm("cvt.rn.f16.f32 %0,%1;":"=h"(h):"f"(u));C[w0]=h;}}
+
+template<int TM,int TN,int C_,int W,int Sw>__global__ __cluster_dims__(C_,1,1) __launch_bounds__(32*W,2)
+void gcl(const H*A,const H*B,H*C,int m){
+constexpr int PN=TN+8,Q4=TN/4,G=TM*Q4,PO=(G+C_-1)/C_,KR=K/C_,KW=KR/W,MM=Sw?TN/16:TM/16,MN=Sw?TM/8:TN/8;
+int gp=blockIdx.x/C_,rk=blockIdx.x%C_,m0=blockIdx.y*TM,n0=gp*TN,x=threadIdx.x,wp=x>>5,g=(x&31)>>2,t=x&3;
+int k=((rk+gp)%C_)*KR+wp*KW+t*16,os=rk*PO,vg=min(m-m0,TM)*Q4,oe=min(os+PO,vg),rt=os<vg?os:0;
+SH L bar;extern SH __align__(16) char sh[];auto R=(float(*)[TM][PN])sh;SH Q pt[C_][PO];
+float ac[MM][MN][4]={};
+auto fa=[&](int r,int o){return r<m?ld<0>(A+(L)r*K+k+o):V{};};
+auto fb=[&](int j,int o){return ld<1>(B+(L)(n0+j*8+g)*K+k+o);};
+auto ca0=[&](){if(x==0&&os<oe)arm(&bar,(U)(oe-os)*(C_-1)*16u);CA;};
+IC(TM==64){
+V b0=fb(0,0);ca0();V b1=fb(0,64);
+F(i,4){int r=m0+i*16+g;mm(ac[i][0],fa(r,0),fa(r+8,0),b0);}
+F(i,4){int r=m0+i*16+g;mm(ac[i][0],fa(r,64),fa(r+8,64),b1);}
+}else IC(TM<=16){
+V a0[TM/8],b0[TN/8],a1[TM/8],b1[TN/8];
+F(j,TN/8)b0[j]=fb(j,0);F(i,TM/8)a0[i]=fa(m0+i*8+g,0);
+ca0();
+F(j,TN/8)b1[j]=fb(j,64);F(i,TM/8)a1[i]=fa(m0+i*8+g,64);
+F(i,MM)F(j,MN)mm(ac[i][j],Sw?b0[2*i]:a0[2*i],Sw?b0[2*i+1]:a0[2*i+1],Sw?a0[j]:b0[j]);
+F(i,MM)F(j,MN)mm(ac[i][j],Sw?b1[2*i]:a1[2*i],Sw?b1[2*i+1]:a1[2*i+1],Sw?a1[j]:b1[j]);
+}else{
+UR for(int st=0;st<KW;st+=64){
+V a0[TM/8],b0[TN/8];
+F(j,TN/8)b0[j]=fb(j,st);F(i,TM/8)a0[i]=fa(m0+i*8+g,st);
+if(st==0)ca0();
+F(i,MM)F(j,MN)mm(ac[i][j],a0[2*i],a0[2*i+1],b0[j]);}}
+F(i,MM)F(j,MN)F(l,4){int r=i*16+g+8*(l>>1),c=j*8+2*t+(l&1);IC(Sw)R[wp][c][r]=ac[i][j][l];else R[wp][r][c]=ac[i][j][l];}
+SY;CW;Q ow{};
+for(int j=x;j<vg;j+=32*W){int i=j+rt;if(i>=vg)i-=vg;int r=i/Q4,c=(i%Q4)*4;Q s{};F(w,W)s.a(*(const Q*)&R[w][r][c]);int d=i/PO;if(d==rk)ow=s;else s4(mp(su(&pt[rk][i%PO]),d),FU(s.x),FU(s.y),FU(s.z),FU(s.w),mp(su(&bar),d));}
+if(x<oe-os){MC(&bar,0);F(p,C_)if(p!=rk)ow.a(pt[p][x]);int i=os+x,r=m0+i/Q4,c=n0+(i%Q4)*4;SG2(C+(L)r*N+c,pk(ow.x,ow.y),pk(ow.z,ow.w));}}
+
+__global__ __cluster_dims__(8,1,1) __launch_bounds__(192,1)
+void tc_sk8(GM tmA,GM tmB,H*C,int M_){
+constexpr int S=5,KT=14;constexpr U AB=16384,BB=16384,ID=(1u<<4)|(16u<<17)|(8u<<24);
+extern SH __align__(1024) char sm[];SH __align__(8) L fl[S],em[S],af,tr,db;SH U th;
+U x=threadIdx.x,wp=x>>5,ln=x&31,rk;asm("mov.u32 %0,%%cluster_ctarank;":"=r"(rk));
+int t0=blockIdx.x>>3,m0=(t0>>1)*128,n0=(t0&1)*128,ks=rk*KT*64;
+L tA=(L)&tmA,tB=(L)&tmB;
+if(x==0){PF(tA);PF(tB);F(s,S){MBI(&fl[s],1);MBI(&em[s],1);}MBI(&af,1);MBI(&tr,1);arm(&db,57344);}
+SY;
+if(wp==5){TALL(128);TFB;SW;if(ln==0)MBA(&tr);}
+U tb=0,sA=su(sm),sB=sA+S*AB;
+if(wp==4){if(e1()){U st=0,ph=0;
+U1 for(int k=0;k<KT;++k){if(k>=S)MT(&em[st],ph^1);MBTX(&fl[st],AB+BB);TLD(sA+st*AB,tA,ks+k*64,m0,su(&fl[st]));TLD(sB+st*BB,tB,ks+k*64,n0,su(&fl[st]));if(++st==S){st=0;ph^=1;}}}}
+else if(wp==5){MT(&tr,0);TFA;tb=TB;U a0=dl(sA),b0=dl(sB),st=0,ph=0;
+U1 for(int k=0;k<KT;++k){MT(&fl[st],ph);TFA;if(e1()){U as=a0+st*(AB>>4),bs=b0+st*(BB>>4);F(kk,4){L da_=(L(HI)<<32)|(as+2*kk),db_=(L(HI)<<32)|(bs+2*kk);TMMA(tb,da_,db_,ID,(k|kk)!=0);}TCM1(&em[st]);}SW;if(++st==S){st=0;ph^=1;}}
+if(e1())TCM1(&af);SW;}
+else{MT(&tr,0);TFA;tb=TB;MT(&af,0);TFA;}
+SY;CA;CW;
+if(wp<4){auto rc=(float(*)[16][132])sm;U d=2*wp+(ln>>4),lr=ln&15,v[32];
+F(p,4){TML32(tb+((32u*wp)<<16)+32*p,v);TWL;
+F(q,8){float*dst=&rc[rk][lr][32*p+4*q];if(d!=rk)s4(mp(su(dst),d),v[4*q],v[4*q+1],v[4*q+2],v[4*q+3],mp(su(&db),d));else*(uint4*)dst=make_uint4(v[4*q],v[4*q+1],v[4*q+2],v[4*q+3]);}}
+TFB;MC(&db,0);B1;
+int c=(x&15)*8,rb=x>>4;
+F(k,2){int gr=m0+rk*16+rb+8*k;if(gr<M_){Q s0{},s1{};
+F(p,8){s0.a(*(const Q*)&rc[p][rb+8*k][c]);s1.a(*(const Q*)&rc[p][rb+8*k][c+4]);}
+SG4(C+(L)gr*N+n0+c,pk(s0.x,s0.y),pk(s0.z,s0.w),pk(s1.x,s1.y),pk(s1.z,s1.w));}}}
+SY;CA;CW;
+if(wp==5){TFA;TDE(tb,128);}}
+
+__global__ __launch_bounds__(192,1)
+void tc128(GM tmA,GM tmB,GM tmC,int nt){
+constexpr int S=4,KT=112;constexpr U AB=16384,BB=32768,ID=(1u<<4)|(32u<<17)|(8u<<24);
+extern SH __align__(1024) char sm[];SH __align__(8) L fl[S],em[S],af,ae,tr;SH U th;
+U x=threadIdx.x,wp=x>>5,ln=x&31;
+L tA=(L)&tmA,tB=(L)&tmB,tC=(L)&tmC;
+if(x==0){PF(tA);PF(tB);PF(tC);F(s,S){MBI(&fl[s],1);MBI(&em[s],1);}MBI(&af,1);MBI(&ae,4);MBI(&tr,1);A0("fence.mbarrier_init.release.cluster;");}
+SY;
+if(wp==5){TALL(256);TFB;SW;if(ln==0)MBA(&tr);}
+U tb=0,sA=su(sm),sB=sA+S*AB,sC=sB+S*BB;
+if(wp==4){if(e1()){U st=0,ph=0;int kg=0;
+for(int tl=blockIdx.x;tl<nt;tl+=gridDim.x){int m0=tl*128;
+U1 for(int k=0;k<KT;++k){if(kg>=S)MT(&em[st],ph^1);MBTX(&fl[st],AB+BB);TLD(sA+st*AB,tA,k*64,m0,su(&fl[st]));TLD(sB+st*BB,tB,k*64,0,su(&fl[st]));++kg;if(++st==S){st=0;ph^=1;}}}}}
+else if(wp==5){MT(&tr,0);TFA;tb=TB;U a0=dl(sA),b0=dl(sB),st=0,ph=0;int ti=0;
+for(int tl=blockIdx.x;tl<nt;tl+=gridDim.x){if(ti>0){MT(&ae,(ti-1)&1);TFA;}
+U1 for(int k=0;k<KT;++k){MT(&fl[st],ph);TFA;if(e1()){U as=a0+st*(AB>>4),bs=b0+st*(BB>>4);F(kk,4){L da_=(L(HI)<<32)|(as+2*kk),db_=(L(HI)<<32)|(bs+2*kk);TMMA(tb,da_,db_,ID,(k|kk)!=0);}TCM1(&em[st]);}SW;if(++st==S){st=0;ph^=1;}}
+if(e1())TCM1(&af);SW;++ti;}}
+else{MT(&tr,0);TFA;tb=TB;U r=32u*wp+ln,v[32];int ti=0;
+for(int tl=blockIdx.x;tl<nt;tl+=gridDim.x){int m0=tl*128;MT(&af,ti&1);TFA;
+F(ch,4){F(h,2){TML32(tb+((32u*wp)<<16)+64*ch+32*h,v);TWL;
+F(q,4){U cq=4u*h+q,ad=sC+r*128u+((cq^(r&7u))<<4);
+AV("st.shared.v4.b32 [%0],{%1,%2,%3,%4};"::"r"(ad),"r"(pk(UF(v[8*q]),UF(v[8*q+1]))),"r"(pk(UF(v[8*q+2]),UF(v[8*q+3]))),"r"(pk(UF(v[8*q+4]),UF(v[8*q+5]))),"r"(pk(UF(v[8*q+6]),UF(v[8*q+7]))):"memory");}}
+A0("fence.proxy.async" ST ";");B1;
+if(x==0)AV(CB "tensor.2d.global" ST ".bulk_group [%0,{%2,%3}],[%1];" CB "commit_group;" CB "wait_group.read 0;"::"l"(tC),"r"(sC),"r"(ch*64),"r"(m0):"memory");
+B1;}
+TFB;SW;if(ln==0)MBA(&ae);++ti;}
+if(x==0)A0(CB "wait_group 0;");}
+SY;
+if(wp==5){TFA;TDE(tb,256);}}
 """
 
-def _chk(res):
-  c, *v = res
-  if int(c): raise RuntimeError(f"CUDA error {c}")
-  return v[0] if len(v) == 1 else v
+_V={"v":(b"&gemv",0),"c8":(b"&gcl<8,16,8,7,1>",5376),"c16":(b"&gcl<16,8,8,7,0>",7168),"c32":(b"&gcl<16,16,8,7,0>",10752),"c64":(b"&gcl<64,8,8,7,0>",28672),"c128":(b"&gcl<32,32,8,7,0>",35840),"sk8":(b"&tc_sk8",163840),"t128":(b"&tc128",212992)}
+_D=((1,"v",256,1,224,0),(8,"c8",128,8,224,1),(16,"c16",256,16,224,1),(32,"c32",128,16,224,1),(64,"c64",256,64,224,1),(128,"c128",64,32,224,1))
+_TC=torch.cuda
 
-_VARS = {
-    "v": ("&gemv_1_7", 0),
-    "c0": ("&gemm_cl<8,16,4,14,true>", 14 * 8 * 24 * 4),
-    "c1": ("&gemm_cl<16,8,4,14,false>", 14 * 16 * 16 * 4),
-    "c2": ("&gemm_cl<16,8,2,14,false>", 14 * 16 * 16 * 4),
-    "nc": ("&gemm_nc", 0),
-}
+def _c(r):
+ c,*v=r
+ if int(c):raise RuntimeError(c)
+ return v[0]if len(v)==1 else v
 
-@lru_cache(maxsize=None)
-def _mod(maj, mn, ctx):
-  p = _chk(nv.nvrtcCreateProgram(_CUDA.encode(), b"g5.cu", 0, [], []))
-  try:
-    for e, _ in _VARS.values(): _chk(nv.nvrtcAddNameExpression(p, e.encode()))
-    fl = [f"--gpu-architecture=sm_{maj}{mn}a".encode(), b"--std=c++17"]
-    if int(nv.nvrtcCompileProgram(p, len(fl), fl)[0]):
-      lg = bytearray(_chk(nv.nvrtcGetProgramLogSize(p)))
-      _chk(nv.nvrtcGetProgramLog(p, lg))
-      raise RuntimeError(lg.decode(errors="replace").strip("\x00"))
-    low = {k: bytes(_chk(nv.nvrtcGetLoweredName(p, e.encode()))) for k, (e, _) in _VARS.items()}
-    cb = bytearray(_chk(nv.nvrtcGetCUBINSize(p)))
-    _chk(nv.nvrtcGetCUBIN(p, cb))
-  finally: _chk(nv.nvrtcDestroyProgram(p))
-  m, fns = _chk(dr.cuModuleLoadData(cb)), {}
-  for k, sym in low.items():
-    fn, sm = _chk(dr.cuModuleGetFunction(m, sym)), _VARS[k][1]
-    if sm: _chk(dr.cuFuncSetAttribute(fn, dr.CUfunction_attribute.CU_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES, sm))
-    fns[k] = (fn, sm)
-  return m, fns
+@lru_cache(None)
+def _tfn():
+ f=CDLL("libcuda.so.1").cuTensorMapEncodeTiled
+ f.argtypes=[vp,ci,u32,vp,P(u64),P(u64),P(u32),P(u32),ci,ci,ci,ci];f.restype=ci;return f
 
-@lru_cache(maxsize=None)
+def _tm(p0,d0,d1,b0,b1):
+ raw=(c_byte*192)();p=(ao(raw)+63)&~63
+ rc=_tfn()(p,6,2,p0,(u64*2)(d0,d1),(u64*1)(d0*2),(u32*2)(b0,b1),(u32*2)(1,1),0,3,3,0)
+ assert not rc,rc;return raw,p
+
+@lru_cache(None)
+def _mod(maj,mn,ctx):
+ p=_c(N.nvrtcCreateProgram(_CUDA.encode(),b"g.cu",0,[],[]))
+ try:
+  for e,_ in _V.values():_c(N.nvrtcAddNameExpression(p,e))
+  fl=[f"--gpu-architecture=sm_{maj}{mn}a".encode(),b"--std=c++17"]
+  if int(N.nvrtcCompileProgram(p,2,fl)[0]):
+   b=bytearray(_c(N.nvrtcGetProgramLogSize(p)));_c(N.nvrtcGetProgramLog(p,b));raise RuntimeError(b.decode("utf8","replace"))
+  lw={k:bytes(_c(N.nvrtcGetLoweredName(p,e)))for k,(e,_)in _V.items()}
+  cb=bytearray(_c(N.nvrtcGetCUBINSize(p)));_c(N.nvrtcGetCUBIN(p,cb))
+ finally:_c(N.nvrtcDestroyProgram(p))
+ m,fs=_c(D.cuModuleLoadData(cb)),{}
+ for k,s in lw.items():
+  f,sm=_c(D.cuModuleGetFunction(m,s)),_V[k][1]
+  if sm:_c(D.cuFuncSetAttribute(f,D.CUfunction_attribute.CU_FUNC_ATTRIBUTE_MAX_DYNAMIC_SHARED_SIZE_BYTES,sm))
+  fs[k]=(f,sm)
+ return m,fs
+
+@lru_cache(None)
 def _bal():
-  a = dr.CUlaunchAttribute()
-  a.id = dr.CUlaunchAttributeID.CU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE
-  a.value.clusterSchedulingPolicyPreference = dr.CUclusterSchedulingPolicy.CU_CLUSTER_SCHEDULING_POLICY_LOAD_BALANCING
-  return [a]
+ a=D.CUlaunchAttribute();a.id=D.CUlaunchAttributeID.CU_LAUNCH_ATTRIBUTE_CLUSTER_SCHEDULING_POLICY_PREFERENCE
+ a.value.clusterSchedulingPolicyPreference=D.CUclusterSchedulingPolicy.CU_CLUSTER_SCHEDULING_POLICY_LOAD_BALANCING;return [a]
 
-@lru_cache(maxsize=None)
-def _sms(i): return torch.cuda.get_device_properties(i).multi_processor_count
+def _go(dv,k,gx,gy,bx,ps,cl):
+ with _TC.device(dv):
+  st=_TC.current_stream(dv).cuda_stream
+  f,sm=_mod(*_TC.get_device_capability(dv),int(_c(D.cuCtxGetCurrent())))[1][k]
+  if cl:
+   c=D.CUlaunchConfig();c.gridDimX,c.gridDimY,c.gridDimZ,c.blockDimX,c.blockDimY,c.blockDimZ=gx,gy,1,bx,1,1
+   c.hStream,c.sharedMemBytes,c.attrs,c.numAttrs=st,sm,_bal(),1;_c(D.cuLaunchKernelEx(c,f,ps,0))
+  else:_c(D.cuLaunchKernel(f,gx,gy,1,bx,1,1,sm,st,ps,0))
 
-def _nat(A, B, C, nm, x, y, thr, cl):
-  d = A.device
-  with torch.cuda.device(d):
-    st, (_, fns) = torch.cuda.current_stream(d).cuda_stream, _mod(*torch.cuda.get_device_capability(d), int(_chk(dr.cuCtxGetCurrent())))
-    fn, sm = fns[nm]
-    pr = ((A.data_ptr(), B.data_ptr(), C.data_ptr(), A.shape[0]), (c_void_p, c_void_p, c_void_p, c_int))
-    if cl:
-      at, cg = _bal(), dr.CUlaunchConfig()
-      cg.gridDimX, cg.gridDimY, cg.gridDimZ, cg.blockDimX, cg.blockDimY, cg.blockDimZ = x, y, 1, thr, 1, 1
-      cg.hStream, cg.sharedMemBytes, cg.attrs, cg.numAttrs = st, sm, at, len(at)
-      _chk(dr.cuLaunchKernelEx(cg, fn, pr, 0))
-    else: _chk(dr.cuLaunchKernel(fn, x, y, 1, thr, 1, 1, sm, st, pr, 0))
+@triton.jit
+def _st(A,B,C,M,am,ak,bm,bk,cm,cn):
+ r,c,k=tl.program_id(0)*32+tl.arange(0,32),tl.program_id(1)*32+tl.arange(0,32),tl.arange(0,64)
+ a,b,d,mk=A+r[:,None]*am+k[None,:]*ak,B+c[:,None]*bm+k[None,:]*bk,tl.zeros((32,32),tl.float32),r[:,None]<M
+ for i in range(112):d=tl.dot(tl.load(a+i*64*ak,mk,0),tl.trans(tl.load(b+i*64*bk)),d)
+ tl.store(C+r[:,None]*cm+c[None,:]*cn,d,mk)
 
-@tr.jit
-def _strided(A, B, C, M, AM, AK, BM, BK, CM, CN):
-  r, c, k = tl.program_id(0) * 32 + tl.arange(0, 32), tl.program_id(1) * 32 + tl.arange(0, 32), tl.arange(0, 64)
-  r6, c6, k6 = r.to(tl.int64)[:, None], c.to(tl.int64), k.to(tl.int64)[None, :]
-  a, b, acc = A + r6 * AM + k6 * AK, B + c6[:, None] * BM + k6 * BK, tl.full((32, 32), 0, tl.float32)
-  for i in range(112): acc = tl.dot(tl.load(a + i * 64 * AK, r[:, None] < M, 0), tl.trans(tl.load(b + i * 64 * BK)), acc)
-  tl.store(C + r6 * CM + c6[None, :] * CN, acc.to(tl.float16), r[:, None] < M)
-
-@tr.jit
-def _sum_p(P, C, M, SP: tl.constexpr, RM: tl.constexpr):
-  r = tl.program_id(0) * RM + tl.arange(0, RM)
-  mk, o = r[:, None] < M, r[:, None] * 256 + tl.arange(0, 256)[None, :]
-  acc = tl.load(P + o, mk, 0.0)
-  for s in tl.static_range(1, SP): acc += tl.load(P + s * M * 256 + o, mk, 0.0)
-  tl.store(C + o, acc.to(tl.float16), mk)
-
-_LWS = gl.constexpr("functions_and_args" in inspect.signature(gl.warp_specialize).parameters)
-_CS = gl.constexpr("col_stride" in inspect.signature(bw.TensorMemoryLayout).parameters)
-
-@gluon.jit
-def _bars(N: gl.constexpr):
-  b = gl.allocate_shared_memory(gl.int64, [N, 1], mb.MBarrierLayout())
-  for i in gl.static_range(N): mb.init(b.index(i), count=1)
-  return b
-
-@gluon.jit
-def _tc_load(st):
-  A, B, O, sa, sb, rd, fr, ac, dn, rl, m = st
-  S: gl.constexpr = sa.shape[0]
-  SP: gl.constexpr = 1 if ac.shape[0] == 2 else 4
-  STEPS: gl.constexpr = 112 // SP
-  tot, kb, sq = gl.cdiv(m, 64) * 2, gl.program_id(1) * (7168 // SP), 0
-  for t in range(gl.program_id(0), tot, gl.num_programs(0)):
-    r, c = (t // 2) * 64, (t % 2) * 128
-    for i in range(STEPS):
-      s, w = sq % S, (sq // S) & 1
-      mb.wait(fr.index(s), w ^ 1)
-      b = rd.index(s)
-      mb.expect(b, 24576)
-      k = kb + i * 64
-      tma.async_copy_global_to_shared(A, [r, k], b, sa.index(s))
-      tma.async_copy_global_to_shared(B, [c, k], b, sb.index(s))
-      sq += 1
-
-@gluon.jit
-def _tc_mma(st):
-  A, B, O, sa, sb, rd, fr, ac, dn, rl, m = st
-  S: gl.constexpr = sa.shape[0]
-  AC: gl.constexpr = ac.shape[0]
-  STEPS: gl.constexpr = 112 if AC == 2 else 28
-  tot, sq, od = gl.cdiv(m, 64) * 2, 0, 0
-  for t in range(gl.program_id(0), tot, gl.num_programs(0)):
-    sl, ph = od & (AC - 1), (od // AC) & 1
-    mb.wait(rl.index(sl), ph ^ 1)
-    dst = ac.index(sl)
-    for i in range(STEPS):
-      s, w = sq % S, (sq // S) & 1
-      mb.wait(rd.index(s), w)
-      bw.tcgen05_mma(sb.index(s), sa.index(s).permute((1, 0)), dst, use_acc=i != 0)
-      bw.tcgen05_commit(fr.index(s))
-      sq += 1
-    bw.tcgen05_commit(dn.index(sl))
-    od += 1
-
-@gluon.jit
-def _tc_store(st):
-  A, B, O, sa, sb, rd, fr, ac, dn, rl, m = st
-  AC: gl.constexpr = ac.shape[0]
-  tot, od = gl.cdiv(m, 64) * 2, 0
-  lay: gl.constexpr = gl.BlockedLayout([1, 1], [32, 1], [4, 1], [0, 1])
-  if AC == 2: sm = gl.allocate_shared_memory(gl.float16, [32, 128], O.layout)
-  else: base = O + gl.program_id(1) * (m * 256)
-  for t in range(gl.program_id(0), tot, gl.num_programs(0)):
-    r0, c0, sl = (t // 2) * 64, (t % 2) * 128, od & (AC - 1)
-    mb.wait(dn.index(sl), (od // AC) & 1)
-    src = ac.index(sl)
-    if AC == 2:
-      for u in gl.static_range(2):
-        h = src.slice(u * 32, 32).load(lay).to(gl.float16).permute((1, 0))
-        tma.store_wait(pendings=0)
-        sm.store(h)
-        fas()
-        tma.async_copy_shared_to_global(O, [r0 + u * 32, c0], sm)
-      mb.arrive(rl.index(sl), count=1)
-    else:
-      v = src.load(lay)
-      mb.arrive(rl.index(sl), count=1)
-      r = r0 + gl.arange(0, 64, layout=gl.SliceLayout(0, v.type.layout))
-      c = c0 + gl.arange(0, 128, layout=gl.SliceLayout(1, v.type.layout))
-      gl.store(base + r[None, :] * 256 + c[:, None], v, r[None, :] < m)
-    od += 1
-  if AC == 2: tma.store_wait(pendings=0)
-
-@gluon.jit
-def _tcgen05(A, B, O, m, S: gl.constexpr, AC: gl.constexpr):
-  sa, sb = gl.allocate_shared_memory(gl.float16, [S, 64, 64], A.layout), gl.allocate_shared_memory(gl.float16, [S, 128, 64], B.layout)
-  if _CS: tl_: gl.constexpr = bw.TensorMemoryLayout([128, 64], col_stride=1)
-  else: tl_: gl.constexpr = bw.TensorMemoryLayout([128, 64], unpacked=True)
-  args = ((A, B, O, sa, sb, _bars(S), _bars(S), bw.allocate_tensor_memory(gl.float32, [AC, 128, 64], tl_), _bars(AC), _bars(AC), m),)
-  if _LWS: gl.warp_specialize([(_tc_store, args), (_tc_load, args), (_tc_mma, args)], [1, 1], [24, 24])
-  else: gl.warp_specialize(default_args=args, default_partition=_tc_store, worker_args=args, worker_partitions=[_tc_load, _tc_mma], worker_num_warps=[1, 1], worker_num_regs=[24, 24])
-
-def _desc(t, sh): return GD.from_tensor(t, sh, gl.NVMMASharedLayout.get_default_for(sh, gl.float16))
-
-def _gluon(A, B, C, sp, st):
-  m, tl_ = A.shape[0], tr.cdiv(A.shape[0], 64) * 2
-  sms = _sms(A.device.index if A.device.index is not None else torch.cuda.current_device())
-  dA, dB = _desc(A, [64, 64]), _desc(B, [128, 64])
-  if sp > 1:
-    p = torch.empty((sp * m, 256), device=A.device, dtype=torch.float32)
-    _tcgen05[(min(tl_, max(1, sms // sp)), sp)](dA, dB, p, m, st, 1, num_warps=4)
-    _sum_p[(tr.cdiv(m, 4),)](p, C, m, sp, 4, num_warps=4)
-  else: _tcgen05[(min(tl_, sms), 1)](dA, dB, _desc(C, [32, 128]), m, st, 2, num_warps=4)
-
-def run(A, B, C):
-  m = A.shape[0]
-  if m == 0: return
-  if not (A.is_contiguous() and B.is_contiguous() and C.is_contiguous()) or (A.data_ptr() | B.data_ptr() | C.data_ptr()) & 31:
-    _strided[(tr.cdiv(m, 32), 8)](A, B, C, m, *A.stride(), *B.stride(), *C.stride(), num_warps=4, num_stages=3)
-  elif m == 1: _nat(A, B, C, "v", 256, 1, 224, False)
-  elif m <= 8: _nat(A, B, C, "c0", 64, tr.cdiv(m, 8), 448, True)
-  elif m <= 16: _nat(A, B, C, "c1", 128, tr.cdiv(m, 16), 448, True)
-  elif m <= 32: _nat(A, B, C, "c2", 64, tr.cdiv(m, 16), 448, True)
-  elif m <= 128: _nat(A, B, C, "nc", 32, tr.cdiv(m, 16), 448, False)
-  elif m <= 1024: _gluon(A, B, C, 4, 5)
-  else: _gluon(A, B, C, 1, 6)
+def run(A,B,C):
+ m=A.shape[0]
+ if not m:return
+ if any(not t.is_contiguous()or t.data_ptr()%32 for t in(A,B,C)):
+  return _st[(triton.cdiv(m,32),8)](A,B,C,m,*A.stride(),*B.stride(),*C.stride(),num_warps=4,num_stages=3)
+ a,b,c,d=A.data_ptr(),B.data_ptr(),C.data_ptr(),A.device
+ for lim,k,gx,tm,bx,cl in _D:
+  if m<=lim:return _go(d,k,gx,(m+tm-1)//tm,bx,((a,b,c,m),(vp,vp,vp,ci)),cl)
+ nt=(m+127)//128
+ if m<=1024:
+  rA,pA=_tm(a,7168,m,64,128);rB,pB=_tm(b,7168,256,64,128);cp,mc=vp(c),ci(m)
+  ps=(vp*4)(pA,pB,ao(cp),ao(mc));return _go(d,"sk8",nt*16,1,192,ao(ps),1)
+ rA,pA=_tm(a,7168,m,64,128);rB,pB=_tm(b,7168,256,64,256);rC,pC=_tm(c,256,m,64,128);nc=ci(nt)
+ ps=(vp*4)(pA,pB,pC,ao(nc))
+ _go(d,"t128",min(nt,_TC.get_device_properties(d).multi_processor_count),1,192,ao(ps),0)

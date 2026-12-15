@@ -51,3 +51,14 @@ Replaced Triton/Gluon completely with header-free NVRTC CUDA (`cuda.bindings.dri
      - `B=64`: `2.473` vs `2.752 µs` (**-279 ns**)
    - `gen3_v2` also set new records on `B=539` (`2.935 µs`) and `B=11949` (`6.736 µs`), tying `B=14521` (`7.584 µs`). Combined Gen 3 per-workload best geomean is now ~`3.16 µs` (~`0.69` SOL).
 3. **Next frontier (Gen 4)**: Extend PDL + Cluster to `B=539` and `B=1`, investigate why `B=11949/14521` still carry `~2.8 µs` fixed overhead above HBM roofline, and explore Cluster DSMEM split-read/split-write + deeper PDL overlap to close the remaining gap to Rank #1 (`2.399 µs`).
+
+## Gen 4 — Deduplicated PDL + Single-Wave Medium + L2::evict_last Store (`M1/M2`)
+
+| Variant | Submission ID | Correct / Timed | Geomean (ms) | SOL Score | B=1 (µs) | B=7 (µs) | B=18 (µs) | B=32 (µs) | B=64 (µs) | B=539 (µs) | B=11949 (µs) | B=14521 (µs) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| **`gen4_v3`** | **`123684`** | **`true` (`8/8`)** | **`0.003339`** | **`0.671846`** | 2.516 | 2.561 | 2.543 | **2.496** | 2.576 | **2.752** | 6.880 | 7.747 |
+
+### Gen 4 Partial Findings (`gen4_v3`)
+1. **New Full-Coverage Best (`gen4_v3`, `0.671846` SOL, +0.00469 vs `gen3_v3`)**: Passed `8/8` cleanly with zero CUPTI drops.
+2. **Single-Wave `135`-CTA Zero-Barrier `4-Warp` PDL Medium (`B=539`) is a massive breakthrough**: `2.752 µs` vs previous best `2.935 µs` (`gen3_v2`), a **-183 ns** drop!
+3. **`B=32` also set a new record (`2.496 µs`)**, while `1-warp 4-way` small was slower than `2-warp 2-way` (`gen3_v2`) on `B=1/7/18/64`. Waiting on `gen4_v1` (`123650`) and `gen4_v2` to complete Gen 4 A/B analysis.

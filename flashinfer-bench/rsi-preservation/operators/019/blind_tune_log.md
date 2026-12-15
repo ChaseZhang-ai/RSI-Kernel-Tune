@@ -3,7 +3,7 @@
 - **Kernel ID**: `228`
 - **Target**: Rank #1 (`mlp_enjoyer`: `sol_score = 0.992937`, geomean `latency_ms = 0.015986`, 38/38)
 - **Previous Repo Baseline (`c18c0fe`)**: `sol_score = 0.970082`, 38/38
-- **Current Verified Best (`gen6_v2`, `submission_id=124096`)**: **`sol_score = 0.978270`**, geomean `latency_ms = 0.040945` (`40.95 µs`), `is_correct=true`, `is_disqualified=false`, **38/38 PASSED** (`+0.008188` over baseline, `+0.002234` over `gen5_v2r`).
+- **Current Verified Best (`gen6_v3`, `submission_id=124151`)**: **`sol_score = 0.979353`**, geomean `latency_ms = 0.038612` (`38.61 µs`), `is_correct=true`, `is_disqualified=false`, **38/38 PASSED** (`+0.009271` over baseline, `+0.001083` over `gen6_v2`).
 
 ---
 
@@ -19,7 +19,8 @@
 | `gen5_v2r` | `124010` | True | `0.976036` | `43.47` | 38/38 | Same-iter `BN=64, ST=2` Gluon Wide (`tot>=128`) + `DIR=1 BN=64 w=8` short + `_short_1h` + unsplit `BM=32` medium |
 | `gen5_v1b` | `124016` | False | `0.952742` (37-avg `0.978491`) | `39.07` | 37/38 | Unsplit `SP=1 BM=16 BN=64` medium won `64<K<=192` (`9.07–13.94 µs`, -10..24%) |
 | `gen5_v3b` | `124026` | False | `0.929144` (36-avg `0.980763`) | `34.64` | 36/38 | Cross-iter `BN=32, ST=4` Gluon Wide beat `gen4_v2` on `wl25` (`7996 µs` vs `8050 µs`) and beat same-iter by 9%! |
-| **`gen6_v2`** | **`124096`** | **True** | **`0.978270`** | **`40.95`** | **38/38** | **New verified 38/38 best**: Critical-path-hidden `_g_soft` (`wl25` `-6.3%`, `wl37` `-7.2%`) + `BK=2 evict_first` gather + `bf16`-resident `_short_1h` (`5.95 µs` on `K=5`) |
+| `gen6_v2` | `124096` | True | `0.978270` | `40.95` | 38/38 | Critical-path-hidden `_g_soft` (`wl25` `-6.3%`, `wl37` `-7.2%`) + `BK=2 evict_first` gather + `bf16`-resident `_short_1h` (`5.95 µs` on `K=5`) |
+| **`gen6_v3`** | **`124151`** | **True** | **`0.979353`** | **`38.61`** | **38/38** | **New verified 38/38 best**: Cross-iter `BN=32, ST=4` + Critical-path-hidden `_gs` (`+1–3%` across all wide wls; confirms 1-CTA `BM=64` hits hard `~8.0 ms` floor on `wl25`, motivating Gen 7 2-CTA `BM=128` CUDA C++) |
 
 ---
 

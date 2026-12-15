@@ -1,303 +1,302 @@
-"""Destination-passing BF16 RMSNorm for hidden size 2048 (gen2_v2).
+# SPDX-License-Identifier: Apache-2.0
+"""Destination-passing BF16 RMSNorm for hidden size 2048 (gen9_v1, NVRTC).
 
-Wide vectorization, warp-only reductions, and SMEM/cache-policy ideas informed by
-QianQu's CompoundingKernel Explorer (FlashInfer/024_rmsnorm_h2048).
+Single-CTA TMA-prefetched 256T split-CTA reductions, zero-sync 8-row SMEM-W
+256T large-batch engine, BF16 FMA square accumulation, and asymmetric L2
+eviction policy informed by QianQu's CompoundingKernel Explorer
+(FlashInfer/024_rmsnorm_h2048) and RSI-Kernel-Tune's 025_rmsnorm_h4096.
 """
 
-from ctypes import c_int64, c_void_p
+from ctypes import c_int, c_int64, c_void_p
+from functools import lru_cache
 
 import torch
 from cuda.bindings import driver, nvrtc
 
 _CUDA = r"""
-typedef unsigned short U16;
-typedef unsigned int U32;
-typedef unsigned long long U64;
-typedef long long I64;
 #define DI __device__ __forceinline__
-#define RR __restrict__
-#define V8O(v) "=r"(v[0]),"=r"(v[1]),"=r"(v[2]),"=r"(v[3]),"=r"(v[4]),"=r"(v[5]),"=r"(v[6]),"=r"(v[7])
-#define V8I(v) "r"(v[0]),"r"(v[1]),"r"(v[2]),"r"(v[3]),"r"(v[4]),"r"(v[5]),"r"(v[6]),"r"(v[7])
+using U16 = unsigned short;
+using U32 = unsigned int;
+using U64 = unsigned long long;
+using I64 = long long;
+using CU = const U16* __restrict__;
 
-namespace {
-constexpr int kH=2048;
-constexpr float kInvH=0.00048828125f, kEps=1e-6f;
+struct __align__(16) V4 { U32 x[4]; };
+struct V8 { U32 x[8]; };
 
-DI float bf2f(U16 u){return __uint_as_float(((U32)u)<<16);}
-DI U16 f2bf(float v){U16 o;asm("cvt.rn.bf16.f32 %0,%1;":"=h"(o):"f"(v));return o;}
-DI U32 f2x2(float lo,float hi){U32 o;asm("cvt.rn.bf16x2.f32 %0,%1,%2;":"=r"(o):"f"(hi),"f"(lo));return o;}
-DI float rsq(float x){float y;asm("rsqrt.approx.f32 %0,%1;":"=f"(y):"f"(x));return y;}
-DI float wsum(float v){
- #pragma unroll
- for(int s=16;s>0;s>>=1)v=__fadd_rn(v,__shfl_xor_sync(0xffffffffu,v,s));
- return v;
+constexpr int kH = 2048;
+constexpr float kInvH = 0.00048828125f, kEps = 1e-6f;
+
+DI float bf2f(U16 u) { return __uint_as_float(((U32)u) << 16); }
+DI U16 f2bf(float v) { U16 o; asm("cvt.rn.bf16.f32 %0, %1;" : "=h"(o) : "f"(v)); return o; }
+DI U32 f2x2(float lo, float hi) { U32 o; asm("cvt.rn.bf16x2.f32 %0, %1, %2;" : "=r"(o) : "f"(hi), "f"(lo)); return o; }
+DI float rsq(float x) { float y; asm("rsqrt.approx.ftz.f32 %0, %1;" : "=f"(y) : "f"(x)); return y; }
+
+DI float shfl5(float v) {
+  #pragma unroll
+  for (int d = 16; d > 0; d >>= 1) v += __shfl_xor_sync(0xffffffffu, v, d);
+  return v;
 }
+
+DI float sum4(const float* ws) {
+  const U32 a = (U32)(__cvta_generic_to_shared(ws));
+  float s0, s1, s2, s3;
+  asm volatile("ld.shared.v4.f32 {%0,%1,%2,%3}, [%4];"
+               : "=f"(s0), "=f"(s1), "=f"(s2), "=f"(s3) : "r"(a) : "memory");
+  return (s0 + s1) + (s2 + s3);
+}
+
+DI float sum8(const float* ws) { return sum4(ws) + sum4(ws + 4); }
+
+#define LD4_OP(FN, MOD) \
+DI V4 FN(const U16* s) { \
+  V4 v; \
+  asm volatile("ld.global.nc" MOD ".v4.u32 {%0,%1,%2,%3}, [%4];" \
+               : "=r"(v.x[0]), "=r"(v.x[1]), "=r"(v.x[2]), "=r"(v.x[3]) : "l"(s)); \
+  return v; \
+}
+
+#define ST4_OP(FN, MOD) \
+DI void FN(U16* d, const V4& v) { \
+  asm volatile("st.global" MOD ".v4.u32 [%0], {%1,%2,%3,%4};" \
+               :: "l"(d), "r"(v.x[0]), "r"(v.x[1]), "r"(v.x[2]), "r"(v.x[3]) : "memory"); \
+}
+
+LD4_OP(ld_v4, "")
+ST4_OP(st_v4, "")
 
 #if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
-DI U32 su32(const void* p){return (U32)(__cvta_generic_to_shared(p));}
-DI U64 pel(){U64 p;asm("createpolicy.fractional.L2::evict_last.b64 %0,1.0;":"=l"(p));return p;}
-DI U64 pef(){U64 p;asm("createpolicy.fractional.L2::evict_first.b64 %0,1.0;":"=l"(p));return p;}
+DI U64 pair(U32 lo, U32 hi) { U64 p; asm("mov.b64 %0, {%1,%2};" : "=l"(p) : "r"(lo), "r"(hi)); return p; }
+DI U64 widen(U32 v) { return pair(v << 16, v & 0xffff0000u); }
+DI U64 mul2(U64 a, U64 b) { U64 p; asm("mul.rn.f32x2 %0, %1, %2;" : "=l"(p) : "l"(a), "l"(b)); return p; }
+DI U32 pack(U64 p) { float lo, hi; asm("mov.b64 {%0,%1}, %2;" : "=f"(lo), "=f"(hi) : "l"(p)); return f2x2(lo, hi); }
 
-DI void ld4_el(const void* p,U32(&v)[4],U64 pol){
- asm volatile("ld.global.nc.L1::evict_last.L2::cache_hint.v4.u32 {%0,%1,%2,%3},[%4],%5;"
-  :"=r"(v[0]),"=r"(v[1]),"=r"(v[2]),"=r"(v[3]):"l"(p),"l"(pol));
-}
-DI void st4_ef(void* p,const U32(&v)[4],U64 pol){
- asm volatile("st.global.L1::no_allocate.L2::cache_hint.v4.u32 [%0],{%1,%2,%3,%4},%5;"
-  ::"l"(p),"r"(v[0]),"r"(v[1]),"r"(v[2]),"r"(v[3]),"l"(pol):"memory");
-}
-template<bool Stream>
-DI void ld8_h(const void* p,U32(&v)[8],U64 pol){
- if constexpr(!Stream)
-  asm volatile("ld.global.nc.L1::evict_last.L2::cache_hint.v8.u32 {%0,%1,%2,%3,%4,%5,%6,%7},[%8],%9;":V8O(v):"l"(p),"l"(pol));
- else
-  asm volatile("ld.global.nc.L1::no_allocate.L2::cache_hint.L2::128B.v8.u32 {%0,%1,%2,%3,%4,%5,%6,%7},[%8],%9;":V8O(v):"l"(p),"l"(pol));
-}
-DI void st8_ef(void* p,const U32(&v)[8],U64 pol){
- asm volatile("st.global.L1::no_allocate.L2::cache_hint.v8.u32 [%0],{%1,%2,%3,%4,%5,%6,%7,%8},%9;"::"l"(p),V8I(v),"l"(pol):"memory");
-}
-DI void acc8_prmt(const U32(&x)[8],U64& ev,U64& od){
- const U32 z=0u;
- #pragma unroll
- for(int i=0;i<8;i+=2){
-  U64 a,b;
-  asm volatile("{\n.reg .b32 l0,h0,l1,h1;\nprmt.b32 l0,%2,%4,0x1044;\nprmt.b32 h0,%2,%4,0x3244;\nmov.b64 %0,{l0,h0};\n"
-   "prmt.b32 l1,%3,%4,0x1044;\nprmt.b32 h1,%3,%4,0x3244;\nmov.b64 %1,{l1,h1};\n}\n"
-   :"=l"(a),"=l"(b):"r"(x[i]),"r"(x[i+1]),"r"(z));
-  asm("fma.rn.f32x2 %0,%1,%1,%0;":"+l"(ev):"l"(a));
-  asm("fma.rn.f32x2 %0,%1,%1,%0;":"+l"(od):"l"(b));
- }
-}
-DI float fin_sum(U64 ev,U64 od){
- U64 pr;asm("add.rn.f32x2 %0,%1,%2;":"=l"(pr):"l"(ev),"l"(od));
- float s0,s1;asm("mov.b64 {%0,%1},%2;":"=f"(s0),"=f"(s1):"l"(pr));
- return __fadd_rn(s0,s1);
-}
-DI void norm4_shl(U32* x,const U32* w,float inv){
- U64 sc;asm("mov.b64 %0,{%1,%1};":"=l"(sc):"f"(inv));
- #pragma unroll
- for(int i=0;i<4;++i){
-  asm volatile("{\n.reg .b32 xl,xh,wl,wh;\n.reg .b64 xf,wf,p,q;\n.reg .f32 r0,r1;\n"
-   "shl.b32 xl,%1,16;\nand.b32 xh,%1,0xffff0000;\nmov.b64 xf,{xl,xh};\n"
-   "shl.b32 wl,%2,16;\nand.b32 wh,%2,0xffff0000;\nmov.b64 wf,{wl,wh};\n"
-   "mul.rn.f32x2 p,xf,%3;\nmul.rn.f32x2 q,p,wf;\nmov.b64 {r0,r1},q;\ncvt.rn.bf16x2.f32 %0,r1,r0;\n}\n"
-   :"=r"(x[i]):"r"(x[i]),"r"(w[i]),"l"(sc));
- }
-}
-DI void norm8_shl(U32(&x)[8],const U32(&w)[8],float inv){norm4_shl(x,w,inv);norm4_shl(x+4,w+4,inv);}
-#endif
+DI float acc_sq(float a, U32 w) {
+  asm("{ .reg .b16 lo, hi; mov.b32 {lo, hi}, %1;"
+      " fma.rn.f32.bf16 %0, lo, lo, %0;"
+      " fma.rn.f32.bf16 %0, hi, hi, %0; }"
+      : "+f"(a) : "r"(w));
+  return a;
 }
 
-extern "C" __global__ void __launch_bounds__(256) rmsnorm_strided_fallback(
- const U16* RR xp,const U16* RR wp,U16* RR yp,I64 B,I64 xs0,I64 xs1,I64 ws0,I64 ys0,I64 ys1
-){
- const int tid=threadIdx.x,wid=tid>>5,lane=tid&31;
- __shared__ __align__(16) float sr[8];
- for(I64 r=(I64)blockIdx.x;r<B;r+=(I64)gridDim.x){
-  const U16* xr=xp+r*xs0;U16* yr=yp+r*ys0;
-  float xv[8],s=0.0f;
-  #pragma unroll
-  for(int k=0;k<8;++k){const I64 c=(I64)(tid+k*256);xv[k]=bf2f(xr[c*xs1]);s=__fmaf_rn(xv[k],xv[k],s);}
-  s=wsum(s);if(lane==0)sr[wid]=s;
-  __syncthreads();
-  const float tot=__fadd_rn(__fadd_rn(__fadd_rn(sr[0],sr[1]),__fadd_rn(sr[2],sr[3])),__fadd_rn(__fadd_rn(sr[4],sr[5]),__fadd_rn(sr[6],sr[7])));
-  const float inv=rsq(__fmaf_rn(tot,kInvH,kEps));
-  #pragma unroll
-  for(int k=0;k<8;++k){const I64 c=(I64)(tid+k*256);yr[c*ys1]=f2bf(__fmul_rn(__fmul_rn(xv[k],inv),bf2f(wp[c*ws0])));}
-  __syncthreads();
- }
+DI float acc4(const V4& v) {
+  float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+  a0 = acc_sq(a0, v.x[0]); a1 = acc_sq(a1, v.x[1]);
+  a2 = acc_sq(a2, v.x[2]); a3 = acc_sq(a3, v.x[3]);
+  return (a0 + a1) + (a2 + a3);
 }
 
-extern "C" __global__ void __launch_bounds__(128) rmsnorm_align16_fallback(
- const U16* RR xp,const U16* RR wp,U16* RR yp,I64 B
-){
- const int tid=threadIdx.x,wid=tid>>5,lane=tid&31,col=tid*16;
- __shared__ __align__(16) float sr[4];
- for(I64 r=(I64)blockIdx.x;r<B;r+=(I64)gridDim.x){
-  const uint4* xv=(const uint4*)(xp+r*kH+col);
-  const uint4 x0=xv[0],x1=xv[1];
-  U32 xu[8]={x0.x,x0.y,x0.z,x0.w,x1.x,x1.y,x1.z,x1.w};
-  float s0=0.0f,s1=0.0f;
+DI void acc8_into(const V8& v, float& a0, float& a1, float& a2, float& a3) {
   #pragma unroll
-  for(int i=0;i<8;++i){
-   const float lo=__uint_as_float(xu[i]<<16),hi=__uint_as_float(xu[i]&0xffff0000u);
-   s0=__fmaf_rn(lo,lo,s0);s1=__fmaf_rn(hi,hi,s1);
+  for (int k = 0; k < 8; k += 4) {
+    a0 = acc_sq(a0, v.x[k]);     a1 = acc_sq(a1, v.x[k + 1]);
+    a2 = acc_sq(a2, v.x[k + 2]); a3 = acc_sq(a3, v.x[k + 3]);
   }
-  const float ws=wsum(__fadd_rn(s0,s1));
-  if(lane==0)sr[wid]=ws;
-  __syncthreads();
-  const float tot=__fadd_rn(__fadd_rn(sr[0],sr[1]),__fadd_rn(sr[2],sr[3]));
-  const float inv=rsq(__fmaf_rn(tot,kInvH,kEps));
-  const uint4* wv=(const uint4*)(wp+col);
-  const uint4 w0=wv[0],w1=wv[1];
-  const U32 wu[8]={w0.x,w0.y,w0.z,w0.w,w1.x,w1.y,w1.z,w1.w};
+}
+
+DI U64 make_scale(float sum) {
+  const U32 b = __float_as_uint(rsq(sum * kInvH + kEps));
+  return pair(b, b);
+}
+
+LD4_OP(ld_w4, ".L1::evict_last")
+LD4_OP(ld_x4_256b, ".L2::256B")
+ST4_OP(st_y4_na, ".L1::no_allocate")
+
+DI V8 ld_x8_stream(const U16* s) {
+  V8 v;
+  asm volatile("ld.global.nc.L1::no_allocate.L2::evict_first.v8.u32 {%0,%1,%2,%3,%4,%5,%6,%7}, [%8];"
+               : "=r"(v.x[0]), "=r"(v.x[1]), "=r"(v.x[2]), "=r"(v.x[3]),
+                 "=r"(v.x[4]), "=r"(v.x[5]), "=r"(v.x[6]), "=r"(v.x[7]) : "l"(s));
+  return v;
+}
+
+DI void st_y8_keep(U16* d, const V8& v) {
+  asm volatile("st.global.L1::no_allocate.L2::evict_last.v8.u32 [%0], {%1,%2,%3,%4,%5,%6,%7,%8};"
+               :: "l"(d), "r"(v.x[0]), "r"(v.x[1]), "r"(v.x[2]), "r"(v.x[3]),
+                  "r"(v.x[4]), "r"(v.x[5]), "r"(v.x[6]), "r"(v.x[7]) : "memory");
+}
+
+DI void pref_l2(const U16* p, U32 bytes) {
+  asm volatile("cp.async.bulk.prefetch.L2.global [%0], %1;" :: "l"(p), "r"(bytes) : "memory");
+}
+
+DI V4 norm4(const V4& xv, const V4& wv, U64 sc) {
+  V4 o;
   #pragma unroll
-  for(int i=0;i<8;++i){
-   const float xl=__uint_as_float(xu[i]<<16),xh=__uint_as_float(xu[i]&0xffff0000u);
-   const float wl=__uint_as_float(wu[i]<<16),wh=__uint_as_float(wu[i]&0xffff0000u);
-   xu[i]=f2x2(__fmul_rn(__fmul_rn(xl,inv),wl),__fmul_rn(__fmul_rn(xh,inv),wh));
+  for (int k = 0; k < 4; ++k) {
+    const U64 p = mul2(widen(xv.x[k]), sc);
+    o.x[k] = pack(mul2(p, widen(wv.x[k])));
   }
-  uint4* yv=(uint4*)(yp+r*kH+col);
-  yv[0]=make_uint4(xu[0],xu[1],xu[2],xu[3]);yv[1]=make_uint4(xu[4],xu[5],xu[6],xu[7]);
+  return o;
+}
+
+DI V8 norm8_w4(const V8& xv, const V4& wl, const V4& wh, U64 sc) {
+  V8 o;
+  #pragma unroll
+  for (int k = 0; k < 4; ++k) {
+    const U64 p0 = mul2(widen(xv.x[k]), sc);
+    o.x[k] = pack(mul2(p0, widen(wl.x[k])));
+    const U64 p1 = mul2(widen(xv.x[k + 4]), sc);
+    o.x[k + 4] = pack(mul2(p1, widen(wh.x[k])));
+  }
+  return o;
+}
+
+template <int P>
+DI void s256_pref_body(CU x, CU w, U16* __restrict__ y, int B) {
+  const int blk = blockIdx.x, tid = threadIdx.x;
+  if (blk == 0) {
+    if (tid < B) pref_l2(x + (size_t)tid * kH, 4096u);
+    else if (tid == B) pref_l2(w, 4096u);
+    return;
+  }
+  const int bi = blk - 1;
+  const int row = (P == 4) ? (bi >> 2) : ((P == 2) ? (bi >> 1) : bi);
+  const int part = (P == 4) ? (bi & 3) : ((P == 2) ? (bi & 1) : 0);
+  const bool own = (P == 1) ? true : ((P == 2) ? ((tid >> 7) == part) : ((tid >> 6) == part));
+  const int col = tid * 8;
+  const size_t ro = (size_t)row * kH;
+  const V4 xv = ld_x4_256b(x + ro + col);
+  V4 wv;
+  if (own) wv = ld_x4_256b(w + col);
+  const float s = shfl5(acc4(xv));
+  __shared__ __align__(16) float ws[8];
+  if ((tid & 31) == 0) ws[tid >> 5] = s;
   __syncthreads();
- }
+  if (!own) return;
+  st_y4_na(y + ro + col, norm4(xv, wv, make_scale(sum8(ws))));
 }
 
-extern "C" __global__ void __launch_bounds__(32) rmsnorm_w32_p8(
- const U16* RR xp,const U16* RR wp,U16* RR yp
-){
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
- const int part=blockIdx.x,lane=threadIdx.x;
- const U64 kl=pel();
- U32 x0[8],x1[8],x2[8],x3[8],wu[4];
- ld8_h<false>(xp+lane*16,x0,kl);
- ld8_h<false>(xp+512+lane*16,x1,kl);
- ld8_h<false>(xp+1024+lane*16,x2,kl);
- ld8_h<false>(xp+1536+lane*16,x3,kl);
- const int woff=(part>>1)*512+lane*16+(part&1)*8;
- ld4_el(wp+woff,wu,kl);
- U64 ev=0,od=0;
- acc8_prmt(x0,ev,od);acc8_prmt(x1,ev,od);acc8_prmt(x2,ev,od);acc8_prmt(x3,ev,od);
- const float inv=rsq(__fmaf_rn(wsum(fin_sum(ev,od)),kInvH,kEps));
- U32 xo[4];
- switch(part){
-  case 0: for(int i=0;i<4;++i)xo[i]=x0[i]; break;
-  case 1: for(int i=0;i<4;++i)xo[i]=x0[i+4]; break;
-  case 2: for(int i=0;i<4;++i)xo[i]=x1[i]; break;
-  case 3: for(int i=0;i<4;++i)xo[i]=x1[i+4]; break;
-  case 4: for(int i=0;i<4;++i)xo[i]=x2[i]; break;
-  case 5: for(int i=0;i<4;++i)xo[i]=x2[i+4]; break;
-  case 6: for(int i=0;i<4;++i)xo[i]=x3[i]; break;
-  default: for(int i=0;i<4;++i)xo[i]=x3[i+4]; break;
- }
- norm4_shl(xo,wu,inv);
- st4_ef(yp+woff,xo,pef());
-#endif
+DI void s256_inplace_body(CU x, CU w, U16* __restrict__ y) {
+  const int tid = threadIdx.x, col = tid * 8;
+  const size_t ro = (size_t)blockIdx.x * kH;
+  const V4 xv = ld_x4_256b(x + ro + col);
+  const V4 wv = ld_x4_256b(w + col);
+  const float s = shfl5(acc4(xv));
+  __shared__ __align__(16) float ws[8];
+  if ((tid & 31) == 0) ws[tid >> 5] = s;
+  __syncthreads();
+  st_y4_na(y + ro + col, norm4(xv, wv, make_scale(sum8(ws))));
 }
 
-extern "C" __global__ void __launch_bounds__(32) rmsnorm_w32_p4(
- const U16* RR xp,const U16* RR wp,U16* RR yp
-){
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
- const I64 row=(I64)(blockIdx.x>>2);
- const int part=blockIdx.x&3,lane=threadIdx.x,col=part*512+lane*16;
- const U16* xr=xp+row*kH;const U64 kl=pel();
- U32 x0[8],x1[8],x2[8],x3[8],wu[8];
- ld8_h<false>(xr+lane*16,x0,kl);
- ld8_h<false>(xr+512+lane*16,x1,kl);
- ld8_h<false>(xr+1024+lane*16,x2,kl);
- ld8_h<false>(xr+1536+lane*16,x3,kl);
- ld8_h<false>(wp+col,wu,kl);
- U64 ev=0,od=0;
- acc8_prmt(x0,ev,od);acc8_prmt(x1,ev,od);acc8_prmt(x2,ev,od);acc8_prmt(x3,ev,od);
- const float inv=rsq(__fmaf_rn(wsum(fin_sum(ev,od)),kInvH,kEps));
- U32 xo[8];
- switch(part){
-  case 0: for(int i=0;i<8;++i)xo[i]=x0[i]; break;
-  case 1: for(int i=0;i<8;++i)xo[i]=x1[i]; break;
-  case 2: for(int i=0;i<8;++i)xo[i]=x2[i]; break;
-  default: for(int i=0;i<8;++i)xo[i]=x3[i]; break;
- }
- norm8_shl(xo,wu,inv);
- st8_ef(yp+row*kH+col,xo,pef());
+DI void w256_smem8_body(CU x, CU w, U16* __restrict__ y, int rows) {
+  __shared__ __align__(16) V4 sw[8][32];
+  const int tid = threadIdx.x, wid = tid >> 5, ln = tid & 31;
+  const int br = blockIdx.x * 8, fut = br + 1024;
+  if (tid == 0 && fut < rows) {
+    int nr = rows - fut;
+    if (nr > 8) nr = 8;
+    pref_l2(x + (size_t)fut * kH, (U32)nr * 4096u);
+  }
+  const int wk = wid >> 1, wh = wid & 1;
+  sw[wid][ln] = ld_w4(w + wk * 512 + ln * 16 + wh * 8);
+  const int raw = br + wid, row = (raw < rows) ? raw : (rows - 1);
+  const U16* xr = x + (size_t)row * kH + ln * 16;
+  const V8 x0 = ld_x8_stream(xr), x1 = ld_x8_stream(xr + 512);
+  const V8 x2 = ld_x8_stream(xr + 1024), x3 = ld_x8_stream(xr + 1536);
+  __syncthreads();
+  if (raw >= rows) return;
+  float a0 = 0.0f, a1 = 0.0f, a2 = 0.0f, a3 = 0.0f;
+  acc8_into(x0, a0, a1, a2, a3); acc8_into(x1, a0, a1, a2, a3);
+  acc8_into(x2, a0, a1, a2, a3); acc8_into(x3, a0, a1, a2, a3);
+  const U64 sc = make_scale(shfl5((a0 + a1) + (a2 + a3)));
+  U16* yr = y + (size_t)raw * kH + ln * 16;
+  st_y8_keep(yr, norm8_w4(x0, sw[0][ln], sw[1][ln], sc));
+  st_y8_keep(yr + 512, norm8_w4(x1, sw[2][ln], sw[3][ln], sc));
+  st_y8_keep(yr + 1024, norm8_w4(x2, sw[4][ln], sw[5][ln], sc));
+  st_y8_keep(yr + 1536, norm8_w4(x3, sw[6][ln], sw[7][ln], sc));
+}
+#else
+template <int P> DI void s256_pref_body(CU, CU, U16* __restrict__, int) {}
+DI void s256_inplace_body(CU, CU, U16* __restrict__) {}
+DI void w256_smem8_body(CU, CU, U16* __restrict__, int) {}
 #endif
+
+extern "C" __global__ __launch_bounds__(256) void rn_p256_4(CU x, CU w, U16* __restrict__ y, int B) { s256_pref_body<4>(x, w, y, B); }
+extern "C" __global__ __launch_bounds__(256) void rn_p256_2(CU x, CU w, U16* __restrict__ y, int B) { s256_pref_body<2>(x, w, y, B); }
+extern "C" __global__ __launch_bounds__(256) void rn_p256_1(CU x, CU w, U16* __restrict__ y, int B) { s256_pref_body<1>(x, w, y, B); }
+extern "C" __global__ __launch_bounds__(256) void rn_s256_inplace(CU x, CU w, U16* __restrict__ y) { s256_inplace_body(x, w, y); }
+extern "C" __global__ __launch_bounds__(256, 4) void w256_smem8_keep(CU x, CU w, U16* __restrict__ y, int rows) { w256_smem8_body(x, w, y, rows); }
+
+DI U32 norm_pair_f32(U32 xv, U32 wv, float inv) {
+  const float xl = __uint_as_float(xv << 16), xh = __uint_as_float(xv & 0xffff0000u);
+  const float wl = __uint_as_float(wv << 16), wh = __uint_as_float(wv & 0xffff0000u);
+  return f2x2(__fmul_rn(__fmul_rn(xl, inv), wl), __fmul_rn(__fmul_rn(xh, inv), wh));
 }
 
-extern "C" __global__ void __launch_bounds__(32) rmsnorm_w32_p2(
- const U16* RR xp,const U16* RR wp,U16* RR yp
-){
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
- const I64 row=(I64)(blockIdx.x>>1);
- const int part=blockIdx.x&1,lane=threadIdx.x,c0=(part*2)*512+lane*16,c1=c0+512;
- const U16* xr=xp+row*kH;U16* yr=yp+row*kH;const U64 kl=pel();
- U32 x0[8],x1[8],x2[8],x3[8],wu0[8],wu1[8];
- ld8_h<false>(xr+lane*16,x0,kl);
- ld8_h<false>(xr+512+lane*16,x1,kl);
- ld8_h<false>(xr+1024+lane*16,x2,kl);
- ld8_h<false>(xr+1536+lane*16,x3,kl);
- ld8_h<false>(wp+c0,wu0,kl);
- ld8_h<false>(wp+c1,wu1,kl);
- U64 ev=0,od=0;
- acc8_prmt(x0,ev,od);acc8_prmt(x1,ev,od);acc8_prmt(x2,ev,od);acc8_prmt(x3,ev,od);
- const float inv=rsq(__fmaf_rn(wsum(fin_sum(ev,od)),kInvH,kEps));
- const U64 pf=pef();
- if(part==0){
-  norm8_shl(x0,wu0,inv);st8_ef(yr+c0,x0,pf);
-  norm8_shl(x1,wu1,inv);st8_ef(yr+c1,x1,pf);
- }else{
-  norm8_shl(x2,wu0,inv);st8_ef(yr+c0,x2,pf);
-  norm8_shl(x3,wu1,inv);st8_ef(yr+c1,x3,pf);
- }
-#endif
+extern "C" __global__ __launch_bounds__(128) void rmsnorm_a16(
+    CU x, CU w, U16* __restrict__ y, I64 rows) {
+  const int tid = threadIdx.x, wid = tid >> 5, ln = tid & 31, col = tid * 16;
+  __shared__ __align__(16) float ws[4];
+  for (I64 r = (I64)blockIdx.x; r < rows; r += (I64)gridDim.x) {
+    const size_t off = (size_t)r * kH + col;
+    V4 x0 = ld_v4(x + off), x1 = ld_v4(x + off + 8);
+    float s0 = 0.0f, s1 = 0.0f;
+    #pragma unroll
+    for (int i = 0; i < 4; ++i) {
+      const float l0 = __uint_as_float(x0.x[i] << 16), h0 = __uint_as_float(x0.x[i] & 0xffff0000u);
+      const float l1 = __uint_as_float(x1.x[i] << 16), h1 = __uint_as_float(x1.x[i] & 0xffff0000u);
+      s0 = __fmaf_rn(l0, l0, s0); s1 = __fmaf_rn(h0, h0, s1);
+      s0 = __fmaf_rn(l1, l1, s0); s1 = __fmaf_rn(h1, h1, s1);
+    }
+    const float sum = shfl5(__fadd_rn(s0, s1));
+    if (ln == 0) ws[wid] = sum;
+    __syncthreads();
+    const float inv = rsq(__fmaf_rn(sum4(ws), kInvH, kEps));
+    const V4 w0 = ld_v4(w + col), w1 = ld_v4(w + col + 8);
+    #pragma unroll
+    for (int i = 0; i < 4; ++i) {
+      x0.x[i] = norm_pair_f32(x0.x[i], w0.x[i], inv);
+      x1.x[i] = norm_pair_f32(x1.x[i], w1.x[i], inv);
+    }
+    st_v4(y + off, x0); st_v4(y + off + 8, x1);
+    __syncthreads();
+  }
 }
 
-extern "C" __global__ void __launch_bounds__(128) rmsnorm_s128_p1(
- const U16* RR xp,const U16* RR wp,U16* RR yp
-){
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
- const I64 row=(I64)blockIdx.x;
- const int tid=threadIdx.x,wid=tid>>5,lid=tid&31,col=tid*16;
- const U64 kl=pel();
- U32 xu[8],wu[8];
- ld8_h<false>(xp+row*kH+col,xu,kl);
- ld8_h<false>(wp+col,wu,kl);
- U64 ev=0,od=0;acc8_prmt(xu,ev,od);
- const float ws=wsum(fin_sum(ev,od));
- __shared__ __align__(16) float sr[4];
- if(lid==0)sr[wid]=ws;
- __syncthreads();
- float4 f4;
- asm volatile("ld.shared.v4.f32 {%0,%1,%2,%3},[%4];":"=f"(f4.x),"=f"(f4.y),"=f"(f4.z),"=f"(f4.w):"r"(su32(sr)));
- const float tot=__fadd_rn(__fadd_rn(f4.x,f4.y),__fadd_rn(f4.z,f4.w));
- const float inv=rsq(__fmaf_rn(tot,kInvH,kEps));
- norm8_shl(xu,wu,inv);
- st8_ef(yp+row*kH+col,xu,pef());
-#endif
-}
-
-extern "C" __global__ void __launch_bounds__(256,5) rmsnorm_w256_smem8(
- const U16* RR xp,const U16* RR wp,U16* RR yp,I64 B
-){
-#if defined(__CUDA_ARCH__) && __CUDA_ARCH__ >= 1000
- __shared__ __align__(16) uint4 sw4[256];
- const int tid=threadIdx.x,kw=tid>>6,hu=(tid>>5)&1,ln=tid&31;
- U32 tmp[4];ld4_el(wp+kw*512+ln*16+hu*8,tmp,pel());
- sw4[tid]=make_uint4(tmp[0],tmp[1],tmp[2],tmp[3]);
- __syncthreads();
- const I64 row=(I64)blockIdx.x*8+(tid>>5);
- if(row<B){
-  const U16* xr=xp+row*kH;U16* yr=yp+row*kH;const U64 pf=pef();
-  U32 x0[8],x1[8],x2[8],x3[8];
-  ld8_h<true>(xr+ln*16,x0,pf);
-  ld8_h<true>(xr+512+ln*16,x1,pf);
-  ld8_h<true>(xr+1024+ln*16,x2,pf);
-  ld8_h<true>(xr+1536+ln*16,x3,pf);
-  U64 ev=0,od=0;
-  acc8_prmt(x0,ev,od);acc8_prmt(x1,ev,od);acc8_prmt(x2,ev,od);acc8_prmt(x3,ev,od);
-  const float inv=rsq(__fmaf_rn(wsum(fin_sum(ev,od)),kInvH,kEps));
-  auto emit=[&](int k,U32(&x)[8]){
-   const uint4 wl=sw4[(k*2)*32+ln];
-   const U32 w0[4]={wl.x,wl.y,wl.z,wl.w};norm4_shl(x,w0,inv);
-   const uint4 wh=sw4[(k*2+1)*32+ln];
-   const U32 w1[4]={wh.x,wh.y,wh.z,wh.w};norm4_shl(x+4,w1,inv);
-   st8_ef(yr+k*512+ln*16,x,pf);
-  };
-  emit(0,x0);emit(1,x1);emit(2,x2);emit(3,x3);
- }
-#endif
+extern "C" __global__ __launch_bounds__(128) void rmsnorm_strided(
+    CU x, CU w, U16* __restrict__ y,
+    I64 rows, I64 xs0, I64 xs1, I64 ws0, I64 ys0, I64 ys1) {
+  const int tid = threadIdx.x, wid = tid >> 5, ln = tid & 31;
+  __shared__ __align__(16) float ws[4];
+  for (I64 r = (I64)blockIdx.x; r < rows; r += (I64)gridDim.x) {
+    const U16* xr = x + r * xs0;
+    U16* yr = y + r * ys0;
+    float xv[16], s = 0.0f;
+    #pragma unroll
+    for (int k = 0; k < 16; ++k) {
+      const I64 c = (I64)(tid + k * 128);
+      xv[k] = bf2f(xr[c * xs1]);
+      s = __fmaf_rn(xv[k], xv[k], s);
+    }
+    const float sum = shfl5(s);
+    if (ln == 0) ws[wid] = sum;
+    __syncthreads();
+    const float inv = rsq(__fmaf_rn(sum4(ws), kInvH, kEps));
+    #pragma unroll
+    for (int k = 0; k < 16; ++k) {
+      const I64 c = (I64)(tid + k * 128);
+      yr[c * ys1] = f2bf(__fmul_rn(__fmul_rn(xv[k], inv), bf2f(w[c * ws0])));
+    }
+    __syncthreads();
+  }
 }
 """
 
-_CACHE = {}
 _KNAMES = (
-    b"rmsnorm_strided_fallback",
-    b"rmsnorm_align16_fallback",
-    b"rmsnorm_w32_p8",
-    b"rmsnorm_w32_p4",
-    b"rmsnorm_w32_p2",
-    b"rmsnorm_s128_p1",
-    b"rmsnorm_w256_smem8",
+    b"rn_p256_4",
+    b"rn_p256_2",
+    b"rn_p256_1",
+    b"rn_s256_inplace",
+    b"w256_smem8_keep",
+    b"rmsnorm_a16",
+    b"rmsnorm_strided",
 )
+_TP3 = (c_void_p, c_void_p, c_void_p)
+_TP3I = (c_void_p, c_void_p, c_void_p, c_int)
+_TP3L = (c_void_p, c_void_p, c_void_p, c_int64)
+_TSTR = (c_void_p, c_void_p, c_void_p, c_int64, c_int64, c_int64, c_int64, c_int64, c_int64)
 
 
 def _ck(res):
@@ -307,15 +306,23 @@ def _ck(res):
     return vals[0] if len(vals) == 1 else vals
 
 
-def _init_device(dev):
+@lru_cache(maxsize=None)
+def _load(idx):
+    dev = torch.device("cuda", idx)
     with torch.cuda.device(dev):
-        major, minor = torch.cuda.get_device_capability(dev)
-        sm_cnt = torch.cuda.get_device_properties(dev).multi_processor_count
+        maj, min_ = torch.cuda.get_device_capability(dev)
+        sms = torch.cuda.get_device_properties(dev).multi_processor_count
         _ck(driver.cuCtxGetCurrent())
-        prog = _ck(nvrtc.nvrtcCreateProgram(_CUDA.encode(), b"r024.cu", 0, [], []))
+        prog = _ck(nvrtc.nvrtcCreateProgram(_CUDA.encode(), b"r024_g9v1.cu", 0, [], []))
         try:
-            opts = [f"--gpu-architecture=sm_{major}{minor}".encode(), b"--std=c++17"]
-            if int(nvrtc.nvrtcCompileProgram(prog, len(opts), opts)[0]):
+            flags = [
+                f"--gpu-architecture=sm_{maj}{min_}".encode(),
+                b"--std=c++17",
+                b"-ftz=true",
+                b"-prec-div=false",
+                b"-prec-sqrt=false",
+            ]
+            if int(nvrtc.nvrtcCompileProgram(prog, len(flags), flags)[0]):
                 log = bytearray(_ck(nvrtc.nvrtcGetProgramLogSize(prog)))
                 _ck(nvrtc.nvrtcGetProgramLog(prog, log))
                 raise RuntimeError(log.decode(errors="replace").strip("\x00"))
@@ -325,46 +332,38 @@ def _init_device(dev):
             _ck(nvrtc.nvrtcDestroyProgram(prog))
         mod = _ck(driver.cuModuleLoadData(cubin))
         fns = tuple(_ck(driver.cuModuleGetFunction(mod, n)) for n in _KNAMES)
-        ts = (c_void_p, c_void_p, c_void_p, c_int64, c_int64, c_int64, c_int64, c_int64, c_int64)
-        tb = (c_void_p, c_void_p, c_void_p, c_int64)
-        tp = (c_void_p, c_void_p, c_void_p)
-        ent = (mod, sm_cnt, major, fns, (ts, tb, tp))
-        _CACHE[dev.index if dev.index is not None else 0] = ent
-        return ent
+        return mod, maj, (sms - 1) // 2, fns
 
 
 def run(hidden_states, weight, output):
-    batch = hidden_states.shape[0]
-    if batch == 0:
+    rows = hidden_states.shape[0]
+    if rows == 0:
         return
     dev = hidden_states.device
-    idx = dev.index if dev.index is not None else 0
-    ent = _CACHE.get(idx)
-    if ent is None:
-        ent = _init_device(dev)
-    _, sm_cnt, cc_major, (k_str, k_a16, k_p8, k_p4, k_p2, k_p1, k_lg), (ts, tb, tp) = ent
+    idx = dev.index if dev.index is not None else torch.cuda.current_device()
+    _, maj, t2, (kp4, kp2, kp1, kinp, kw8, ka16, kstr) = _load(idx)
     stream = torch.cuda.current_stream(dev).cuda_stream
     xp, wp, yp = hidden_states.data_ptr(), weight.data_ptr(), output.data_ptr()
     xs0, xs1 = hidden_states.stride()
     ws0 = weight.stride(0)
     ys0, ys1 = output.stride()
-    contig = xs1 == 1 and ys1 == 1 and ws0 == 1 and (batch == 1 or (xs0 == 2048 and ys0 == 2048))
+    contig = xs1 == 1 and ys1 == 1 and ws0 == 1 and (rows == 1 or (xs0 == 2048 and ys0 == 2048))
     mask = xp | wp | yp
-    if cc_major < 10 or not contig or (mask & 15) != 0:
-        g = batch if batch < 1048576 else 1048576
-        _ck(driver.cuLaunchKernel(k_str, g, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, batch, xs0, xs1, ws0, ys0, ys1), ts), 0))
+    launch = driver.cuLaunchKernel
+    if maj < 10 or not contig or (mask & 15) != 0:
+        g = rows if rows < 1048576 else 1048576
+        _ck(launch(kstr, g, 1, 1, 128, 1, 1, 0, stream, ((xp, wp, yp, rows, xs0, xs1, ws0, ys0, ys1), _TSTR), 0))
     elif (mask & 31) != 0:
-        g = batch if batch < 1048576 else 1048576
-        _ck(driver.cuLaunchKernel(k_a16, g, 1, 1, 128, 1, 1, 0, stream, ((xp, wp, yp, batch), tb), 0))
-    elif batch <= 256:
-        ptrs = (xp, wp, yp)
-        if xp == yp or batch > sm_cnt:
-            _ck(driver.cuLaunchKernel(k_p1, batch, 1, 1, 128, 1, 1, 0, stream, (ptrs, tp), 0))
-        elif batch == 1:
-            _ck(driver.cuLaunchKernel(k_p8, 8, 1, 1, 32, 1, 1, 0, stream, (ptrs, tp), 0))
-        elif batch <= sm_cnt // 4:
-            _ck(driver.cuLaunchKernel(k_p4, batch * 4, 1, 1, 32, 1, 1, 0, stream, (ptrs, tp), 0))
+        g = rows if rows < 1048576 else 1048576
+        _ck(launch(ka16, g, 1, 1, 128, 1, 1, 0, stream, ((xp, wp, yp, rows), _TP3L), 0))
+    elif rows < 256:
+        if xp == yp:
+            _ck(launch(kinp, rows, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp), _TP3), 0))
+        elif rows == 1:
+            _ck(launch(kp4, 1 + rows * 4, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, rows), _TP3I), 0))
+        elif rows <= t2:
+            _ck(launch(kp2, 1 + rows * 2, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, rows), _TP3I), 0))
         else:
-            _ck(driver.cuLaunchKernel(k_p2, batch * 2, 1, 1, 32, 1, 1, 0, stream, (ptrs, tp), 0))
+            _ck(launch(kp1, 1 + rows, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, rows), _TP3I), 0))
     else:
-        _ck(driver.cuLaunchKernel(k_lg, (batch + 7) // 8, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, batch), tb), 0))
+        _ck(launch(kw8, (rows + 7) >> 3, 1, 1, 256, 1, 1, 0, stream, ((xp, wp, yp, rows), _TP3I), 0))
